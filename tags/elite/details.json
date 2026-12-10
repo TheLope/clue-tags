@@ -1371,6 +1371,9 @@
         "id": 19809,
         "text": "W BIRTH: dks",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
