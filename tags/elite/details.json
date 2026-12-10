@@ -436,7 +436,8 @@
         "text": "SLAY 3: camp",
         "color": "#FFB7FF00",
         "itemIds": [
-            21268
+            21268,
+            952
         ]
     },
     {
