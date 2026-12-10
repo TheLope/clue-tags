@@ -791,7 +791,8 @@
         "text": "BANN: furnace",
         "color": "#FFB7FF00",
         "itemIds": [
-            13144
+            13144,
+            952
         ]
     },
     {
