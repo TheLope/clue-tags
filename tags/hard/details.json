@@ -521,6 +521,9 @@
         "id": 3520,
         "text": "1 YANIL: anvil",
         "color": "#FFC15FFF",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
