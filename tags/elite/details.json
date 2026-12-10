@@ -263,7 +263,8 @@
         "text": "DRAK 1: w wall",
         "color": "#FFB7FF00",
         "itemIds": [
-            22400
+            22400,
+            952
         ]
     },
     {
