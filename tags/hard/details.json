@@ -293,6 +293,9 @@
         "id": 2776,
         "text": "1 VARR: w bank",
         "color": "#FFC15FFF",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -521,6 +524,9 @@
         "id": 3520,
         "text": "1 YANIL: anvil",
         "color": "#FFC15FFF",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -624,7 +630,8 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476
+            19476,
+            952
         ],
         "widgetIds": [
             {
@@ -1174,7 +1181,8 @@
             21149,
             21151,
             21153,
-            21155
+            21155,
+            952
         ]
     },
     {
@@ -1789,7 +1797,8 @@
         "text": "LEGS: e s",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115
+            13115,
+            952
         ],
         "widgetIds": [
             {
@@ -1819,7 +1828,8 @@
             11118,
             11120,
             11122,
-            11124
+            11124,
+            952
         ]
     },
     {
