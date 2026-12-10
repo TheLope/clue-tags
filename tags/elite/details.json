@@ -1001,7 +1001,8 @@
         "text": "D AMU Cave: in",
         "color": "#FFB7FF00",
         "itemIds": [
-            13136
+            13136,
+            952
         ]
     },
     {
