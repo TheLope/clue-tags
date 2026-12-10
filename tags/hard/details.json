@@ -1793,7 +1793,8 @@
         "text": "LEGS: e s",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115
+            13115,
+            952
         ],
         "widgetIds": [
             {
