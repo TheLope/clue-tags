@@ -302,7 +302,8 @@
         "text": "CLOAK 1: Zoo",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13124
+            13124,
+            952
         ],
         "widgetIds": [
             {
@@ -1049,7 +1050,8 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            19476
+            19476,
+            952
         ]
     },
     {
