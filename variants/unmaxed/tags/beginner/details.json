@@ -21,11 +21,15 @@
     },
     {
         "id": 2,
-        "text": "DIA D: Apothecary",
+        "text": "VARR: Apothecary",
         "color": "#FFC8C8C8",
-        "itemIds": [
-            13069,
-            19476
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286874
+            }
         ]
     },
     {
@@ -122,7 +126,7 @@
     },
     {
         "id": 12,
-        "text": "SKULL: Hunding",
+        "text": "SKULL: up Hunding",
         "color": "#FFC8C8C8",
         "itemIds": [
             21276
@@ -151,7 +155,8 @@
         "text": "VARR: Aris stash",
         "color": "#FFC8C8C8",
         "itemIds": [
-            1635
+            1635,
+            1654
         ],
         "widgetIds": [
             {
@@ -213,7 +218,7 @@
     },
     {
         "id": 19,
-        "text": "ROTE 4: mine stash",
+        "text": "ROTE 4: mine Panic",
         "color": "#FFC8C8C8",
         "itemIds": [
             26818
@@ -314,7 +319,7 @@
     },
     {
         "id": 28,
-        "text": "herring: Charlie",
+        "text": "raw herring: Charlie",
         "color": "#FFC8C8C8",
         "itemIds": [
             345
