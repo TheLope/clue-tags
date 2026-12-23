@@ -2162,7 +2162,7 @@
     },
     {
         "id": 666,
-        "text": "GLIDE L Undri: dig",
+        "text": "+GLIDE L Undri: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2804,7 +2804,7 @@
     },
     {
         "id": 707,
-        "text": "GLIDE Gand: w dig",
+        "text": "+GLIDE Gand: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
