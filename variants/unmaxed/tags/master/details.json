@@ -381,12 +381,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 10
-            }
         ]
     },
     {
@@ -612,12 +606,6 @@
         "color": "#FFFF5A00",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 6
-            }
         ]
     },
     {
@@ -1618,12 +1606,6 @@
             9790,
             28220,
             28143
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 10
-            }
         ]
     },
     {
@@ -1872,12 +1854,6 @@
         "color": "#FFFF5A00",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 6
-            }
         ]
     },
     {
@@ -2279,12 +2255,6 @@
             19939,
             952,
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -2569,12 +2539,6 @@
             19939,
             952,
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 0
-            }
         ]
     },
     {
@@ -2602,12 +2566,6 @@
             19939,
             952,
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 2
-            }
         ]
     },
     {
@@ -2716,12 +2674,6 @@
             19939,
             952,
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -3490,12 +3442,6 @@
             19939,
             952,
             13393
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 10
-            }
         ]
     },
     {
@@ -3608,12 +3554,6 @@
             19939,
             952,
             13393
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 9
-            }
         ]
     },
     {
