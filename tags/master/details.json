@@ -257,17 +257,12 @@
     },
     {
         "id": 524,
-        "text": "MORT: tomb dig",
+        "text": "BKR: tomb dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            21389,
-            12406,
+            13280,
+            13342,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125013
-            }
         ]
     },
     {
