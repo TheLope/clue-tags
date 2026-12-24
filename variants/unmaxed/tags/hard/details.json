@@ -1066,9 +1066,6 @@
             },
             {
                 "componentId": 14286898
-            },
-            {
-                "componentId": 10747946
             }
         ]
     },
@@ -1451,6 +1448,9 @@
         "widgetIds": [
             {
                 "componentId": 39125050
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
