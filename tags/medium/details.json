@@ -1162,19 +1162,19 @@
     },
     {
         "id": 10270,
-        "text": "DUEL 2: n stash",
+        "text": "LUMBER: balloon n stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            2552,
-            2554,
-            2556,
-            2558,
-            2560,
-            2562,
-            2564,
-            2566
+            21389,
+            12642
         ],
         "widgetIds": [
+            {
+                "componentId": 39125037
+            },
+            {
+                "componentId": 30736397
+            },
             {
                 "componentId": 10747946
             }
