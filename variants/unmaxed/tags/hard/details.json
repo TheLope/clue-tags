@@ -932,11 +932,10 @@
     },
     {
         "id": 3575,
-        "text": "DIA F: up ne",
+        "text": "POD: up e",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476,
+            19564,
             3576
         ]
     },
