@@ -63,6 +63,13 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 4. Port Tyras (Hard)
 5. Buccaneers' Haven (Elite)
 
+### Master boats
+1. Brittle Isle
+2. Drumstick Isle
+3. Buccaneers' Haven
+4. Ynysdail
+5. Witchaven
+
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For hard and elite, keep the boats marked for that tier above and use these in place of the others.
 
@@ -82,10 +89,3 @@ The tags don't include these boats, so the steps they help are listed here. Tick
 | Hard   | Port Sarim       | 2778         | None, but saves a minigame teleport |
 | Elite  | Hosidius         | 25786        | 22                                  |
 | Elite  | Lunar Isle       | 12132        | 6                                   |
-
-### Master boats
-1. Brittle Isle
-2. Drumstick Isle
-3. Buccaneers' Haven
-4. Ynysdail
-5. Witchaven
