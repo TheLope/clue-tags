@@ -54,7 +54,7 @@
     },
     {
         "id": 2811,
-        "text": "GAME 2: rope",
+        "text": "GAME 2: +rope",
         "color": "#FF4BB7FF",
         "itemIds": [
             3853,
@@ -2068,11 +2068,12 @@
         "text": "QUET Out: Metla",
         "color": "#FF4BB7FF",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 6
             }
         ]
@@ -2146,11 +2147,12 @@
         "text": "QUET Tal: Teicuh",
         "color": "#FF4BB7FF",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 11
             }
         ]
