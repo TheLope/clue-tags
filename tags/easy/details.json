@@ -822,11 +822,10 @@
     },
     {
         "id": 7238,
-        "text": "DIA C: ne crate",
+        "text": "KHAR: ne crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            12779
         ]
     },
     {
@@ -1520,6 +1519,11 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13128
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1541,6 +1545,11 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13128
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1723,15 +1732,11 @@
     },
     {
         "id": 19828,
-        "text": "SLAY 1: e up Ermin",
+        "text": "DIA F: se up Ermin",
         "color": "#FF4CCA27",
         "itemIds": [
-            21268
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
+            13069,
+            19476
         ]
     },
     {
