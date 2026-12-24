@@ -32,6 +32,8 @@ See [Custom Swaps](./swaps/index.md) for hotkeys.
 | GLIDE     | Seed pod&rarr;climb up to glider                           |
 | GSA       | Giantsoul amulet                                           |
 | GVS       | Goblin village sphere                                      |
+| LUNAR     | Lunar Isle teleport scroll                                 |
+| RATS      | Rat Pits minigame teleport                                 |
 | RESP      | Respawn: set to Edgeville                                  |
 | SOUL      | Soul Wars minigame teleport                                |
 | TB        | Trouble Brewing minigame teleport                          |

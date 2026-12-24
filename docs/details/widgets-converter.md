@@ -32,6 +32,10 @@ This tool provides conversion for widget highlights, typically when game updates
         ``` title=""
         --8<-- "docs/details/converters/widgets/apr-15-spellbook.txt"
         ```
+    === "Fairy ring removal"
+        ``` title=""
+        --8<-- "docs/details/converters/widgets/fairy-ring-removal.txt"
+        ```
     - You may also generate/provide your own custom mappings
 
 4. Click the Convert button

@@ -215,11 +215,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969345
-            }
         ]
     },
     {
@@ -361,11 +356,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969249
-            }
         ]
     },
     {
@@ -496,11 +486,6 @@
         "color": "#FFB7FF00",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969253
-            }
         ]
     },
     {
@@ -674,11 +659,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969293
-            }
         ]
     },
     {
@@ -794,6 +774,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13144
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -831,11 +816,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969259
-            }
         ]
     },
     {
@@ -1113,9 +1093,6 @@
         ],
         "widgetIds": [
             {
-                "componentId": 24969335
-            },
-            {
                 "componentId": 10747946
             }
         ]
@@ -1187,6 +1164,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             25818
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1195,6 +1177,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             25818
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1573,11 +1560,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 24969267
-            }
         ]
     },
     {
@@ -1600,6 +1582,11 @@
         "itemIds": [
             25818,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1733,7 +1720,7 @@
         "text": "CJQ: +shield n",
         "color": "#FFB7FF00",
         "itemIds": [
-            97902,
+            9790,
             31398,
             27275
         ]
@@ -1802,6 +1789,7 @@
         "color": "#FF00FF00",
         "itemIds": [
             13140,
+            9790,
             2162
         ]
     },
@@ -1811,6 +1799,7 @@
         "color": "#FF00FF00",
         "itemIds": [
             13140,
+            9790,
             6465
         ]
     },
