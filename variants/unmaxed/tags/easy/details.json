@@ -2056,6 +2056,7 @@
         "text": "QUET Guild: w up pot",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
@@ -2070,6 +2071,7 @@
         "text": "QUET Civ: ne stash",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
@@ -2087,6 +2089,7 @@
         "text": "QUET Aldarin: n dig",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275,
             952
         ],
@@ -2102,6 +2105,7 @@
         "text": "QUET Gorge: nw dig",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275,
             952
         ],
@@ -2117,6 +2121,7 @@
         "text": "QUET Aubur: w Ranulph",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
