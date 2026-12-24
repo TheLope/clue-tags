@@ -236,7 +236,8 @@
         "text": "DRAK 1: w wall",
         "color": "#FFB7FF00",
         "itemIds": [
-            22400
+            22400,
+            952
         ]
     },
     {
@@ -397,7 +398,8 @@
         "text": "SLAY 3: camp",
         "color": "#FFB7FF00",
         "itemIds": [
-            21268
+            21268,
+            952
         ]
     },
     {
@@ -741,7 +743,8 @@
         "text": "BANN: furnace",
         "color": "#FFB7FF00",
         "itemIds": [
-            13144
+            13144,
+            952
         ],
         "widgetIds": [
             {
@@ -942,7 +945,8 @@
         "text": "D AMU Cave: in",
         "color": "#FFB7FF00",
         "itemIds": [
-            13136
+            13136,
+            952
         ]
     },
     {
@@ -1293,6 +1297,9 @@
         "id": 19809,
         "text": "W BIRTH: dks",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1370,7 +1377,8 @@
             11193,
             11192,
             11191,
-            11190
+            11190,
+            952
         ]
     },
     {
