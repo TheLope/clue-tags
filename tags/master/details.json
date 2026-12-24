@@ -3751,6 +3751,8 @@
         "text": "CJQ: mine dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            13280,
+            13342,
             952
         ]
     },
