@@ -1354,11 +1354,11 @@
     },
     {
         "id": 607,
-        "text": "MUSIC: +defender",
+        "text": "MUSIC: defender",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
-            22322
+            27553
         ]
     },
     {
