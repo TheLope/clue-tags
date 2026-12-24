@@ -30,8 +30,7 @@
         "text": "DIA B: goblin box",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -124,8 +123,7 @@
         "text": "DIA D: s Bartend",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -133,8 +131,7 @@
         "text": "DIA D: e bank up",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -142,8 +139,7 @@
         "text": "DIA D: armor crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -203,8 +199,7 @@
         "text": "DIA 3: Squire",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -393,8 +388,7 @@
         "text": "DIA 1: up drawer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -704,7 +698,6 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -726,8 +719,7 @@
         "text": "MUSIC: ne Louisa",
         "color": "#FF4CCA27",
         "itemIds": [
-            13222,
-            13221
+            13222
         ]
     },
     {
@@ -811,8 +803,7 @@
         "text": "DIA C: ne crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -879,8 +870,7 @@
         "text": "QPC: stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            13068,
-            9813
+            13068
         ],
         "widgetIds": [
             {
@@ -916,10 +906,6 @@
         "widgetIds": [
             {
                 "componentId": 10747946
-            },
-            {
-                "componentId": 12255235,
-                "childIndex": 6
             }
         ]
     },
@@ -1086,8 +1072,7 @@
         "text": "DIA 5: e stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1100,8 +1085,7 @@
         "text": "DIA 1: zoo stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1175,8 +1159,7 @@
         "text": "MUSIC: e stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            13222,
-            13221
+            13222
         ],
         "widgetIds": [
             {
@@ -1455,8 +1438,7 @@
         "text": "DIA 3: up Ambass",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1565,8 +1547,7 @@
         "text": "DIA 2: Shantay bucket",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1727,8 +1708,7 @@
         "text": "DIA B: Doomsayer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1752,8 +1732,7 @@
         "text": "DIA D: rune stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1769,12 +1748,6 @@
             13280,
             13342,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 4
-            }
         ]
     },
     {
@@ -1799,8 +1772,7 @@
         "text": "DIA B: nw farm",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1808,8 +1780,7 @@
         "text": "DIA D: armor crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1943,12 +1914,6 @@
         "itemIds": [
             13280,
             13342
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 6
-            }
         ]
     },
     {
@@ -2005,8 +1970,7 @@
         "text": "DIA D: s Cook",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -2019,10 +1983,6 @@
         "widgetIds": [
             {
                 "componentId": 10747960
-            },
-            {
-                "componentId": 12255235,
-                "childIndex": 11
             }
         ]
     },
@@ -2074,12 +2034,12 @@
         "text": "QUET Gorge: nw dig",
         "color": "#FF4CCA27",
         "itemIds": [
-            29275,
+            33120,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 9
             }
         ]
@@ -2089,11 +2049,11 @@
         "text": "QUET Aubur: w Ranulph",
         "color": "#FF4CCA27",
         "itemIds": [
-            29275
+            33120
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 12
             }
         ]

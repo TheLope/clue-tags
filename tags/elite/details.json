@@ -91,13 +91,7 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342,
-            11972,
-            11974,
-            11118,
-            11120,
-            11122,
-            11124
+            13342
         ],
         "widgetIds": [
             {
@@ -114,8 +108,7 @@
         "text": "QPC: Jeb stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            13068,
-            9813
+            13068
         ],
         "widgetIds": [
             {
@@ -195,12 +188,6 @@
             32399,
             995,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 57999364,
-                "childIndex": 12
-            }
         ]
     },
     {
@@ -248,8 +235,6 @@
         "color": "#FFB7FF00",
         "itemIds": [
             25936,
-            25934,
-            25932,
             952
         ]
     },
@@ -408,7 +393,6 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13068,
-            9813,
             952
         ]
     },
@@ -467,14 +451,7 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13069,
-            19476,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 6
-            }
         ]
     },
     {
@@ -745,10 +722,8 @@
         "text": "HILT: sled dig",
         "color": "#FFB7FF00",
         "itemIds": [
+            4084,
             25936,
-            25934,
-            25932,
-            4083,
             952
         ]
     },
@@ -865,7 +840,6 @@
         "color": "#FFFF0000",
         "itemIds": [
             13069,
-            19476,
             11095,
             1273,
             13280,
@@ -877,8 +851,7 @@
         "text": "DIA B: Father",
         "color": "#FFB7FF00",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1030,17 +1003,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             13069,
-            19476,
             11095,
             1273,
             13280,
             13342
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 13
-            }
         ]
     },
     {
@@ -1082,10 +1048,8 @@
         "text": "HILT: sled stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            25936,
-            25934,
-            25932,
-            4083
+            4084,
+            25936
         ],
         "widgetIds": [
             {
@@ -1112,8 +1076,7 @@
         "text": "QPC: stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            13068,
-            9813
+            13068
         ],
         "widgetIds": [
             {
@@ -1221,8 +1184,7 @@
         "text": "DIA A: hellhound",
         "color": "#FFB7FF00",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1265,8 +1227,7 @@
         "text": "DIA A: bloodveld",
         "color": "#FFB7FF00",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1285,9 +1246,7 @@
         "text": "HILT: aviansie",
         "color": "#FFB7FF00",
         "itemIds": [
-            25936,
-            25934,
-            25932
+            25936
         ]
     },
     {
@@ -1680,12 +1639,12 @@
         "text": "QUET Gorge: se dig",
         "color": "#FFB7FF00",
         "itemIds": [
-            29275,
+            33120,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 9
             }
         ]
@@ -1784,7 +1743,6 @@
         "itemIds": [
             13140,
             13069,
-            19476,
             1462,
             7936
         ]
@@ -1885,8 +1843,7 @@
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1993,7 +1950,6 @@
         "itemIds": [
             13140,
             13069,
-            19476,
             371
         ]
     },
@@ -2003,7 +1959,6 @@
         "color": "#FFFF0000",
         "itemIds": [
             13069,
-            19476,
             11095,
             1273,
             13280,

@@ -54,7 +54,7 @@
     },
     {
         "id": 2811,
-        "text": "GAME 2: rope",
+        "text": "GAME 2: +rope",
         "color": "#FF4BB7FF",
         "itemIds": [
             3853,
@@ -87,8 +87,7 @@
         "text": "DIA 9: crand n",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -96,8 +95,7 @@
         "text": "DIA 7: altar nw",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -161,7 +159,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -302,8 +299,7 @@
         "text": "DIA D: Lowe",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -312,12 +308,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -371,8 +361,7 @@
         "text": "MUSIC: Donovan",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13222,
-            13221
+            13222
         ]
     },
     {
@@ -394,12 +383,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 0
-            }
         ]
     },
     {
@@ -497,7 +480,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -538,12 +520,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 2
-            }
         ]
     },
     {
@@ -574,8 +550,7 @@
         "text": "DIA 6: pirate",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -698,8 +673,7 @@
         "text": "DIA 6: w Kangai",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -762,8 +736,7 @@
         "text": "QPC: Carol",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13068,
-            9813
+            13068
         ]
     },
     {
@@ -771,8 +744,7 @@
         "text": "DIA 1: n Edmond",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -780,8 +752,7 @@
         "text": "DIA D: King",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -833,7 +804,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -843,7 +813,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13222,
-            13221,
             952
         ]
     },
@@ -873,8 +842,7 @@
         "text": "QPC: Jeb",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13068,
-            9813
+            13068
         ]
     },
     {
@@ -997,8 +965,7 @@
         "text": "DIA 7: altar n",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1108,8 +1075,7 @@
         "text": "DIA F: agi stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1165,8 +1131,7 @@
         "text": "DIA 1: nw stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1212,8 +1177,7 @@
         "text": "DIA 2: stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1294,8 +1258,7 @@
         "text": "DIA 9: sword",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -1385,12 +1348,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 12
-            }
         ]
     },
     {
@@ -1490,8 +1447,7 @@
         "text": "DIA D: Baraek",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1678,8 +1634,7 @@
         "text": "DIA B: Father",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1702,8 +1657,7 @@
         "text": "DIA D: Tramp",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1711,8 +1665,7 @@
         "text": "DIA 5: Flax",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1720,8 +1673,7 @@
         "text": "DIA 3: Squire",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1738,7 +1690,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            19476,
             11095
         ]
     },
@@ -1808,8 +1759,7 @@
         "text": "DIA B: Tutor",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1817,8 +1767,7 @@
         "text": "DIA C: down",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1952,8 +1901,7 @@
         "text": "DIA 9: crand s",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1962,12 +1910,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 1
-            }
         ]
     },
     {
@@ -2068,11 +2010,11 @@
         "text": "QUET Out: Metla",
         "color": "#FF4BB7FF",
         "itemIds": [
-            29275
+            33120
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 6
             }
         ]
@@ -2146,11 +2088,11 @@
         "text": "QUET Tal: Teicuh",
         "color": "#FF4BB7FF",
         "itemIds": [
-            29275
+            33120
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 11
             }
         ]
@@ -2405,8 +2347,7 @@
         "text": "DIA D: church",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -2414,8 +2355,7 @@
         "text": "DIA 1: up",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
