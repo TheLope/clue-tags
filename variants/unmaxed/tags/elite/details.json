@@ -243,7 +243,7 @@
     },
     {
         "id": 12091,
-        "text": "DRAK 1: w wall",
+        "text": "+DRAK 1: w wall",
         "color": "#FFB7FF00",
         "itemIds": [
             22400
@@ -1414,7 +1414,6 @@
         "text": "DIGS 2: 4 Jardric",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,
@@ -1436,7 +1435,6 @@
         "text": "DIGS 3: up",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,

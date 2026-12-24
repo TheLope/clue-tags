@@ -832,7 +832,7 @@
     },
     {
         "id": 12147,
-        "text": "GSA 1: Vannaka",
+        "text": "+GSA 1: Vannaka",
         "color": "#FFB7FF00",
         "itemIds": [
             30638
@@ -1428,8 +1428,6 @@
         "text": "DIGS 2: 4 Jardric",
         "color": "#FFB7FF00",
         "itemIds": [
-            13280,
-            13342,
             11194,
             11193,
             11192,
@@ -1451,8 +1449,6 @@
         "text": "DIGS 3: up",
         "color": "#FFB7FF00",
         "itemIds": [
-            13280,
-            13342,
             11194,
             11193,
             11192,
