@@ -79,8 +79,8 @@ The tags don't include these boats, so the steps they help are listed here. Tick
 | Tier   | Extra boat       | Steps        | Ticks saved                         |
 | ------ | ---------------- | ------------ | ----------------------------------- |
 | Easy   | Port Sarim       | 3495, 3496   | 18                                  |
-| Easy   | Land's End       | 23161, 10192 | 15                                  |
 | Easy   | Port Khazard     | 10224        | 15                                  |
+| Easy   | Land's End       | 23161, 10192 | 14                                  |
 | Easy   | Anglers' Retreat | 22001        | 13                                  |
 | Medium | Vatrachos Island | 28907        | 15                                  |
 | Medium | Corsair Cove     | 23133        | 9                                   |
