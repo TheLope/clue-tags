@@ -15,7 +15,6 @@ icon: clue/master
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - To reduce inventory space, remove items as needed:
     - **Necklace of passage**: Used for 3 steps, can be banked when withdrawing for falo, sherlock etc.
-    - **Quest point cape** and **Morytania legs 4**: Not in the setup, banked for the steps marked `+QPC` and `+LEGS`
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
