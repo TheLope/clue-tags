@@ -86,6 +86,6 @@ The tags don't include these boats, so the steps they help are listed here. Tick
 ### Master boats
 1. Brittle Isle
 2. Drumstick Isle
-3. Buccaneers' Heaven
+3. Buccaneers' Haven
 4. Ynysdail
-5. *Optional*: Witchhaven
+5. Witchaven
