@@ -15,14 +15,10 @@
     },
     {
         "id": 2723,
-        "text": "BUR 3: -rune dig",
+        "text": "GHOR: -rune dig",
         "color": "#FFFF0000",
         "itemIds": [
-            21166,
-            21169,
-            21171,
-            21173,
-            21175,
+            12778,
             952,
             21800,
             27652,
@@ -117,14 +113,10 @@
     },
     {
         "id": 2735,
-        "text": "BURN 3: -altar",
+        "text": "CEME: -altar",
         "color": "#FFFF0000",
         "itemIds": [
-            21166,
-            21169,
-            21171,
-            21173,
-            21175,
+            19627,
             952,
             21800,
             27652,
@@ -170,26 +162,17 @@
     },
     {
         "id": 2741,
-        "text": "2 ANNA: s dig",
-        "color": "#FFC15FFF",
+        "text": "ANNA: -s dig",
+        "color": "#FFFF0000",
         "itemIds": [
             12775,
-            952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 2
-            },
-            {
-                "componentId": 14286954
-            }
+            952,
+            21800,
+            27652,
+            21820,
+            19476,
+            13069,
+            23742
         ]
     },
     {
@@ -311,10 +294,15 @@
     },
     {
         "id": 2778,
-        "text": "CON 2: e Gerrant",
+        "text": "RATS 4: sw Gerrant",
         "color": "#FFC15FFF",
-        "itemIds": [
-            9790
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            }
         ]
     },
     {
@@ -361,15 +349,15 @@
     },
     {
         "id": 2785,
-        "text": "GLORY 3: mill",
+        "text": "COMB 2: sw mill",
         "color": "#FFC15FFF",
         "itemIds": [
-            11978,
-            11976,
-            1712,
-            1710,
-            1708,
-            1706
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124
         ]
     },
     {
@@ -940,10 +928,11 @@
     },
     {
         "id": 3575,
-        "text": "POD: up e",
+        "text": "DIA F: up ne",
         "color": "#FFC15FFF",
         "itemIds": [
-            19564,
+            13069,
+            19476,
             3576
         ]
     },
@@ -1275,10 +1264,14 @@
     },
     {
         "id": 10234,
-        "text": "OBEL 2: stash",
+        "text": "BURN 1: n stash",
         "color": "#FFFF00AF",
         "itemIds": [
-            9790
+            21166,
+            21169,
+            21171,
+            21173,
+            21175
         ],
         "widgetIds": [
             {
@@ -1556,14 +1549,24 @@
     },
     {
         "id": 12562,
-        "text": "LEGS: e n",
+        "text": "3 BARRO: south n",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115
+            952
         ],
         "widgetIds": [
             {
-                "componentId": 10747960
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
             }
         ]
     },
@@ -1728,14 +1731,24 @@
     },
     {
         "id": 19844,
-        "text": "LEGS: e s",
+        "text": "3 BARRO: south s",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115
+            952
         ],
         "widgetIds": [
             {
-                "componentId": 10747960
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
             }
         ]
     },
@@ -2006,7 +2019,7 @@
     },
     {
         "id": 19890,
-        "text": "BF: Drunken",
+        "text": "RATS 3: Drunken",
         "color": "#FFC15FFF",
         "itemIds": [
             19891
@@ -2017,10 +2030,6 @@
             },
             {
                 "componentId": 46333957
-            },
-            {
-                "componentId": 4980758,
-                "childIndex": 2
             }
         ]
     },
