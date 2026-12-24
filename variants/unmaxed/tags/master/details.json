@@ -247,11 +247,17 @@
     },
     {
         "id": 524,
-        "text": "BKR: tomb dig",
+        "text": "MORT: tomb dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790,
+            21389,
+            12406,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125013
+            }
         ]
     },
     {
@@ -574,17 +580,16 @@
     },
     {
         "id": 547,
-        "text": "BOX C: +Abbot",
+        "text": "COMB 3: +Abbot",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790,
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124,
             4675
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666244,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -889,22 +894,11 @@
     },
     {
         "id": 574,
-        "text": "1 VARR: museum",
+        "text": "DIA D: museum",
         "color": "#FFFF5A00",
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286874
-            }
+        "itemIds": [
+            13069,
+            19476
         ]
     },
     {
@@ -1174,18 +1168,15 @@
     },
     {
         "id": 591,
-        "text": "BOX Q: stash",
+        "text": "DIA G: n stash",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
+            13069,
+            19476
         ],
         "widgetIds": [
             {
                 "componentId": 10747946
-            },
-            {
-                "componentId": 38666247,
-                "childIndex": 7
             }
         ]
     },
@@ -1860,12 +1851,17 @@
     },
     {
         "id": 647,
-        "text": "BOX C: s dig",
+        "text": "COMB 3: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790,
             19939,
-            952
+            952,
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124
         ]
     },
     {
@@ -2029,12 +2025,14 @@
     },
     {
         "id": 660,
-        "text": "CON 4: smoke dig",
+        "text": "+PHAR 3: smoke dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
+            9044,
+            26948,
+            26950
         ]
     },
     {
@@ -2123,12 +2121,18 @@
     },
     {
         "id": 668,
-        "text": "BKP: Jiggig s dig",
+        "text": "FELDIP: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
+            21389,
+            12404
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -2194,7 +2198,7 @@
     },
     {
         "id": 674,
-        "text": "DKS: sw dig",
+        "text": "CON 7: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2323,18 +2327,17 @@
     },
     {
         "id": 684,
-        "text": "MOON: w dig",
+        "text": "LUNAR: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952
+            952,
+            21389,
+            12405
         ],
         "widgetIds": [
             {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286964
+                "componentId": 39125009
             }
         ]
     },
@@ -2489,7 +2492,7 @@
     },
     {
         "id": 695,
-        "text": "NMZ: nw dig",
+        "text": "1 YANIL: n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2497,15 +2500,17 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747942
+                "componentId": 10747962
             },
             {
-                "componentId": 4980758,
-                "childIndex": 13
+                "componentId": 14286997
             },
             {
-                "componentId": 4980766,
-                "childIndex": 13
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286898
             }
         ]
     },
@@ -2826,12 +2831,26 @@
     },
     {
         "id": 717,
-        "text": "LEGS: e dig",
+        "text": "3 BARRO: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13115
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
+            }
         ]
     },
     {
@@ -2866,7 +2885,7 @@
     },
     {
         "id": 721,
-        "text": "BKR: se dig",
+        "text": "BIP: n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3019,12 +3038,18 @@
     },
     {
         "id": 730,
-        "text": "AJP: oasis dig",
+        "text": "QUET Out: oasis dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
+            29275
+        ],
+        "widgetIds": [
+            {
+                "componentId": 57278476,
+                "childIndex": 6
+            }
         ]
     },
     {
@@ -3217,10 +3242,17 @@
     },
     {
         "id": 745,
-        "text": "OBEL 2: -nw dig",
+        "text": "GAME 3: -exit e dig",
         "color": "#FFFF0000",
         "itemIds": [
-            9790,
+            3853,
+            3855,
+            3857,
+            3859,
+            3861,
+            3863,
+            3865,
+            3867,
             19939,
             952,
             21800,
@@ -3300,12 +3332,16 @@
     },
     {
         "id": 750,
-        "text": "CEME: -n dig",
+        "text": "BURN 3: -sw dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
             952,
-            19627,
+            21166,
+            21169,
+            21171,
+            21173,
+            21175,
             21800,
             27652,
             21820,
