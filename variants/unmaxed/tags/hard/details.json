@@ -583,12 +583,6 @@
         "itemIds": [
             13069,
             19476
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -611,12 +605,6 @@
             19476,
             1351,
             6317
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -915,12 +903,6 @@
             13069,
             19476,
             3578
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 14
-            }
         ]
     },
     {
@@ -976,12 +958,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -1216,12 +1192,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 0
-            }
         ]
     },
     {
@@ -1829,12 +1799,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 0
-            }
         ]
     },
     {
@@ -1969,12 +1933,6 @@
         "itemIds": [
             13069,
             19476
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 10
-            }
         ]
     },
     {
@@ -2040,12 +1998,6 @@
         "itemIds": [
             9790,
             19897
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 9
-            }
         ]
     },
     {
@@ -2120,12 +2072,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 1
-            }
         ]
     },
     {
@@ -2341,12 +2287,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 9
-            }
         ]
     },
     {
@@ -2466,12 +2406,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 13
-            }
         ]
     }
 ]
