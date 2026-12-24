@@ -458,8 +458,7 @@
         "text": "DIA D: Prysin",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -468,7 +467,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             2798
         ]
     },
@@ -590,7 +588,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -600,7 +597,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             1351,
             6317
         ]
@@ -611,7 +607,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             1351,
             6317
         ]
@@ -888,7 +883,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             3578
         ]
     },
@@ -911,8 +905,7 @@
         "text": "DIA 9: eggs",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1077,8 +1070,7 @@
         "text": "DIA 1: w drawer",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1169,8 +1161,7 @@
         "text": "DIA F: Coach",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1187,8 +1178,7 @@
         "text": "DIA 6: Cap\u0027n",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1483,8 +1473,7 @@
         "text": "DIA 9: crandor",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1595,8 +1584,7 @@
         "text": "DIA B: Doom",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1630,7 +1618,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             12585
         ]
     },
@@ -1876,7 +1863,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
@@ -1947,8 +1933,7 @@
         "text": "DIA B: Guide",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -1957,7 +1942,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
-            19476,
             11095,
             1273
         ]
