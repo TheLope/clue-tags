@@ -82,7 +82,7 @@
     },
     {
         "id": 508,
-        "text": "LEGS: Luminata",
+        "text": "+LEGS: Luminata",
         "color": "#FFFF5A00",
         "itemIds": [
             13115
@@ -98,7 +98,7 @@
     },
     {
         "id": 510,
-        "text": "QPC: Radimus",
+        "text": "+QPC: Radimus",
         "color": "#FFFF5A00",
         "itemIds": [
             13068,
@@ -120,16 +120,15 @@
     },
     {
         "id": 513,
-        "text": "BOX I: Lars",
+        "text": "SKIL 5: Lars",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 9
-            }
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -219,12 +218,25 @@
     },
     {
         "id": 521,
-        "text": "QPC: s dig",
+        "text": "1 ARDY: e dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            13068,
-            9813,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286892
+            }
         ]
     },
     {
@@ -859,19 +871,17 @@
     },
     {
         "id": 572,
-        "text": "FISH: +shadow",
+        "text": "SKIL 1: +shadow",
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
-            28327
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286984
-            }
+            28327,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -1886,29 +1896,32 @@
     },
     {
         "id": 650,
-        "text": "BOX F: party dig",
+        "text": "SKIL 2: party dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 6
-            }
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
         "id": 651,
-        "text": "BANK: cow dig",
+        "text": "SKIL 3: cow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            19476,
-            13069
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -2011,7 +2024,7 @@
     },
     {
         "id": 659,
-        "text": "+PASS 3: s dig",
+        "text": "PASS 3: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2454,7 +2467,22 @@
     },
     {
         "id": 692,
-        "text": "FISH: sw dig",
+        "text": "SKIL 1: sw dig",
+        "color": "#FFFF5A00",
+        "itemIds": [
+            19939,
+            952,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
+        ]
+    },
+    {
+        "id": 693,
+        "text": "1 ARDY: e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2465,19 +2493,15 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286984
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286892
             }
-        ]
-    },
-    {
-        "id": 693,
-        "text": "QPC: s dig",
-        "color": "#FFFF5A00",
-        "itemIds": [
-            19939,
-            13068,
-            9813,
-            952
         ]
     },
     {
@@ -2599,7 +2623,7 @@
     },
     {
         "id": 701,
-        "text": "+PASS 2: ne dig",
+        "text": "PASS 2: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2788,18 +2812,17 @@
     },
     {
         "id": 714,
-        "text": "BOX H: se dig",
+        "text": "SKIL 4: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 8
-            }
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -2895,7 +2918,7 @@
     },
     {
         "id": 722,
-        "text": "LEGS: w dig",
+        "text": "+LEGS: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3120,7 +3143,7 @@
     },
     {
         "id": 737,
-        "text": "+PASS 2: Arandar dig",
+        "text": "PASS 2: Arandar dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3669,12 +3692,17 @@
     },
     {
         "id": 775,
-        "text": "BOX J: w dig",
+        "text": "SKIL 6: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -3703,12 +3731,17 @@
     },
     {
         "id": 777,
-        "text": "BOX J: swamp dig",
+        "text": "SKIL 6: swamp dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
