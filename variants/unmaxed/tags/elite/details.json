@@ -1154,22 +1154,12 @@
     },
     {
         "id": 19791,
-        "text": "1 WATCH: climb stash",
+        "text": "CON 9: climb stash",
         "color": "#FFB7FF00",
+        "itemIds": [
+            9790
+        ],
         "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286898
-            },
             {
                 "componentId": 10747946
             }
