@@ -2391,6 +2391,7 @@
         "text": "+QUET Soar: Lead",
         "color": "#FFC15FFF",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
