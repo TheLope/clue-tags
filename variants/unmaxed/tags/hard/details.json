@@ -92,12 +92,6 @@
             19476,
             13069,
             23742
-        ],
-        "widgetIds": [
-            {
-                "componentId": 1114125,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -674,12 +668,6 @@
             952,
             32399,
             995
-        ],
-        "widgetIds": [
-            {
-                "componentId": 57999364,
-                "childIndex": 16
-            }
         ]
     },
     {
@@ -879,16 +867,15 @@
         "text": "MTA: se Hamid",
         "color": "#FFC15FFF",
         "itemIds": [
-            2554,
-            2556,
-            2558,
-            2560,
-            2562,
-            2564,
-            2566,
             3569
         ],
         "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
             {
                 "componentId": 4980758,
                 "childIndex": 13
@@ -2400,7 +2387,14 @@
         "text": "+QUET Soar: Lead",
         "color": "#FFC15FFF",
         "itemIds": [
+            33120,
             29275
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 3
+            }
         ]
     },
     {

@@ -57,7 +57,7 @@
     },
     {
         "id": 2811,
-        "text": "MAX 5: rope",
+        "text": "MAX 5: +rope",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -1339,14 +1339,7 @@
         "itemIds": [
             13280,
             13342,
-            952,
-            21389,
-            12404
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
+            952
         ]
     },
     {
@@ -1947,14 +1940,7 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
-            13342,
-            21389,
-            12404
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
+            13342
         ]
     },
     {
@@ -2089,11 +2075,12 @@
         "text": "QUET Out: Metla",
         "color": "#FF4BB7FF",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 6
             }
         ]
@@ -2167,11 +2154,12 @@
         "text": "QUET Tal: Teicuh",
         "color": "#FF4BB7FF",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 11
             }
         ]
