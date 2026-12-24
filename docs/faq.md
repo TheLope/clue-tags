@@ -74,19 +74,17 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For hard and elite, keep the boats marked for that tier above and use these in place of the others.
 
-The tags don't include these boats, so the steps they help are listed here. Ticks saved are estimates for the Max cape, in the same order as the steps.
+The tags don't include these boats, so the steps they help are listed here. Ticks saved are estimates for the Max cape, in the same order as the steps. A boat is only worth moving if the trip takes less time than it saves.
 
-| Tier   | Extra boat       | Steps        | Ticks saved                         |
-| ------ | ---------------- | ------------ | ----------------------------------- |
-| Easy   | Port Sarim       | 3495, 3496   | 12, 6                               |
-| Easy   | Port Khazard     | 10224        | 15                                  |
-| Easy   | Land's End       | 23161, 10192 | 10-12, 0-2 (depends on the ship)    |
-| Easy   | Anglers' Retreat | 22001        | 13                                  |
-| Medium | Vatrachos Island | 28907        | 15                                  |
-| Medium | Corsair Cove     | 23133        | 9                                   |
-| Medium | Musa Point       | 2858         | 9                                   |
-| Medium | Port Sarim       | 12061        | 6                                   |
-| Medium | Brimhaven        | 2848         | 4                                   |
-| Hard   | Port Sarim       | 2778         | None, but saves a minigame teleport |
-| Elite  | Hosidius         | 25786        | 22                                  |
-| Elite  | Lunar Isle       | 12132        | 6                                   |
+Time saved is for an average green log without 3rd age or gilded: about 7,900 easy, 2,100 medium or 8,100 elite clues.
+
+| Tier   | Extra boat       | Steps        | Ticks saved                         | Saved per green log |
+| ------ | ---------------- | ------------ | ----------------------------------- | ------------------- |
+| Easy   | Port Sarim       | 3495, 3496   | 12, 6                               | 26 min              |
+| Easy   | Port Khazard     | 10224        | 15                                  | 21 min              |
+| Easy   | Anglers' Retreat | 22001        | 13                                  | 19 min              |
+| Easy   | Land's End       | 23161, 10192 | 10-12, 0-2 (depends on the ship)    | 14-20 min           |
+| Medium | Vatrachos Island | 28907        | 15                                  | 7 min               |
+| Hard   | Port Sarim       | 2778         | None, but saves a minigame teleport | -                   |
+| Elite  | Hosidius         | 25786        | 22                                  | 77 min              |
+| Elite  | Lunar Isle       | 12132        | 6                                   | 21 min              |
