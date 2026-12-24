@@ -60,16 +60,14 @@
     },
     {
         "id": 506,
-        "text": "BOX K: Runolf",
+        "text": "ROW 1: Runolf",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666246,
-                "childIndex": 5
-            }
+            11980,
+            11982,
+            11984,
+            11986,
+            11988
         ]
     },
     {
@@ -1888,17 +1886,16 @@
     },
     {
         "id": 650,
-        "text": "SKIL 2: party dig",
+        "text": "ROW 3: party dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            11980,
+            11982,
+            11984,
+            11986,
+            11988
         ]
     },
     {
@@ -2251,23 +2248,21 @@
     },
     {
         "id": 678,
-        "text": "BOX K: nw dig",
+        "text": "ROW 1: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666246,
-                "childIndex": 5
-            }
+            11980,
+            11982,
+            11984,
+            11986,
+            11988
         ]
     },
     {
         "id": 679,
-        "text": "LYRE 3: rune dig",
+        "text": "+LYRE 3: rune dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2277,7 +2272,7 @@
     },
     {
         "id": 680,
-        "text": "LYRE 3: copper dig",
+        "text": "+LYRE 3: copper dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2287,7 +2282,7 @@
     },
     {
         "id": 681,
-        "text": "LYRE 4: nw dig",
+        "text": "+LYRE 4: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
