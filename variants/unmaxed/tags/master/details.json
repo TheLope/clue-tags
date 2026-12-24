@@ -1110,6 +1110,7 @@
         "text": "QUET Cam: stash",
         "color": "#FFFF5A00",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
@@ -1312,6 +1313,7 @@
         "text": "QUET Over: stash",
         "color": "#FFFF5A00",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
@@ -1559,6 +1561,7 @@
         "text": "QUET Cam: tecu",
         "color": "#FFFF5A00",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
@@ -3035,6 +3038,7 @@
         "itemIds": [
             19939,
             952,
+            33120,
             29275
         ],
         "widgetIds": [
@@ -3061,6 +3065,7 @@
         "itemIds": [
             19939,
             952,
+            33120,
             29275
         ],
         "widgetIds": [
