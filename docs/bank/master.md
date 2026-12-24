@@ -14,7 +14,8 @@ icon: clue/master
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - To reduce inventory space, remove items as needed:
-    - **Necklace of passage**: Used for 3 steps, can be banked when withdrawing for falo, sherlock etc.
+    - **Enchanted lyre**: Used for 4 steps, can be banked when withdrawing for falo, sherlock etc.
+    - **Morytania legs 4**: Equip  instead of Torva platelegs for -1 max hit, or bank
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
@@ -35,7 +36,7 @@ icon: clue/master
     | Rogues Den             | 31    | 1     | Games necklace. 0 slots if travel from Ghommal                           | 556             |
     | Prifddinas             | 34    | 0     | Eternal teleport crystal                                                 | 555             |
     | Biblia                 | 33    | 0     | Arceuus library teleport (tablet)                                        | 551             |
-    | Viggora                | 33    | 3     | Slayer ring. Only if slayer tower. Morytania legs 4 and Ring of Shadows  | 550             |
+    | Viggora                | 33    | 2     | Slayer ring. Only if slayer tower. Morytania legs 4 and Ring of Shadows  | 550             |
     | Wizard Cromperty       | 26    | 2     | Purging staff & Ancestral top. Equip hand, neck, shield, head, leg slots | 544             |
     | Ewesey                 | 37    | 0     | Watson teleport (Master scroll book)                                     | 573             |
     | Sir Vyvin              | 32    | 2     | Diary cape. White Knight armour                                          | 561             |

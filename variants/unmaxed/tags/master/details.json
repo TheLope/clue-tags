@@ -82,7 +82,7 @@
     },
     {
         "id": 508,
-        "text": "+LEGS: Luminata",
+        "text": "LEGS: Luminata",
         "color": "#FFFF5A00",
         "itemIds": [
             13115
@@ -2022,7 +2022,7 @@
     },
     {
         "id": 659,
-        "text": "PASS 3: s dig",
+        "text": "+PASS 3: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2626,7 +2626,7 @@
     },
     {
         "id": 701,
-        "text": "PASS 2: ne dig",
+        "text": "+PASS 2: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2922,7 +2922,7 @@
     },
     {
         "id": 722,
-        "text": "+LEGS: w dig",
+        "text": "LEGS: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3140,7 +3140,7 @@
     },
     {
         "id": 737,
-        "text": "PASS 2: Arandar dig",
+        "text": "+PASS 2: Arandar dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
