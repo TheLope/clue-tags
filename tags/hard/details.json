@@ -752,17 +752,19 @@
     },
     {
         "id": 3554,
-        "text": "DUEL 1: ne behind",
+        "text": "MTA: se behind",
         "color": "#FFC15FFF",
-        "itemIds": [
-            2552,
-            2554,
-            2556,
-            2558,
-            2560,
-            2562,
-            2564,
-            2566
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 13
+            }
         ]
     },
     {
