@@ -91,13 +91,7 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342,
-            11972,
-            11974,
-            11118,
-            11120,
-            11122,
-            11124
+            13342
         ],
         "widgetIds": [
             {
@@ -195,12 +189,6 @@
             32399,
             995,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 57999364,
-                "childIndex": 12
-            }
         ]
     },
     {
@@ -745,6 +733,7 @@
         "text": "HILT: sled dig",
         "color": "#FFB7FF00",
         "itemIds": [
+            4084,
             25936,
             25934,
             25932,
@@ -1082,6 +1071,7 @@
         "text": "HILT: sled stash",
         "color": "#FFB7FF00",
         "itemIds": [
+            4084,
             25936,
             25934,
             25932,
@@ -1680,12 +1670,13 @@
         "text": "QUET Gorge: se dig",
         "color": "#FFB7FF00",
         "itemIds": [
+            33120,
             29275,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 9
             }
         ]
