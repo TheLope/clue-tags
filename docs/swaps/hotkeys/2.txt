@@ -1,6 +1,6 @@
 Fishing*,Max cape
 Rimmington,construct*
-Desert,Achievement*
+Desert*,Achievement*
 Karamja,Amulet of *glory*
 Slayer tower,slayer ring*
 Champions' guild,combat bracelet*
@@ -12,14 +12,14 @@ Mining guild,Skills necklace*
 Bandit camp,Burning amulet*
 Xeric's glade,Xeric's talisman
 Water altar,Ring of the elements
-Enakhra's temple entrance,Camulet
+*Entrance,Camulet
 Jaleustrophos,Pharaoh's sceptre
 Ghorrock dungeon,Ring of shadows
 Waterbirth island,Enchanted lyre*
 The fisher's*,Book of the Dead
-Temple,Camulet
+Surface,Camulet
 Obor*,Giantsoul amulet
-Twilight Temple,Pendant of Ates
+Twilight*,Pendant of Ates
 *Farm*,Ardougne*
 Mount Karuulm, Rada's blessing*
 Prif*, Eternal teleport crystal
@@ -27,3 +27,14 @@ Middle entrance,*Revenant cave teleport*
 Darkmeyer,Drakan's medallion
 Port Roberts,Sailors' amulet
 Ancient,Spellbook Swap
+
+# Easy Teleports
+NW of west*,necklace of passage*
+Hosidius,Xeric's talisman
+Bandit camp quarry,Camulet
+Agility pyramid,Pharaoh's sceptre
+Duke sucellus,Ring of shadows
+Port piscarilius,Book of the Dead
+Amoxliatl,Pendant of Ates
+Konar,Rada's blessing*
+Vampyre city,Drakan's medallion
