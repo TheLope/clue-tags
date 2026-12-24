@@ -1986,8 +1986,6 @@
         "color": "#FFC15FFF",
         "itemIds": [
             25936,
-            25934,
-            25932,
             19895
         ]
     },
@@ -2324,8 +2322,7 @@
         "text": "+QUET Soar: Lead",
         "color": "#FFC15FFF",
         "itemIds": [
-            33120,
-            29275
+            33120
         ],
         "widgetIds": [
             {
