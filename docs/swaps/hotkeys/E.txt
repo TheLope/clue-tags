@@ -1,2 +1,2 @@
 Hosidius,Max cape
-Wilderness,Achievement*
+Wilderness*,Achievement*

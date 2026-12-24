@@ -1,6 +1,6 @@
 Crafting*,Max cape
 Taverley,construct*
-Falador,Achievement*
+Falador*,Achievement*
 Draynor village,Amulet of *glory*
 Fremennik dungeon,slayer ring*
 Monastery,combat bracelet*
@@ -22,3 +22,14 @@ Southern entrance,*Revenant cave teleport*
 Slepe,Drakan's medallion
 Red Rock,Sailors' amulet
 Arceuus,Spellbook Swap
+
+# Easy Teleports
+Rellekka caves,slayer ring*
+NW of uzer*,necklace of passage*
+Lovakengj,Xeric's talisman
+Ancients pyramid,Pharaoh's sceptre
+Leviathan,Ring of shadows
+Shayzien,Book of the Dead
+Royal titans,Giantsoul amulet
+Moons of peril,Pendant of Ates
+Nightmare,Drakan's medallion
