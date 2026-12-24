@@ -2017,7 +2017,14 @@
         "text": "QUET Guild: w up pot",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 3
+            }
         ]
     },
     {
@@ -2050,12 +2057,13 @@
         "text": "QUET Gorge: nw dig",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 9
             }
         ]
@@ -2065,11 +2073,12 @@
         "text": "QUET Aubur: w Ranulph",
         "color": "#FF4CCA27",
         "itemIds": [
+            33120,
             29275
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 12
             }
         ]
