@@ -695,23 +695,15 @@
     },
     {
         "id": 556,
-        "text": "+GAME 1: rogue\u0027s den",
+        "text": "COMB 1: rogue\u0027s den",
         "color": "#FFFF5A00",
         "itemIds": [
-            3853,
-            3855,
-            3857,
-            3859,
-            3861,
-            3863,
-            3865,
-            3867
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666243,
-                "childIndex": 5
-            }
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124
         ]
     },
     {
@@ -2739,12 +2731,13 @@
     },
     {
         "id": 708,
-        "text": "+DURA: se dig",
+        "text": "DIA 7: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            13103
+            13069,
+            19476
         ]
     },
     {
