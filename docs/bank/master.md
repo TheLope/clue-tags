@@ -31,6 +31,7 @@ icon: clue/master
     | Juna                   | 15    | 2     | Games necklace. Staff of balance as melee weapon, guthix blessing & book | 560             |
     | Lovada                 | 24    | 0     | Xerics amulet                                                            | 568             |
     | Shilo Village          | 26    | 1     | Karamja gloves                                                           | 571             |
+    | Entrana (boat)         | 30    | 0     | Optional Land's End boat, then ship to Port Sarim. Estimated             | 548             |
     | Mage of Zamorak        | 32    | 0     | Diary cape. Full Inquisitor's                                            | 575             |
     | Entrana                | 33    | 0     | Spirit tree                                                              | 548             |
     | Rogues Den             | 31    | 1     | Games necklace. 0 slots if travel from Ghommal                           | 556             |
