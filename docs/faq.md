@@ -59,8 +59,9 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 ### Non-master boats
 1. Tear of the Soul (Hard)
 2. Wintumber Island (Elite)
-3. Lledrith Island (Elite)/Port Tyras (Hard)
-4. Buccaneers' Haven (Elite)
+3. Lledrith Island (Elite)
+4. Port Tyras (Hard)
+5. Buccaneers' Haven (Elite)
 
 ### Master boats
 1. Brittle Isle
@@ -68,3 +69,23 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 3. Buccaneers' Haven
 4. Ynysdail
 5. Witchaven
+
+### Target farming boats
+If you only do one tier, these extra boats are also worth using. For hard and elite, keep the boats marked for that tier above and use these in place of the others.
+
+The tags don't include these boats, so the steps they help are listed here. Ticks saved are estimates for the Max cape.
+
+| Tier   | Extra boat       | Steps        | Ticks saved                         |
+| ------ | ---------------- | ------------ | ----------------------------------- |
+| Easy   | Port Sarim       | 3495, 3496   | 18                                  |
+| Easy   | Land's End       | 23161, 10192 | 15                                  |
+| Easy   | Port Khazard     | 10224        | 15                                  |
+| Easy   | Anglers' Retreat | 22001        | 13                                  |
+| Medium | Vatrachos Island | 28907        | 15                                  |
+| Medium | Corsair Cove     | 23133        | 9                                   |
+| Medium | Musa Point       | 2858         | 9                                   |
+| Medium | Port Sarim       | 12061        | 6                                   |
+| Medium | Brimhaven        | 2848         | 4                                   |
+| Hard   | Port Sarim       | 2778         | None, but saves a minigame teleport |
+| Elite  | Hosidius         | 25786        | 22                                  |
+| Elite  | Lunar Isle       | 12132        | 6                                   |
