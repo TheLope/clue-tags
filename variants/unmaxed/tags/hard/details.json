@@ -2418,6 +2418,12 @@
         "color": "#FFC15FFF",
         "itemIds": [
             29275
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 3
+            }
         ]
     },
     {
@@ -2454,7 +2460,7 @@
         ],
         "widgetIds": [
             {
-                "componentId": 57278476,
+                "componentId": 62193676,
                 "childIndex": 13
             }
         ]
