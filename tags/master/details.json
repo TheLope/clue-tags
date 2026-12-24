@@ -1933,26 +1933,14 @@
     },
     {
         "id": 654,
-        "text": "1 TROL: arena dig",
+        "text": "HILT: arena dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286905
-            }
+            952,
+            25936,
+            25934,
+            25932
         ]
     },
     {
@@ -3679,13 +3667,17 @@
     },
     {
         "id": 775,
-        "text": "MAX 4: w dig",
+        "text": "SKIL 6: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            13280,
-            13342
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
@@ -3714,13 +3706,17 @@
     },
     {
         "id": 777,
-        "text": "MAX 4: swamp dig",
+        "text": "SKIL 6: swamp dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            13280,
-            13342
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {
