@@ -228,6 +228,10 @@
             },
             {
                 "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
             }
         ]
     },
@@ -551,6 +555,10 @@
             },
             {
                 "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
             }
         ]
     },
@@ -1686,6 +1694,10 @@
             },
             {
                 "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
             }
         ]
     },
@@ -2059,6 +2071,10 @@
         ],
         "widgetIds": [
             {
+                "componentId": 62193676,
+                "childIndex": 0
+            },
+            {
                 "componentId": 10747946
             }
         ]
@@ -2070,6 +2086,12 @@
         "itemIds": [
             29275,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 8
+            }
         ]
     },
     {
