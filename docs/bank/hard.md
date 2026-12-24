@@ -18,6 +18,7 @@ icon: clue/hard
         - 100% Special Attack for Saradomin wizard/Double agent
         - 50% Special Attack for Zamorak wizard
 - **Suicide steps**: At 100% Special Attack, bring the Crimson kisten instead of the Webweaver bow, and drink Divine super combat instead of Divine ranging
+    - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 - Book of the Dead is only used for 1 step, drop as needed
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
     - Not worth it for irons, as the tablet takes longer to make than it saves
