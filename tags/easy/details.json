@@ -2056,8 +2056,7 @@
         "text": "QUET Civ: ne stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            33120,
-            29275
+            33120
         ],
         "widgetIds": [
             {
@@ -2075,7 +2074,6 @@
         "color": "#FF4CCA27",
         "itemIds": [
             33120,
-            29275,
             952
         ],
         "widgetIds": [
@@ -2091,7 +2089,6 @@
         "color": "#FF4CCA27",
         "itemIds": [
             33120,
-            29275,
             952
         ],
         "widgetIds": [
@@ -2106,8 +2103,7 @@
         "text": "QUET Aubur: w Ranulph",
         "color": "#FF4CCA27",
         "itemIds": [
-            33120,
-            29275
+            33120
         ],
         "widgetIds": [
             {
