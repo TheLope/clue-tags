@@ -881,10 +881,15 @@
     },
     {
         "id": 3573,
-        "text": "BOX 6: house up",
+        "text": "BARB: house up",
         "color": "#FFC15FFF",
-        "itemIds": [
-            9790
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286972
+            }
         ]
     },
     {
