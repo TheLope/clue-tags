@@ -88,12 +88,6 @@
             19476,
             13069,
             23742
-        ],
-        "widgetIds": [
-            {
-                "componentId": 1114125,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -881,6 +875,12 @@
             3569
         ],
         "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
             {
                 "componentId": 4980758,
                 "childIndex": 13
