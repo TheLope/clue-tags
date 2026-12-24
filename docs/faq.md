@@ -69,7 +69,6 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 3. Buccaneers' Haven
 4. Ynysdail
 5. Witchaven
-6. *Optional*: Land's End, in place of Witchaven if your saved triple step includes the Monk of Entrana (548). Take the ship to Port Sarim
 
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For elite, keep the elite boats above and use these in place of the hard ones.
