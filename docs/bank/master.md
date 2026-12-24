@@ -7,6 +7,7 @@ icon: clue/master
 
 ## Notes
 - Degear and suicide all wildy steps
+    - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1) instead of the Webweaver bow
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
 - **Obligator** > **Inquisitor's mace**, if you restore Special Attack before fights
     - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
