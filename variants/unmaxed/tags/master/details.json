@@ -445,7 +445,14 @@
         ],
         "widgetIds": [
             {
+                "componentId": 10747962
+            },
+            {
                 "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
             },
             {
                 "componentId": 14287001
@@ -900,6 +907,9 @@
             },
             {
                 "componentId": 14286931
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
@@ -1506,9 +1516,6 @@
             33120
         ],
         "widgetIds": [
-            {
-                "componentId": 10747946
-            },
             {
                 "componentId": 62193676,
                 "childIndex": 4
@@ -2926,9 +2933,6 @@
             },
             {
                 "componentId": 14286894
-            },
-            {
-                "componentId": 10747946
             }
         ]
     },
@@ -3606,6 +3610,9 @@
             },
             {
                 "componentId": 14286931
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },

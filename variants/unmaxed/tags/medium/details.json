@@ -1591,7 +1591,14 @@
         "color": "#FF4BB7FF",
         "widgetIds": [
             {
+                "componentId": 10747962
+            },
+            {
                 "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
             },
             {
                 "componentId": 14287001
