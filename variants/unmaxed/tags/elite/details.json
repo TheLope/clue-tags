@@ -991,7 +991,7 @@
     },
     {
         "id": 12158,
-        "text": "D AMU Cave: in",
+        "text": "+D AMU Cave: in",
         "color": "#FFB7FF00",
         "itemIds": [
             13136
@@ -1430,7 +1430,6 @@
         "text": "DIGS 2: 4 Jardric",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,
@@ -1452,12 +1451,12 @@
         "text": "DIGS 3: up",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,
             11191,
-            11190
+            11190,
+            952
         ]
     },
     {
