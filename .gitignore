@@ -4,3 +4,4 @@ docs/bank/data/diagram-icons.json
 __pycache__/main.cpython-310.pyc
 site/
 .variant-build/
+__pycache__/
