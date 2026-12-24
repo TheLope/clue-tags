@@ -229,25 +229,12 @@
     },
     {
         "id": 521,
-        "text": "1 ARDY: e dig",
+        "text": "MAX K Witchaven: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            13280,
+            13342,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286892
-            }
         ]
     },
     {
@@ -2515,26 +2502,13 @@
     },
     {
         "id": 693,
-        "text": "1 ARDY: e dig",
+        "text": "MAX K Witchaven: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
+            13280,
+            13342,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286892
-            }
         ]
     },
     {

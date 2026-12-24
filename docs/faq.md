@@ -54,7 +54,7 @@ See [Custom Swaps](./swaps/index.md) for hotkeys.
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
 
 ## 4. Boats
-Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all 4 boats as shown here.
+Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here.
 
 ### Non-master boats
 1. Tear of the Soul (Hard)
@@ -65,6 +65,6 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 ### Master boats
 1. Brittle Isle
 2. Drumstick Isle
-3. Buccaneers' Heaven
+3. Buccaneers' Haven
 4. Ynysdail
-5. *Optional*: Witchhaven
+5. Witchaven
