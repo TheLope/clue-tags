@@ -312,12 +312,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -394,12 +388,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 0
-            }
         ]
     },
     {
@@ -538,12 +526,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 2
-            }
         ]
     },
     {
@@ -1385,12 +1367,6 @@
         "itemIds": [
             9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 12
-            }
         ]
     },
     {
@@ -1962,12 +1938,6 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 12255235,
-                "childIndex": 1
-            }
         ]
     },
     {
