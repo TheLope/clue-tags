@@ -1,6 +1,6 @@
 Farming*,Max cape
 Poll*,construct*
-Fremennik,Achievement*
+Fremennik*,Achievement*
 Al kharid,Amulet of *glory*
 Tarn's lair,slayer ring*
 Ranging guild,combat bracelet*
@@ -12,8 +12,16 @@ Xeric's heart,Xeric's talisman
 Fire altar,ring of the elements
 Jaltevas,Pharaoh's sceptre
 Lassar undercity,Ring of shadows
-Jatiszo,Enchanted lyre*
+Jati*,Enchanted lyre*
 Jewellery of*,Book of the Dead
 North Aldarin,Pendant of Ates
 Castle Drakan,Drakan's medallion
 Deepfin Point,Sailors' amulet
+
+# Easy Teleports
+Haunted mine,slayer ring*
+Kourend castle,Xeric's talisman
+Necropolis,Pharaoh's sceptre
+Whisperer,Ring of shadows
+Lovakengj,Book of the Dead
+Mastering mixology,Pendant of Ates

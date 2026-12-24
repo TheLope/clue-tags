@@ -1,2 +1,5 @@
 Rellekka,Max cape
 Twiggy O'Korn,Achievement*
+
+# Easy Teleports
+Diary master*,Achievement*

@@ -1,8 +1,8 @@
 Warrior*,Max cape
 Home,construct*
-Ardougne,Achievement*
+Ardougne*,Achievement*
 Edgeville,Amulet of *glory*
-Stronghold,slayer ring*
+*Stronghold*,slayer ring*
 Warriors' guild,combat bracelet*
 Miscellania,ring of wealth*
 Emir's Arena,ring of dueling*
@@ -12,13 +12,13 @@ Fishing guild,Skills necklace*
 Chaos temple,Burning amulet*
 Xeric's lookout,Xeric's talisman
 Air altar,Ring of the elements
-Enakhra's temple,Camulet
+*Enakhra's temple,Camulet
 Jalsavrah,Pharaoh's sceptre
 The Ancient Vault,Ring of shadows
 Rellekka,Enchanted lyre*
 Lunch by*,Book of the Dead
 Surface,Camulet
-Bryophyta*,Giantsoul amulet
+Bryo*,Giantsoul amulet
 Darkfrost,Pendant of Ates
 *Monastery*,Ardougne*
 Kourend Woodland, Rada's blessing*
@@ -27,3 +27,11 @@ Northern entrance,*Revenant cave teleport*
 Ver Sinhaza,Drakan's medallion
 The Pandemonium,Sailors' amulet
 Standard,Spellbook Swap
+
+# Easy Teleports
+Shayzien,Xeric's talisman
+Pyramid plunder,Pharaoh's sceptre
+DT2 vault,Ring of shadows
+Hosidius,Book of the Dead
+Hueycoatl,Pendant of Ates
+Theatre of blood,Drakan's medallion

@@ -1,2 +1,2 @@
 Poll*,Max cape
-Varrock,Achievement*
+Varrock*,Achievement*
