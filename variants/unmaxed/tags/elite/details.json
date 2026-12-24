@@ -1677,6 +1677,7 @@
         "text": "QUET Gorge: se dig",
         "color": "#FFB7FF00",
         "itemIds": [
+            33120,
             29275,
             952
         ],
