@@ -2154,16 +2154,12 @@
     },
     {
         "id": 29857,
-        "text": "QUET Over: e stash",
+        "text": "ATES 2: ne stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            29275
+            29893
         ],
         "widgetIds": [
-            {
-                "componentId": 62193676,
-                "childIndex": 10
-            },
             {
                 "componentId": 10747946
             }
