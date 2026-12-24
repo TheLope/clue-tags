@@ -138,8 +138,7 @@
         "text": "DIA D: Charlie",
         "color": "#FFC8C8C8",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -147,8 +146,7 @@
         "text": "DIA 2: Shantay",
         "color": "#FFC8C8C8",
         "itemIds": [
-            13069,
-            19476
+            13069
         ]
     },
     {
@@ -208,8 +206,7 @@
         "text": "DIA B: s stash",
         "color": "#FFC8C8C8",
         "itemIds": [
-            13069,
-            19476
+            13069
         ],
         "widgetIds": [
             {
@@ -275,7 +272,6 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             13069,
-            19476,
             952
         ]
     },
