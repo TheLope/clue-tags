@@ -12,11 +12,12 @@ Fishing guild,Skills necklace*
 Chaos temple,Burning amulet*
 Xeric's lookout,Xeric's talisman
 Air altar,Ring of the elements
-*Temple,Camulet
+*Enakhra's temple,Camulet
 Jalsavrah,Pharaoh's sceptre
 The Ancient Vault,Ring of shadows
 Rellekka,Enchanted lyre*
 Lunch by*,Book of the Dead
+Surface,Camulet
 Bryo*,Giantsoul amulet
 Darkfrost,Pendant of Ates
 *Monastery*,Ardougne*
