@@ -2958,22 +2958,17 @@
     },
     {
         "id": 724,
-        "text": "TB: lakes dig",
+        "text": "MOS LE: lakes dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952
+            952,
+            21389,
+            12411
         ],
         "widgetIds": [
             {
-                "componentId": 10747942
-            },
-            {
-                "componentId": 46333957
-            },
-            {
-                "componentId": 4980758,
-                "childIndex": 28
+                "componentId": 39125033
             }
         ]
     },
