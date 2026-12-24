@@ -62,15 +62,17 @@
     },
     {
         "id": 2682,
-        "text": "GLORY 4: n crate",
+        "text": "DUEL 1: sw crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            19707
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
+            2552,
+            2554,
+            2556,
+            2558,
+            2560,
+            2562,
+            2564,
+            2566
         ]
     },
     {
@@ -507,15 +509,11 @@
     },
     {
         "id": 3492,
-        "text": "YANIL: sw drawer",
+        "text": "MAX I: se drawer",
         "color": "#FF4CCA27",
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286898
-            }
+        "itemIds": [
+            13280,
+            13342
         ]
     },
     {
