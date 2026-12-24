@@ -172,12 +172,15 @@
     },
     {
         "id": 12083,
-        "text": "BOX 6: cave stash",
+        "text": "BARB: cave stash",
         "color": "#FFB7FF00",
-        "itemIds": [
-            9790
-        ],
         "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286972
+            },
             {
                 "componentId": 10747946
             }
