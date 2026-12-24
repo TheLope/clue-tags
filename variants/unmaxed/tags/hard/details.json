@@ -2164,6 +2164,11 @@
         "itemIds": [
             13144,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -2204,6 +2209,11 @@
         "itemIds": [
             13144,
             23171
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -2334,6 +2344,11 @@
         "itemIds": [
             25818,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {

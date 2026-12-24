@@ -774,6 +774,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13144
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1159,6 +1164,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             25818
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1167,6 +1177,11 @@
         "color": "#FFB7FF00",
         "itemIds": [
             25818
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1567,6 +1582,11 @@
         "itemIds": [
             25818,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
