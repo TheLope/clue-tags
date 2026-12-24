@@ -2045,8 +2045,7 @@
         "text": "QUET Out: Metla",
         "color": "#FF4BB7FF",
         "itemIds": [
-            33120,
-            29275
+            33120
         ],
         "widgetIds": [
             {
@@ -2124,8 +2123,7 @@
         "text": "QUET Tal: Teicuh",
         "color": "#FF4BB7FF",
         "itemIds": [
-            33120,
-            29275
+            33120
         ],
         "widgetIds": [
             {
