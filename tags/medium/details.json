@@ -418,16 +418,12 @@
     },
     {
         "id": 3582,
-        "text": "SLAY 2: se dig",
+        "text": "DIA C: nw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21268,
+            13069,
+            19476,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
         ]
     },
     {
