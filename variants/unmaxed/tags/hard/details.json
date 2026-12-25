@@ -988,7 +988,8 @@
         "text": "1 SEER: +key",
         "color": "#FFC15FFF",
         "itemIds": [
-            4446
+            4446,
+            8010
         ],
         "widgetIds": [
             {
