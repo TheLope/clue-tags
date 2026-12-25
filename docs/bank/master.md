@@ -10,9 +10,13 @@ icon: clue/master
     - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1). Avoid the Webweaver bow, as the ether stays loaded if you don't die, which makes banking for the next suicide step inconsistent
         - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
-- **Obligator** > **Inquisitor's mace**, if you restore Special Attack before fights
+- **Lightbearer**: Wear it between fights, and swap to the Ultor ring for each fight
+- **Special Attack**: Each Crimson kisten special attack costs 50%, so 90% is no better than 50%. When juggling clues, save fights for 100%, and use the pool if you're passing through your house
+    - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
+- **Vengeance**: Cast it after your last teleport, as entering your house removes it
+- **Obligator** > **Inquisitor's mace** (close alternative)
     - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
-    - **No Obligator**: Optionally bring **Osmumten's fang** along with the mace, to finish at about 30 HP or less. Bank the Morytania legs to keep 4 slots open
+    - **No Obligator**: Optionally bring **Osmumten's fang** along with the mace, to finish at about 30 HP or less
 - **Inquisitor's mace** > (Use Oathplate chest, Torva helm and legs  if no mace) Blade of saeldor > Ghrazi rapier > Abyssal tentacle
 - **Crimson kisten** > (Use Oathplate chest, Torva helm and legs  if no kisten) Dragon claws
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
@@ -21,7 +25,6 @@ icon: clue/master
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - To reduce inventory space, remove items as needed:
-    - **Morytania legs 4**: Bank, only used for 2 steps
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*

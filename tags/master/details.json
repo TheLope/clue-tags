@@ -82,7 +82,7 @@
     },
     {
         "id": 508,
-        "text": "LEGS: Luminata",
+        "text": "+LEGS: Luminata",
         "color": "#FFFF5A00",
         "itemIds": [
             13115
@@ -2803,7 +2803,7 @@
     },
     {
         "id": 722,
-        "text": "LEGS: w dig",
+        "text": "+LEGS: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
