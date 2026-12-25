@@ -1571,7 +1571,7 @@
     },
     {
         "id": 628,
-        "text": "LYRE 3: +amulet",
+        "text": "+LYRE 3: +amulet",
         "color": "#FFFF5A00",
         "itemIds": [
             23458,
@@ -1613,7 +1613,7 @@
     },
     {
         "id": 631,
-        "text": "SLAY 2: +whip",
+        "text": "+SLAY 2: +whip",
         "color": "#FFFF5A00",
         "itemIds": [
             21268,
@@ -1687,7 +1687,7 @@
     },
     {
         "id": 637,
-        "text": "SLAY 5: +rune",
+        "text": "+SLAY 5: +rune",
         "color": "#FFFF5A00",
         "itemIds": [
             21268,
