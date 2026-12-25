@@ -240,7 +240,7 @@
     },
     {
         "id": 12091,
-        "text": "DRAK 1: w wall",
+        "text": "+DRAK 1: w wall",
         "color": "#FFB7FF00",
         "itemIds": [
             22400,
@@ -1474,11 +1474,6 @@
         "itemIds": [
             28327,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
         ]
     },
     {

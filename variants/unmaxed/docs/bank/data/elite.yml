@@ -11,14 +11,14 @@ elite:
     shield: Book of the Dead
     gloves: Confliction gauntlets
     boots: Avernic treads (max)
-    ring: Ring of shadows
+    ring: Lightbearer
   inventory:
   - [Clue scroll (elite), Achievement diary cape (t), Quest point cape (t), Pharaoh's sceptre]
   - [Spade, Construct. cape(t), Strength cape(t), Master scroll book]
   - [Kandarin headgear 4, Enchanted lyre(i), Digsite pendant, Ghommal's hilt 6]
   - [Slayer ring (eternal), Ring of wealth, Eternal teleport crystal, Desert amulet 4]
   - [Zorya's tome, Saturated heart, Divine rune pouch, Blood rune]
-  - [~, ~, Perfected quetzal whistle(i), Aether rune]
+  - [~, ~, Ring of shadows, Aether rune]
   - [~, ~, Sled, Pendant of Ates]
   spellbook:
   - Lunar spellbook
