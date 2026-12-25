@@ -1,10 +1,11 @@
 [
     {
         "id": 500,
-        "text": "+BASALT: Snowflake",
+        "text": "NEX WEISS: Snowflake",
         "color": "#FFFF5A00",
         "itemIds": [
-            22599
+            13280,
+            13342
         ]
     },
     {
@@ -1130,14 +1131,19 @@
     },
     {
         "id": 591,
-        "text": "DIA G: n stash",
+        "text": "BOX Q: stash",
         "color": "#FFFF5A00",
         "itemIds": [
-            13069
+            13280,
+            13342
         ],
         "widgetIds": [
             {
                 "componentId": 10747946
+            },
+            {
+                "componentId": 38666247,
+                "childIndex": 7
             }
         ]
     },
@@ -1820,12 +1826,13 @@
     },
     {
         "id": 648,
-        "text": "+MIND: s dig",
+        "text": "NEX MIND: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            19617
+            13280,
+            13342
         ]
     },
     {
@@ -2689,12 +2696,19 @@
     },
     {
         "id": 713,
-        "text": "DIA G: mill pond dig",
+        "text": "BOX Q: mill pond dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            13069
+            13280,
+            13342
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666247,
+                "childIndex": 7
+            }
         ]
     },
     {
