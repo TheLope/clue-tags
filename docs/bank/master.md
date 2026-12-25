@@ -32,7 +32,7 @@ icon: clue/master
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
-- **Combat bracelet**: Replace as needed for your cryptic clue
+- **Combat bracelet**: Replace as needed for your cryptic clue. If your clue doesn't need an item, bring Morytania legs 4 instead
 -  ??? info "Fastest cryptic steps"
     | Step                   | Ticks | Slots | Items/Notes                                                              | Clue Details ID |
     | ---------------------- | ----- | ----- | ------------------------------------------------------------------------ | --------------- |
