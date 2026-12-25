@@ -13,7 +13,7 @@ icon: clue/master
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
-- **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step includes the Key Master, set Key master instead
+- **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - To reduce inventory space, remove items as needed:
     - **Morytania legs 4**: Equip  instead of Torva platelegs for -1 max hit, or bank
     - **Death runes**: Used for Vengeance for extra DPS
