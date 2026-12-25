@@ -19,6 +19,7 @@ icon: clue/master
     - For Falo's defender step (`MUSIC: defender`), bank for a Dragon or Avernic defender if you use a hilt
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
+- **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - To reduce inventory space, remove items as needed:
     - **Morytania legs 4**: Bank, only used for 2 steps
     - **Death runes**: Used for Vengeance for extra DPS

@@ -2080,6 +2080,11 @@
         "color": "#FF4CCA27",
         "itemIds": [
             32399
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747946
+            }
         ]
     }
 ]

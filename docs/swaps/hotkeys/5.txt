@@ -1,6 +1,6 @@
 Otto*,Max cape
 Hosidius,construct*
-Kandarin,Achievement*
+Kandarin*,Achievement*
 Dark Beasts,slayer ring*
 Wintertodt camp,Games necklace*
 Woodcutting guild,Skills necklace*
@@ -8,3 +8,11 @@ Xeric's honour,Xeric's talisman
 The stranglewood,Ring of shadows
 A dark*,Book of the Dead
 *Kastori,Pendant of Ates
+
+# Easy Teleports
+Barbarian*,Max cape
+ME2 caves,slayer ring*
+Chambers of xeric,Xeric's talisman
+Vardorvis,Ring of shadows
+Arceuus,Book of the Dead
+Gemstone crab,Pendant of Ates

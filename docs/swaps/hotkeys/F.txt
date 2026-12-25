@@ -1,2 +1,2 @@
 Aldarin,Max cape
-Western Provinces,Achievement*
+Western*,Achievement*

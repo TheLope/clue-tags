@@ -21,4 +21,3 @@ icon: clue/hard
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 - Book of the Dead is only used for 1 step, drop as needed
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
-    - Not worth it for irons, as the tablet takes longer to make than it saves

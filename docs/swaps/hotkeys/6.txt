@@ -4,3 +4,8 @@ Karamja,Achievement*
 Farming guild,Skills necklace*
 Nemus Retreat,Pendant of Ates
 Wyrmscraig Cavern,slayer ring*
+
+# Easy Teleports
+Red chin*,Max cape
+*Agility arena,Achievement*
+Vale totems,Pendant of Ates
