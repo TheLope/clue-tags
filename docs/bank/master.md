@@ -15,6 +15,7 @@ icon: clue/master
     - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
     - **Below 50%**: Restore at your house pool first
     - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
+        - **Mains**: To save the slot, replace the Divine super combat with a Chugging barrel holding both potions. It only works next to a bank
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
 - **Obligator** > **Inquisitor's mace** (close alternative)
     - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
