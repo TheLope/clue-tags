@@ -575,10 +575,11 @@
     },
     {
         "id": 3528,
-        "text": "+BASALT: e dig",
+        "text": "NEX TROLL: e dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            22601,
+            13280,
+            13342,
             952
         ]
     },
