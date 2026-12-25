@@ -1596,7 +1596,8 @@
         "text": "1 CIV: +sunfire stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            28933
+            28933,
+            28824
         ],
         "widgetIds": [
             {
