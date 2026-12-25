@@ -401,16 +401,11 @@
     },
     {
         "id": 3582,
-        "text": "SLAY 2: se dig",
+        "text": "DIA C: nw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21268,
+            13069,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
         ]
     },
     {
@@ -860,9 +855,10 @@
     },
     {
         "id": 7303,
-        "text": "CON 4: camp",
+        "text": "BIQ: camp",
         "color": "#FF4BB7FF",
         "itemIds": [
+            4446,
             9790
         ]
     },
@@ -949,16 +945,11 @@
     },
     {
         "id": 7315,
-        "text": "SLAY 3: nw dig",
+        "text": "CON 7: e dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21268,
+            9790,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
         ]
     },
     {
@@ -1110,19 +1101,19 @@
     },
     {
         "id": 10270,
-        "text": "DUEL 2: n stash",
+        "text": "LUMBER: balloon n stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            2552,
-            2554,
-            2556,
-            2558,
-            2560,
-            2562,
-            2564,
-            2566
+            21389,
+            12642
         ],
         "widgetIds": [
+            {
+                "componentId": 39125037
+            },
+            {
+                "componentId": 30736397
+            },
             {
                 "componentId": 10747946
             }
@@ -1467,10 +1458,19 @@
     },
     {
         "id": 12061,
-        "text": "CON 2: e Tobias",
+        "text": "RATS 4: se Tobias",
         "color": "#FF4BB7FF",
-        "itemIds": [
-            9790
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {
@@ -1551,29 +1551,31 @@
     },
     {
         "id": 19734,
-        "text": "DJR: e Captain",
+        "text": "BOTD 3: ne Captain",
         "color": "#FF4BB7FF",
         "itemIds": [
-            9790
+            25818
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
         "id": 19736,
-        "text": "1 YANIL: Dominic",
+        "text": "NMZ: Dominic",
         "color": "#FF4BB7FF",
         "widgetIds": [
             {
-                "componentId": 10747962
+                "componentId": 4980758,
+                "childIndex": 15
             },
             {
-                "componentId": 14286997
+                "componentId": 46333957
             },
             {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286898
+                "componentId": 10747942
             }
         ]
     },
