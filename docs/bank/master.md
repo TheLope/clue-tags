@@ -11,7 +11,9 @@ icon: clue/master
         - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
 - **Lightbearer**: Wear it between fights, and swap to the Ultor ring for each fight
-- **Special Attack**: Each Crimson kisten special attack costs 50%, so 90% is no better than 50%. When juggling clues, save fights for 100%, and use the pool if you're passing through your house
+- **Special Attack**: Your Special Attack energy determines how to prepare for each fight
+    - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
+    - **Below 50%**: Restore at your house pool first
     - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
 - **Obligator** > **Inquisitor's mace** (close alternative)
