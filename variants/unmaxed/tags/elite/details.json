@@ -164,12 +164,15 @@
     },
     {
         "id": 12083,
-        "text": "BOX 6: cave stash",
+        "text": "BARB: cave stash",
         "color": "#FFB7FF00",
-        "itemIds": [
-            9790
-        ],
         "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286972
+            },
             {
                 "componentId": 10747946
             }
@@ -233,7 +236,7 @@
     },
     {
         "id": 12091,
-        "text": "DRAK 1: w wall",
+        "text": "+DRAK 1: w wall",
         "color": "#FFB7FF00",
         "itemIds": [
             22400,
@@ -333,11 +336,17 @@
     },
     {
         "id": 12098,
-        "text": "AKS: nw dig",
+        "text": "FELDIP: nw dig",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
+            21389,
+            12404,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -456,18 +465,30 @@
     },
     {
         "id": 12108,
-        "text": "ALQ: ship",
+        "text": "3 FENK: ship",
         "color": "#FFB7FF00",
-        "itemIds": [
-            9790
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287012
+            }
         ]
     },
     {
         "id": 12109,
-        "text": "ANNA: -lava dig",
+        "text": "REV 1: -lava dig",
         "color": "#FFFF0000",
         "itemIds": [
-            12775,
+            21802,
             952,
             21800,
             27652,
@@ -1047,12 +1068,15 @@
     },
     {
         "id": 19788,
-        "text": "DJR: se stash",
+        "text": "BOTD 3: n stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790
+            25818
         ],
         "widgetIds": [
+            {
+                "componentId": 10747960
+            },
             {
                 "componentId": 10747946
             }
@@ -1167,10 +1191,16 @@
     },
     {
         "id": 19797,
-        "text": "DIA A: hellhound",
+        "text": "KEY: hellhound",
         "color": "#FFB7FF00",
         "itemIds": [
-            13069
+            21389,
+            13249
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125048
+            }
         ]
     },
     {
@@ -1350,7 +1380,6 @@
         "text": "DIGS 2: 4 Jardric",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,
@@ -1372,7 +1401,6 @@
         "text": "DIGS 3: up",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790,
             11194,
             11193,
             11192,
@@ -1576,7 +1604,8 @@
         "text": "1 CIV: +sunfire stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            28933
+            28933,
+            28824
         ],
         "widgetIds": [
             {
