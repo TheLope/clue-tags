@@ -15,14 +15,10 @@
     },
     {
         "id": 2723,
-        "text": "BUR 3: -rune dig",
+        "text": "GHOR: -rune dig",
         "color": "#FFFF0000",
         "itemIds": [
-            21166,
-            21169,
-            21171,
-            21173,
-            21175,
+            12778,
             952,
             21800,
             27652,
@@ -111,14 +107,10 @@
     },
     {
         "id": 2735,
-        "text": "BURN 3: -altar",
+        "text": "GHOR: -altar",
         "color": "#FFFF0000",
         "itemIds": [
-            21166,
-            21169,
-            21171,
-            21173,
-            21175,
+            12778,
             952,
             21800,
             27652,
@@ -164,26 +156,17 @@
     },
     {
         "id": 2741,
-        "text": "2 ANNA: s dig",
-        "color": "#FFC15FFF",
+        "text": "ANNA: -s dig",
+        "color": "#FFFF0000",
         "itemIds": [
             12775,
-            952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 2
-            },
-            {
-                "componentId": 14286954
-            }
+            952,
+            21800,
+            27652,
+            21820,
+            13280,
+            13342,
+            23742
         ]
     },
     {
@@ -308,11 +291,19 @@
     },
     {
         "id": 2778,
-        "text": "MAX B: e Gerrant",
+        "text": "RATS 4: sw Gerrant",
         "color": "#FFC15FFF",
-        "itemIds": [
-            13280,
-            13342
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {
@@ -359,15 +350,15 @@
     },
     {
         "id": 2785,
-        "text": "GLORY 3: mill",
+        "text": "COMB 2: sw mill",
         "color": "#FFC15FFF",
         "itemIds": [
-            11978,
-            11976,
-            1712,
-            1710,
-            1708,
-            1706
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124
         ]
     },
     {
@@ -464,45 +455,19 @@
     },
     {
         "id": 2796,
-        "text": "1 VARR: Prysin",
+        "text": "DIA D: Prysin",
         "color": "#FFC15FFF",
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286874
-            }
+        "itemIds": [
+            13069
         ]
     },
     {
         "id": 2797,
-        "text": "1 VARR: Wilough",
+        "text": "DIA D: Wilough",
         "color": "#FFC15FFF",
         "itemIds": [
+            13069,
             2798
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286874
-            }
         ]
     },
     {
@@ -1022,7 +987,8 @@
         "text": "1 SEER: +key",
         "color": "#FFC15FFF",
         "itemIds": [
-            4446
+            4446,
+            8010
         ],
         "widgetIds": [
             {
@@ -1216,11 +1182,14 @@
     },
     {
         "id": 10234,
-        "text": "OBEL 2: stash",
+        "text": "BURN 1: n stash",
         "color": "#FFFF00AF",
         "itemIds": [
-            13280,
-            13342
+            21166,
+            21169,
+            21171,
+            21173,
+            21175
         ],
         "widgetIds": [
             {
@@ -1511,14 +1480,24 @@
     },
     {
         "id": 12562,
-        "text": "LEGS: e n",
+        "text": "3 BARRO: south n",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115
+            952
         ],
         "widgetIds": [
             {
-                "componentId": 10747960
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
             }
         ]
     },
@@ -1686,15 +1665,24 @@
     },
     {
         "id": 19844,
-        "text": "LEGS: e s",
+        "text": "3 BARRO: south s",
         "color": "#FFC15FFF",
         "itemIds": [
-            13115,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 10747960
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
             }
         ]
     },
@@ -1962,7 +1950,7 @@
     },
     {
         "id": 19890,
-        "text": "BF: Drunken",
+        "text": "RATS 3: Drunken",
         "color": "#FFC15FFF",
         "itemIds": [
             19891
@@ -1976,7 +1964,7 @@
             },
             {
                 "componentId": 4980758,
-                "childIndex": 2
+                "childIndex": 18
             }
         ]
     },
@@ -2421,16 +2409,10 @@
     },
     {
         "id": 30929,
-        "text": "+QUET Kasto: Sulisal",
+        "text": "Unobtainable: ATES 5 s Sulisal",
         "color": "#FFC15FFF",
         "itemIds": [
-            33120
-        ],
-        "widgetIds": [
-            {
-                "componentId": 57278476,
-                "childIndex": 13
-            }
+            29893
         ]
     },
     {
