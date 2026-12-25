@@ -10,7 +10,7 @@ icon: clue/master
     - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1). Avoid the Webweaver bow, as the ether stays loaded if you don't die, which makes banking for the next suicide step inconsistent
         - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
-- **Lightbearer**: Wear it between fights, and swap to the Ultor ring for each fight
+- **Lightbearer**: Wear it between fights, and swap to the Ultor ring just before your first attack. Taking it off resets progress towards your next 10% Special Attack
 - **Special Attack**: Your Special Attack energy determines how to prepare for each fight
     - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
     - **Below 50%**: Restore at your house pool first
