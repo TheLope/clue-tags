@@ -558,6 +558,9 @@
         "id": 544,
         "text": "1 ARDY: +Wizard",
         "color": "#FFFF5A00",
+        "itemIds": [
+            8011
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1163,7 +1166,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             11808,
-            20374
+            20374,
+            8007
         ],
         "widgetIds": [
             {
