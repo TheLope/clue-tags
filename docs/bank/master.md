@@ -14,6 +14,7 @@ icon: clue/master
 - **Special Attack**: Your Special Attack energy determines how to prepare for each fight
     - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
     - **Below 50%**: Restore at your house pool first
+    - **Death Charge**: Optional. Cast Spellbook Swap while running to a fight, then Death Charge and Vengeance as you arrive. It restores 15% Special Attack on the kill
     - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
         - **Mains**: To save the slot, replace the Divine super combat with a Chugging barrel holding both potions. It only works next to a bank
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
