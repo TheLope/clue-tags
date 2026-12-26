@@ -224,7 +224,7 @@
     },
     {
         "id": 520,
-        "text": "DIA 9: crandor dig",
+        "text": "DIA 9: crand dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
@@ -478,7 +478,7 @@
     },
     {
         "id": 539,
-        "text": "OBEL 6: -volcano dig",
+        "text": "OBEL 6: -volc dig",
         "color": "#FFFF0000",
         "itemIds": [
             13280,
@@ -769,7 +769,7 @@
     },
     {
         "id": 563,
-        "text": "HILT: sara encamp",
+        "text": "HILT: sara camp",
         "color": "#FFFF5A00",
         "itemIds": [
             27553
@@ -1360,7 +1360,7 @@
     },
     {
         "id": 603,
-        "text": "MUSIC: +infernal axe",
+        "text": "MUSIC: +inf axe",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
@@ -1486,7 +1486,7 @@
     },
     {
         "id": 617,
-        "text": "MUSIC: +r platebody",
+        "text": "MUSIC: +r body",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
@@ -2601,7 +2601,7 @@
     },
     {
         "id": 703,
-        "text": "BARB: agility dig",
+        "text": "BARB: agi dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2743,7 +2743,7 @@
     },
     {
         "id": 713,
-        "text": "BOX Q: mill pond dig",
+        "text": "BOX Q: pond dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3398,7 +3398,7 @@
     },
     {
         "id": 757,
-        "text": "XER 3: mithril dig",
+        "text": "XER 3: mith dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
