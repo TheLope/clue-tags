@@ -1746,7 +1746,7 @@
     },
     {
         "id": 401,
-        "text": "CRAFT: enchant dstone",
+        "text": "CRAFT: ench dstone",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -2026,7 +2026,7 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +shayzien platebody",
+        "text": "+SAIL 4: +shayz",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
