@@ -27,6 +27,7 @@ Northern entrance,*Revenant cave teleport*
 Ver Sinhaza,Drakan's medallion
 The Pandemonium,Sailors' amulet
 Standard,Spellbook Swap
+Digsite,Digsite pendant*
 
 # Easy Teleports
 Shayzien,Xeric's talisman

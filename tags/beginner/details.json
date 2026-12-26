@@ -21,7 +21,7 @@
     },
     {
         "id": 2,
-        "text": "VARR: Apothecary",
+        "text": "VARR: Apoth",
         "color": "#FFC8C8C8",
         "widgetIds": [
             {
@@ -151,7 +151,7 @@
     },
     {
         "id": 15,
-        "text": "VARR: Aris stash",
+        "text": "VARR: aris Rasp",
         "color": "#FFC8C8C8",
         "itemIds": [
             1635,
@@ -187,7 +187,7 @@
     },
     {
         "id": 17,
-        "text": "VARR: Iffie stash",
+        "text": "VARR: iffie Cheer",
         "color": "#FFC8C8C8",
         "widgetIds": [
             {
@@ -203,7 +203,7 @@
     },
     {
         "id": 18,
-        "text": "DIA B: s stash",
+        "text": "DIA B: s Clap",
         "color": "#FFC8C8C8",
         "itemIds": [
             13069
@@ -364,8 +364,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             23183,
-            952,
-            19615
+            19615,
+            952
         ]
     },
     {
@@ -374,8 +374,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             23183,
-            952,
-            19707
+            19707,
+            952
         ]
     },
     {
@@ -384,8 +384,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             23183,
-            952,
-            12780
+            12780,
+            952
         ]
     },
     {
@@ -409,8 +409,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             23183,
-            952,
-            26818
+            26818,
+            952
         ]
     }
 ]

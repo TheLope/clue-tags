@@ -27,6 +27,7 @@ Middle entrance,*Revenant cave teleport*
 Darkmeyer,Drakan's medallion
 Port Roberts,Sailors' amulet
 Ancient,Spellbook Swap
+Fossil Island,Digsite pendant*
 
 # Easy Teleports
 NW of west*,necklace of passage*

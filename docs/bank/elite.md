@@ -6,5 +6,5 @@ icon: clue/elite
 {{ bank('elite') }}
 
 ## Notes
-- **Mains**: For the sunfire outfit step (`1 CIV: +sunfire stash`), grab a Civitas illa Fortis teleport tablet along with the outfit to skip the Spellbook Swap
+- **Mains**: For the sunfire outfit step (`1 CIV: +sun Bow`), grab a Civitas illa Fortis teleport tablet along with the outfit to skip the Spellbook Swap
 - **Master scroll book**: Set Feldip Hills as the default teleport, so it's the left click. If you mix tiers, leave it on Zul-Andra instead

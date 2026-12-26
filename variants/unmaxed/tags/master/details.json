@@ -4,7 +4,8 @@
         "text": "NEX WEISS: Snowflake",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
+            9790,
+            22599
         ]
     },
     {
@@ -44,9 +45,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            13111,
             21800,
-            13069,
-            13111
+            13069
         ]
     },
     {
@@ -54,21 +55,20 @@
         "text": "NEX MARIM: Dugopul",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
+            9790,
+            1963
         ]
     },
     {
         "id": 506,
-        "text": "BOX K: Runolf",
+        "text": "ROW 1: Runolf",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666246,
-                "childIndex": 5
-            }
+            11980,
+            11982,
+            11984,
+            11986,
+            11988
         ]
     },
     {
@@ -199,6 +199,7 @@
         "text": "TB: island dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            8940,
             952
         ],
         "widgetIds": [
@@ -225,11 +226,25 @@
     },
     {
         "id": 521,
-        "text": "QPC: s dig",
+        "text": "BOAT Witch: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            13068,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286931
+            }
         ]
     },
     {
@@ -323,7 +338,7 @@
     },
     {
         "id": 529,
-        "text": "3 APE ATOLL: lumdo dig",
+        "text": "3 APE ATOLL: Lumdo dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -399,12 +414,13 @@
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
         "id": 535,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -485,7 +501,8 @@
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
@@ -516,7 +533,8 @@
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
@@ -540,13 +558,17 @@
         "color": "#FFFF5A00",
         "itemIds": [
             9790,
-            10595
+            10595,
+            952
         ]
     },
     {
         "id": 544,
         "text": "1 ARDY: +Wizard",
         "color": "#FFFF5A00",
+        "itemIds": [
+            8011
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -573,27 +595,27 @@
         "text": "HILT: ne climb",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
         "id": 547,
-        "text": "BOX C: +Abbot",
+        "text": "COMB 3: +Abbot",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790,
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124,
             4675
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666244,
-                "childIndex": 7
-            }
         ]
     },
     {
         "id": 548,
-        "text": "TREE 7: monk",
+        "text": "TREE 7: Monk",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
@@ -604,7 +626,16 @@
         "text": "HOTNCOLD",
         "color": "#FFFF5A00",
         "itemIds": [
-            19939
+            19939,
+            22599,
+            2552,
+            2554,
+            2556,
+            2558,
+            2560,
+            2562,
+            2564,
+            2566
         ]
     },
     {
@@ -637,7 +668,8 @@
         "text": "HILT: kamil",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
@@ -646,7 +678,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             24963,
-            21800
+            952,
+            21800,
+            13069
         ]
     },
     {
@@ -662,28 +696,22 @@
         "text": "ETC 2: onion",
         "color": "#FFFF5A00",
         "itemIds": [
-            23946
+            23946,
+            952
         ]
     },
     {
         "id": 556,
-        "text": "+GAME 1: rogue\u0027s den",
+        "text": "COMB 1: rogue\u0027s den",
         "color": "#FFFF5A00",
         "itemIds": [
-            3853,
-            3855,
-            3857,
-            3859,
-            3861,
-            3863,
-            3865,
-            3867
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666243,
-                "childIndex": 5
-            }
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124,
+            952
         ]
     },
     {
@@ -706,7 +734,8 @@
         "itemIds": [
             21802,
             952,
-            21800
+            21800,
+            13069
         ]
     },
     {
@@ -715,7 +744,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             24963,
-            21800
+            952,
+            21800,
+            13069
         ]
     },
     {
@@ -745,7 +776,8 @@
         "text": "DIA 8: +viyeldi",
         "color": "#FFFF5A00",
         "itemIds": [
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -753,7 +785,8 @@
         "text": "HILT: sara encamp",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
@@ -776,7 +809,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            21800
+            13111,
+            21800,
+            13069
         ]
     },
     {
@@ -785,7 +820,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             12775,
-            21800
+            952,
+            21800,
+            13069
         ]
     },
     {
@@ -840,7 +877,8 @@
         "text": "DURA: furnace",
         "color": "#FFFF5A00",
         "itemIds": [
-            13103
+            13103,
+            952
         ]
     },
     {
@@ -849,7 +887,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
-            28327
+            28327,
+            952
         ],
         "widgetIds": [
             {
@@ -862,7 +901,7 @@
     },
     {
         "id": 573,
-        "text": "WATS: Ewesey",
+        "text": "WATSON: Ewesey",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -876,22 +915,11 @@
     },
     {
         "id": 574,
-        "text": "1 VARR: museum",
+        "text": "DIA D: museum",
         "color": "#FFFF5A00",
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286874
-            }
+        "itemIds": [
+            13069,
+            952
         ]
     },
     {
@@ -904,7 +932,7 @@
     },
     {
         "id": 576,
-        "text": "BOAT Ynysdail: row w stash",
+        "text": "BOAT Ynys: row w Beckon",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -927,7 +955,7 @@
     },
     {
         "id": 577,
-        "text": "HILT: gwd stash",
+        "text": "HILT: gwd Kiss",
         "color": "#FFFF5A00",
         "itemIds": [
             27553
@@ -940,7 +968,7 @@
     },
     {
         "id": 578,
-        "text": "COMB 1: stash",
+        "text": "COMB 1: Rasp",
         "color": "#FFFF5A00",
         "itemIds": [
             11972,
@@ -958,7 +986,7 @@
     },
     {
         "id": 579,
-        "text": "IORW: stash",
+        "text": "IORW: Bow",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -975,8 +1003,12 @@
     },
     {
         "id": 580,
-        "text": "ENTRANA: -stash",
+        "text": "ENTRANA: -Cheer",
         "color": "#FFFF0000",
+        "itemIds": [
+            11232,
+            314
+        ],
         "widgetIds": [
             {
                 "componentId": 30736400
@@ -988,7 +1020,7 @@
     },
     {
         "id": 581,
-        "text": "ROR: -hut stash",
+        "text": "ROR: -hut Clap",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1009,7 +1041,7 @@
     },
     {
         "id": 582,
-        "text": "DIA 9: stash",
+        "text": "DIA 9: Cry",
         "color": "#FFFF5A00",
         "itemIds": [
             13069
@@ -1022,7 +1054,7 @@
     },
     {
         "id": 583,
-        "text": "ETC 1: stash",
+        "text": "ETC 1: Dance",
         "color": "#FFFF5A00",
         "itemIds": [
             23946
@@ -1035,7 +1067,7 @@
     },
     {
         "id": 584,
-        "text": "GHOR: -kbd stash",
+        "text": "GHOR: -kbd Dance",
         "color": "#FFFF0000",
         "itemIds": [
             12778,
@@ -1054,7 +1086,7 @@
     },
     {
         "id": 585,
-        "text": "3 BARRO: stash",
+        "text": "3 BARRO: Jig",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -1077,7 +1109,7 @@
     },
     {
         "id": 586,
-        "text": "DIA E: -death",
+        "text": "DIA E: -death Flap",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1096,24 +1128,24 @@
     },
     {
         "id": 587,
-        "text": "QUET Cam: stash",
+        "text": "QUET Cam: Salute",
         "color": "#FFFF5A00",
         "itemIds": [
             33120
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 62193676,
                 "childIndex": 4
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
     {
         "id": 588,
-        "text": "+GVS: stash",
+        "text": "+GVS: Goblin",
         "color": "#FFFF5A00",
         "itemIds": [
             11060
@@ -1126,7 +1158,7 @@
     },
     {
         "id": 589,
-        "text": "ZUL: stash",
+        "text": "ZUL: Jump",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -1143,11 +1175,12 @@
     },
     {
         "id": 590,
-        "text": "REV 1: -stash",
+        "text": "REV 1: -Panic",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            21800
+            21800,
+            13069
         ],
         "widgetIds": [
             {
@@ -1157,26 +1190,27 @@
     },
     {
         "id": 591,
-        "text": "BOX Q: stash",
+        "text": "BOX Q: Angry",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 38666247,
                 "childIndex": 7
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
     {
         "id": 592,
-        "text": "1 VARR: +ZGS",
+        "text": "1 VARR: +ZGS Angry",
         "color": "#FFFF5A00",
         "itemIds": [
+            8007,
             11808,
             20374
         ],
@@ -1201,7 +1235,7 @@
     },
     {
         "id": 593,
-        "text": "XER 4: stash",
+        "text": "XER 4: Slap",
         "color": "#FFFF5A00",
         "itemIds": [
             13393
@@ -1214,7 +1248,7 @@
     },
     {
         "id": 594,
-        "text": "DIA E: -soul",
+        "text": "DIA E: -soul Spin",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1233,7 +1267,7 @@
     },
     {
         "id": 595,
-        "text": "BKQ: stash",
+        "text": "BKQ: Stamp",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
@@ -1246,7 +1280,7 @@
     },
     {
         "id": 596,
-        "text": "1 WATCH: stash",
+        "text": "1 WATCH: Swing",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -1269,7 +1303,7 @@
     },
     {
         "id": 597,
-        "text": "SPID: castle stash",
+        "text": "SPID: wall Wave",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -1277,21 +1311,24 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
+                "componentId": 39125055
             },
             {
-                "componentId": 39125055
+                "componentId": 10747946
             }
         ]
     },
     {
         "id": 598,
-        "text": "+PHAR 1: stash",
+        "text": "+PHAR 1: +robes Yawn",
         "color": "#FFFF5A00",
         "itemIds": [
             9044,
             26948,
-            26950
+            26950,
+            6392,
+            6394,
+            6396
         ],
         "widgetIds": [
             {
@@ -1301,18 +1338,18 @@
     },
     {
         "id": 599,
-        "text": "QUET Over: stash",
+        "text": "QUET Over: Think",
         "color": "#FFFF5A00",
         "itemIds": [
             33120
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 62193676,
                 "childIndex": 10
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
@@ -1439,7 +1476,7 @@
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
-            10551
+            24175
         ]
     },
     {
@@ -1493,7 +1530,13 @@
         "text": "BOTD 2: +angler",
         "color": "#FFFF5A00",
         "itemIds": [
-            25818
+            25818,
+            25592,
+            25594,
+            25596,
+            25598,
+            307,
+            30773
         ]
     },
     {
@@ -1527,10 +1570,11 @@
     },
     {
         "id": 623,
-        "text": "QUET Cam: tecu",
+        "text": "QUET Cam: +tecu",
         "color": "#FFFF5A00",
         "itemIds": [
-            33120
+            33120,
+            29309
         ],
         "widgetIds": [
             {
@@ -1546,13 +1590,21 @@
         "itemIds": [
             9790,
             28220,
-            28143
+            28145
         ]
     },
     {
         "id": 625,
         "text": "W BIRTH: +graceful",
         "color": "#FFFF5A00",
+        "itemIds": [
+            11850,
+            11854,
+            11856,
+            11858,
+            11860,
+            11852
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1583,7 +1635,7 @@
     },
     {
         "id": 628,
-        "text": "LYRE 3: +amulet",
+        "text": "+LYRE 3: +amulet",
         "color": "#FFFF5A00",
         "itemIds": [
             23458,
@@ -1620,12 +1672,13 @@
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
-            13339
+            13339,
+            946
         ]
     },
     {
         "id": 631,
-        "text": "SLAY 2: +whip",
+        "text": "+SLAY 2: +whip",
         "color": "#FFFF5A00",
         "itemIds": [
             21268,
@@ -1649,7 +1702,7 @@
         "itemIds": [
             21389,
             12406,
-            25432
+            25424
         ],
         "widgetIds": [
             {
@@ -1670,7 +1723,7 @@
         "text": "3 ARC HT: +reanimate",
         "color": "#FFFF5A00",
         "itemIds": [
-            13507,
+            13508,
             561
         ],
         "widgetIds": [
@@ -1699,7 +1752,7 @@
     },
     {
         "id": 637,
-        "text": "SLAY 5: +rune",
+        "text": "+SLAY 5: +rune",
         "color": "#FFFF5A00",
         "itemIds": [
             21268,
@@ -1716,7 +1769,7 @@
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
-            169,
+            171,
             11326
         ]
     },
@@ -1753,7 +1806,8 @@
         "itemIds": [
             21389,
             12407,
-            2363
+            2363,
+            25644
         ],
         "widgetIds": [
             {
@@ -1768,9 +1822,6 @@
         "id": 643,
         "text": "1 ARDY: gem",
         "color": "#FFFF5A00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1801,13 +1852,13 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             11972,
             11974,
             11118,
             11120,
             11122,
-            11124
+            11124,
+            952
         ]
     },
     {
@@ -1816,28 +1867,35 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 647,
-        "text": "BOX C: s dig",
+        "text": "COMB 3: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790,
             19939,
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124,
             952
         ]
     },
     {
         "id": 648,
-        "text": "+MIND: s dig",
+        "text": "NEX MIND: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            19617
+            9790,
+            558,
+            19617,
+            952
         ]
     },
     {
@@ -1846,24 +1904,22 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13128
+            13128,
+            952
         ]
     },
     {
         "id": 650,
-        "text": "BOX F: party dig",
+        "text": "ROW 3: party dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 6
-            }
+            11980,
+            11982,
+            11984,
+            11986,
+            11988,
+            952
         ]
     },
     {
@@ -1872,8 +1928,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -1882,8 +1938,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -1892,32 +1948,18 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 654,
-        "text": "1 TROL: arena dig",
+        "text": "HILT: arena dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
+            27553,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286905
-            }
         ]
     },
     {
@@ -1926,9 +1968,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12402
+            12402,
+            952
         ],
         "widgetIds": [
             {
@@ -1942,8 +1984,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ],
         "widgetIds": [
             {
@@ -1958,10 +2000,10 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             9044,
             26948,
-            26950
+            26950,
+            952
         ]
     },
     {
@@ -1970,8 +2012,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -1980,22 +2022,24 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21146,
             21149,
             21151,
             21153,
-            21155
+            21155,
+            952
         ]
     },
     {
         "id": 660,
-        "text": "CON 4: smoke dig",
+        "text": "+PHAR 3: smoke dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9044,
+            26948,
+            26950,
+            952
         ]
     },
     {
@@ -2004,20 +2048,20 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            26818
+            26818,
+            952
         ]
     },
     {
         "id": 662,
-        "text": "+PHAR 2: Ullek dig",
+        "text": "+PHAR 2: ullek dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             9044,
             26948,
-            26950
+            26950,
+            952
         ]
     },
     {
@@ -2026,8 +2070,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2036,8 +2080,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2046,9 +2090,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12404
+            12404,
+            952
         ],
         "widgetIds": [
             {
@@ -2058,37 +2102,38 @@
     },
     {
         "id": 666,
-        "text": "+GLIDE L Undri: dig",
+        "text": "AKS: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            19564
-        ],
-        "widgetIds": [
-            {
-                "componentId": 9043989
-            }
+            9790,
+            952
         ]
     },
     {
         "id": 667,
-        "text": "AKS: Rantz dig",
+        "text": "AKS: rantz dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 668,
-        "text": "BKP: Jiggig s dig",
+        "text": "FELDIP: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            21389,
+            12404,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -2097,9 +2142,14 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12404
+            12404,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -2108,9 +2158,14 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12404
+            12404,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -2119,9 +2174,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12642
+            12642,
+            952
         ],
         "widgetIds": [
             {
@@ -2138,8 +2193,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2148,18 +2203,18 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 674,
-        "text": "DKS: sw dig",
+        "text": "CON 7: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2168,8 +2223,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2178,8 +2233,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2188,59 +2243,57 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 678,
-        "text": "BOX K: nw dig",
+        "text": "ROW 1: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666246,
-                "childIndex": 5
-            }
+            11980,
+            11982,
+            11984,
+            11986,
+            11988,
+            952
         ]
     },
     {
         "id": 679,
-        "text": "LYRE 3: rune dig",
+        "text": "+LYRE 3: rune dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            23458
+            23458,
+            952
         ]
     },
     {
         "id": 680,
-        "text": "LYRE 3: copper dig",
+        "text": "+LYRE 3: copper dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            23458
+            23458,
+            952
         ]
     },
     {
         "id": 681,
-        "text": "LYRE 4: nw dig",
+        "text": "+LYRE 4: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            23458
+            23458,
+            952
         ]
     },
     {
         "id": 682,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2281,18 +2334,17 @@
     },
     {
         "id": 684,
-        "text": "MOON: w dig",
+        "text": "LUNAR: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
+            21389,
+            12405,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286964
+                "componentId": 39125009
             }
         ]
     },
@@ -2340,8 +2392,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2367,8 +2419,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2401,8 +2453,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2438,13 +2490,13 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 695,
-        "text": "NMZ: nw dig",
+        "text": "1 YANIL: n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2452,15 +2504,17 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747942
+                "componentId": 10747962
             },
             {
-                "componentId": 4980758,
-                "childIndex": 13
+                "componentId": 14286997
             },
             {
-                "componentId": 4980766,
-                "childIndex": 13
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286898
             }
         ]
     },
@@ -2470,8 +2524,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2497,8 +2551,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2531,8 +2585,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            21268
+            21268,
+            952
         ]
     },
     {
@@ -2541,12 +2595,12 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21146,
             21149,
             21151,
             21153,
-            21155
+            21155,
+            952
         ]
     },
     {
@@ -2589,8 +2643,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ],
         "widgetIds": [
             {
@@ -2605,8 +2659,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2615,8 +2669,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2625,8 +2679,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            19564
+            19564,
+            952
         ],
         "widgetIds": [
             {
@@ -2636,12 +2690,12 @@
     },
     {
         "id": 708,
-        "text": "+DURA: se dig",
+        "text": "DIA 7: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13103
+            13069,
+            952
         ]
     },
     {
@@ -2650,10 +2704,10 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             13069,
             1351,
-            6317
+            6313,
+            952
         ]
     },
     {
@@ -2686,33 +2740,39 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             11972,
             11974,
             11118,
             11120,
             11122,
-            11124
+            11124,
+            952
         ]
     },
     {
         "id": 712,
-        "text": "DIA B: Fishing tutor dig",
+        "text": "DIA B: fishing tutor dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
         "id": 713,
-        "text": "DIA G: mill pond dig",
+        "text": "BOX Q: mill pond dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            9790,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666247,
+                "childIndex": 7
+            }
         ]
     },
     {
@@ -2721,8 +2781,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ],
         "widgetIds": [
             {
@@ -2737,8 +2797,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2747,9 +2807,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12642
+            12642,
+            952
         ],
         "widgetIds": [
             {
@@ -2759,12 +2819,26 @@
     },
     {
         "id": 717,
-        "text": "LEGS: e dig",
+        "text": "3 BARRO: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13115
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
+            },
+            {
+                "componentId": 14287017
+            }
         ]
     },
     {
@@ -2773,8 +2847,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            22400
+            22400,
+            952
         ]
     },
     {
@@ -2783,8 +2857,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2793,18 +2867,18 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 721,
-        "text": "BKR: se dig",
+        "text": "BIP: n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2813,8 +2887,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13115
+            13115,
+            952
         ]
     },
     {
@@ -2843,17 +2917,23 @@
     },
     {
         "id": 724,
-        "text": "MOS LE: lakes dig",
+        "text": "TB: lakes dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            21389,
-            12411
+            8940,
+            952
         ],
         "widgetIds": [
             {
-                "componentId": 39125033
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 28
             }
         ]
     },
@@ -2863,9 +2943,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12411
+            12411,
+            952
         ],
         "widgetIds": [
             {
@@ -2879,9 +2959,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             32399,
-            995
+            995,
+            952
         ]
     },
     {
@@ -2890,9 +2970,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             32399,
-            995
+            995,
+            952
         ]
     },
     {
@@ -2901,9 +2981,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            29782
+            29782,
+            952
         ],
         "widgetIds": [
             {
@@ -2937,12 +3017,18 @@
     },
     {
         "id": 730,
-        "text": "AJP: oasis dig",
+        "text": "QUET Out: oasis dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            33120,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 6
+            }
         ]
     },
     {
@@ -2951,8 +3037,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            29893
+            29893,
+            952
         ]
     },
     {
@@ -2961,8 +3047,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            33120
+            33120,
+            952
         ],
         "widgetIds": [
             {
@@ -2977,8 +3063,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2987,8 +3073,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -2997,8 +3083,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13144
+            13144,
+            952
         ]
     },
     {
@@ -3007,22 +3093,22 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 737,
-        "text": "+PASS 2: Arandar dig",
+        "text": "+PASS 2: arandar dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21146,
             21149,
             21151,
             21153,
-            21155
+            21155,
+            952
         ]
     },
     {
@@ -3031,8 +3117,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            23946
+            23946,
+            952
         ]
     },
     {
@@ -3041,9 +3127,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12410
+            12410,
+            952
         ],
         "widgetIds": [
             {
@@ -3057,8 +3143,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            23946
+            23946,
+            952
         ]
     },
     {
@@ -3067,9 +3153,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             32399,
-            995
+            995,
+            952
         ]
     },
     {
@@ -3078,9 +3164,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            12938
+            12938,
+            952
         ],
         "widgetIds": [
             {
@@ -3094,14 +3180,14 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             13069,
+            952,
             21800,
             27652,
             21820,
-            13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
@@ -3110,42 +3196,52 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             21166,
             21169,
             21171,
             21173,
             21175,
-            21800,
-            27652,
-            21820,
-            13069,
-            24644,
-            24621
-        ]
-    },
-    {
-        "id": 745,
-        "text": "OBEL 2: -nw dig",
-        "color": "#FFFF0000",
-        "itemIds": [
-            9790,
-            19939,
             952,
             21800,
             27652,
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
+        ]
+    },
+    {
+        "id": 745,
+        "text": "GAME 3: -exit e dig",
+        "color": "#FFFF0000",
+        "itemIds": [
+            19939,
+            3853,
+            3855,
+            3857,
+            3859,
+            3861,
+            3863,
+            3865,
+            3867,
+            952,
+            21800,
+            27652,
+            21820,
+            13069,
+            24644,
+            24621,
+            10016
         ]
     },
     {
         "id": 746,
-        "text": "REV: -ruins dig",
+        "text": "REV 1: -ruins dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
+            21802,
             952,
             21800,
             27652,
@@ -3161,8 +3257,8 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             24251,
+            952,
             21800,
             27652,
             21820,
@@ -3177,39 +3273,46 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             24251,
+            952,
             21800,
             27652,
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
         "id": 749,
-        "text": "REV: -ne dig",
+        "text": "REV 1: -se dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
+            21802,
             952,
             21800,
             27652,
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
         "id": 750,
-        "text": "CEME: -n dig",
+        "text": "BURN 3: -sw dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
+            21166,
+            21169,
+            21171,
+            21173,
+            21175,
             952,
-            19627,
             21800,
             27652,
             21820,
@@ -3224,25 +3327,26 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             24251,
+            952,
             21800,
             27652,
             21820,
             13069,
             24644,
-            24621
+            24621,
+            10016
         ]
     },
     {
         "id": 752,
-        "text": "RESP: -keep sw dig",
+        "text": "ROR: -keep sw dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             21129,
             13111,
+            952,
             21800,
             27652,
             21820,
@@ -3257,8 +3361,8 @@
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            952,
             24963,
+            952,
             21800,
             27652,
             21820,
@@ -3273,8 +3377,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3283,8 +3387,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3293,8 +3397,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3303,8 +3407,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3313,8 +3417,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3323,8 +3427,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            25818
+            25818,
+            952
         ]
     },
     {
@@ -3333,8 +3437,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -3343,18 +3447,18 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
         "id": 762,
-        "text": "XER 5: minecart B w",
+        "text": "XER 5: cart B w",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3363,8 +3467,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            25818
+            25818,
+            952
         ]
     },
     {
@@ -3373,8 +3477,7 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            19613
+            952
         ],
         "widgetIds": [
             {
@@ -3398,8 +3501,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            25818
+            25818,
+            952
         ]
     },
     {
@@ -3432,8 +3535,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            25818
+            25818,
+            952
         ]
     },
     {
@@ -3441,6 +3544,7 @@
         "text": "3 ARC HT: mine ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             952
         ],
         "widgetIds": [
@@ -3461,12 +3565,12 @@
     },
     {
         "id": 770,
-        "text": "XER 5: minecart A se",
+        "text": "XER 5: cart A se",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            13393
+            13393,
+            952
         ]
     },
     {
@@ -3475,8 +3579,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            25818
+            25818,
+            952
         ]
     },
     {
@@ -3485,9 +3589,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            23387
+            23387,
+            952
         ],
         "widgetIds": [
             {
@@ -3501,9 +3605,9 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
             21389,
-            23387
+            23387,
+            952
         ],
         "widgetIds": [
             {
@@ -3517,8 +3621,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -3527,8 +3631,14 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 10
+            }
         ]
     },
     {
@@ -3561,13 +3671,19 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            9790
+            9790,
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 10
+            }
         ]
     },
     {
         "id": 778,
-        "text": "BOAT Brittle: stash",
+        "text": "BOAT Brit: Bow",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -3602,6 +3718,7 @@
         "text": "CJQ: mine dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             9790,
             952
         ]
@@ -3631,9 +3748,10 @@
     },
     {
         "id": 782,
-        "text": "BOAT Drumstick: dig",
+        "text": "BOAT Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             952
         ],
         "widgetIds": [
@@ -3654,9 +3772,10 @@
     },
     {
         "id": 783,
-        "text": "BOAT Buccaneers: dig",
+        "text": "BOAT Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             952
         ],
         "widgetIds": [
