@@ -169,6 +169,11 @@ def check_highlights(where, variant, tags):
         if re.match(r"(MAX|CON|TREE|BOX|NEX) ", name) and not CAPES[variant] & set(t.items):
             report("cape", where, t.id, f"'{t.text}' doesn't highlight a cape to teleport with")
 
+        if len(CAPES["maxed"] & set(t.items)) == 1:
+            report("cape", where, t.id, f"'{t.text}' should highlight the Max cape both worn and carried")
+        if t.suicide and not CAPES[variant] & set(t.items):
+            report("cape", where, t.id, f"'{t.text}' is a suicide step, but doesn't highlight a cape")
+
         # Jewellery is highlighted whatever charge it has
         for family, versions in RULES["charged"].items():
             missing = set(versions) - set(t.items)

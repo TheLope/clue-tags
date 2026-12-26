@@ -7,6 +7,9 @@
 exceptions:
   wilderness-colour:
     3579: "The - is for Entrana, where you can't bring weapons. It isn't in the Wilderness"
+  cape:
+    580: Entrana step, so you leave by boat and not by cape
+    3579: Entrana step, so you leave by boat and not by cape
   spell:
     405: Elite Sherlock step, see optional_steps
   plus:
@@ -29,7 +32,7 @@ exceptions:
 # ---------------------------------------------------------------------------
 
 # Steps in each tier. Update this when a clue step is added to the game.
-steps: {beginner: 39, easy: 166, medium: 222, hard: 187, elite: 164, master: 283}
+steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283}
 
 wilderness_colour: "#FFFF0000"
 
