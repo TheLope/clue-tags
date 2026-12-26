@@ -704,7 +704,7 @@
     },
     {
         "id": 3613,
-        "text": "COMB 1: cave",
+        "text": "COMB 1: cave Saba",
         "color": "#FF4BB7FF",
         "itemIds": [
             11972,
@@ -1962,7 +1962,7 @@
     },
     {
         "id": 19758,
-        "text": "DIA E: +abyss soul",
+        "text": "DIA E: +soul",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -2084,7 +2084,7 @@
     },
     {
         "id": 19772,
-        "text": "DIA C: down",
+        "text": "DIA C: down Drezel",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
