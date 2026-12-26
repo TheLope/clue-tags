@@ -15,7 +15,6 @@ exceptions:
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
     643: Uses the spell. The Ardougne cloak is optional
-    12086: Needs a +. Fixed in the gear PR (#152), so remove this then
     12154: Uses the spell. The Ardougne cloak is optional
     19790: Uses the spell. The Ardougne cloak is optional
   missing-from-bank-tag:
@@ -161,12 +160,14 @@ versions:
 # Highlighted for puzzle box steps, but never banked
 puzzle_boxes: [2800, 19895, 19903, 24494, 28917]
 
-# Highlighted to cast a teleport instead of using the house portal nexus. That's
-# faster if you're already at a bank, so these tags don't need a +.
+# Optional items for a different teleport to the one in the tag. They're only
+# faster if you're already at a bank, so they don't make a tag need a +.
 optional_items:
   558: Mind rune, for Mind Altar Teleport
   561: Nature rune, for Harmony Island Teleport
   1963: Banana, for Ape Atoll Teleport
+  8940: Red rum, for Trouble Brewing
+  8941: Blue rum, for Trouble Brewing
 
 # Steps whose items don't have to be in the bank tag. Ranges are allowed.
 optional_steps:
@@ -190,7 +191,6 @@ never_highlighted:
   master:
     2491: Black d'hide vambraces, for the KBD lair step (584)
     2503: Black d'hide body, for the KBD lair step (584)
-    8940: Rum, to teleport to Trouble Brewing for 519
     12524: Black dragon mask, for the KBD lair step (584)
     12926: Toxic blowpipe, for the KBD lair step (584)
     12954: Dragon defender, for Falo (607)

@@ -205,7 +205,7 @@ def check_banking(where, tier, tags, bank):
     for t in tags:
         if t.suicide or t.teleport in ("CRAFT", "BANK"):
             continue
-        items = [i for i in t.items if i not in always and not (t.teleport.startswith("NEX ") and i in RULES["optional_items"])]
+        items = [i for i in t.items if i not in always and i not in RULES["optional_items"]]
         if not items:
             continue
         if t.banks_first and all(i in carried for i in items):
