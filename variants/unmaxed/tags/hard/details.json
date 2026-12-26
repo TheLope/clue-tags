@@ -586,7 +586,7 @@
         "itemIds": [
             13069,
             1351,
-            6317
+            6313
         ]
     },
     {
@@ -596,7 +596,7 @@
         "itemIds": [
             13069,
             1351,
-            6317
+            6313
         ]
     },
     {
@@ -701,7 +701,7 @@
     },
     {
         "id": 3556,
-        "text": "REV 2: s dig",
+        "text": "REV 2: ne dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21389,
@@ -931,7 +931,8 @@
         "itemIds": [
             24963,
             952,
-            21800
+            21800,
+            13069
         ]
     },
     {
@@ -1176,6 +1177,11 @@
         ]
     },
     {
+        "id": 7269,
+        "text": "6",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 7270,
         "text": "TREE 1: up Bolkoy",
         "color": "#FFC15FFF",
@@ -1184,12 +1190,22 @@
         ]
     },
     {
+        "id": 7271,
+        "text": "13",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 7272,
         "text": "DIA 6: Cap\u0027n",
         "color": "#FFC15FFF",
         "itemIds": [
             13069
         ]
+    },
+    {
+        "id": 7273,
+        "text": "33",
+        "color": "#FFC15FFF"
     },
     {
         "id": 10234,
@@ -1527,6 +1543,11 @@
         ]
     },
     {
+        "id": 12567,
+        "text": "12",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 12568,
         "text": "3 BARRO: Old",
         "color": "#FFC15FFF",
@@ -1547,6 +1568,11 @@
         ]
     },
     {
+        "id": 12569,
+        "text": "40",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 12570,
         "text": "COMB 1: Martin",
         "color": "#FFC15FFF",
@@ -1558,6 +1584,11 @@
             11122,
             11124
         ]
+    },
+    {
+        "id": 12571,
+        "text": "2",
+        "color": "#FFC15FFF"
     },
     {
         "id": 12572,
@@ -1573,6 +1604,11 @@
         ]
     },
     {
+        "id": 12573,
+        "text": "28",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 12574,
         "text": "CLOAK 1: Omad",
         "color": "#FFC15FFF",
@@ -1581,12 +1617,22 @@
         ]
     },
     {
+        "id": 12575,
+        "text": "129",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 12576,
         "text": "DIA B: Doom",
         "color": "#FFC15FFF",
         "itemIds": [
             13069
         ]
+    },
+    {
+        "id": 12577,
+        "text": "95",
+        "color": "#FFC15FFF"
     },
     {
         "id": 12578,
@@ -1656,7 +1702,8 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790,
-            952
+            952,
+            13393
         ]
     },
     {
@@ -1693,6 +1740,11 @@
             11986,
             11988
         ]
+    },
+    {
+        "id": 19847,
+        "text": "8",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19848,
@@ -1747,12 +1799,6 @@
             11107,
             11109,
             11111
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 8
-            }
         ]
     },
     {
@@ -1762,6 +1808,11 @@
         "itemIds": [
             13124
         ]
+    },
+    {
+        "id": 19855,
+        "text": "22",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19856,
@@ -1790,6 +1841,11 @@
         "itemIds": [
             9790
         ]
+    },
+    {
+        "id": 19859,
+        "text": "13112221",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19860,
@@ -1908,12 +1964,22 @@
         ]
     },
     {
+        "id": 19883,
+        "text": "666",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 19884,
         "text": "NEX MARIM: Awowo",
         "color": "#FFC15FFF",
         "itemIds": [
             9790
         ]
+    },
+    {
+        "id": 19885,
+        "text": "24",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19886,
@@ -1932,6 +1998,11 @@
             11095,
             1273
         ]
+    },
+    {
+        "id": 19889,
+        "text": "13",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19890,
@@ -1968,6 +2039,11 @@
         ]
     },
     {
+        "id": 19893,
+        "text": "7",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 19894,
         "text": "+HILT: Brambickle",
         "color": "#FFC15FFF",
@@ -1994,12 +2070,22 @@
         ]
     },
     {
+        "id": 19899,
+        "text": "53000",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 19900,
         "text": "+FISH: Otto",
         "color": "#FFC15FFF",
         "itemIds": [
             9799
         ]
+    },
+    {
+        "id": 19901,
+        "text": "3",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19902,
@@ -2019,6 +2105,11 @@
         ]
     },
     {
+        "id": 19905,
+        "text": "150",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 19906,
         "text": "BJR: King",
         "color": "#FFC15FFF",
@@ -2027,12 +2118,22 @@
         ]
     },
     {
+        "id": 19907,
+        "text": "5",
+        "color": "#FFC15FFF"
+    },
+    {
         "id": 19908,
         "text": "ZANA: Godf",
         "color": "#FFC15FFF",
         "itemIds": [
             9790
         ]
+    },
+    {
+        "id": 19909,
+        "text": "64",
+        "color": "#FFC15FFF"
     },
     {
         "id": 19910,
@@ -2090,10 +2191,9 @@
     },
     {
         "id": 23168,
-        "text": "REV: -chin dig",
+        "text": "REV 1: -chin dig",
         "color": "#FFFF0000",
         "itemIds": [
-            21389,
             21802,
             952,
             21800,
@@ -2351,7 +2451,7 @@
     },
     {
         "id": 28916,
-        "text": "+QUET Soar: Lead",
+        "text": "+QUET Guild: Soar Lead",
         "color": "#FFC15FFF",
         "itemIds": [
             33120,
@@ -2401,6 +2501,11 @@
         "itemIds": [
             29893
         ]
+    },
+    {
+        "id": 30930,
+        "text": "4",
+        "color": "#FFC15FFF"
     },
     {
         "id": 30931,

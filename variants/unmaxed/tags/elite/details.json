@@ -52,7 +52,7 @@
     },
     {
         "id": 12076,
-        "text": "FISH: Rasolo",
+        "text": "FISH: shadow",
         "color": "#FFB7FF00",
         "itemIds": [
             4657,
@@ -190,11 +190,23 @@
     },
     {
         "id": 12086,
-        "text": "RUM: island",
+        "text": "TB: island",
         "color": "#FFB7FF00",
         "itemIds": [
-            8941,
-            952
+            952,
+            8941
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 28
+            }
         ]
     },
     {
@@ -1185,7 +1197,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286969
+                "componentId": 14286968
             }
         ]
     },
@@ -1358,7 +1370,8 @@
         "text": "PEST: Veteran",
         "color": "#FFB7FF00",
         "itemIds": [
-            21389
+            21389,
+            12407
         ],
         "widgetIds": [
             {
@@ -1443,11 +1456,6 @@
             13069,
             23742,
             24621
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125049
-            }
         ]
     },
     {
@@ -1869,6 +1877,11 @@
             13140,
             21389,
             12404
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -1880,6 +1893,11 @@
             21389,
             12404,
             10008
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -1991,6 +2009,12 @@
             13140,
             9790,
             5321
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 10
+            }
         ]
     },
     {
