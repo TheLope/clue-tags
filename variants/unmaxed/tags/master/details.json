@@ -491,7 +491,7 @@
     },
     {
         "id": 539,
-        "text": "OBEL 6: -volc dig",
+        "text": "OBEL 6: -volcano dig",
         "color": "#FFFF0000",
         "itemIds": [
             9790,
@@ -507,7 +507,7 @@
     },
     {
         "id": 540,
-        "text": "ROR: -res dig",
+        "text": "ROR: -resource dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,

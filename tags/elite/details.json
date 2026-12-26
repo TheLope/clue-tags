@@ -275,7 +275,7 @@
     },
     {
         "id": 12093,
-        "text": "OBEL 6: -volc",
+        "text": "OBEL 6: -volcano",
         "color": "#FFFF0000",
         "itemIds": [
             952,
@@ -299,7 +299,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -res s",
+        "text": "ROR: -resource s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1434,7 +1434,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -res n",
+        "text": "ROR: -resource n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
