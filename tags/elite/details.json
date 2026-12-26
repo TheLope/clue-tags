@@ -299,7 +299,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resource s",
+        "text": "ROR: -resourc s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1434,7 +1434,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resource n",
+        "text": "ROR: -resourc n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
