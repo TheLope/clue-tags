@@ -1473,11 +1473,6 @@
         "itemIds": [
             28327,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
         ]
     },
     {
@@ -1655,7 +1650,7 @@
     },
     {
         "id": 28912,
-        "text": "QUET Gorge: se dig",
+        "text": "+QUET Gorge: se dig",
         "color": "#FFB7FF00",
         "itemIds": [
             33120,
@@ -1723,7 +1718,8 @@
         "itemIds": [
             9790,
             31398,
-            27275
+            27275,
+            21024
         ]
     },
     {
