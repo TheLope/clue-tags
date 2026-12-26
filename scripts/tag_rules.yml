@@ -16,6 +16,7 @@ exceptions:
     405: Elite Sherlock step, see optional_steps
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
+    656: Goes through the house. The Ring of dueling is optional, if you're already at a bank
     643: Uses the spell. The Ardougne cloak is optional
     12154: Uses the spell. The Ardougne cloak is optional
     19790: Uses the spell. The Ardougne cloak is optional
@@ -169,6 +170,7 @@ optional_items:
   558: Mind rune, for Mind Altar Teleport
   561: Nature rune, for Harmony Island Teleport
   1963: Banana, for Ape Atoll Teleport
+  22599: Icy basalt, for Weiss
   8940: Red rum, for Trouble Brewing
   8941: Blue rum, for Trouble Brewing
 
