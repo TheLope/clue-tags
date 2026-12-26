@@ -1790,7 +1790,7 @@
     },
     {
         "id": 405,
-        "text": "+3 APE ATOLL: agi",
+        "text": "+3 APE ATOLL: agility",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1955,7 +1955,7 @@
     },
     {
         "id": 417,
-        "text": "+DORG: lamp",
+        "text": "+DORG: magical lamp",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1997,7 +1997,7 @@
     },
     {
         "id": 421,
-        "text": "BOX J: +melon",
+        "text": "BOX J: +watermelon",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
