@@ -1680,7 +1680,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wintumber: stash Crab",
+        "text": "BOAT Wintumber: stash crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1854,7 +1854,7 @@
     },
     {
         "id": 410,
-        "text": "DIA A: dust devil",
+        "text": "DIA A: Dust Devil",
         "color": "#FF00FF00",
         "itemIds": [
             13140,

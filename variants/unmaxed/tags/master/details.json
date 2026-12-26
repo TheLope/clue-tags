@@ -326,7 +326,7 @@
     },
     {
         "id": 529,
-        "text": "3 APE ATOLL: Lumdo dig",
+        "text": "3 APE ATOLL: lumdo dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -599,7 +599,7 @@
     },
     {
         "id": 548,
-        "text": "TREE 7: Monk",
+        "text": "TREE 7: monk",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
@@ -2115,7 +2115,7 @@
     },
     {
         "id": 667,
-        "text": "AKS: rantz dig",
+        "text": "AKS: Rantz dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2749,7 +2749,7 @@
     },
     {
         "id": 712,
-        "text": "DIA B: fishing tutor dig",
+        "text": "DIA B: Fishing tutor dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
