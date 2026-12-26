@@ -924,7 +924,7 @@
     },
     {
         "id": 576,
-        "text": "BOAT Ynysdail: row w stash",
+        "text": "BOAT Ynysdail: row w Beckon",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -947,7 +947,7 @@
     },
     {
         "id": 577,
-        "text": "HILT: gwd stash",
+        "text": "HILT: gwd Kiss",
         "color": "#FFFF5A00",
         "itemIds": [
             27553
@@ -960,7 +960,7 @@
     },
     {
         "id": 578,
-        "text": "COMB 1: stash",
+        "text": "COMB 1: Rasp",
         "color": "#FFFF5A00",
         "itemIds": [
             11972,
@@ -978,7 +978,7 @@
     },
     {
         "id": 579,
-        "text": "IORW: stash",
+        "text": "IORW: Bow",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -995,7 +995,7 @@
     },
     {
         "id": 580,
-        "text": "ENTRANA: -stash",
+        "text": "ENTRANA: -Cheer",
         "color": "#FFFF0000",
         "itemIds": [
             11232,
@@ -1012,7 +1012,7 @@
     },
     {
         "id": 581,
-        "text": "ROR: -hut stash",
+        "text": "ROR: -hut Clap",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1033,7 +1033,7 @@
     },
     {
         "id": 582,
-        "text": "DIA 9: stash",
+        "text": "DIA 9: Cry",
         "color": "#FFFF5A00",
         "itemIds": [
             13069
@@ -1046,7 +1046,7 @@
     },
     {
         "id": 583,
-        "text": "ETC 1: stash",
+        "text": "ETC 1: Dance",
         "color": "#FFFF5A00",
         "itemIds": [
             23946
@@ -1059,7 +1059,7 @@
     },
     {
         "id": 584,
-        "text": "GHOR: -kbd stash",
+        "text": "GHOR: -kbd Dance",
         "color": "#FFFF0000",
         "itemIds": [
             12778,
@@ -1078,7 +1078,7 @@
     },
     {
         "id": 585,
-        "text": "3 BARRO: stash",
+        "text": "3 BARRO: Jig",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -1101,7 +1101,7 @@
     },
     {
         "id": 586,
-        "text": "DIA E: -death",
+        "text": "DIA E: -death Flap",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1120,7 +1120,7 @@
     },
     {
         "id": 587,
-        "text": "QUET Cam: stash",
+        "text": "QUET Cam: Salute",
         "color": "#FFFF5A00",
         "itemIds": [
             33120
@@ -1137,7 +1137,7 @@
     },
     {
         "id": 588,
-        "text": "+GVS: stash",
+        "text": "+GVS: Goblin",
         "color": "#FFFF5A00",
         "itemIds": [
             11060
@@ -1150,7 +1150,7 @@
     },
     {
         "id": 589,
-        "text": "ZUL: stash",
+        "text": "ZUL: Jump",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -1167,7 +1167,7 @@
     },
     {
         "id": 590,
-        "text": "REV 1: -stash",
+        "text": "REV 1: -Panic",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -1182,7 +1182,7 @@
     },
     {
         "id": 591,
-        "text": "BOX Q: stash",
+        "text": "BOX Q: Angry",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
@@ -1199,7 +1199,7 @@
     },
     {
         "id": 592,
-        "text": "1 VARR: +ZGS",
+        "text": "1 VARR: +ZGS Angry",
         "color": "#FFFF5A00",
         "itemIds": [
             11808,
@@ -1226,7 +1226,7 @@
     },
     {
         "id": 593,
-        "text": "XER 4: stash",
+        "text": "XER 4: Slap",
         "color": "#FFFF5A00",
         "itemIds": [
             13393
@@ -1239,7 +1239,7 @@
     },
     {
         "id": 594,
-        "text": "DIA E: -soul",
+        "text": "DIA E: -soul Spin",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1258,7 +1258,7 @@
     },
     {
         "id": 595,
-        "text": "BKQ: stash",
+        "text": "BKQ: Stamp",
         "color": "#FFFF5A00",
         "itemIds": [
             9790
@@ -1271,7 +1271,7 @@
     },
     {
         "id": 596,
-        "text": "1 WATCH: stash",
+        "text": "1 WATCH: Swing",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -1294,7 +1294,7 @@
     },
     {
         "id": 597,
-        "text": "SPID: castle stash",
+        "text": "SPID: wall Wave",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -1311,7 +1311,7 @@
     },
     {
         "id": 598,
-        "text": "+PHAR 1: +robes",
+        "text": "+PHAR 1: +robes Yawn",
         "color": "#FFFF5A00",
         "itemIds": [
             9044,
@@ -1329,7 +1329,7 @@
     },
     {
         "id": 599,
-        "text": "QUET Over: stash",
+        "text": "QUET Over: Think",
         "color": "#FFFF5A00",
         "itemIds": [
             33120
@@ -3638,7 +3638,7 @@
     },
     {
         "id": 778,
-        "text": "BOAT Brittle: stash",
+        "text": "BOAT Brittle: Bow",
         "color": "#FFFF5A00",
         "widgetIds": [
             {

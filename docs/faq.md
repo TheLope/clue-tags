@@ -22,7 +22,7 @@ See [Custom Swaps](./swaps/index.md) for hotkeys.
 ### Names
 After the colon, a capitalized name is someone to talk to, an emote or a place to pick from a teleport menu. A lowercase name is a landmark that shows you where to go, or a type of monster to kill.
 
-- e.g. `DIA D: Baraek` means talk to Baraek, but `VARR: aris stash` means the STASH unit near Aris.
+- e.g. `DIA D: Baraek` means talk to Baraek, but `DIA B: fishing tutor dig` means dig near the Fishing tutor.
 
 ### Numbers and letters
 A number or letter after a teleport is its hotkey. See [Custom Swaps](./swaps/index.md) for the full list.
@@ -200,16 +200,31 @@ Click a group to open it.
 
 ??? note "Directions and actions"
 
-    | Shorthand       | Explanation                                              |
-    | --------------- | -------------------------------------------------------- |
-    | n, e, s, w      | Compass direction from where you land                    |
-    | up, down, climb | Take the stairs, ladder or climbing spot                 |
-    | dig             | Use your spade                                           |
-    | gp              | Take the charter ship. The number after it is the hotkey |
-    | naked           | Do the emote with nothing equipped                       |
-    | pp              | Pickpocket                                               |
-    | row             | Take the rowboat or small boat                           |
-    | stash           | Do the emote with the items from the STASH unit          |
+    | Shorthand       | Explanation                                                   |
+    | --------------- | ------------------------------------------------------------- |
+    | n, e, s, w      | Compass direction from where you land                         |
+    | up, down, climb | Take the stairs, ladder or climbing spot                      |
+    | dig             | Use your spade                                                |
+    | gp              | Take the charter ship. The number after it is the hotkey      |
+    | naked           | Do the emote with nothing equipped                            |
+    | pp              | Pickpocket                                                    |
+    | row             | Take the rowboat or small boat                                |
+    | stash           | Do the two emotes with the items from the STASH unit (medium) |
+
+??? note "Emotes"
+
+    Emotes are named in the tag, like `QPC: Bow`. If the step needs items, get them from the STASH unit first. These ones are shortened:
+
+    | Shorthand | Emote                |
+    | --------- | -------------------- |
+    | Bang      | Headbang             |
+    | Crab      | Crab dance           |
+    | Goblin    | Goblin Salute        |
+    | Jump      | Jump for Joy         |
+    | Kiss      | Blow Kiss            |
+    | Rasp      | Raspberry            |
+    | Slap      | Slap Head            |
+    | Swing     | Swing the bullroarer |
 
 ??? note "Tags with no teleport"
 
