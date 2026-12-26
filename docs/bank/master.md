@@ -7,21 +7,34 @@ icon: clue/master
 
 ## Notes
 - Degear and suicide all wildy steps
+    - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1). Avoid the Webweaver bow, as the ether stays loaded if you don't die, which makes banking for the next suicide step inconsistent
+        - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
     - **Ring of dueling and Icy basalt**: Only for narrowing down which wildy step it is. Check the Strange device at Ferox Enclave first, then at Weiss if it reads cold or very cold
+- **Lightbearer**: Wear it between fights, and swap to the Ultor ring just before your first attack. Taking it off resets progress towards your next 10% Special Attack
+- **Special Attack**: Your Special Attack energy determines how to prepare for each fight
+    - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
+    - **Below 50%**: Restore at your house pool first
+    - **Death Charge**: Optional. Cast Spellbook Swap while running to a fight, then Death Charge and Vengeance as you arrive. It restores 15% Special Attack on the kill
+    - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
+        - **Mains**: To save the slot, replace the Divine super combat with a Chugging barrel holding both potions. It only works next to a bank
+- **Vengeance**: Cast it after your last teleport, as entering your house removes it
+- **Obligator** > **Inquisitor's mace** (close alternative)
+    - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
+    - **No Obligator**: Optionally bring **Osmumten's fang** along with the mace, to finish at about 30 HP or less
 - **Inquisitor's mace** > (Use Oathplate chest, Torva helm and legs  if no mace) Blade of saeldor > Ghrazi rapier > Abyssal tentacle
 - **Crimson kisten** > (Use Oathplate chest, Torva helm and legs  if no kisten) Dragon claws
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
+    - For Falo's defender step (`MUSIC: defender`), bank for a Dragon or Avernic defender if you use a hilt
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - To reduce inventory space, remove items as needed:
-    - **Morytania legs 4**: Equip  instead of Torva platelegs for -1 max hit, or bank
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
-- **Combat bracelet**: Replace as needed for your cryptic clue
+- **Combat bracelet**: Replace as needed for your cryptic clue. If your clue doesn't need an item, bring Morytania legs 4 instead
 -  ??? info "Fastest cryptic steps"
     | Step                   | Ticks | Slots | Items/Notes                                                              | Clue Details ID |
     | ---------------------- | ----- | ----- | ------------------------------------------------------------------------ | --------------- |
