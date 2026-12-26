@@ -166,7 +166,7 @@ def check_highlights(where, variant, tags):
         elif rows or SCROLL_BOOK_ITEM in t.items:
             report("scroll", where, t.id, f"'{t.text}' highlights the Master scroll book, but its scroll isn't in tag_rules.yml")
 
-        if re.search(r"\bstash\b", t.directions) and EMOTE_TAB not in t.components:
+        if re.search(rf"\b(stash|{'|'.join(RULES['emotes'])})\b", t.directions) and EMOTE_TAB not in t.components:
             report("emote-tab", where, t.id, f"'{t.text}' doesn't highlight the emotes tab")
         if re.search(r"\bdig\b", t.directions) and SPADE not in t.items:
             report("spade", where, t.id, f"'{t.text}' doesn't highlight the spade")

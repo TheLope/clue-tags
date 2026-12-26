@@ -34,6 +34,9 @@ steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283
 
 wilderness_colour: "#FFFF0000"
 
+# Emote names used in tags. Some are shortened, see the FAQ.
+emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Goblin, Jig, Jump, Kiss, Laugh, Panic, Rasp, Salute, Shrug, Slap, Spin, Stamp, Swing, Think, Wave, Yawn]
+
 # Bank tag slots that hold the worn and carried items
 carried_slots:
   easy: {below: 48, also: []}
