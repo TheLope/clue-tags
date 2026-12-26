@@ -99,7 +99,7 @@
     },
     {
         "id": 510,
-        "text": "+QPC: Radimus",
+        "text": "QPC: Radimus",
         "color": "#FFFF5A00",
         "itemIds": [
             13068
@@ -123,15 +123,17 @@
     },
     {
         "id": 513,
-        "text": "SKIL 5: Lars",
+        "text": "BOX I: Lars",
         "color": "#FFFF5A00",
         "itemIds": [
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            13280,
+            13342
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 9
+            }
         ]
     },
     {
@@ -856,17 +858,19 @@
     },
     {
         "id": 572,
-        "text": "SKIL 1: +shadow",
+        "text": "FISH: +shadow",
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
-            28327,
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            28327
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286984
+            }
         ]
     },
     {
@@ -1873,17 +1877,13 @@
     },
     {
         "id": 651,
-        "text": "SKIL 3: cow dig",
+        "text": "CRAFT: cow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            13280,
+            13342
         ]
     },
     {
@@ -2407,27 +2407,28 @@
     },
     {
         "id": 692,
-        "text": "SKIL 1: sw dig",
+        "text": "FISH: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286984
+            }
         ]
     },
     {
         "id": 693,
-        "text": "MAX K Witchaven: w dig",
+        "text": "QPC: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13280,
-            13342,
+            13068,
             952
         ]
     },
@@ -2725,17 +2726,17 @@
     },
     {
         "id": 714,
-        "text": "SKIL 4: se dig",
+        "text": "BOX H: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 8
+            }
         ]
     },
     {
