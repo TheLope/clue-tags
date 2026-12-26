@@ -1380,7 +1380,7 @@
     },
     {
         "id": 603,
-        "text": "MUSIC: +inf axe",
+        "text": "MUSIC: +infernal axe",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
@@ -1506,7 +1506,7 @@
     },
     {
         "id": 617,
-        "text": "MUSIC: +r body",
+        "text": "MUSIC: +r platebody",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
