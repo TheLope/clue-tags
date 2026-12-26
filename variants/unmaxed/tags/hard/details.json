@@ -649,7 +649,7 @@
     },
     {
         "id": 3546,
-        "text": "CON 9: Gu\u0027T",
+        "text": "CON 9: gu\u0027t",
         "color": "#FFC15FFF",
         "itemIds": [
             9790
@@ -2024,7 +2024,7 @@
     },
     {
         "id": 19892,
-        "text": "MOS LE: Tranqil",
+        "text": "MOS LE: Tranquil",
         "color": "#FFC15FFF",
         "itemIds": [
             21389,
