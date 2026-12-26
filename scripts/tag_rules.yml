@@ -170,12 +170,9 @@ optional_steps:
 
 # Banked items that no tag highlights, by tier
 never_highlighted:
-  hard:
-    13393: Xeric's talisman. Not used, as XER 3 goes through the house
   elite:
     7462: Barrows gloves, for the King Black Dragon step (19807)
     10016: Snowy knight, for the King Black Dragon step (19807)
-    12775: Annakarl teleport. Not used since 12109 changed to MAX 7
     20997: Twisted bow, for the King Black Dragon step (19807)
     27235: Masori mask, for the King Black Dragon step (19807)
     27238: Masori body, for the King Black Dragon step (19807)
@@ -184,19 +181,19 @@ never_highlighted:
     30843: Aether rune, for spells
     33639: Necklace of rupture, for the King Black Dragon step (19807)
   master:
-    558: Mind rune. Reason not recorded
-    1963: Banana. Reason not recorded
+    558: Mind rune, to cast Mind Altar Teleport for 648
+    1963: Banana, to cast Ape Atoll Teleport for 505
     2491: Black d'hide vambraces, for the KBD lair step (584)
     2503: Black d'hide body, for the KBD lair step (584)
-    6313: Opal machete. Reason not recorded
-    6392: Menaphite purple hat. Reason not recorded
-    6394: Menaphite purple top. Reason not recorded
-    6396: Menaphite purple robe. Reason not recorded
-    6707: Camulet. Reason not recorded
-    8940: Rum. Reason not recorded
-    11232: Dragon dart tip. Reason not recorded
+    6313: Opal machete. The jungle step (709) uses the red topaz one
+    6392: Menaphite purple hat, for the Pyramid Plunder emote step (598)
+    6394: Menaphite purple top, for the Pyramid Plunder emote step (598)
+    6396: Menaphite purple robe, for the Pyramid Plunder emote step (598)
+    6707: Camulet. Not used since 657 changed to PHAR 1
+    8940: Rum, to teleport to Trouble Brewing for 519
+    11232: Dragon dart tip. No step needs it
     12524: Black dragon mask, for the KBD lair step (584)
     12926: Toxic blowpipe, for the KBD lair step (584)
     12954: Dragon defender, for Falo (607)
-    13660: Chronicle. Reason not recorded
+    13660: Chronicle. No step needs it
     30843: Aether rune, for spells
