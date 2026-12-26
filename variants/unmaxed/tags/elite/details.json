@@ -190,11 +190,23 @@
     },
     {
         "id": 12086,
-        "text": "RUM: island",
+        "text": "TB: island",
         "color": "#FFB7FF00",
         "itemIds": [
-            8941,
-            952
+            952,
+            8941
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 28
+            }
         ]
     },
     {
