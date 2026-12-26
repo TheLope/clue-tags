@@ -17,6 +17,7 @@ Jewellery of*,Book of the Dead
 North Aldarin,Pendant of Ates
 Castle Drakan,Drakan's medallion
 Deepfin Point,Sailors' amulet
+Wyrmscraig,necklace of passage*
 
 # Easy Teleports
 Haunted mine,slayer ring*
