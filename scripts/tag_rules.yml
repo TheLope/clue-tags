@@ -14,8 +14,6 @@ exceptions:
   cape:
     580: Entrana step, so you leave by boat and not by cape
     3579: Entrana step, so you leave by boat and not by cape
-  spell:
-    405: Elite Sherlock step, see optional_steps
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
   missing-from-bank-tag:
