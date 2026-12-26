@@ -8,7 +8,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286878
+                "componentId": 14286877
             }
         ]
     },
@@ -21,7 +21,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286878
+                "componentId": 14286877
             }
         ]
     },
@@ -55,7 +55,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286878
+                "componentId": 14286877
             }
         ]
     },
@@ -177,7 +177,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286881
+                "componentId": 14286880
             }
         ]
     },
@@ -190,7 +190,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286881
+                "componentId": 14286880
             }
         ]
     },
@@ -294,7 +294,7 @@
                 "componentId": 10747962
             },
             {
-                "componentId": 14286886
+                "componentId": 14286885
             }
         ]
     },
@@ -1116,7 +1116,6 @@
         "text": "SKIL 1: stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            11968,
             11968,
             11970,
             11105,
