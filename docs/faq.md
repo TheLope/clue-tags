@@ -19,25 +19,132 @@ A teleport name preceded by a number indicates the spellbook associated with the
 
 See [Custom Swaps](./swaps/index.md) for hotkeys.
 
+### Names
+After the colon, a capitalized name is someone to talk to, an emote or a place to pick from a teleport menu. A lowercase name is a landmark that shows you where to go, or a type of monster to kill.
+
+- e.g. `DIA D: Baraek` means talk to Baraek, but `VARR: aris stash` means the STASH unit near Aris.
+
+### Numbers and letters
+A number or letter after a teleport is its hotkey. See [Custom Swaps](./swaps/index.md) for the full list.
+
+- e.g. `GLORY 3` means hold `3` and click the Amulet of glory.
+
+Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
+
 ### General shorthand
 
-| Shorthand | Explanation                                                |
-| --------- | ---------------------------------------------------------- |
-| +         | Bank first                                                 |
-| -         | Degear for wildy                                           |
-| MAX       | Max cape. See [Custom Swaps](./swaps/index.md) for hotkeys |
-| BOX       | POH jewellery box                                          |
-| ETC       | Eternal teleport crystal                                   |
-| FISH      | Fishing Guild Teleport                                     |
-| GLIDE     | Seed pod&rarr;climb up to glider                           |
-| GSA       | Giantsoul amulet                                           |
-| GVS       | Goblin village sphere                                      |
-| LUNAR     | Lunar Isle teleport scroll                                 |
-| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)           |
-| RATS      | Rat Pits minigame teleport                                 |
-| RESP      | Respawn: set to Edgeville                                  |
-| SOUL      | Soul Wars minigame teleport                                |
-| TB        | Trouble Brewing minigame teleport                          |
+| Shorthand | Explanation                                      |
+| --------- | ------------------------------------------------ |
+| +         | Bank first                                       |
+| -         | Degear for wildy                                 |
+| BOX       | POH jewellery box                                |
+| GLIDE     | Seed pod&rarr;climb up to glider                 |
+| NEX       | POH portal nexus                                 |
+| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness) |
+| POD       | Royal seed pod                                   |
+| TREE      | POH spirit tree                                  |
+
+### Worn items
+
+| Shorthand | Item                                   |
+| --------- | -------------------------------------- |
+| ATES      | Pendant of ates                        |
+| BANN      | Western banner                         |
+| BOOT      | Fremennik sea boots                    |
+| BURN      | Burning amulet                         |
+| CAMU      | Camulet                                |
+| CLOAK     | Ardougne cloak                         |
+| COMB      | Combat bracelet                        |
+| CRAFT     | Max cape, to the Crafting Guild        |
+| D AMU     | Desert amulet                          |
+| DIA       | Achievement diary cape                 |
+| DRAK      | Drakan's medallion                     |
+| DUEL      | Ring of dueling                        |
+| DURA      | Karamja gloves, to Duradel             |
+| EXPL      | Explorer's ring                        |
+| GAME      | Games necklace                         |
+| GEM       | Karamja gloves, to the gem mine        |
+| GLORY     | Amulet of glory                        |
+| GSA       | Giantsoul amulet                       |
+| HEAD      | Kandarin headgear                      |
+| HILT      | Ghommal's hilt                         |
+| LEGS      | Morytania legs                         |
+| MAX       | Max cape                               |
+| MAX K     | Max cape, then the boat named after it |
+| MUSIC     | Music cape                             |
+| MYTH      | Mythical cape                          |
+| PASS      | Necklace of passage                    |
+| QPC       | Quest point cape                       |
+| ROR       | Ring of returning                      |
+| ROS       | Ring of shadows                        |
+| ROTE      | Ring of the elements                   |
+| ROW       | Ring of wealth                         |
+| SAIL      | Sailors' amulet                        |
+| SKIL      | Skills necklace                        |
+| SLAY      | Slayer ring                            |
+| SWORD     | Wilderness sword                       |
+| XER       | Xeric's talisman                       |
+
+### Other items
+
+| Shorthand | Item                             |
+| --------- | -------------------------------- |
+| BOTD      | Book of the dead                 |
+| CHRON     | Chronicle                        |
+| DORG      | Dorgesh-kaan sphere              |
+| ECTO      | Ectophial                        |
+| ETC       | Eternal teleport crystal         |
+| GVS       | Goblin village sphere            |
+| LYRE      | Enchanted lyre                   |
+| MANOR     | Draynor manor teleport tablet    |
+| MOTH      | Calcified moth, to Cam Torum     |
+| PHAR      | Pharaoh's sceptre                |
+| QUET      | Quetzal whistle                  |
+| RADA      | Rada's blessing                  |
+| SKULL     | Skull sceptre                    |
+| VM        | Volcanic Mine teleport           |
+| W CRAB    | Wilderness crabs teleport tablet |
+
+### Teleport scrolls
+
+| Shorthand | Scroll          |
+| --------- | --------------- |
+| DIGS      | Digsite         |
+| FELDIP    | Feldip hills    |
+| IORW      | Iorwerth camp   |
+| KEY       | Key master      |
+| LUMBER    | Lumberyard      |
+| LUNAR     | Lunar isle      |
+| MORT      | Mort'ton        |
+| MOS LE    | Mos le'harmless |
+| NARDAH    | Nardah          |
+| PEST      | Pest control    |
+| PISC      | Piscatoris      |
+| REV       | Revenant cave   |
+| SPID      | Spider cave     |
+| TAI BWO   | Tai bwo wannai  |
+| WATSON    | Watson          |
+| ZUL       | Zul-andra       |
+
+### Minigame teleports
+
+| Shorthand | Minigame            |
+| --------- | ------------------- |
+| MTA       | Mage Training Arena |
+| NMZ       | Nightmare Zone      |
+| RATS      | Rat Pits            |
+| SOUL      | Soul Wars           |
+| TB        | Trouble Brewing     |
+
+### Standard spellbook
+
+| Shorthand | Teleport                                |
+| --------- | --------------------------------------- |
+| CIV       | Civitas illa Fortis                     |
+| SEER      | Camelot teleport, set to Seers' Village |
+| TROL      | Trollheim                               |
+| WATCH     | Watchtower                              |
+| YANIL     | Watchtower teleport, set to Yanille     |
 
 ### Ancient Magicks
 
@@ -50,6 +157,34 @@ See [Custom Swaps](./swaps/index.md) for hotkeys.
 | CARR      | Carrallanger |
 | ANNA      | Annakarl     |
 | GHOR      | Ghorrock     |
+
+### Lunar spellbook
+
+| Shorthand | Teleport      |
+| --------- | ------------- |
+| MOON      | Moonclan      |
+| OURAN     | Ourania       |
+| W BIRTH   | Waterbirth    |
+| BARB      | Barbarian     |
+| KHAZ      | Khazard       |
+| FISH      | Fishing Guild |
+| CATH      | Catherby      |
+| ICE       | Ice Plateau   |
+
+### Arceuus spellbook
+
+| Shorthand | Teleport                  |
+| --------- | ------------------------- |
+| A LIB     | Arceuus Library           |
+| ARC HT    | Arceuus Home Teleport     |
+| BATTL     | Battlefront               |
+| SALVE     | Salve Graveyard           |
+| FENK      | Fenkenstrain's Castle     |
+| W ARDY    | West Ardougne             |
+| CEME      | Cemetery                  |
+| BARRO     | Barrows                   |
+| RESP      | Respawn: set to Edgeville |
+| APE ATOLL | Ape Atoll                 |
 
 ## 3. Suicide Steps
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.

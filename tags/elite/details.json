@@ -1320,7 +1320,7 @@
     },
     {
         "id": 19807,
-        "text": "BURN 3: -KBD",
+        "text": "BURN 3: -kbd",
         "color": "#FFFF0000",
         "itemIds": [
             21166,
@@ -1700,7 +1700,7 @@
     },
     {
         "id": 31269,
-        "text": "MAX K Wintumber: stash crab",
+        "text": "MAX K Wintumber: stash Crab",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -1861,7 +1861,7 @@
     },
     {
         "id": 410,
-        "text": "DIA A: Dust Devil",
+        "text": "DIA A: dust devil",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -2024,7 +2024,7 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +Shayzien platebody",
+        "text": "+SAIL 4: +shayzien platebody",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
