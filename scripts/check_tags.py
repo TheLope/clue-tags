@@ -29,6 +29,7 @@ MAGIC_TAB, EMOTE_TAB, EQUIPMENT_TAB = 10747962, 10747946, 10747960
 SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
 
 SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
+WILDERNESS_SWORD = 13111
 CAPES = {"maxed": {13280, 13342}, "unmaxed": {9790, 13069}}
 
 problems = []
@@ -173,6 +174,8 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not digs:
             report("spade", where, t.id, f"'{t.text}' highlights the spade, but isn't a dig")
+        if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
+            report("web", where, t.id, f"'{t.text}' goes through the Deserted Keep's web, but doesn't highlight the Wilderness sword")
         if t.id in RULES["puzzle_steps"] and t.id + 1 not in t.items:
             report("puzzle-box", where, t.id, f"'{t.text}' gives a puzzle box, but doesn't highlight it")
         if digs and any(first <= t.id <= last for first, last in RULES["hot_cold"]) and STRANGE_DEVICE not in t.items:
