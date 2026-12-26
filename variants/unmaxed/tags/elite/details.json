@@ -1682,10 +1682,6 @@
         "id": 31269,
         "text": "BOAT Wintumber: stash crab",
         "color": "#FFB7FF00",
-        "itemIds": [
-            7539,
-            7537
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
