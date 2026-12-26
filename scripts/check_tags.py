@@ -168,8 +168,13 @@ def check_highlights(where, variant, tags):
 
         if re.search(rf"\b(stash|{'|'.join(RULES['emotes'])})\b", t.directions) and EMOTE_TAB not in t.components:
             report("emote-tab", where, t.id, f"'{t.text}' doesn't highlight the emotes tab")
-        if re.search(r"\bdig\b", t.directions) and SPADE not in t.items:
-            report("spade", where, t.id, f"'{t.text}' doesn't highlight the spade")
+        digs = re.search(r"\bdig\b", t.directions) or t.id in RULES["other_digs"]
+        if digs and SPADE not in t.items:
+            report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
+        if SPADE in t.items and not digs:
+            report("spade", where, t.id, f"'{t.text}' highlights the spade, but isn't a dig")
+        if digs and any(first <= t.id <= last for first, last in RULES["hot_cold"]) and STRANGE_DEVICE not in t.items:
+            report("strange-device", where, t.id, f"'{t.text}' is a Hot Cold step, but doesn't highlight the Strange device")
 
         # House and cape teleports highlight this version's cape
         other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {13069}

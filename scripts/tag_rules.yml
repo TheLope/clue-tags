@@ -34,6 +34,19 @@ steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283
 
 wilderness_colour: "#FFFF0000"
 
+# Digs whose tag doesn't say dig. Every dig highlights the spade.
+other_digs: [
+  526, 535, 543, 546, 552, 553, 555, 556, 558, 559, 562, 563, 566, 571, 572, 574, 682, 709, 710,
+  726, 727, 762, 770, 781, 2727, 2729, 2733, 2735, 2737, 2739, 2776, 2783, 2811, 2815, 2817, 3520,
+  3530, 3532, 3534, 3542, 3546, 3548, 3554, 3580, 7256, 7264, 7317, 12039, 12045, 12047, 12049,
+  12085, 12086, 12091, 12092, 12093, 12095, 12096, 12097, 12104, 12105, 12106, 12108, 12110, 12111,
+  12143, 12150, 12158, 12560, 12562, 12564, 19782, 19784, 19809, 19810, 19844, 19848, 21527, 22000,
+  23045, 23136, 23137, 23144, 24253, 25788, 25791,
+]
+
+# Hot Cold digs, which highlight the Strange device. First and last step of each range.
+hot_cold: [[645, 777], [780, 780], [782, 783]]
+
 # Emote names used in tags. Some are shortened, see the FAQ.
 emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Flap, Goblin, Jig, Jump, Kiss, Laugh, Panic, Rasp, Salute, Shrug, Slap, Spin, Stamp, Swing, Think, Wave, Yawn]
 
