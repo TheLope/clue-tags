@@ -17,6 +17,7 @@ exceptions:
     643: Uses the spell. The Ardougne cloak is optional
     12154: Uses the spell. The Ardougne cloak is optional
     19790: Uses the spell. The Ardougne cloak is optional
+    19842: Goes through the house. Xeric's talisman is optional, if you're already at a bank
   missing-from-bank-tag:
     607: Any defender works. Changed in the gear PR (#152), so remove this then
   variants:
