@@ -1623,8 +1623,8 @@
         "text": "1 CIV: +sun Bow",
         "color": "#FFB7FF00",
         "itemIds": [
-            28933,
-            28824
+            28824,
+            28933
         ],
         "widgetIds": [
             {
