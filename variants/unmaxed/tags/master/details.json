@@ -54,7 +54,8 @@
         "text": "NEX MARIM: Dugopul",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
+            9790,
+            1963
         ]
     },
     {
@@ -982,6 +983,10 @@
         "id": 580,
         "text": "ENTRANA: -stash",
         "color": "#FFFF0000",
+        "itemIds": [
+            11232,
+            314
+        ],
         "widgetIds": [
             {
                 "componentId": 30736400
@@ -1292,12 +1297,15 @@
     },
     {
         "id": 598,
-        "text": "+PHAR 1: stash",
+        "text": "+PHAR 1: +robes",
         "color": "#FFFF5A00",
         "itemIds": [
             9044,
             26948,
-            26950
+            26950,
+            6392,
+            6394,
+            6396
         ],
         "widgetIds": [
             {
@@ -2686,7 +2694,8 @@
             952,
             13069,
             1351,
-            6317
+            6317,
+            6313
         ]
     },
     {
