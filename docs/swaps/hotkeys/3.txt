@@ -22,6 +22,7 @@ Southern entrance,*Revenant cave teleport*
 Slepe,Drakan's medallion
 Red Rock,Sailors' amulet
 Arceuus,Spellbook Swap
+Lithkren*,Digsite pendant*
 
 # Easy Teleports
 Rellekka caves,slayer ring*

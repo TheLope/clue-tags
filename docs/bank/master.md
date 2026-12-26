@@ -22,15 +22,17 @@ icon: clue/master
 - **Obligator** > **Inquisitor's mace** (close alternative)
     - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
     - **No Obligator**: Optionally bring **Osmumten's fang** along with the mace, to finish at about 30 HP or less
-- **Inquisitor's mace** > (Use Oathplate chest, Torva helm and legs  if no mace) Blade of saeldor > Ghrazi rapier > Abyssal tentacle
-- **Crimson kisten** > (Use Oathplate chest, Torva helm and legs  if no kisten) Dragon claws
+- **Inquisitor's mace** > (Use Oathplate chest, Torva helm and legs if no mace) Blade of saeldor > Ghrazi rapier > Abyssal tentacle
+- **Crimson kisten** > (Use Oathplate chest, Torva helm and legs if no kisten) Dragon claws
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
     - For Falo's defender step (`MUSIC: defender`), bank for a Dragon or Avernic defender if you use a hilt
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
-- **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
+- **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
+- **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - To reduce inventory space, remove items as needed:
+    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc.
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
@@ -44,7 +46,7 @@ icon: clue/master
     | Logosia                | 23    | 1     | Arceuus library teleport (tablet)                                        | 569             |
     | Biblia                 | 22    | 0     | Travel from Logosia                                                      | 551             |
     | Juna                   | 15    | 2     | Games necklace. Staff of balance as melee weapon, guthix blessing & book | 560             |
-    | Lovada                 | 24    | 0     | Xerics amulet                                                            | 568             |
+    | Lovada                 | 24    | 0     | Xeric's talisman                                                         | 568             |
     | Shilo Village          | 26    | 1     | Karamja gloves                                                           | 571             |
     | Mage of Zamorak        | 32    | 0     | Diary cape. Full Inquisitor's                                            | 575             |
     | Entrana                | 33    | 0     | Spirit tree                                                              | 548             |
@@ -60,4 +62,4 @@ icon: clue/master
     | Varrock Museum         | 44    | 0     | Diary cape                                                               | 574             |
     | GWD crossbow           | 46    | 0     | Hilt                                                                     | 546             |
     | Demonic Ruins          | 34    | N/A   | Annakarl. Death abuse                                                    | 566             |
-    - `Slots` indicates required inventory slots in addition to the recommended gear. Recommeneded gear assumes 1 slot eing used for Combat bracelet
+    - `Slots` indicates required inventory slots in addition to the recommended gear. Recommended gear assumes 1 slot being used for Combat bracelet

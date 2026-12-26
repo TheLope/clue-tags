@@ -1,7 +1,7 @@
 [
     {
         "id": 12073,
-        "text": "3 W ARDY: stash",
+        "text": "3 W ARDY: Spin",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -24,7 +24,7 @@
     },
     {
         "id": 12074,
-        "text": "LYRE 3: rune stash",
+        "text": "LYRE 3: rune Jump",
         "color": "#FFB7FF00",
         "itemIds": [
             23458
@@ -37,13 +37,13 @@
     },
     {
         "id": 12075,
-        "text": "REV 1: -nw stash",
+        "text": "REV 1: -nw Kiss",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            13342,
+            21800,
             13280,
-            21800
+            13342
         ],
         "widgetIds": [
             {
@@ -53,7 +53,7 @@
     },
     {
         "id": 12076,
-        "text": "FISH: shadow",
+        "text": "FISH: shadow Cheer",
         "color": "#FFB7FF00",
         "itemIds": [
             4657,
@@ -73,7 +73,7 @@
     },
     {
         "id": 12077,
-        "text": "MAX 1: stash",
+        "text": "MAX 1: Salute",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -87,7 +87,7 @@
     },
     {
         "id": 12078,
-        "text": "BOX C: stash up",
+        "text": "BOX C: up Bow",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -95,17 +95,17 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 38666244,
                 "childIndex": 7
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
     {
         "id": 12079,
-        "text": "QPC: Jeb stash",
+        "text": "QPC: Jeb Dance",
         "color": "#FFB7FF00",
         "itemIds": [
             13068
@@ -118,7 +118,7 @@
     },
     {
         "id": 12080,
-        "text": "SLAY 2: top stash",
+        "text": "SLAY 2: top Bang",
         "color": "#FFB7FF00",
         "itemIds": [
             21268
@@ -131,7 +131,7 @@
     },
     {
         "id": 12081,
-        "text": "1 TROL: stash",
+        "text": "1 TROL: Yawn",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -154,7 +154,7 @@
     },
     {
         "id": 12082,
-        "text": "MAX C: hero stash",
+        "text": "MAX C: hero Laugh",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -168,7 +168,7 @@
     },
     {
         "id": 12083,
-        "text": "MAX 5: cave stash",
+        "text": "MAX 5: cave Jump",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -192,11 +192,23 @@
     },
     {
         "id": 12086,
-        "text": "RUM: island",
+        "text": "TB: island",
         "color": "#FFB7FF00",
         "itemIds": [
             8941,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 28
+            }
         ]
     },
     {
@@ -217,6 +229,7 @@
             13280,
             13342,
             561,
+            19625,
             952
         ]
     },
@@ -251,6 +264,9 @@
         "id": 12092,
         "text": "MOON: w around",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -265,12 +281,12 @@
         "text": "OBEL 6: -volcano",
         "color": "#FFFF0000",
         "itemIds": [
+            13280,
+            13342,
             952,
             21800,
             27652,
             21820,
-            13280,
-            13342,
             23742,
             24621
         ]
@@ -286,7 +302,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resource s",
+        "text": "ROR: -resourc s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -422,7 +438,7 @@
     },
     {
         "id": 12105,
-        "text": "MAX K Buccaneers: row",
+        "text": "MAX K Bucc: row",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -434,6 +450,9 @@
         "id": 12106,
         "text": "3 APE ATOLL: Lumdo e",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -463,6 +482,9 @@
         "id": 12108,
         "text": "3 FENK: ship",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -484,12 +506,12 @@
         "text": "MAX 7: -lava dig",
         "color": "#FFFF0000",
         "itemIds": [
+            13280,
+            13342,
             952,
             21800,
             27652,
             21820,
-            13280,
-            13342,
             23742,
             24621
         ]
@@ -500,7 +522,8 @@
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
-            12409
+            12409,
+            952
         ],
         "widgetIds": [
             {
@@ -514,7 +537,8 @@
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
-            12410
+            12410,
+            952
         ],
         "widgetIds": [
             {
@@ -667,7 +691,7 @@
     },
     {
         "id": 12133,
-        "text": "+DORG: Ambassador",
+        "text": "+DORG: Ambass",
         "color": "#FFB7FF00",
         "itemIds": [
             10972
@@ -679,10 +703,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13342,
-            13280,
+            13111,
             21800,
-            13111
+            13280,
+            13342
         ]
     },
     {
@@ -737,8 +761,8 @@
         "text": "HILT: sled dig",
         "color": "#FFB7FF00",
         "itemIds": [
-            4084,
             25936,
+            4084,
             952
         ]
     },
@@ -851,12 +875,13 @@
     },
     {
         "id": 12150,
-        "text": "DIA E: -abyss law",
+        "text": "DIA E: -law",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
             11095,
             1273,
+            952,
             13280,
             13342
         ]
@@ -884,7 +909,7 @@
     },
     {
         "id": 12153,
-        "text": "NARDAH: +rope",
+        "text": "NARDAH: +rope Genie",
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
@@ -901,9 +926,6 @@
         "id": 12154,
         "text": "1 ARDY: Horacio",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -955,14 +977,14 @@
         "color": "#FFB7FF00",
         "widgetIds": [
             {
-                "componentId": 4980758,
-                "childIndex": 15
+                "componentId": 10747942
             },
             {
                 "componentId": 46333957
             },
             {
-                "componentId": 10747942
+                "componentId": 4980758,
+                "childIndex": 15
             }
         ]
     },
@@ -1014,12 +1036,13 @@
     },
     {
         "id": 19784,
-        "text": "DIA E: -abyss soul",
+        "text": "DIA E: -soul",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
             11095,
             1273,
+            952,
             13280,
             13342
         ]
@@ -1060,11 +1083,11 @@
     },
     {
         "id": 19787,
-        "text": "HILT: sled stash",
+        "text": "HILT: sled Panic",
         "color": "#FFB7FF00",
         "itemIds": [
-            4084,
-            25936
+            25936,
+            4084
         ],
         "widgetIds": [
             {
@@ -1074,7 +1097,7 @@
     },
     {
         "id": 19788,
-        "text": "BOTD 3: n stash",
+        "text": "BOTD 3: n Shrug",
         "color": "#FFB7FF00",
         "itemIds": [
             25818
@@ -1090,7 +1113,7 @@
     },
     {
         "id": 19789,
-        "text": "QPC: stash",
+        "text": "QPC: Bow",
         "color": "#FFB7FF00",
         "itemIds": [
             13068
@@ -1103,11 +1126,8 @@
     },
     {
         "id": 19790,
-        "text": "1 ARDY: stash",
+        "text": "1 ARDY: Laugh",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1129,11 +1149,12 @@
     },
     {
         "id": 19791,
-        "text": "MAX I: climb stash",
+        "text": "MAX I: climb Bang",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342
+            13342,
+            8012
         ],
         "widgetIds": [
             {
@@ -1225,7 +1246,6 @@
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            952,
             21800,
             27652,
             21820,
@@ -1312,7 +1332,7 @@
     },
     {
         "id": 19807,
-        "text": "BURN 3: -KBD",
+        "text": "BURN 3: -kbd",
         "color": "#FFFF0000",
         "itemIds": [
             21166,
@@ -1320,10 +1340,10 @@
             21171,
             21173,
             21175,
-            13280,
-            13342,
             19812,
-            22218
+            22218,
+            13280,
+            13342
         ]
     },
     {
@@ -1371,7 +1391,8 @@
         "text": "PEST: Veteran",
         "color": "#FFB7FF00",
         "itemIds": [
-            21389
+            21389,
+            12407
         ],
         "widgetIds": [
             {
@@ -1425,15 +1446,15 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resource n",
+        "text": "ROR: -resourc n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13342,
-            13280,
-            21800,
+            13111,
             952,
-            13111
+            21800,
+            13280,
+            13342
         ]
     },
     {
@@ -1460,11 +1481,6 @@
             13342,
             23742,
             24621
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125049
-            }
         ]
     },
     {
@@ -1499,6 +1515,9 @@
         "id": 24253,
         "text": "W BIRTH: stone",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1560,7 +1579,7 @@
     },
     {
         "id": 25786,
-        "text": "MAX E: sw stash",
+        "text": "MAX E: sw Salute",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -1616,11 +1635,11 @@
     },
     {
         "id": 28910,
-        "text": "1 CIV: +sunfire stash",
+        "text": "1 CIV: +sun Bow",
         "color": "#FFB7FF00",
         "itemIds": [
-            28933,
-            28824
+            28824,
+            28933
         ],
         "widgetIds": [
             {
@@ -1691,13 +1710,11 @@
     },
     {
         "id": 31269,
-        "text": "MAX K Wintumber: stash crab",
+        "text": "MAX K Wint: Crab",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342,
-            7539,
-            7537
+            13342
         ],
         "widgetIds": [
             {
@@ -1719,7 +1736,7 @@
     },
     {
         "id": 31271,
-        "text": "MAX K Lledrith: dig",
+        "text": "MAX K Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -1740,7 +1757,7 @@
     },
     {
         "id": 401,
-        "text": "CRAFT: enchant dstone",
+        "text": "CRAFT: ench dstone",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1787,11 +1804,10 @@
     },
     {
         "id": 405,
-        "text": "+3 MARIM: agility",
+        "text": "+3 APE ATOLL: agility",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            1963,
             19525
         ],
         "widgetIds": [
@@ -1804,6 +1820,9 @@
             {
                 "componentId": 14352385,
                 "childIndex": 3
+            },
+            {
+                "componentId": 14287018
             }
         ]
     },
@@ -1831,7 +1850,7 @@
     },
     {
         "id": 408,
-        "text": "CRAFT: green dhide body",
+        "text": "CRAFT: dhide body",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1855,7 +1874,7 @@
     },
     {
         "id": 410,
-        "text": "DIA A: Dust Devil",
+        "text": "DIA A: dust devil",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1864,12 +1883,17 @@
     },
     {
         "id": 411,
-        "text": "FELDIP: black warlock",
+        "text": "FELDIP: warlock",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
             21389,
             12404
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -1881,6 +1905,11 @@
             21389,
             12404,
             10008
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125005
+            }
         ]
     },
     {
@@ -1971,15 +2000,15 @@
     },
     {
         "id": 420,
-        "text": "DIA E: -abyss cosmic",
+        "text": "DIA E: -cosmic",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
             11095,
             1273,
+            7936,
             13280,
-            13342,
-            7936
+            13342
         ]
     },
     {
@@ -2008,7 +2037,7 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +Shayzien platebody",
+        "text": "+SAIL 4: +shayz plate",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
