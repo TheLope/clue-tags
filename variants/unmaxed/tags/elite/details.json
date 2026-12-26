@@ -92,11 +92,11 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 38666244,
                 "childIndex": 7
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
