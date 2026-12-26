@@ -41,8 +41,8 @@
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            13069,
-            21800
+            21800,
+            13069
         ],
         "widgetIds": [
             {
@@ -706,9 +706,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13069,
+            13111,
             21800,
-            13111
+            13069
         ]
     },
     {
@@ -972,14 +972,14 @@
         "color": "#FFB7FF00",
         "widgetIds": [
             {
-                "componentId": 4980758,
-                "childIndex": 15
+                "componentId": 10747942
             },
             {
                 "componentId": 46333957
             },
             {
-                "componentId": 10747942
+                "componentId": 4980758,
+                "childIndex": 15
             }
         ]
     },
@@ -1436,10 +1436,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13069,
+            13111,
             952,
             21800,
-            13111
+            13069
         ]
     },
     {
