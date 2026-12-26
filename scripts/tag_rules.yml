@@ -5,6 +5,8 @@
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
+  order:
+    12139: Shared by every elite anagram, so it goes at the end
   wilderness-colour:
     3579: "The - is for Entrana, where you can't bring weapons. It isn't in the Wilderness"
   cape:

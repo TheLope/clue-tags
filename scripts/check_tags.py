@@ -96,6 +96,11 @@ def check_format(where, tags):
     for step, count in Counter(t.id for t in tags).items():
         if count > 1:
             report("format", where, step, f"listed {count} times")
+    # ID order puts each answer and key step right after its clue. Elite's Sherlock
+    # steps have their own low IDs, so they go last.
+    for before, after in zip(tags, tags[1:]):
+        if (before.id < 1000 and "elite" in where, before.id) >= (after.id < 1000 and "elite" in where, after.id):
+            report("order", where, after.id, f"'{after.text}' should be in ID order, not after {before.id}")
     for t in tags:
         if t.text != t.text.strip() or "  " in t.text:
             report("format", where, t.id, f"extra spaces in '{t.text}'")
