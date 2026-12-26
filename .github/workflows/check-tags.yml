@@ -1,0 +1,27 @@
+name: check-tags
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # This name is what the branch rules require before merging
+  check-tags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - run: pip install pyyaml
+
+      - name: Check tags, bank tags, setups and hotkey swaps
+        run: python scripts/check_tags.py

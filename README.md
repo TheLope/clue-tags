@@ -62,3 +62,16 @@ Build the whole site locally with:
 ```
 scripts/build.sh
 ```
+
+## Checks
+
+Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
+hotkey swaps, in both maxed and unmaxed. Run it locally with:
+
+```
+pip install pyyaml
+python scripts/check_tags.py
+```
+
+The lookup tables and exceptions are in `scripts/tag_rules.yml`. If something it reports is deliberate, add an
+exception there with a reason. It will tell you when an exception isn't needed any more.
