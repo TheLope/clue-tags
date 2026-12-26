@@ -774,7 +774,7 @@
     },
     {
         "id": 563,
-        "text": "HILT: sara camp",
+        "text": "HILT: sara encamp",
         "color": "#FFFF5A00",
         "itemIds": [
             27553
@@ -2747,7 +2747,7 @@
     },
     {
         "id": 713,
-        "text": "BOX Q: pond dig",
+        "text": "BOX Q: mill pond dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
