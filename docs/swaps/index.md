@@ -92,6 +92,9 @@ The Custom Menu Swaps plugin allows us to provide hotkey shortcuts for items wit
         ```
 
 
+    !!! note "Easy Teleports"
+        The swaps also work with the default names from the [Easy Teleports](https://runelite.net/plugin-hub/show/easy-pharaoh-sceptre) plugin. Names that don't match a standard swap are listed under `# Easy Teleports`, and can be left out if you don't use the plugin. If you change a name in that plugin, add a swap for your own name
+
 4. Holding the configured hotkey before clicking an item allows the player to skip the teleport menu/minimenu
 
     The below image shows the user holding the ```1``` hotkey with the Max cape

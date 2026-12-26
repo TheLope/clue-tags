@@ -217,19 +217,28 @@
     },
     {
         "id": 2695,
-        "text": "MAX B: e fish crate",
+        "text": "RATS 4: sw fish crate",
         "color": "#FF4CCA27",
-        "itemIds": [
-            13280,
-            13342
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {
         "id": 2696,
-        "text": "EXPL: s Bartend",
+        "text": "TREE 7: w Bartend",
         "color": "#FF4CCA27",
         "itemIds": [
-            13128
+            13280,
+            13342
         ]
     },
     {
@@ -529,11 +538,19 @@
     },
     {
         "id": 3496,
-        "text": "MAX B: e Tobias",
+        "text": "RATS 4: se Tobias",
         "color": "#FF4CCA27",
-        "itemIds": [
-            13280,
-            13342
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {
@@ -771,14 +788,11 @@
     },
     {
         "id": 3518,
-        "text": "PASS 1: s dig",
+        "text": "DIS: n dig",
         "color": "#FF4CCA27",
         "itemIds": [
-            21146,
-            21149,
-            21151,
-            21153,
-            21155,
+            13280,
+            13342,
             952
         ]
     },
@@ -800,10 +814,10 @@
     },
     {
         "id": 7238,
-        "text": "DIA C: ne crate",
+        "text": "KHAR: ne crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13069
+            12779
         ]
     },
     {
@@ -854,12 +868,16 @@
     },
     {
         "id": 10186,
-        "text": "ROTE 3: e stash",
+        "text": "LUMBER: e stash",
         "color": "#FF4CCA27",
         "itemIds": [
-            26818
+            21389,
+            12642
         ],
         "widgetIds": [
+            {
+                "componentId": 39125037
+            },
             {
                 "componentId": 10747946
             }
@@ -1484,6 +1502,11 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13128
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1505,6 +1528,11 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13128
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1649,23 +1677,28 @@
     },
     {
         "id": 19824,
-        "text": "ROTE 1: se Face",
+        "text": "RATS 4: Face",
         "color": "#FF4CCA27",
-        "itemIds": [
-            26818
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {
         "id": 19825,
-        "text": "SKIL 5: salt Konoo",
+        "text": "TREE A: salt Konoo",
         "color": "#FF4CCA27",
         "itemIds": [
-            11968,
-            11970,
-            11105,
-            11107,
-            11109,
-            11111
+            13280,
+            13342
         ]
     },
     {
@@ -1679,15 +1712,10 @@
     },
     {
         "id": 19828,
-        "text": "SLAY 1: e up Ermin",
+        "text": "DIA F: se up Ermin",
         "color": "#FF4CCA27",
         "itemIds": [
-            21268
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
+            13069
         ]
     },
     {
@@ -2005,14 +2033,15 @@
     },
     {
         "id": 28914,
-        "text": "CIV: ne stash",
+        "text": "QUET Civ: ne stash",
         "color": "#FF4CCA27",
+        "itemIds": [
+            33120
+        ],
         "widgetIds": [
             {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286894
+                "componentId": 62193676,
+                "childIndex": 0
             },
             {
                 "componentId": 10747946
@@ -2021,12 +2050,17 @@
     },
     {
         "id": 29853,
-        "text": "MAX F: sw dig",
+        "text": "QUET Aldarin: n dig",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342,
+            33120,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 8
+            }
         ]
     },
     {
@@ -2065,6 +2099,11 @@
         "itemIds": [
             13280,
             13342
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747946
+            }
         ]
     }
 ]

@@ -1,2 +1,2 @@
 Rimmington,Max cape
-Lumbridge & Draynor,Achievement*
+Lumbridge*,Achievement*

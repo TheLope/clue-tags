@@ -33,6 +33,7 @@ See [Custom Swaps](./swaps/index.md) for hotkeys.
 | GSA       | Giantsoul amulet                                           |
 | GVS       | Goblin village sphere                                      |
 | LUNAR     | Lunar Isle teleport scroll                                 |
+| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)           |
 | RATS      | Rat Pits minigame teleport                                 |
 | RESP      | Respawn: set to Edgeville                                  |
 | SOUL      | Soul Wars minigame teleport                                |

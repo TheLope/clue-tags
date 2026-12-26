@@ -446,7 +446,14 @@
         ],
         "widgetIds": [
             {
+                "componentId": 10747962
+            },
+            {
                 "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 3
             },
             {
                 "componentId": 14287001
@@ -906,6 +913,9 @@
             },
             {
                 "componentId": 14286931
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
@@ -1255,6 +1265,7 @@
     {
         "id": 597,
         "text": "SPID: castle stash",
+        "color": "#FFFF5A00",
         "itemIds": [
             21389,
             29782
@@ -1518,9 +1529,6 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 62193676,
                 "childIndex": 4
             }
@@ -1577,6 +1585,11 @@
             2357,
             1615,
             1595
+        ],
+        "widgetIds": [
+            {
+                "componentId": 29229098
+            }
         ]
     },
     {
@@ -1740,6 +1753,9 @@
         "widgetIds": [
             {
                 "componentId": 39125017
+            },
+            {
+                "componentId": 20447256
             }
         ]
     },
@@ -2927,9 +2943,6 @@
             },
             {
                 "componentId": 14286894
-            },
-            {
-                "componentId": 10747946
             }
         ]
     },
@@ -3597,6 +3610,9 @@
             },
             {
                 "componentId": 14286931
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
