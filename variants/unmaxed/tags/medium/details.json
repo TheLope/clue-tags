@@ -226,7 +226,7 @@
     },
     {
         "id": 2836,
-        "text": "pidgeon",
+        "text": "pigeon",
         "color": "#FF4BB7FF"
     },
     {
@@ -647,7 +647,7 @@
     },
     {
         "id": 3608,
-        "text": "Dunstan",
+        "text": "dunstan",
         "color": "#FF4BB7FF"
     },
     {
@@ -2207,7 +2207,7 @@
     },
     {
         "id": 23135,
-        "text": "SKIL 6 : dig",
+        "text": "SKIL 6: dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             11968,

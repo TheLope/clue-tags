@@ -2040,7 +2040,7 @@
     },
     {
         "id": 662,
-        "text": "+PHAR 2: Ullek dig",
+        "text": "+PHAR 2: ullek dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3080,7 +3080,7 @@
     },
     {
         "id": 737,
-        "text": "+PASS 2: Arandar dig",
+        "text": "+PASS 2: arandar dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

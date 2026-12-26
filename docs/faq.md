@@ -20,7 +20,7 @@ A teleport name preceded by a number indicates the spellbook associated with the
 See [Custom Swaps](./swaps/index.md) for hotkeys.
 
 ### Names
-After the colon, a capitalized name is someone to talk to, an emote or a place to pick from a teleport menu. A lowercase name is a landmark that shows you where to go, or a monster to kill.
+After the colon, a capitalized name is someone to talk to, an emote or a place to pick from a teleport menu. A lowercase name is a landmark that shows you where to go, or a type of monster to kill.
 
 - e.g. `DIA D: Baraek` means talk to Baraek, but `VARR: aris stash` means the STASH unit near Aris.
 
