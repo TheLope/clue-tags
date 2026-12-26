@@ -1,7 +1,7 @@
 [
     {
         "id": 12073,
-        "text": "3 W ARDY: stash",
+        "text": "3 W ARDY: Spin",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -24,7 +24,7 @@
     },
     {
         "id": 12074,
-        "text": "LYRE 3: rune stash",
+        "text": "LYRE 3: rune Jump",
         "color": "#FFB7FF00",
         "itemIds": [
             23458
@@ -37,7 +37,7 @@
     },
     {
         "id": 12075,
-        "text": "REV 1: -nw stash",
+        "text": "REV 1: -nw Kiss",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -52,7 +52,7 @@
     },
     {
         "id": 12076,
-        "text": "FISH: shadow",
+        "text": "FISH: shadow Cheer",
         "color": "#FFB7FF00",
         "itemIds": [
             4657,
@@ -72,7 +72,7 @@
     },
     {
         "id": 12077,
-        "text": "STR: stash",
+        "text": "STR: Salute",
         "color": "#FFB7FF00",
         "itemIds": [
             9751
@@ -85,7 +85,7 @@
     },
     {
         "id": 12078,
-        "text": "BOX C: stash up",
+        "text": "BOX C: up Bow",
         "color": "#FFB7FF00",
         "itemIds": [
             9790
@@ -102,7 +102,7 @@
     },
     {
         "id": 12079,
-        "text": "QPC: Jeb stash",
+        "text": "QPC: Jeb Dance",
         "color": "#FFB7FF00",
         "itemIds": [
             13068
@@ -115,7 +115,7 @@
     },
     {
         "id": 12080,
-        "text": "SLAY 2: top stash",
+        "text": "SLAY 2: top Bang",
         "color": "#FFB7FF00",
         "itemIds": [
             21268
@@ -128,7 +128,7 @@
     },
     {
         "id": 12081,
-        "text": "1 TROL: stash",
+        "text": "1 TROL: Yawn",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -151,7 +151,7 @@
     },
     {
         "id": 12082,
-        "text": "CON 3: hero stash",
+        "text": "CON 3: hero Laugh",
         "color": "#FFB7FF00",
         "itemIds": [
             9790
@@ -164,7 +164,7 @@
     },
     {
         "id": 12083,
-        "text": "BARB: cave stash",
+        "text": "BARB: cave Jump",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1064,7 +1064,7 @@
     },
     {
         "id": 19787,
-        "text": "HILT: sled stash",
+        "text": "HILT: sled Panic",
         "color": "#FFB7FF00",
         "itemIds": [
             4084,
@@ -1078,7 +1078,7 @@
     },
     {
         "id": 19788,
-        "text": "BOTD 3: n stash",
+        "text": "BOTD 3: n Shrug",
         "color": "#FFB7FF00",
         "itemIds": [
             25818
@@ -1094,7 +1094,7 @@
     },
     {
         "id": 19789,
-        "text": "QPC: stash",
+        "text": "QPC: Bow",
         "color": "#FFB7FF00",
         "itemIds": [
             13068
@@ -1107,7 +1107,7 @@
     },
     {
         "id": 19790,
-        "text": "1 ARDY: stash",
+        "text": "1 ARDY: Laugh",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1130,7 +1130,7 @@
     },
     {
         "id": 19791,
-        "text": "CON 9: climb stash",
+        "text": "CON 9: climb Bang",
         "color": "#FFB7FF00",
         "itemIds": [
             9790,
@@ -1550,7 +1550,7 @@
     },
     {
         "id": 25786,
-        "text": "CON 5: sw stash",
+        "text": "CON 5: sw Salute",
         "color": "#FFB7FF00",
         "itemIds": [
             9790
@@ -1605,7 +1605,7 @@
     },
     {
         "id": 28910,
-        "text": "1 CIV: +sunfire stash",
+        "text": "1 CIV: +sun Bow",
         "color": "#FFB7FF00",
         "itemIds": [
             28933,
@@ -1680,7 +1680,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wintumber: stash Crab",
+        "text": "BOAT Wintumber: Crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {

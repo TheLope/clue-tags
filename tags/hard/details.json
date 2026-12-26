@@ -1195,7 +1195,7 @@
     },
     {
         "id": 10234,
-        "text": "BURN 1: n stash",
+        "text": "BURN 1: n Shrug",
         "color": "#FFFF00AF",
         "itemIds": [
             21166,
@@ -1212,7 +1212,7 @@
     },
     {
         "id": 10236,
-        "text": "MAX 2: stash",
+        "text": "MAX 2: Rasp",
         "color": "#FFFF00AF",
         "itemIds": [
             13280,
@@ -1226,7 +1226,7 @@
     },
     {
         "id": 10238,
-        "text": "ALP: stash",
+        "text": "ALP: Bow",
         "color": "#FFFF00AF",
         "itemIds": [
             13280,
@@ -1240,7 +1240,7 @@
     },
     {
         "id": 10240,
-        "text": "ALQ: naked",
+        "text": "ALQ: naked Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             13280,
@@ -1254,7 +1254,7 @@
     },
     {
         "id": 10242,
-        "text": "PHAR 1: stash",
+        "text": "PHAR 1: Dance",
         "color": "#FFFF00AF",
         "itemIds": [
             9044,
@@ -1269,7 +1269,7 @@
     },
     {
         "id": 10244,
-        "text": "BURN 2: n stash",
+        "text": "BURN 2: n Yawn",
         "color": "#FFFF00AF",
         "itemIds": [
             21166,
@@ -1286,7 +1286,7 @@
     },
     {
         "id": 10246,
-        "text": "GLORY 2: stash",
+        "text": "GLORY 2: Salute",
         "color": "#FFFF00AF",
         "itemIds": [
             11978,
@@ -1304,7 +1304,7 @@
     },
     {
         "id": 10248,
-        "text": "AJR: n stash",
+        "text": "AJR: n Laugh",
         "color": "#FFFF00AF",
         "itemIds": [
             13280,
@@ -1318,7 +1318,7 @@
     },
     {
         "id": 10250,
-        "text": "GLIDE Sind: stash",
+        "text": "GLIDE Sind: Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             19564
@@ -1334,7 +1334,7 @@
     },
     {
         "id": 10252,
-        "text": "DURA: stash",
+        "text": "DURA: Kiss",
         "color": "#FFFF00AF",
         "itemIds": [
             13103
@@ -1347,7 +1347,7 @@
     },
     {
         "id": 12542,
-        "text": "2 SENN: stash",
+        "text": "2 SENN: Bang",
         "color": "#FFFF00AF",
         "widgetIds": [
             {
@@ -1370,7 +1370,7 @@
     },
     {
         "id": 12544,
-        "text": "DURA: se stash",
+        "text": "DURA: se Beckon",
         "color": "#FFFF00AF",
         "itemIds": [
             13103
@@ -1383,7 +1383,7 @@
     },
     {
         "id": 12546,
-        "text": "OBEL 6: -stash",
+        "text": "OBEL 6: -Panic",
         "color": "#FFFF0000",
         "itemIds": [
             13280,
@@ -1401,7 +1401,7 @@
     },
     {
         "id": 12548,
-        "text": "DUEL 2: s stash",
+        "text": "DUEL 2: s Jig",
         "color": "#FFFF00AF",
         "itemIds": [
             2552,
@@ -1421,7 +1421,7 @@
     },
     {
         "id": 12550,
-        "text": "PHAR 2: stash",
+        "text": "PHAR 2: Cheer",
         "color": "#FFFF00AF",
         "itemIds": [
             9044,
@@ -1436,7 +1436,7 @@
     },
     {
         "id": 12552,
-        "text": "WATSON: stash",
+        "text": "WATSON: Salute",
         "color": "#FFFF00AF",
         "itemIds": [
             21389,
@@ -2492,7 +2492,7 @@
     },
     {
         "id": 29859,
-        "text": "ATES 2: e stash",
+        "text": "ATES 2: e Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             29893

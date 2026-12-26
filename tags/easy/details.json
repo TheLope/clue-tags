@@ -822,7 +822,7 @@
     },
     {
         "id": 10180,
-        "text": "ROTE 2: e stash",
+        "text": "ROTE 2: e Dance",
         "color": "#FF4CCA27",
         "itemIds": [
             26818
@@ -835,7 +835,7 @@
     },
     {
         "id": 10182,
-        "text": "PASS 1: n stash",
+        "text": "PASS 1: n Clap",
         "color": "#FF4CCA27",
         "itemIds": [
             21146,
@@ -852,7 +852,7 @@
     },
     {
         "id": 10184,
-        "text": "GLORY 3: w stash",
+        "text": "GLORY 3: w Yawn",
         "color": "#FF4CCA27",
         "itemIds": [
             19707
@@ -868,7 +868,7 @@
     },
     {
         "id": 10186,
-        "text": "LUMBER: e stash",
+        "text": "LUMBER: e Panic",
         "color": "#FF4CCA27",
         "itemIds": [
             21389,
@@ -885,7 +885,7 @@
     },
     {
         "id": 10188,
-        "text": "QPC: stash",
+        "text": "QPC: Bow",
         "color": "#FF4CCA27",
         "itemIds": [
             13068
@@ -901,7 +901,7 @@
     },
     {
         "id": 10190,
-        "text": "AIQ: stash",
+        "text": "AIQ: Wave",
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
@@ -915,7 +915,7 @@
     },
     {
         "id": 10192,
-        "text": "TREE 7: s stash",
+        "text": "TREE 7: s Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
@@ -929,7 +929,7 @@
     },
     {
         "id": 10194,
-        "text": "ROTE 4: mine stash",
+        "text": "ROTE 4: mine Bang",
         "color": "#FF4CCA27",
         "itemIds": [
             26818
@@ -942,7 +942,7 @@
     },
     {
         "id": 10196,
-        "text": "MANOR: sw stash",
+        "text": "MANOR: sw Spin",
         "color": "#FF4CCA27",
         "itemIds": [
             19615
@@ -955,7 +955,7 @@
     },
     {
         "id": 10198,
-        "text": "GLORY 3: ne stash",
+        "text": "GLORY 3: ne Think",
         "color": "#FF4CCA27",
         "itemIds": [
             19707
@@ -971,7 +971,7 @@
     },
     {
         "id": 10200,
-        "text": "GLORY 3: n stash",
+        "text": "GLORY 3: n Dance",
         "color": "#FF4CCA27",
         "itemIds": [
             19707
@@ -987,7 +987,7 @@
     },
     {
         "id": 10202,
-        "text": "MAX B: mine stash",
+        "text": "MAX B: mine Shrug",
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
@@ -1001,7 +1001,7 @@
     },
     {
         "id": 10204,
-        "text": "VARR: castle stash",
+        "text": "VARR: lib Yawn",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -1017,7 +1017,7 @@
     },
     {
         "id": 10206,
-        "text": "SKIL 1: mill stash",
+        "text": "SKIL 1: mill Clap",
         "color": "#FF4CCA27",
         "itemIds": [
             11968,
@@ -1035,7 +1035,7 @@
     },
     {
         "id": 10208,
-        "text": "SKIL 2: party stash",
+        "text": "SKIL 2: party Dance",
         "color": "#FF4CCA27",
         "itemIds": [
             11968,
@@ -1053,7 +1053,7 @@
     },
     {
         "id": 10210,
-        "text": "MAX C: ne stash",
+        "text": "MAX C: ne Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
@@ -1067,7 +1067,7 @@
     },
     {
         "id": 10212,
-        "text": "GAME 1: down naked",
+        "text": "GAME 1: down naked Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
             3853,
@@ -1087,7 +1087,7 @@
     },
     {
         "id": 10214,
-        "text": "DIA 5: e stash",
+        "text": "DIA 5: e Jump",
         "color": "#FF4CCA27",
         "itemIds": [
             13069
@@ -1100,7 +1100,7 @@
     },
     {
         "id": 10216,
-        "text": "DIA 1: zoo stash",
+        "text": "DIA 1: zoo Rasp",
         "color": "#FF4CCA27",
         "itemIds": [
             13069
@@ -1113,7 +1113,7 @@
     },
     {
         "id": 10218,
-        "text": "ROTE 1: stash",
+        "text": "ROTE 1: Spin",
         "color": "#FF4CCA27",
         "itemIds": [
             26818
@@ -1126,7 +1126,7 @@
     },
     {
         "id": 10220,
-        "text": "SKIL 1: stash",
+        "text": "SKIL 1: Jig",
         "color": "#FF4CCA27",
         "itemIds": [
             11968,
@@ -1144,7 +1144,7 @@
     },
     {
         "id": 10222,
-        "text": "HEAD: se stash",
+        "text": "HEAD: se Rasp",
         "color": "#FF4CCA27",
         "itemIds": [
             13140
@@ -1160,7 +1160,7 @@
     },
     {
         "id": 10224,
-        "text": "KHAZ: e naked",
+        "text": "KHAZ: e naked Panic",
         "color": "#FF4CCA27",
         "itemIds": [
             24957
@@ -1173,7 +1173,7 @@
     },
     {
         "id": 10226,
-        "text": "MUSIC: e stash",
+        "text": "MUSIC: e Laugh",
         "color": "#FF4CCA27",
         "itemIds": [
             13222
@@ -1186,7 +1186,7 @@
     },
     {
         "id": 10228,
-        "text": "SENN: exam stash",
+        "text": "SENN: exam Clap",
         "color": "#FF4CCA27",
         "itemIds": [
             12782
@@ -1199,7 +1199,7 @@
     },
     {
         "id": 10230,
-        "text": "LUMBER: stash",
+        "text": "LUMBER: Wave",
         "color": "#FF4CCA27",
         "itemIds": [
             21389,
@@ -1216,7 +1216,7 @@
     },
     {
         "id": 10232,
-        "text": "DUEL 1: stash",
+        "text": "DUEL 1: Bow",
         "color": "#FF4CCA27",
         "itemIds": [
             2552,
@@ -1236,7 +1236,7 @@
     },
     {
         "id": 12162,
-        "text": "VARR: court stash",
+        "text": "VARR: court Spin",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -1252,7 +1252,7 @@
     },
     {
         "id": 12164,
-        "text": "FALLY: sw stash",
+        "text": "FALLY: sw Wave",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -1740,7 +1740,7 @@
     },
     {
         "id": 19831,
-        "text": "GE: s stash",
+        "text": "GE: s Dance",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -1756,7 +1756,7 @@
     },
     {
         "id": 19833,
-        "text": "DIA D: rune stash",
+        "text": "DIA D: rune Jig",
         "color": "#FF4CCA27",
         "itemIds": [
             13069
@@ -2032,7 +2032,7 @@
     },
     {
         "id": 28914,
-        "text": "QUET Civ: ne stash",
+        "text": "QUET Civ: ne Yawn",
         "color": "#FF4CCA27",
         "itemIds": [
             33120
@@ -2093,7 +2093,7 @@
     },
     {
         "id": 31268,
-        "text": "MAX 9: stash Jig",
+        "text": "MAX 9: Jig",
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
