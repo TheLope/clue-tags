@@ -150,7 +150,7 @@
     },
     {
         "id": 15,
-        "text": "VARR: aris stash",
+        "text": "VARR: aris Rasp",
         "color": "#FFC8C8C8",
         "itemIds": [
             1635,
@@ -186,7 +186,7 @@
     },
     {
         "id": 17,
-        "text": "VARR: iffie stash",
+        "text": "VARR: iffie Cheer",
         "color": "#FFC8C8C8",
         "widgetIds": [
             {
@@ -202,7 +202,7 @@
     },
     {
         "id": 18,
-        "text": "DIA B: s stash",
+        "text": "DIA B: s Clap",
         "color": "#FFC8C8C8",
         "itemIds": [
             13069
