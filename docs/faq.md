@@ -37,56 +37,63 @@ Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 | --------- | ------------------------------------------------ |
 | +         | Bank first                                       |
 | -         | Degear for wildy                                 |
+| BANK      | Any bank, for steps done with banked items       |
+| BOAT      | Teleport to Boat, then the boat named after it   |
 | BOX       | POH jewellery box                                |
 | GLIDE     | Seed pod&rarr;climb up to glider                 |
+| HIDEOUT   | Fairy ring to the Fairy Queen's hideout          |
 | NEX       | POH portal nexus                                 |
 | OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness) |
 | POD       | Royal seed pod                                   |
 | TREE      | POH spirit tree                                  |
+| ZANA      | Fairy ring to Zanaris                            |
 
 ### Teleport shorthand
 Click a group to open it.
 
 ??? note "Worn items"
 
-    | Shorthand | Item                                   |
-    | --------- | -------------------------------------- |
-    | ATES      | Pendant of ates                        |
-    | BANN      | Western banner                         |
-    | BOOT      | Fremennik sea boots                    |
-    | BURN      | Burning amulet                         |
-    | CAMU      | Camulet                                |
-    | CLOAK     | Ardougne cloak                         |
-    | COMB      | Combat bracelet                        |
-    | CRAFT     | Max cape, to the Crafting Guild        |
-    | D AMU     | Desert amulet                          |
-    | DIA       | Achievement diary cape                 |
-    | DRAK      | Drakan's medallion                     |
-    | DUEL      | Ring of dueling                        |
-    | DURA      | Karamja gloves, to Duradel             |
-    | EXPL      | Explorer's ring                        |
-    | GAME      | Games necklace                         |
-    | GEM       | Karamja gloves, to the gem mine        |
-    | GLORY     | Amulet of glory                        |
-    | GSA       | Giantsoul amulet                       |
-    | HEAD      | Kandarin headgear                      |
-    | HILT      | Ghommal's hilt                         |
-    | LEGS      | Morytania legs                         |
-    | MAX       | Max cape                               |
-    | MAX K     | Max cape, then the boat named after it |
-    | MUSIC     | Music cape                             |
-    | MYTH      | Mythical cape                          |
-    | PASS      | Necklace of passage                    |
-    | QPC       | Quest point cape                       |
-    | ROR       | Ring of returning                      |
-    | ROS       | Ring of shadows                        |
-    | ROTE      | Ring of the elements                   |
-    | ROW       | Ring of wealth                         |
-    | SAIL      | Sailors' amulet                        |
-    | SKIL      | Skills necklace                        |
-    | SLAY      | Slayer ring                            |
-    | SWORD     | Wilderness sword                       |
-    | XER       | Xeric's talisman                       |
+    | Shorthand | Item                                                  |
+    | --------- | ----------------------------------------------------- |
+    | ATES      | Pendant of ates                                       |
+    | BANN      | Western banner                                        |
+    | BOOT      | Fremennik sea boots                                   |
+    | BURN      | Burning amulet                                        |
+    | CAMU      | Camulet                                               |
+    | CLOAK     | Ardougne cloak                                        |
+    | COMB      | Combat bracelet                                       |
+    | CON       | Construction cape                                     |
+    | CRAFT     | Max cape, to the Crafting Guild                       |
+    | D AMU     | Desert amulet                                         |
+    | DIA       | Achievement diary cape                                |
+    | DRAK      | Drakan's medallion                                    |
+    | DUEL      | Ring of dueling                                       |
+    | DURA      | Karamja gloves, to Duradel                            |
+    | EXPL      | Explorer's ring                                       |
+    | FISH      | Fishing cape, in unmaxed tags that start with `+FISH` |
+    | GAME      | Games necklace                                        |
+    | GEM       | Karamja gloves, to the gem mine                       |
+    | GLORY     | Amulet of glory                                       |
+    | GSA       | Giantsoul amulet                                      |
+    | HEAD      | Kandarin headgear                                     |
+    | HILT      | Ghommal's hilt                                        |
+    | LEGS      | Morytania legs                                        |
+    | MAX       | Max cape                                              |
+    | MAX K     | Max cape, then the boat named after it                |
+    | MUSIC     | Music cape                                            |
+    | MYTH      | Mythical cape                                         |
+    | PASS      | Necklace of passage                                   |
+    | QPC       | Quest point cape                                      |
+    | ROR       | Ring of returning                                     |
+    | ROS       | Ring of shadows                                       |
+    | ROTE      | Ring of the elements                                  |
+    | ROW       | Ring of wealth                                        |
+    | SAIL      | Sailors' amulet                                       |
+    | SKIL      | Skills necklace                                       |
+    | SLAY      | Slayer ring                                           |
+    | STR       | Strength cape                                         |
+    | SWORD     | Wilderness sword                                      |
+    | XER       | Xeric's talisman                                      |
 
 ??? note "Other items"
 
@@ -188,6 +195,32 @@ Click a group to open it.
     | BARRO     | Barrows                   |
     | RESP      | Respawn: set to Edgeville |
     | APE ATOLL | Ape Atoll                 |
+
+### Other shorthand
+
+??? note "Directions and actions"
+
+    | Shorthand       | Explanation                                              |
+    | --------------- | -------------------------------------------------------- |
+    | n, e, s, w      | Compass direction from where you land                    |
+    | up, down, climb | Take the stairs, ladder or climbing spot                 |
+    | dig             | Use your spade                                           |
+    | gp              | Take the charter ship. The number after it is the hotkey |
+    | naked           | Do the emote with nothing equipped                       |
+    | pp              | Pickpocket                                               |
+    | row             | Take the rowboat or small boat                           |
+    | stash           | Do the emote with the items from the STASH unit          |
+
+??? note "Tags with no teleport"
+
+    | Tag                   | Explanation                              |
+    | --------------------- | ---------------------------------------- |
+    | A number              | Answer to the challenge scroll           |
+    | An item, then Charlie | The item Charlie the Tramp asks for      |
+    | Challenge             | Elite challenge scroll                   |
+    | Chivalry              | Turn on the Chivalry prayer              |
+    | HOTNCOLD              | Hot Cold step, so use the Strange device |
+    | Unobtainable          | Step you can't be given                  |
 
 ## 3. Suicide Steps
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
