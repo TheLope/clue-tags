@@ -8,6 +8,8 @@ icon: clue/master
 ## Notes
 - Degear and suicide all wildy steps
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
+    - **Ring of dueling and Icy basalt**: Use these to narrow down the step. Check the Strange device at Ferox Enclave first, then at Weiss if it reads cold or very cold
+- **Snowy knight**: Bring these to wildy steps with three Ancient Wizards. Releasing one heals 15 without delaying your attacks
 - **Inquisitor's mace** > (Use Oathplate chest, Torva helm and legs  if no mace) Blade of saeldor > Ghrazi rapier > Abyssal tentacle
 - **Crimson kisten** > (Use Oathplate chest, Torva helm and legs  if no kisten) Dragon claws
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
