@@ -3151,7 +3151,7 @@
     },
     {
         "id": 746,
-        "text": "REV: -ruins dig",
+        "text": "REV 1: -ruins dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
@@ -3198,7 +3198,7 @@
     },
     {
         "id": 749,
-        "text": "REV: -ne dig",
+        "text": "REV 1: -ne dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
