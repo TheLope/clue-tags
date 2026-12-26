@@ -1558,9 +1558,9 @@
         "text": "DIGS: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            952,
             21389,
-            12403
+            12403,
+            952
         ],
         "widgetIds": [
             {
