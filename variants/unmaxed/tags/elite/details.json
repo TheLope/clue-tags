@@ -225,7 +225,8 @@
         "itemIds": [
             9790,
             561,
-            952
+            952,
+            19625
         ]
     },
     {
@@ -1132,7 +1133,8 @@
         "text": "CON 9: climb stash",
         "color": "#FFB7FF00",
         "itemIds": [
-            9790
+            9790,
+            8012
         ],
         "widgetIds": [
             {
