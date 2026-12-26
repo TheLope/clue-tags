@@ -11,7 +11,6 @@ icon: clue/master
         - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
     - **Ring of dueling and Icy basalt**: Use these to narrow down the step. Check the Strange device at Ferox Enclave first, then at Weiss if it reads cold or very cold
-- **Snowy knight**: Bring these to wildy steps with three Ancient Wizards. Releasing one heals 15 without delaying your attacks
 - **Lightbearer**: Wear it between fights, and swap to the Ultor ring just before your first attack. Taking it off resets progress towards your next 10% Special Attack
 - **Special Attack**: Your Special Attack energy determines how to prepare for each fight
     - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
