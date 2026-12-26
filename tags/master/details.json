@@ -5,7 +5,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
-            13342
+            13342,
+            22599
         ]
     },
     {
@@ -1829,9 +1830,6 @@
         "id": 643,
         "text": "1 ARDY: gem",
         "color": "#FFFF5A00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -3474,8 +3472,7 @@
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            952,
-            19613
+            952
         ],
         "widgetIds": [
             {

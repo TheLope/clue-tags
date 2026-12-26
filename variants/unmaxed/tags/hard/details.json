@@ -164,7 +164,6 @@
         "text": "2 CARR: ne dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            12776,
             952
         ],
         "widgetIds": [
@@ -355,7 +354,6 @@
         "text": "2 CARR: se dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            12776,
             952
         ],
         "widgetIds": [
@@ -1702,8 +1700,7 @@
         "color": "#FFC15FFF",
         "itemIds": [
             9790,
-            952,
-            13393
+            952
         ]
     },
     {
@@ -1973,7 +1970,8 @@
         "text": "NEX MARIM: Awowo",
         "color": "#FFC15FFF",
         "itemIds": [
-            9790
+            9790,
+            1963
         ]
     },
     {

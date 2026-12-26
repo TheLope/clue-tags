@@ -229,7 +229,8 @@
             13280,
             13342,
             561,
-            952
+            952,
+            19625
         ]
     },
     {
@@ -913,9 +914,6 @@
         "id": 12154,
         "text": "1 ARDY: Horacio",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1117,9 +1115,6 @@
         "id": 19790,
         "text": "1 ARDY: stash",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1145,7 +1140,8 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342
+            13342,
+            8012
         ],
         "widgetIds": [
             {
@@ -1708,9 +1704,7 @@
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
-            13342,
-            7539,
-            7537
+            13342
         ],
         "widgetIds": [
             {
