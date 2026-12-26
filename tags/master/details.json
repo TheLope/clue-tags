@@ -2601,7 +2601,7 @@
     },
     {
         "id": 703,
-        "text": "BARB: agi dig",
+        "text": "BARB: agility dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3398,7 +3398,7 @@
     },
     {
         "id": 757,
-        "text": "XER 3: mith dig",
+        "text": "XER 3: mithril dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
