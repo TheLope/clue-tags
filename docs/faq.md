@@ -12,6 +12,15 @@ If you're uncertain about a hint's meaning, click the clue to get additional inf
 
 Here are explanations for otherwise unclear hints
 
+### Reading a tag
+The teleport comes first, then what to do in the order you do it.
+
+- e.g. `PASS 1: down Sedridor` means use the Necklace of passage, go down the ladder and talk to Sedridor.
+
+Tags are kept short so they're readable on the clue scroll in your inventory. Words are only shortened when the text would run too far over the next item, or cover a letter you need.
+
+- e.g. `XER 5: cart B w` instead of `minecart`, so the `w` stays readable.
+
 ### Spellbook Swap
 A teleport name preceded by a number indicates the spellbook associated with the teleport.
 
