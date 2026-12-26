@@ -15,6 +15,7 @@ icon: clue/master
 - **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
     - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
+- **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - To reduce inventory space, remove items as needed:
     - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc.
