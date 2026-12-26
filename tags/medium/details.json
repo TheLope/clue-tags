@@ -1017,9 +1017,9 @@
         "text": "BIQ: camp",
         "color": "#FF4BB7FF",
         "itemIds": [
-            4446,
             13280,
-            13342
+            13342,
+            4446
         ]
     },
     {
@@ -1567,9 +1567,9 @@
         "text": "DIGS: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            952,
             21389,
-            12403
+            12403,
+            952
         ],
         "widgetIds": [
             {
@@ -1784,14 +1784,14 @@
         "color": "#FF4BB7FF",
         "widgetIds": [
             {
-                "componentId": 4980758,
-                "childIndex": 15
+                "componentId": 10747942
             },
             {
                 "componentId": 46333957
             },
             {
-                "componentId": 10747942
+                "componentId": 4980758,
+                "childIndex": 15
             }
         ]
     },

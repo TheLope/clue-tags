@@ -627,9 +627,9 @@
         "text": "+SAIL 4: gp 7 dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            952,
             32399,
-            995
+            995,
+            952
         ]
     },
     {
@@ -993,8 +993,8 @@
         "text": "1 SEER: +key",
         "color": "#FFC15FFF",
         "itemIds": [
-            4446,
-            8010
+            8010,
+            4446
         ],
         "widgetIds": [
             {

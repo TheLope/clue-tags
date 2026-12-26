@@ -41,8 +41,8 @@
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            13069,
-            21800
+            21800,
+            13069
         ],
         "widgetIds": [
             {
@@ -92,11 +92,11 @@
         ],
         "widgetIds": [
             {
-                "componentId": 10747946
-            },
-            {
                 "componentId": 38666244,
                 "childIndex": 7
+            },
+            {
+                "componentId": 10747946
             }
         ]
     },
@@ -193,8 +193,8 @@
         "text": "TB: island",
         "color": "#FFB7FF00",
         "itemIds": [
-            952,
-            8941
+            8941,
+            952
         ],
         "widgetIds": [
             {
@@ -225,8 +225,8 @@
         "itemIds": [
             9790,
             561,
-            952,
-            19625
+            19625,
+            952
         ]
     },
     {
@@ -706,9 +706,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13069,
+            13111,
             21800,
-            13111
+            13069
         ]
     },
     {
@@ -972,14 +972,14 @@
         "color": "#FFB7FF00",
         "widgetIds": [
             {
-                "componentId": 4980758,
-                "childIndex": 15
+                "componentId": 10747942
             },
             {
                 "componentId": 46333957
             },
             {
-                "componentId": 10747942
+                "componentId": 4980758,
+                "childIndex": 15
             }
         ]
     },
@@ -1436,10 +1436,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
-            13069,
-            21800,
+            13111,
             952,
-            13111
+            21800,
+            13069
         ]
     },
     {
@@ -1623,8 +1623,8 @@
         "text": "1 CIV: +sun Bow",
         "color": "#FFB7FF00",
         "itemIds": [
-            28933,
-            28824
+            28824,
+            28933
         ],
         "widgetIds": [
             {
