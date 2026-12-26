@@ -17,6 +17,7 @@ icon: clue/master
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - To reduce inventory space, remove items as needed:
+    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc.
     - **Morytania legs 4**: Equip  instead of Torva platelegs for -1 max hit, or bank
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
