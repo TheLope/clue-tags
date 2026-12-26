@@ -1603,7 +1603,7 @@
     },
     {
         "id": 19817,
-        "text": "VARR: sw Apothecary",
+        "text": "VARR: sw Apoth",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -1732,7 +1732,7 @@
     },
     {
         "id": 19830,
-        "text": "DIA B: Doomsayer",
+        "text": "DIA B: Doom",
         "color": "#FF4CCA27",
         "itemIds": [
             13069
@@ -2002,7 +2002,7 @@
     },
     {
         "id": 25788,
-        "text": "RADA 1: minecart C n",
+        "text": "RADA 1: cart C n",
         "color": "#FF4CCA27",
         "itemIds": [
             22947

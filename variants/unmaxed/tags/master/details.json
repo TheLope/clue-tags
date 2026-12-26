@@ -408,7 +408,7 @@
     },
     {
         "id": 535,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -924,7 +924,7 @@
     },
     {
         "id": 576,
-        "text": "BOAT Ynysdail: row w Beckon",
+        "text": "BOAT Ynys: row w Beckon",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -2292,7 +2292,7 @@
     },
     {
         "id": 682,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3409,7 +3409,7 @@
     },
     {
         "id": 762,
-        "text": "XER 5: minecart B w",
+        "text": "XER 5: cart B w",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3520,7 +3520,7 @@
     },
     {
         "id": 770,
-        "text": "XER 5: minecart A se",
+        "text": "XER 5: cart A se",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3638,7 +3638,7 @@
     },
     {
         "id": 778,
-        "text": "BOAT Brittle: Bow",
+        "text": "BOAT Brit: Bow",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -3702,7 +3702,7 @@
     },
     {
         "id": 782,
-        "text": "BOAT Drumstick: dig",
+        "text": "BOAT Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -3725,7 +3725,7 @@
     },
     {
         "id": 783,
-        "text": "BOAT Buccaneers: dig",
+        "text": "BOAT Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952

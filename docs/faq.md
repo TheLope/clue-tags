@@ -12,6 +12,15 @@ If you're uncertain about a hint's meaning, click the clue to get additional inf
 
 Here are explanations for otherwise unclear hints
 
+### Reading a tag
+The teleport comes first, then what to do in the order you do it.
+
+- e.g. `PASS 1: down Sedridor` means use the Necklace of passage, go down the ladder and talk to Sedridor.
+
+Tags are kept short so they're readable on the clue scroll in your inventory. Words are only shortened when the text would run too far over the next item, or cover a letter you need.
+
+- e.g. `XER 5: cart B w` instead of `minecart`, so the `w` stays readable.
+
 ### Spellbook Swap
 A teleport name preceded by a number indicates the spellbook associated with the teleport.
 
@@ -33,20 +42,20 @@ Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 
 ### General shorthand
 
-| Shorthand | Explanation                                      |
-| --------- | ------------------------------------------------ |
-| +         | Bank first                                       |
-| -         | Degear for wildy                                 |
-| BANK      | Any bank, for steps done with banked items       |
-| BOAT      | Teleport to Boat, then the boat named after it   |
-| BOX       | POH jewellery box                                |
-| GLIDE     | Seed pod&rarr;climb up to glider                 |
-| HIDEOUT   | Fairy ring to the Fairy Queen's hideout          |
-| NEX       | POH portal nexus                                 |
-| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness) |
-| POD       | Royal seed pod                                   |
-| TREE      | POH spirit tree                                  |
-| ZANA      | Fairy ring to Zanaris                            |
+| Shorthand | Explanation                                                                                                |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| +         | Bank first                                                                                                 |
+| -         | Degear for wildy                                                                                           |
+| BANK      | Any bank, for steps done with banked items                                                                 |
+| BOAT      | Teleport to Boat, then the boat named after it                                                             |
+| BOX       | POH jewellery box                                                                                          |
+| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius, `Sind` is Sindarpos and `L Undri` is Lemantolly Undri |
+| HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                    |
+| NEX       | POH portal nexus                                                                                           |
+| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                           |
+| POD       | Royal seed pod                                                                                             |
+| TREE      | POH spirit tree                                                                                            |
+| ZANA      | Fairy ring to Zanaris                                                                                      |
 
 ### Teleport shorthand
 Click a group to open it.
@@ -241,21 +250,21 @@ Click a group to open it.
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
 
 ## 4. Boats
-Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here.
+Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row`.
 
 ### Non-master boats
-1. Tear of the Soul (Hard)
-2. Wintumber Island (Elite)
-3. Lledrith Island (Elite)
-4. Port Tyras (Hard)
-5. Buccaneers' Haven (Elite)
+1. Tear of the Soul (Hard): `Tear`
+2. Wintumber Island (Elite): `Wint`
+3. Lledrith Island (Elite): `Lled`
+4. Port Tyras (Hard): `Tyras`
+5. Buccaneers' Haven (Elite): `Bucc`
 
 ### Master boats
-1. Brittle Isle
-2. Drumstick Isle
-3. Buccaneers' Haven
-4. Ynysdail
-5. Witchaven
+1. Brittle Isle: `Brit`
+2. Drumstick Isle: `Drum`
+3. Buccaneers' Haven: `Bucc`
+4. Ynysdail: `Ynys`
+5. Witchaven: `Witch`
 
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For elite, keep the elite boats above and use these in place of the hard ones.

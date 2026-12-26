@@ -422,7 +422,7 @@
     },
     {
         "id": 535,
-        "text": "MAX K Buccaneers: row",
+        "text": "MAX K Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -936,7 +936,7 @@
     },
     {
         "id": 576,
-        "text": "MAX K Ynysdail: row w Beckon",
+        "text": "MAX K Ynys: row w Beckon",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -2317,7 +2317,7 @@
     },
     {
         "id": 682,
-        "text": "MAX K Buccaneers: row",
+        "text": "MAX K Bucc: row",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -3448,7 +3448,7 @@
     },
     {
         "id": 762,
-        "text": "XER 5: minecart B w",
+        "text": "XER 5: cart B w",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3559,7 +3559,7 @@
     },
     {
         "id": 770,
-        "text": "XER 5: minecart A se",
+        "text": "XER 5: cart A se",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3668,7 +3668,7 @@
     },
     {
         "id": 778,
-        "text": "MAX K Brittle: Bow",
+        "text": "MAX K Brit: Bow",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -3711,7 +3711,7 @@
     },
     {
         "id": 782,
-        "text": "MAX K Drumstick: dig",
+        "text": "MAX K Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -3721,7 +3721,7 @@
     },
     {
         "id": 783,
-        "text": "MAX K Buccaneers: dig",
+        "text": "MAX K Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,

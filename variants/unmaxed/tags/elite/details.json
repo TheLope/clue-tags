@@ -295,7 +295,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resource s",
+        "text": "ROR: -resourc s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -426,7 +426,7 @@
     },
     {
         "id": 12105,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -683,7 +683,7 @@
     },
     {
         "id": 12133,
-        "text": "+DORG: Ambassador",
+        "text": "+DORG: Ambass",
         "color": "#FFB7FF00",
         "itemIds": [
             10972
@@ -862,7 +862,7 @@
     },
     {
         "id": 12150,
-        "text": "DIA E: -abyss law",
+        "text": "DIA E: -law",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1020,7 +1020,7 @@
     },
     {
         "id": 19784,
-        "text": "DIA E: -abyss soul",
+        "text": "DIA E: -soul",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1420,7 +1420,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resource n",
+        "text": "ROR: -resourc n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1680,7 +1680,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wintumber: Crab",
+        "text": "BOAT Wint: Crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1713,7 +1713,7 @@
     },
     {
         "id": 31271,
-        "text": "BOAT Lledrith: dig",
+        "text": "BOAT Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1746,7 +1746,7 @@
     },
     {
         "id": 401,
-        "text": "BANK: enchant dstone",
+        "text": "BANK: ench dstone",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1834,7 +1834,7 @@
     },
     {
         "id": 408,
-        "text": "BANK: green dhide body",
+        "text": "BANK: dhide body",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1865,7 +1865,7 @@
     },
     {
         "id": 411,
-        "text": "FELDIP: black warlock",
+        "text": "FELDIP: warlock",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1986,7 +1986,7 @@
     },
     {
         "id": 420,
-        "text": "DIA E: -abyss cosmic",
+        "text": "DIA E: -cosmic",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -2026,7 +2026,7 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +shayzien platebody",
+        "text": "+SAIL 4: +shayz plate",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
