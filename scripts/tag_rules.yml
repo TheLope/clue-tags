@@ -16,10 +16,12 @@ exceptions:
     405: Elite Sherlock step, see optional_steps
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
+    513: Goes through the house. The Skills necklace is optional, if you're already at a bank
+    591: Goes through the house. The Amulet of glory is optional, if you're already at a bank
     656: Goes through the house. The Ring of dueling is optional, if you're already at a bank
-    643: Uses the spell. The Ardougne cloak is optional
-    12154: Uses the spell. The Ardougne cloak is optional
-    19790: Uses the spell. The Ardougne cloak is optional
+    704: Same as 591
+    713: Same as 591
+    714: Same as 513
     19842: Goes through the house. Xeric's talisman is optional, if you're already at a bank
   missing-from-bank-tag:
     607: Any defender works. Changed in the gear PR (#152), so remove this then
