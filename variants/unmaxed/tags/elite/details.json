@@ -909,9 +909,6 @@
         "id": 12154,
         "text": "1 ARDY: Horacio",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1111,9 +1108,6 @@
         "id": 19790,
         "text": "1 ARDY: stash",
         "color": "#FFB7FF00",
-        "itemIds": [
-            13124
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
