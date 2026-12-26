@@ -1790,11 +1790,10 @@
     },
     {
         "id": 405,
-        "text": "+3 MARIM: agility",
+        "text": "+3 APE ATOLL: agility",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            1963,
             19525
         ],
         "widgetIds": [
@@ -1807,6 +1806,9 @@
             {
                 "componentId": 14352385,
                 "childIndex": 3
+            },
+            {
+                "componentId": 14287018
             }
         ]
     },
