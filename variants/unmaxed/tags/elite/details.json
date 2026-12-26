@@ -271,7 +271,7 @@
     },
     {
         "id": 12093,
-        "text": "OBEL 6: -volcano",
+        "text": "OBEL 6: -volc",
         "color": "#FFFF0000",
         "itemIds": [
             9790,
@@ -683,7 +683,7 @@
     },
     {
         "id": 12133,
-        "text": "+DORG: Ambassador",
+        "text": "+DORG: Ambass",
         "color": "#FFB7FF00",
         "itemIds": [
             10972
@@ -862,7 +862,7 @@
     },
     {
         "id": 12150,
-        "text": "DIA E: -abyss law",
+        "text": "DIA E: -law",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1020,7 +1020,7 @@
     },
     {
         "id": 19784,
-        "text": "DIA E: -abyss soul",
+        "text": "DIA E: -soul",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1790,7 +1790,7 @@
     },
     {
         "id": 405,
-        "text": "+3 APE ATOLL: agility",
+        "text": "+3 APE ATOLL: agi",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1814,7 +1814,7 @@
     },
     {
         "id": 406,
-        "text": "BANK: super defence",
+        "text": "BANK: super def",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1834,7 +1834,7 @@
     },
     {
         "id": 408,
-        "text": "BANK: green dhide body",
+        "text": "BANK: dhide body",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1845,7 +1845,7 @@
     },
     {
         "id": 409,
-        "text": "BANK: yew longbow",
+        "text": "BANK: yew bow",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1865,7 +1865,7 @@
     },
     {
         "id": 411,
-        "text": "FELDIP: black warlock",
+        "text": "FELDIP: warlock",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1896,7 +1896,7 @@
     },
     {
         "id": 413,
-        "text": "KHAZ: +mithril ore",
+        "text": "KHAZ: +mith ore",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1955,7 +1955,7 @@
     },
     {
         "id": 417,
-        "text": "+DORG: magical lamp",
+        "text": "+DORG: lamp",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1986,7 +1986,7 @@
     },
     {
         "id": 420,
-        "text": "DIA E: -abyss cosmic",
+        "text": "DIA E: -cosmic",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1997,7 +1997,7 @@
     },
     {
         "id": 421,
-        "text": "BOX J: +watermelon",
+        "text": "BOX J: +melon",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
