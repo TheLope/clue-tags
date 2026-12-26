@@ -260,6 +260,9 @@
         "id": 12092,
         "text": "MOON: w around",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -451,6 +454,9 @@
         "id": 12106,
         "text": "3 APE ATOLL: Lumdo e",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -480,6 +486,9 @@
         "id": 12108,
         "text": "3 FENK: ship",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -517,7 +526,8 @@
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
-            12409
+            12409,
+            952
         ],
         "widgetIds": [
             {
@@ -531,7 +541,8 @@
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
-            12410
+            12410,
+            952
         ],
         "widgetIds": [
             {
@@ -867,7 +878,8 @@
         "itemIds": [
             13069,
             11095,
-            1273
+            1273,
+            952
         ]
     },
     {
@@ -1025,7 +1037,8 @@
         "itemIds": [
             13069,
             11095,
-            1273
+            1273,
+            952
         ]
     },
     {
@@ -1225,7 +1238,6 @@
         "color": "#FFFF0000",
         "itemIds": [
             21802,
-            952,
             21800,
             27652,
             21820,
@@ -1490,6 +1502,9 @@
         "id": 24253,
         "text": "W BIRTH: stone",
         "color": "#FFB7FF00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962

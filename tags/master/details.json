@@ -550,7 +550,8 @@
         "itemIds": [
             13280,
             13342,
-            10595
+            10595,
+            952
         ]
     },
     {
@@ -583,7 +584,8 @@
         "text": "HILT: ne climb",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
@@ -658,7 +660,8 @@
         "text": "HILT: kamil",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
@@ -667,6 +670,7 @@
         "color": "#FFFF0000",
         "itemIds": [
             24963,
+            952,
             21800,
             13280,
             13342
@@ -685,7 +689,8 @@
         "text": "ETC 2: onion",
         "color": "#FFFF5A00",
         "itemIds": [
-            23946
+            23946,
+            952
         ]
     },
     {
@@ -700,7 +705,8 @@
             3861,
             3863,
             3865,
-            3867
+            3867,
+            952
         ],
         "widgetIds": [
             {
@@ -740,6 +746,7 @@
         "color": "#FFFF0000",
         "itemIds": [
             24963,
+            952,
             21800,
             13280,
             13342
@@ -773,7 +780,8 @@
         "text": "DIA 8: +viyeldi",
         "color": "#FFFF5A00",
         "itemIds": [
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -781,7 +789,8 @@
         "text": "HILT: sara encamp",
         "color": "#FFFF5A00",
         "itemIds": [
-            27553
+            27553,
+            952
         ]
     },
     {
@@ -804,6 +813,7 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            13111,
             21800,
             13280,
             13342
@@ -815,6 +825,7 @@
         "color": "#FFFF0000",
         "itemIds": [
             12775,
+            952,
             21800,
             13280,
             13342
@@ -872,7 +883,8 @@
         "text": "DURA: furnace",
         "color": "#FFFF5A00",
         "itemIds": [
-            13103
+            13103,
+            952
         ]
     },
     {
@@ -881,7 +893,8 @@
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
-            28327
+            28327,
+            952
         ],
         "widgetIds": [
             {
@@ -910,6 +923,9 @@
         "id": 574,
         "text": "1 VARR: museum",
         "color": "#FFFF5A00",
+        "itemIds": [
+            952
+        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -3539,6 +3555,7 @@
         "text": "3 ARC HT: mine ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             952
         ],
         "widgetIds": [
@@ -3694,6 +3711,7 @@
         "text": "CJQ: mine dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             13280,
             13342,
             952
@@ -3714,6 +3732,7 @@
         "text": "MAX K Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             13280,
             13342,
             952
@@ -3724,6 +3743,7 @@
         "text": "MAX K Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
+            19939,
             13280,
             13342,
             952

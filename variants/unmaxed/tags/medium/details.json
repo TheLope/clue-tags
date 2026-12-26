@@ -65,7 +65,8 @@
             3863,
             3865,
             3867,
-            954
+            954,
+            952
         ]
     },
     {
@@ -87,7 +88,8 @@
         "text": "DIA 9: crand n",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -95,7 +97,8 @@
         "text": "DIA 7: altar nw",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -342,8 +345,7 @@
         "text": "CLOAK 1: Zoo",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13124,
-            952
+            13124
         ],
         "widgetIds": [
             {
@@ -1480,7 +1482,8 @@
         "text": "CON 7: potato",
         "color": "#FF4BB7FF",
         "itemIds": [
-            9790
+            9790,
+            952
         ]
     },
     {
@@ -1507,7 +1510,8 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
-            12408
+            12408,
+            952
         ],
         "widgetIds": [
             {
@@ -1521,7 +1525,8 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
-            12408
+            12408,
+            952
         ],
         "widgetIds": [
             {
@@ -1539,7 +1544,8 @@
             11118,
             11120,
             11122,
-            11124
+            11124,
+            952
         ],
         "widgetIds": [
             {
@@ -2224,7 +2230,8 @@
         "text": "DIA 9: crand s",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13069
+            13069,
+            952
         ]
     },
     {
@@ -2232,7 +2239,8 @@
         "text": "DIGS 2: zip",
         "color": "#FF4BB7FF",
         "itemIds": [
-            9790
+            9790,
+            952
         ]
     },
     {
