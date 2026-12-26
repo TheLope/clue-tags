@@ -195,8 +195,9 @@ versions:
   Slayer helmet: [11865, 25177, 26674]
   Max cape: [13280, 13342]
 
-# Highlighted for puzzle box steps, but never banked
-puzzle_boxes: [2800, 19895, 19903, 24494, 28917]
+# Hard steps that give a puzzle box. The box's item id is always one more than the step.
+puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
+  12587, 19886, 19890, 19894, 19896, 19902, 19910, 23170, 23172, 24493, 28916]
 
 # Optional items for a different teleport to the one in the tag. They're only
 # faster if you're already at a bank, so they don't make a tag need a +. Only use

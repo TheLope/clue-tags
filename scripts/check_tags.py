@@ -173,6 +173,8 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not digs:
             report("spade", where, t.id, f"'{t.text}' highlights the spade, but isn't a dig")
+        if t.id in RULES["puzzle_steps"] and t.id + 1 not in t.items:
+            report("puzzle-box", where, t.id, f"'{t.text}' gives a puzzle box, but doesn't highlight it")
         if digs and any(first <= t.id <= last for first, last in RULES["hot_cold"]) and STRANGE_DEVICE not in t.items:
             report("strange-device", where, t.id, f"'{t.text}' is a Hot Cold step, but doesn't highlight the Strange device")
 
@@ -249,7 +251,7 @@ def check_banking(where, tier, tags, bank):
             continue
         for item in t.items:
             family = next((f for f in families if item in f), {item})
-            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item not in RULES["puzzle_boxes"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
+            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
                 report("missing-from-bank-tag", where, t.id, f"'{t.text}' highlights item {item}, which isn't in the bank tag")
 
     # The bank filter only shows highlighted items
