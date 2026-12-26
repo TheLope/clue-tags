@@ -1,0 +1,199 @@
+# Lookup tables and exceptions for check_tags.py.
+
+# ---------------------------------------------------------------------------
+# Exceptions: mistakes that are deliberate, by rule and then by step.
+# Give a reason for each. The check fails if one isn't needed any more.
+# ---------------------------------------------------------------------------
+exceptions:
+  wilderness-colour:
+    3579: "The - is for Entrana, where you can't bring weapons. It isn't in the Wilderness"
+  spell:
+    405: Elite Sherlock step, see optional_steps
+  plus:
+    549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
+    643: Uses the spell. The Ardougne cloak is optional
+    12086: Needs a +. Fixed in the gear PR (#152), so remove this then
+    12154: Uses the spell. The Ardougne cloak is optional
+    19790: Uses the spell. The Ardougne cloak is optional
+  missing-from-bank-tag:
+    607: Any defender works. Changed in the gear PR (#152), so remove this then
+  variants:
+    625: Unmaxed needs the Graceful cape, as there's no Max cape
+    12091: Drakan's medallion is only carried in maxed
+  setup-position:
+    Combat bracelet: Master has the teleport crystal in this spot, to match elite
+    Kandarin headgear 4: Master has the Strange device in this spot, to match beginner
+
+# ---------------------------------------------------------------------------
+# Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
+# ---------------------------------------------------------------------------
+
+# Steps in each tier. Update this when a clue step is added to the game.
+steps: {beginner: 39, easy: 166, medium: 222, hard: 187, elite: 164, master: 283}
+
+wilderness_colour: "#FFFF0000"
+
+# Bank tag slots that hold the worn and carried items
+carried_slots:
+  easy: {below: 48, also: []}
+  medium: {below: 48, also: []}
+  hard: {below: 32, also: [39, 47]}
+  elite: {below: 32, also: [39, 47]}
+  master: {below: 32, also: [39, 47]}
+
+spells:
+  VARR: 14286874       # Varrock Teleport
+  GE: 14286874
+  LUMB: 14286877       # Lumbridge Teleport
+  FALLY: 14286880      # Falador Teleport
+  CAMELOT: 14286885    # Camelot Teleport
+  SEER: 14286885
+  ARDY: 14286892       # Ardougne Teleport
+  CIV: 14286894        # Civitas illa Fortis Teleport
+  WATCH: 14286898      # Watchtower Teleport
+  YANIL: 14286898
+  TROL: 14286905       # Trollheim Teleport
+  BOAT: 14286931       # Teleport to Boat
+  SENN: 14286949       # Senntisten Teleport
+  KHAR: 14286950       # Kharyrll Teleport
+  LASS: 14286951       # Lassar Teleport
+  CARR: 14286953       # Carrallanger Teleport
+  ANNA: 14286954       # Annakarl Teleport
+  MOON: 14286964       # Moonclan Teleport
+  W BIRTH: 14286968    # Waterbirth Teleport
+  BARB: 14286972       # Barbarian Teleport
+  KHAZ: 14286976       # Khazard Teleport
+  FISH: 14286984       # Fishing Guild Teleport
+  CATH: 14286987       # Catherby Teleport
+  OURAN: 14287000      # Ourania Teleport
+  ARC HT: 14287001     # Arceuus Home Teleport
+  A LIB: 14287003      # Arceuus Library Teleport
+  RESP: 14287010       # Respawn Teleport
+  SALVE: 14287011      # Salve Graveyard Teleport
+  FENK: 14287012       # Fenkenstrain's Castle Teleport
+  W ARDY: 14287013     # West Ardougne Teleport
+  CEME: 14287015       # Cemetery Teleport
+  BARRO: 14287017      # Barrows Teleport
+  APE ATOLL: 14287018  # Ape Atoll Teleport (Arceuus)
+  BATTL: 14287019      # Battlefront Teleport
+
+# House jewellery box: each section's component, and the keys it lists
+jewellery_box:
+  38666242: "1234"     # Ring of dueling
+  38666243: "56789"    # Games necklace
+  38666244: "ABCD"     # Combat bracelet
+  38666245: "EFGHIJ"   # Skills necklace
+  38666246: "KLMN"     # Ring of wealth
+  38666247: "OPQR"     # Amulet of glory
+
+# Master scroll book: the row in the book, and the loose scroll
+scrolls:
+  NARDAH: {row: 39124997, item: 12402}
+  DIGS: {row: 39125001, item: 12403}
+  FELDIP: {row: 39125005, item: 12404}
+  LUNAR: {row: 39125009, item: 12405}
+  MORT: {row: 39125013, item: 12406}
+  PEST: {row: 39125017, item: 12407}
+  PISC: {row: 39125021, item: 12408}
+  TAI BWO: {row: 39125025, item: 12409}
+  IORW: {row: 39125029, item: 12410}
+  MOS LE: {row: 39125033, item: 12411}
+  LUMBER: {row: 39125037, item: 12642}
+  ZUL: {row: 39125041, item: 12938}
+  KEY: {row: 39125048, item: 13249}
+  REV: {row: 39125049, item: 21802}
+  WATSON: {row: 39125050, item: 23387}
+  SPID: {row: 39125055, item: 29782}
+
+# Jewellery that is highlighted at every charge
+charged:
+  Ring of dueling: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
+  Games necklace: [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]
+  Amulet of glory: [1706, 1708, 1710, 1712, 11976, 11978]
+  Skills necklace: [11105, 11107, 11109, 11111, 11968, 11970]
+  Combat bracelet: [11118, 11120, 11122, 11124, 11972, 11974]
+  Ring of wealth: [11980, 11982, 11984, 11986, 11988]
+  Necklace of passage: [21146, 21149, 21151, 21153, 21155]
+  Burning amulet: [21166, 21169, 21171, 21173, 21175]
+  Digsite pendant: [11190, 11191, 11192, 11193, 11194]
+  Pharaoh's sceptre: [9044, 26948, 26950]
+
+# Numbered teleports, in the wiki's menu order. Each needs a hotkey swap.
+swaps:
+  GLORY: {item: "Amulet of *glory*", options: [Edgeville, Karamja, Draynor village, Al kharid]}
+  DUEL: {item: "ring of dueling*", options: [Emir's Arena, Castle wars, Ferox enclave, Fortis colosseum]}
+  COMB: {item: "combat bracelet*", options: [Warriors' guild, Champions' guild, Monastery, Ranging guild]}
+  SKIL: {item: "Skills necklace*", options: [Fishing guild, Mining guild, Crafting guild, Cooking guild, Woodcutting guild, Farming guild]}
+  GAME: {item: "Games necklace*", options: [Burthorpe, Barbarian outpost, Corporeal beast, Tears of guthix, Wintertodt camp]}
+  PASS: {item: "necklace of passage*", options: [Wizards' tower, The outpost, Eagles' eyrie, Wyrmscraig]}
+  ROW: {item: "ring of wealth*", options: [Miscellania, Grand exchange, Falador, Dondakan]}
+  SLAY: {item: "slayer ring*", options: ["*Stronghold*", Slayer tower, Fremennik dungeon, Tarn's lair, Dark Beasts, Wyrmscraig Cavern]}
+  BURN: {item: "Burning amulet*", options: [Chaos temple, Bandit camp, Lava maze]}
+  DIGS: {item: "Digsite pendant*", options: [Digsite, Fossil Island, "Lithkren*"]}
+  XER: {item: "Xeric's talisman", options: [Xeric's lookout, Xeric's glade, Xeric's inferno, Xeric's heart, Xeric's honour]}
+  BOTD: {item: "Book of the Dead", options: ["Lunch by*", "The fisher's*", "History and*", "Jewellery of*", "A dark*"]}
+  ROTE: {item: "Ring of the elements", options: [Air altar, Water altar, Earth altar, Fire altar]}
+  ATES: {item: "Pendant of Ates", options: [Darkfrost, "Twilight*", Ralos' Rise, North Aldarin, "*Kastori", Nemus Retreat]}
+  PHAR: {item: "Pharaoh's sceptre", options: [Jalsavrah, Jaleustrophos, Jaldraocht, Jaltevas]}
+  DRAK: {item: "Drakan's medallion", options: [Ver Sinhaza, Darkmeyer, Slepe, Castle Drakan]}
+  LYRE: {item: "Enchanted lyre*", options: [Rellekka, Waterbirth island, Neitiznot, "Jati*"]}
+  ETC: {item: "Eternal teleport crystal", options: [Lletya, "Prif*"]}
+  GSA: {item: "Giantsoul amulet", options: ["Bryo*", "Obor*", "Branda and Eldric*"]}
+  REV: {item: "*Revenant cave teleport*", options: [Northern entrance, Middle entrance, Southern entrance]}
+  RADA: {item: "Rada's blessing*", options: [Kourend Woodland, Mount Karuulm]}
+  CLOAK: {item: "Ardougne*", options: ["*Monastery*", "*Farm*"]}
+  ROS: {item: "Ring of shadows", options: [The Ancient Vault, Ghorrock dungeon, The scar, Lassar undercity, The stranglewood]}
+  SAIL: {item: "Sailors' amulet", options: [The Pandemonium, Port Roberts, Red Rock, Deepfin Point]}
+  CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
+  MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
+  DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
+
+# Different versions of the same item. One of them in the bank tag is enough.
+versions:
+  Zamorak godsword: [11808, 20374]
+  Vampyre flail: [24699, 33718]
+  Slayer helmet: [11865, 25177, 26674]
+  Max cape: [13280, 13342]
+
+# Highlighted for puzzle box steps, but never banked
+puzzle_boxes: [2800, 19895, 19903, 24494, 28917]
+
+# Steps whose items don't have to be in the bank tag. Ranges are allowed.
+optional_steps:
+  elite:
+    400-424: Sherlock steps. Chivalry needs no items, so the others aren't banked for
+  master:
+    543-573: Cryptic steps. Most are skipped with a saved triple step
+
+# Banked items that no tag highlights, by tier
+never_highlighted:
+  hard:
+    13393: Xeric's talisman. Not used, as XER 3 goes through the house
+  elite:
+    7462: Barrows gloves, for the King Black Dragon step (19807)
+    10016: Snowy knight, for the King Black Dragon step (19807)
+    12775: Annakarl teleport. Not used since 12109 changed to MAX 7
+    20997: Twisted bow, for the King Black Dragon step (19807)
+    27235: Masori mask, for the King Black Dragon step (19807)
+    27238: Masori body, for the King Black Dragon step (19807)
+    27241: Masori chaps, for the King Black Dragon step (19807)
+    28906: Dizana's max cape, for the King Black Dragon step (19807)
+    30843: Aether rune, for spells
+    33639: Necklace of rupture, for the King Black Dragon step (19807)
+  master:
+    558: Mind rune. Reason not recorded
+    1963: Banana. Reason not recorded
+    2491: Black d'hide vambraces, for the KBD lair step (584)
+    2503: Black d'hide body, for the KBD lair step (584)
+    6313: Opal machete. Reason not recorded
+    6392: Menaphite purple hat. Reason not recorded
+    6394: Menaphite purple top. Reason not recorded
+    6396: Menaphite purple robe. Reason not recorded
+    6707: Camulet. Reason not recorded
+    8940: Rum. Reason not recorded
+    11232: Dragon dart tip. Reason not recorded
+    12524: Black dragon mask, for the KBD lair step (584)
+    12926: Toxic blowpipe, for the KBD lair step (584)
+    12954: Dragon defender, for Falo (607)
+    13660: Chronicle. Reason not recorded
+    30843: Aether rune, for spells

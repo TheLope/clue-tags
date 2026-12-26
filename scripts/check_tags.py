@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Checks every tag, bank tag, setup and hotkey swap for mistakes.
+
+Run from anywhere:
+
+    python scripts/check_tags.py
+
+Exits with 1 if anything needs fixing. The lookup tables and the allowed
+exceptions are in tag_rules.yml, next to this file. Needs PyYAML.
+"""
+
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+RULES = yaml.safe_load((Path(__file__).resolve().parent / "tag_rules.yml").read_text(encoding="utf-8"))
+
+TIERS = ("beginner", "easy", "medium", "hard", "elite", "master")
+VARIANTS = ("maxed", "unmaxed")
+
+# RuneLite component ids are (interface id << 16) | child id
+SPELLBOOK, JEWELLERY_BOX, SCROLL_BOOK = 218, 590, 597
+MAGIC_TAB, EMOTE_TAB, EQUIPMENT_TAB = 10747962, 10747946, 10747960
+SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
+
+SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
+CAPES = {"maxed": {13280, 13342}, "unmaxed": {9790, 13069}}
+
+problems = []
+used_exceptions = set()
+
+
+def report(rule, where, step, message):
+    """Records a problem, unless tag_rules.yml allows it."""
+    allowed = RULES["exceptions"].get(rule) or {}
+    if step in allowed:
+        used_exceptions.add((rule, step))
+    else:
+        problems.append((rule, where, step, message))
+
+
+def path_for(variant, relative):
+    """The unmaxed site only holds the files that differ from maxed."""
+    if variant != "maxed":
+        overlay = ROOT / "variants" / variant / relative
+        if overlay.exists():
+            return overlay
+    return ROOT / relative
+
+
+def read(variant, relative):
+    return path_for(variant, relative).read_text(encoding="utf-8")
+
+
+class Tag:
+    def __init__(self, data):
+        self.data = data
+        self.id = data["id"]
+        self.text = data["text"]
+        self.items = data.get("itemIds") or []
+        self.widgets = [(w["componentId"], w.get("childIndex")) for w in data.get("widgetIds") or []]
+        self.components = {component for component, _ in self.widgets}
+        self.banks_first = self.text.startswith("+")
+        self.suicide = ": -" in self.text
+        teleport, _, self.directions = self.text.partition(":")
+        self.teleport = teleport.lstrip("+").strip()
+
+    def interface(self, interface_id):
+        return [w for w in self.widgets if w[0] >> 16 == interface_id]
+
+
+def load_tags(variant, tier):
+    return [Tag(d) for d in json.loads(read(variant, f"tags/{tier}/details.json"))]
+
+
+def load_bank(variant, tier):
+    """Returns the bank tag as {slot: item id}."""
+    layout = read(variant, f"tags/{tier}/bank.txt").strip().split("layout,")[1].split(",")
+    slots = [int(s) for s in layout[::2]]
+    items = [abs(int(i)) for i in layout[1::2]]
+    where = f"{variant} {tier} bank tag"
+    for slot, count in Counter(slots).items():
+        if count > 1:
+            report("bank-tag-format", where, slot, f"slot {slot} is used {count} times")
+    if len(slots) != len(items):
+        report("bank-tag-format", where, tier, "a slot has no item")
+    return dict(zip(slots, items))
+
+
+def check_format(where, tags):
+    for step, count in Counter(t.id for t in tags).items():
+        if count > 1:
+            report("format", where, step, f"listed {count} times")
+    for t in tags:
+        if t.text != t.text.strip() or "  " in t.text:
+            report("format", where, t.id, f"extra spaces in '{t.text}'")
+        if not t.data.get("color"):
+            report("format", where, t.id, f"'{t.text}' has no colour")
+        if len(set(t.items)) < len(t.items):
+            report("format", where, t.id, f"'{t.text}' lists an item twice")
+        if len(set(t.widgets)) < len(t.widgets):
+            report("format", where, t.id, f"'{t.text}' lists a highlight twice")
+        if t.suicide != (t.data.get("color") == RULES["wilderness_colour"]):
+            report("wilderness-colour", where, t.id, f"'{t.text}': only steps with ': -' should be red")
+
+
+def check_highlights(where, variant, tags):
+    spells, scrolls = RULES["spells"], RULES["scrolls"]
+    for t in tags:
+        name = t.teleport
+        swap = re.match(r"([123]) (.+)$", name)
+        spell = swap[2] if swap else name
+
+        # Spells highlight the magic tab and the right spell
+        wanted = spells.get(spell.split(" ")[0] if spell.startswith("BOAT ") else spell)
+        highlighted = {c for c, _ in t.interface(SPELLBOOK)} - {SPELLBOOK_SWAP}
+        if highlighted and wanted and highlighted != {wanted}:
+            report("spell", where, t.id, f"'{t.text}' highlights {sorted(highlighted)}, but {spell} is {wanted}")
+        if highlighted and not wanted and not name.startswith("Unobtainable"):
+            report("spell", where, t.id, f"'{t.text}' highlights a spell that isn't in tag_rules.yml")
+        if highlighted and MAGIC_TAB not in t.components:
+            report("spell", where, t.id, f"'{t.text}' doesn't highlight the magic tab")
+        if swap:
+            if not highlighted:
+                report("spell", where, t.id, f"'{t.text}' doesn't highlight its spell")
+            if SPELLBOOK_SWAP not in t.components or (SWAP_MENU, int(swap[1])) not in t.widgets:
+                report("spellbook-swap", where, t.id, f"'{t.text}' should highlight Spellbook Swap and option {swap[1]}")
+
+        # The house jewellery box: BOX 1-9, then A onwards
+        boxes = t.interface(JEWELLERY_BOX)
+        if name.startswith("BOX "):
+            if boxes != [box_widget(name.split()[1])]:
+                report("jewellery-box", where, t.id, f"'{t.text}' should highlight {box_widget(name.split()[1])}, not {boxes}")
+        elif boxes:
+            report("jewellery-box", where, t.id, f"'{t.text}' highlights the jewellery box, but isn't a BOX tag")
+
+        # Scrolls highlight the book, the loose scroll and the row in the book.
+        # The book stays behind on suicide steps, so those only use the scroll.
+        rows = {c for c, _ in t.interface(SCROLL_BOOK)}
+        scroll = scrolls.get("REV" if name.startswith("REV") else name)
+        if scroll and t.suicide:
+            if scroll["item"] not in t.items:
+                report("scroll", where, t.id, f"'{t.text}' doesn't highlight item {scroll['item']}")
+            if rows or SCROLL_BOOK_ITEM in t.items:
+                report("scroll", where, t.id, f"'{t.text}' shouldn't highlight the Master scroll book, as it's a suicide step")
+        elif scroll:
+            if rows != {scroll["row"]}:
+                report("scroll", where, t.id, f"'{t.text}' should highlight row {scroll['row']} in the Master scroll book")
+            for item in (SCROLL_BOOK_ITEM, scroll["item"]):
+                if item not in t.items:
+                    report("scroll", where, t.id, f"'{t.text}' doesn't highlight item {item}")
+        elif rows or SCROLL_BOOK_ITEM in t.items:
+            report("scroll", where, t.id, f"'{t.text}' highlights the Master scroll book, but its scroll isn't in tag_rules.yml")
+
+        if re.search(r"\bstash\b", t.directions) and EMOTE_TAB not in t.components:
+            report("emote-tab", where, t.id, f"'{t.text}' doesn't highlight the emotes tab")
+        if re.search(r"\bdig\b", t.directions) and SPADE not in t.items:
+            report("spade", where, t.id, f"'{t.text}' doesn't highlight the spade")
+
+        # House and cape teleports highlight this version's cape
+        other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {13069}
+        if other & set(t.items):
+            report("cape", where, t.id, f"'{t.text}' highlights the other version's cape")
+        if re.match(r"(MAX|CON|TREE|BOX|NEX) ", name) and not CAPES[variant] & set(t.items):
+            report("cape", where, t.id, f"'{t.text}' doesn't highlight a cape to teleport with")
+
+        # Jewellery is highlighted whatever charge it has
+        for family, versions in RULES["charged"].items():
+            missing = set(versions) - set(t.items)
+            if missing and len(missing) < len(versions):
+                report("charges", where, t.id, f"'{t.text}' is missing {family} versions {sorted(missing)}")
+
+
+def step_range(key):
+    """Turns 401 or '400-424' into the steps it covers."""
+    first, _, last = str(key).partition("-")
+    return range(int(first), int(last or first) + 1)
+
+
+def box_widget(letter):
+    """Each section of the jewellery box lists its teleports from child 5."""
+    for component, letters in RULES["jewellery_box"].items():
+        if letter in letters:
+            return (component, 5 + letters.index(letter))
+    return None
+
+
+def check_banking(where, tier, tags, bank):
+    """Compares the + in each tag with what the setup carries."""
+    slots = RULES["carried_slots"][tier]
+    carried = {item for slot, item in bank.items() if slot < slots["below"] or slot in slots["also"]}
+    banked = set(bank.values()) - carried
+    always = {SPADE, STRANGE_DEVICE} | CAPES["maxed"] | CAPES["unmaxed"]
+
+    for t in tags:
+        if t.suicide or t.teleport in ("CRAFT", "BANK"):
+            continue
+        items = [i for i in t.items if i not in always]
+        if not items:
+            continue
+        if t.banks_first and all(i in carried for i in items):
+            report("plus", where, t.id, f"'{t.text}' starts with +, but everything it highlights is carried")
+        if "+" not in t.text and any(i in banked for i in items) and not any(i in carried for i in items):
+            report("plus", where, t.id, f"'{t.text}' needs a banked item, but has no +")
+
+    # The same teleport is either carried or banked, not both
+    seen = defaultdict(lambda: defaultdict(list))
+    for t in tags:
+        if not t.suicide and re.match(r"[A-Z]{3,} \d", t.teleport):
+            seen[t.teleport.split()[0]][t.banks_first].append(t)
+    for teleport, groups in seen.items():
+        if len(groups) == 2:
+            for t in groups[False]:
+                report("plus", where, t.id, f"'{t.text}' has no +, but '{groups[True][0].text}' does")
+
+    # Items a tag banks for have to be in the bank tag. Any version will do.
+    families = [set(v) for v in list(RULES["charged"].values()) + list(RULES["versions"].values())]
+    loose_scrolls = {s["item"] for s in RULES["scrolls"].values()}
+    in_bank = set(bank.values())
+    optional = [step_range(key) for key in RULES["optional_steps"].get(tier, {})]
+    for t in tags:
+        if any(t.id in steps for steps in optional):
+            continue
+        if "+" not in t.text and not t.suicide:
+            continue
+        for item in t.items:
+            family = next((f for f in families if item in f), {item})
+            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item not in RULES["puzzle_boxes"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
+                report("missing-from-bank-tag", where, t.id, f"'{t.text}' highlights item {item}, which isn't in the bank tag")
+
+    # The bank filter only shows highlighted items
+    highlighted = {i for t in tags for i in t.items}
+    for slot, item in sorted(bank.items()):
+        if item in banked and item not in highlighted and item not in RULES["never_highlighted"].get(tier, {}):
+            report("not-highlighted", where, item, f"item {item} (slot {slot}) is in the bank tag, but no tag highlights it")
+
+
+def check_variants(tier, maxed, unmaxed):
+    where = f"{tier}, maxed and unmaxed"
+    if [t.id for t in maxed] != [t.id for t in unmaxed]:
+        report("variants", where, tier, "the two versions don't have the same steps in the same order")
+        return
+    expected = RULES["steps"][tier]
+    if len(maxed) != expected:
+        report("variants", where, tier, f"{len(maxed)} steps, but tag_rules.yml expects {expected}")
+    capes = CAPES["maxed"] | CAPES["unmaxed"]
+    for m, u in zip(maxed, unmaxed):
+        if m.text == u.text:
+            if set(m.items) - capes != set(u.items) - capes or set(m.widgets) != set(u.widgets):
+                report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
+        elif not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
+            report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
+
+
+def check_setups(variant):
+    """Shared items sit in the same inventory spot in every tier."""
+    spots = defaultdict(dict)
+    for tier in TIERS[1:]:
+        setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+        for row, items in enumerate(setup["inventory"], 1):
+            for column, item in enumerate(items, 1):
+                if item:
+                    spots[re.sub(r" \((easy|medium|hard|elite|master)\)$", "", item)][tier] = (row, column)
+    for item, by_tier in spots.items():
+        if len(set(by_tier.values())) > 1:
+            detail = ", ".join(f"{t} row {r} column {c}" for t, (r, c) in by_tier.items())
+            report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
+
+
+def check_swaps(all_tags):
+    """Numbered teleports have a matching line in docs/swaps/hotkeys."""
+    lines = {p.stem: [l.strip().lower() for l in p.read_text(encoding="utf-8-sig").splitlines()]
+             for p in (ROOT / "docs/swaps/hotkeys").glob("*.txt")}
+    used = defaultdict(set)
+    for tags in all_tags.values():
+        for t in tags:
+            m = re.match(r"(\w+) ([0-9A-Z])$", t.teleport)
+            if m and m[1] in RULES["swaps"]:
+                used[m[1]].add(m[2])
+    keys = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    for teleport, swap in RULES["swaps"].items():
+        for key in used[teleport]:
+            if keys.index(key) >= len(swap["options"]):
+                report("swaps", "tags", f"{teleport} {key}", f"{teleport} only has {len(swap['options'])} options")
+        for key, option in zip(keys, swap["options"]):
+            wanted = f"{option},{swap['item']}".lower()
+            if wanted not in [re.sub(r",\s+", ",", l) for l in lines.get(key, [])]:
+                report("swaps", f"docs/swaps/hotkeys/{key}.txt", f"{teleport} {key}", f"no line '{option},{swap['item']}' for {teleport} {key}")
+
+
+def check_quotes(all_tags):
+    """Tags quoted on the site still exist."""
+    texts = {t.text for tags in all_tags.values() for t in tags}
+    for page in sorted((ROOT / "docs").rglob("*.md")):
+        for quote in re.findall(r"`(\+?[A-Z0-9][A-Z0-9 ]+: [^`\n]+)`", page.read_text(encoding="utf-8-sig")):
+            if quote not in texts:
+                report("quoted-tags", page.relative_to(ROOT).as_posix(), quote, f"`{quote}` isn't a tag any more")
+
+
+def main():
+    all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
+    for (variant, tier), tags in all_tags.items():
+        where = f"{variant} {tier}"
+        check_format(where, tags)
+        check_highlights(where, variant, tags)
+        if tier != "beginner":
+            check_banking(where, tier, tags, load_bank(variant, tier))
+    for tier in TIERS:
+        check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier])
+    for variant in VARIANTS:
+        check_setups(variant)
+    check_swaps(all_tags)
+    check_quotes(all_tags)
+
+    for rule, steps in RULES["exceptions"].items():
+        for step in steps or {}:
+            if (rule, step) not in used_exceptions:
+                problems.append(("unused-exception", "scripts/tag_rules.yml", step, f"'{rule}' doesn't need an exception for {step} any more, so remove it"))
+
+    checked = sum(len(tags) for tags in all_tags.values())
+    if not problems:
+        print(f"All {checked} tags passed.")
+        return 0
+    by_rule = defaultdict(list)
+    for rule, where, step, message in problems:
+        by_rule[rule].append(f"  {where}, {step}: {message}")
+    for rule, lines in by_rule.items():
+        print(f"\n{rule} ({len(lines)})")
+        print("\n".join(lines))
+    print(f"\n{len(problems)} problems in {checked} tags. If one is deliberate, add it to the exceptions in scripts/tag_rules.yml with a reason.")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
