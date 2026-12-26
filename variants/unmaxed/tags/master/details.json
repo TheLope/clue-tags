@@ -4,7 +4,8 @@
         "text": "NEX WEISS: Snowflake",
         "color": "#FFFF5A00",
         "itemIds": [
-            9790
+            9790,
+            22599
         ]
     },
     {
@@ -1972,7 +1973,15 @@
         "itemIds": [
             19939,
             952,
-            9790
+            9790,
+            2552,
+            2554,
+            2556,
+            2558,
+            2560,
+            2562,
+            2564,
+            2566
         ],
         "widgetIds": [
             {
@@ -2089,17 +2098,12 @@
     },
     {
         "id": 666,
-        "text": "+GLIDE L Undri: dig",
+        "text": "AKS: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
             952,
-            19564
-        ],
-        "widgetIds": [
-            {
-                "componentId": 9043989
-            }
+            9790
         ]
     },
     {
