@@ -102,7 +102,7 @@ def check_format(where, tags):
         if (before.id < 1000 and "elite" in where, before.id) >= (after.id < 1000 and "elite" in where, after.id):
             report("order", where, after.id, f"'{after.text}' should be in ID order, not after {before.id}")
     for t in tags:
-        if t.text != t.text.strip() or "  " in t.text:
+        if t.text != t.text.strip() or "  " in t.text or " :" in t.text:
             report("format", where, t.id, f"extra spaces in '{t.text}'")
         if not t.data.get("color"):
             report("format", where, t.id, f"'{t.text}' has no colour")
