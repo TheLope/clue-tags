@@ -1648,7 +1648,8 @@
         "text": "CON 8: Saniboch",
         "color": "#FFC15FFF",
         "itemIds": [
-            9790
+            9790,
+            12579
         ]
     },
     {
@@ -1995,7 +1996,8 @@
         "text": "DIA B: Guide",
         "color": "#FFC15FFF",
         "itemIds": [
-            13069
+            13069,
+            19887
         ]
     },
     {
