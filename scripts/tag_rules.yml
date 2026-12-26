@@ -5,6 +5,8 @@
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
+  tablet:
+    569: The master page lists it as the item to carry for a saved triple step
   order:
     12139: Shared by every elite anagram, so it goes at the end
   wilderness-colour:
@@ -155,6 +157,29 @@ swaps:
   CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
   MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
   DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
+
+# Tablets for spells that need Spellbook Swap. They're only suggested on steps
+# that bank anyway, as grabbing one is free there and irons can ignore it.
+swap_tablets:
+  8007: Varrock
+  8008: Lumbridge
+  8009: Falador
+  8010: Camelot
+  8011: Ardougne
+  8012: Watchtower
+  28824: Civitas illa fortis
+  12776: Carrallanger
+  12779: Kharyrll
+  12780: Lassar
+  12782: Senntisten
+  19613: Arceuus library
+  19619: Salve graveyard
+  19621: Fenkenstrain's castle
+  19623: West ardougne
+  19627: Cemetery
+  19629: Barrows
+  22949: Battlefront
+  19631: Ape atoll
 
 # Different versions of the same item. One of them in the bank tag is enough.
 versions:

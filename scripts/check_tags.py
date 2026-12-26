@@ -136,6 +136,10 @@ def check_highlights(where, variant, tags):
             if SPELLBOOK_SWAP not in t.components or (SWAP_MENU, int(swap[1])) not in t.widgets:
                 report("spellbook-swap", where, t.id, f"'{t.text}' should highlight Spellbook Swap and option {swap[1]}")
 
+        # A tablet only skips the swap for free if the step banks anyway
+        if swap and "+" not in t.text and set(t.items) & set(RULES["swap_tablets"]):
+            report("tablet", where, t.id, f"'{t.text}' suggests a tablet, but doesn't bank")
+
         # The house jewellery box: BOX 1-9, then A onwards
         boxes = t.interface(JEWELLERY_BOX)
         if name.startswith("BOX "):
