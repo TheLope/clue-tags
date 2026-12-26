@@ -44,147 +44,150 @@ Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 | POD       | Royal seed pod                                   |
 | TREE      | POH spirit tree                                  |
 
-### Worn items
+### Teleport shorthand
+Click a group to open it.
 
-| Shorthand | Item                                   |
-| --------- | -------------------------------------- |
-| ATES      | Pendant of ates                        |
-| BANN      | Western banner                         |
-| BOOT      | Fremennik sea boots                    |
-| BURN      | Burning amulet                         |
-| CAMU      | Camulet                                |
-| CLOAK     | Ardougne cloak                         |
-| COMB      | Combat bracelet                        |
-| CRAFT     | Max cape, to the Crafting Guild        |
-| D AMU     | Desert amulet                          |
-| DIA       | Achievement diary cape                 |
-| DRAK      | Drakan's medallion                     |
-| DUEL      | Ring of dueling                        |
-| DURA      | Karamja gloves, to Duradel             |
-| EXPL      | Explorer's ring                        |
-| GAME      | Games necklace                         |
-| GEM       | Karamja gloves, to the gem mine        |
-| GLORY     | Amulet of glory                        |
-| GSA       | Giantsoul amulet                       |
-| HEAD      | Kandarin headgear                      |
-| HILT      | Ghommal's hilt                         |
-| LEGS      | Morytania legs                         |
-| MAX       | Max cape                               |
-| MAX K     | Max cape, then the boat named after it |
-| MUSIC     | Music cape                             |
-| MYTH      | Mythical cape                          |
-| PASS      | Necklace of passage                    |
-| QPC       | Quest point cape                       |
-| ROR       | Ring of returning                      |
-| ROS       | Ring of shadows                        |
-| ROTE      | Ring of the elements                   |
-| ROW       | Ring of wealth                         |
-| SAIL      | Sailors' amulet                        |
-| SKIL      | Skills necklace                        |
-| SLAY      | Slayer ring                            |
-| SWORD     | Wilderness sword                       |
-| XER       | Xeric's talisman                       |
+??? note "Worn items"
 
-### Other items
+    | Shorthand | Item                                   |
+    | --------- | -------------------------------------- |
+    | ATES      | Pendant of ates                        |
+    | BANN      | Western banner                         |
+    | BOOT      | Fremennik sea boots                    |
+    | BURN      | Burning amulet                         |
+    | CAMU      | Camulet                                |
+    | CLOAK     | Ardougne cloak                         |
+    | COMB      | Combat bracelet                        |
+    | CRAFT     | Max cape, to the Crafting Guild        |
+    | D AMU     | Desert amulet                          |
+    | DIA       | Achievement diary cape                 |
+    | DRAK      | Drakan's medallion                     |
+    | DUEL      | Ring of dueling                        |
+    | DURA      | Karamja gloves, to Duradel             |
+    | EXPL      | Explorer's ring                        |
+    | GAME      | Games necklace                         |
+    | GEM       | Karamja gloves, to the gem mine        |
+    | GLORY     | Amulet of glory                        |
+    | GSA       | Giantsoul amulet                       |
+    | HEAD      | Kandarin headgear                      |
+    | HILT      | Ghommal's hilt                         |
+    | LEGS      | Morytania legs                         |
+    | MAX       | Max cape                               |
+    | MAX K     | Max cape, then the boat named after it |
+    | MUSIC     | Music cape                             |
+    | MYTH      | Mythical cape                          |
+    | PASS      | Necklace of passage                    |
+    | QPC       | Quest point cape                       |
+    | ROR       | Ring of returning                      |
+    | ROS       | Ring of shadows                        |
+    | ROTE      | Ring of the elements                   |
+    | ROW       | Ring of wealth                         |
+    | SAIL      | Sailors' amulet                        |
+    | SKIL      | Skills necklace                        |
+    | SLAY      | Slayer ring                            |
+    | SWORD     | Wilderness sword                       |
+    | XER       | Xeric's talisman                       |
 
-| Shorthand | Item                             |
-| --------- | -------------------------------- |
-| BOTD      | Book of the dead                 |
-| CHRON     | Chronicle                        |
-| DORG      | Dorgesh-kaan sphere              |
-| ECTO      | Ectophial                        |
-| ETC       | Eternal teleport crystal         |
-| GVS       | Goblin village sphere            |
-| LYRE      | Enchanted lyre                   |
-| MANOR     | Draynor manor teleport tablet    |
-| MOTH      | Calcified moth, to Cam Torum     |
-| PHAR      | Pharaoh's sceptre                |
-| QUET      | Quetzal whistle                  |
-| RADA      | Rada's blessing                  |
-| SKULL     | Skull sceptre                    |
-| VM        | Volcanic Mine teleport           |
-| W CRAB    | Wilderness crabs teleport tablet |
+??? note "Other items"
 
-### Teleport scrolls
+    | Shorthand | Item                             |
+    | --------- | -------------------------------- |
+    | BOTD      | Book of the dead                 |
+    | CHRON     | Chronicle                        |
+    | DORG      | Dorgesh-kaan sphere              |
+    | ECTO      | Ectophial                        |
+    | ETC       | Eternal teleport crystal         |
+    | GVS       | Goblin village sphere            |
+    | LYRE      | Enchanted lyre                   |
+    | MANOR     | Draynor manor teleport tablet    |
+    | MOTH      | Calcified moth, to Cam Torum     |
+    | PHAR      | Pharaoh's sceptre                |
+    | QUET      | Quetzal whistle                  |
+    | RADA      | Rada's blessing                  |
+    | SKULL     | Skull sceptre                    |
+    | VM        | Volcanic Mine teleport           |
+    | W CRAB    | Wilderness crabs teleport tablet |
 
-| Shorthand | Scroll          |
-| --------- | --------------- |
-| DIGS      | Digsite         |
-| FELDIP    | Feldip hills    |
-| IORW      | Iorwerth camp   |
-| KEY       | Key master      |
-| LUMBER    | Lumberyard      |
-| LUNAR     | Lunar isle      |
-| MORT      | Mort'ton        |
-| MOS LE    | Mos le'harmless |
-| NARDAH    | Nardah          |
-| PEST      | Pest control    |
-| PISC      | Piscatoris      |
-| REV       | Revenant cave   |
-| SPID      | Spider cave     |
-| TAI BWO   | Tai bwo wannai  |
-| WATSON    | Watson          |
-| ZUL       | Zul-andra       |
+??? note "Teleport scrolls"
 
-### Minigame teleports
+    | Shorthand | Scroll          |
+    | --------- | --------------- |
+    | DIGS      | Digsite         |
+    | FELDIP    | Feldip hills    |
+    | IORW      | Iorwerth camp   |
+    | KEY       | Key master      |
+    | LUMBER    | Lumberyard      |
+    | LUNAR     | Lunar isle      |
+    | MORT      | Mort'ton        |
+    | MOS LE    | Mos le'harmless |
+    | NARDAH    | Nardah          |
+    | PEST      | Pest control    |
+    | PISC      | Piscatoris      |
+    | REV       | Revenant cave   |
+    | SPID      | Spider cave     |
+    | TAI BWO   | Tai bwo wannai  |
+    | WATSON    | Watson          |
+    | ZUL       | Zul-andra       |
 
-| Shorthand | Minigame            |
-| --------- | ------------------- |
-| MTA       | Mage Training Arena |
-| NMZ       | Nightmare Zone      |
-| RATS      | Rat Pits            |
-| SOUL      | Soul Wars           |
-| TB        | Trouble Brewing     |
+??? note "Minigame teleports"
 
-### Standard spellbook
+    | Shorthand | Minigame            |
+    | --------- | ------------------- |
+    | MTA       | Mage Training Arena |
+    | NMZ       | Nightmare Zone      |
+    | RATS      | Rat Pits            |
+    | SOUL      | Soul Wars           |
+    | TB        | Trouble Brewing     |
 
-| Shorthand | Teleport                                |
-| --------- | --------------------------------------- |
-| CIV       | Civitas illa Fortis                     |
-| SEER      | Camelot teleport, set to Seers' Village |
-| TROL      | Trollheim                               |
-| WATCH     | Watchtower                              |
-| YANIL     | Watchtower teleport, set to Yanille     |
+??? note "Standard spellbook"
 
-### Ancient Magicks
+    | Shorthand | Teleport                                |
+    | --------- | --------------------------------------- |
+    | CIV       | Civitas illa Fortis                     |
+    | SEER      | Camelot teleport, set to Seers' Village |
+    | TROL      | Trollheim                               |
+    | WATCH     | Watchtower                              |
+    | YANIL     | Watchtower teleport, set to Yanille     |
 
-| Shorthand | Teleport     |
-| --------- | ------------ |
-| PADD      | Paddewwa     |
-| SENN      | Senntisten   |
-| KHAR      | Kharyrll     |
-| LASS      | Lassar       |
-| CARR      | Carrallanger |
-| ANNA      | Annakarl     |
-| GHOR      | Ghorrock     |
+??? note "Ancient Magicks"
 
-### Lunar spellbook
+    | Shorthand | Teleport     |
+    | --------- | ------------ |
+    | PADD      | Paddewwa     |
+    | SENN      | Senntisten   |
+    | KHAR      | Kharyrll     |
+    | LASS      | Lassar       |
+    | CARR      | Carrallanger |
+    | ANNA      | Annakarl     |
+    | GHOR      | Ghorrock     |
 
-| Shorthand | Teleport      |
-| --------- | ------------- |
-| MOON      | Moonclan      |
-| OURAN     | Ourania       |
-| W BIRTH   | Waterbirth    |
-| BARB      | Barbarian     |
-| KHAZ      | Khazard       |
-| FISH      | Fishing Guild |
-| CATH      | Catherby      |
-| ICE       | Ice Plateau   |
+??? note "Lunar spellbook"
 
-### Arceuus spellbook
+    | Shorthand | Teleport      |
+    | --------- | ------------- |
+    | MOON      | Moonclan      |
+    | OURAN     | Ourania       |
+    | W BIRTH   | Waterbirth    |
+    | BARB      | Barbarian     |
+    | KHAZ      | Khazard       |
+    | FISH      | Fishing Guild |
+    | CATH      | Catherby      |
+    | ICE       | Ice Plateau   |
 
-| Shorthand | Teleport                  |
-| --------- | ------------------------- |
-| A LIB     | Arceuus Library           |
-| ARC HT    | Arceuus Home Teleport     |
-| BATTL     | Battlefront               |
-| SALVE     | Salve Graveyard           |
-| FENK      | Fenkenstrain's Castle     |
-| W ARDY    | West Ardougne             |
-| CEME      | Cemetery                  |
-| BARRO     | Barrows                   |
-| RESP      | Respawn: set to Edgeville |
-| APE ATOLL | Ape Atoll                 |
+??? note "Arceuus spellbook"
+
+    | Shorthand | Teleport                  |
+    | --------- | ------------------------- |
+    | A LIB     | Arceuus Library           |
+    | ARC HT    | Arceuus Home Teleport     |
+    | BATTL     | Battlefront               |
+    | SALVE     | Salve Graveyard           |
+    | FENK      | Fenkenstrain's Castle     |
+    | W ARDY    | West Ardougne             |
+    | CEME      | Cemetery                  |
+    | BARRO     | Barrows                   |
+    | RESP      | Respawn: set to Edgeville |
+    | APE ATOLL | Ape Atoll                 |
 
 ## 3. Suicide Steps
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
