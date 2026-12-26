@@ -18,13 +18,6 @@ exceptions:
     405: Elite Sherlock step, see optional_steps
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
-    513: Goes through the house. The Skills necklace is optional, if you're already at a bank
-    591: Goes through the house. The Amulet of glory is optional, if you're already at a bank
-    656: Goes through the house. The Ring of dueling is optional, if you're already at a bank
-    704: Same as 591
-    713: Same as 591
-    714: Same as 513
-    19842: Goes through the house. Xeric's talisman is optional, if you're already at a bank
   missing-from-bank-tag:
     607: Any defender works. Changed in the gear PR (#152), so remove this then
   variants:
@@ -192,12 +185,16 @@ versions:
 puzzle_boxes: [2800, 19895, 19903, 24494, 28917]
 
 # Optional items for a different teleport to the one in the tag. They're only
-# faster if you're already at a bank, so they don't make a tag need a +.
+# faster if you're already at a bank, so they don't make a tag need a +. Only use
+# items that are used up or dropped, as anything else holds a slot until you bank.
 optional_items:
   558: Mind rune, for Mind Altar Teleport
   561: Nature rune, for Harmony Island Teleport
   1963: Banana, for Ape Atoll Teleport
   22599: Icy basalt, for Weiss
+  8012: Watchtower teleport tablet
+  19617: Mind Altar teleport tablet
+  19625: Harmony Island teleport tablet
   8940: Red rum, for Trouble Brewing
   8941: Blue rum, for Trouble Brewing
 
