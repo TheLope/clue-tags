@@ -299,7 +299,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resource s",
+        "text": "ROR: -res s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -435,7 +435,7 @@
     },
     {
         "id": 12105,
-        "text": "MAX K Buccaneers: row",
+        "text": "MAX K Bucc: row",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -1434,7 +1434,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resource n",
+        "text": "ROR: -res n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1700,7 +1700,7 @@
     },
     {
         "id": 31269,
-        "text": "MAX K Wintumber: Crab",
+        "text": "MAX K Wint: Crab",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,
@@ -1725,7 +1725,7 @@
     },
     {
         "id": 31271,
-        "text": "MAX K Lledrith: dig",
+        "text": "MAX K Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13280,

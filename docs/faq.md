@@ -208,6 +208,7 @@ Click a group to open it.
     | gp              | Take the charter ship. The number after it is the hotkey      |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
+    | res             | Resource Area                                                 |
     | row             | Take the rowboat or small boat                                |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
 
@@ -241,21 +242,21 @@ Click a group to open it.
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
 
 ## 4. Boats
-Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here.
+Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row`.
 
 ### Non-master boats
-1. Tear of the Soul (Hard)
-2. Wintumber Island (Elite)
-3. Lledrith Island (Elite)
-4. Port Tyras (Hard)
-5. Buccaneers' Haven (Elite)
+1. Tear of the Soul (Hard): `Tear`
+2. Wintumber Island (Elite): `Wint`
+3. Lledrith Island (Elite): `Lled`
+4. Port Tyras (Hard): `Tyras`
+5. Buccaneers' Haven (Elite): `Bucc`
 
 ### Master boats
-1. Brittle Isle
-2. Drumstick Isle
-3. Buccaneers' Haven
-4. Ynysdail
-5. Witchaven
+1. Brittle Isle: `Brit`
+2. Drumstick Isle: `Drum`
+3. Buccaneers' Haven: `Bucc`
+4. Ynysdail: `Ynys`
+5. Witchaven: `Witch`
 
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For elite, keep the elite boats above and use these in place of the hard ones.

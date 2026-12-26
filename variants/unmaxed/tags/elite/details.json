@@ -295,7 +295,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resource s",
+        "text": "ROR: -res s",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -426,7 +426,7 @@
     },
     {
         "id": 12105,
-        "text": "BOAT Buccaneers: row",
+        "text": "BOAT Bucc: row",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1420,7 +1420,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resource n",
+        "text": "ROR: -res n",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -1680,7 +1680,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wintumber: Crab",
+        "text": "BOAT Wint: Crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1713,7 +1713,7 @@
     },
     {
         "id": 31271,
-        "text": "BOAT Lledrith: dig",
+        "text": "BOAT Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
