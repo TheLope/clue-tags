@@ -208,7 +208,6 @@ Click a group to open it.
     | gp              | Take the charter ship. The number after it is the hotkey      |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
-    | res             | Resource Area                                                 |
     | row             | Take the rowboat or small boat                                |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
 
