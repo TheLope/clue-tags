@@ -1851,7 +1851,7 @@
     },
     {
         "id": 409,
-        "text": "CRAFT: yew bow",
+        "text": "CRAFT: yew longbow",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -1903,7 +1903,7 @@
     },
     {
         "id": 413,
-        "text": "KHAZ: +mith ore",
+        "text": "KHAZ: +mithril ore",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
