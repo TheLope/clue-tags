@@ -13,6 +13,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from itertools import zip_longest
 from pathlib import Path
 
 import yaml
@@ -113,6 +114,68 @@ def check_format(where, tags):
             report("format", where, t.id, f"'{t.text}' lists a highlight twice")
         if t.suicide != (t.data.get("color") == RULES["wilderness_colour"]):
             report("wilderness-colour", where, t.id, f"'{t.text}': only steps with ': -' should be red")
+
+
+FIELDS = ["id", "text", "color", "itemIds", "widgetIds"]
+
+
+def check_file_format(variant, tier, tags):
+    """Every file is laid out the way Clue Details exports it, so changes are easy to compare."""
+    where = f"{variant} {tier}"
+    text = read(variant, f"tags/{tier}/details.json")
+    expected = json.dumps([t.data for t in tags], indent=4)
+    for character in "'<>&=":
+        expected = expected.replace(character, f"\\u{ord(character):04x}")
+    for number, (line, wanted) in enumerate(zip_longest(text.splitlines(), expected.splitlines()), 1):
+        if line != wanted:
+            report("style-file", where, f"line {number}", f"should be {wanted!r}, not {line!r}")
+            break
+    if not text.endswith("\n"):
+        report("style-file", where, "end", "the file should end with a new line")
+
+
+def item_stage(t, item, teleport_items):
+    """When an item is used: starting the step, teleporting, doing the step, then the suicide kit."""
+    if item in RULES["start_items"]:
+        return (0, 0)
+    if item in teleport_items or item == SCROLL_BOOK_ITEM:
+        return (1, 0)
+    if t.suicide and item != SPADE:
+        for place, group in enumerate(RULES["suicide_kit"]):
+            if item in group:
+                return (4, place)
+    return (3, 0) if item == SPADE else (2, 0)
+
+
+def check_style(where, tags):
+    # The items that every tag with the same teleport highlights are the teleport itself
+    families = defaultdict(list)
+    for t in tags:
+        families[re.sub(r" [0-9A-Z]$", "", t.teleport)].append(set(t.items))
+    for t in tags:
+        if list(t.data) != [f for f in FIELDS if f in t.data]:
+            report("style-fields", where, t.id, f"'{t.text}' should list its fields in the order {', '.join(FIELDS)}")
+        for field in ("itemIds", "widgetIds"):
+            if field in t.data and not t.data[field]:
+                report("style-fields", where, t.id, f"'{t.text}' has an empty {field}, so remove it")
+
+        same_teleport = families[re.sub(r" [0-9A-Z]$", "", t.teleport)]
+        kit = {item for group in RULES["suicide_kit"] for item in group}
+        teleport_items = set.intersection(*same_teleport) - {SPADE} if len(same_teleport) > 1 else set()
+        if t.suicide:
+            teleport_items -= kit
+            teleport_items |= set(RULES["cape_teleports"].get(t.teleport.split()[0], []))
+        ordered = sorted(t.items, key=lambda item: item_stage(t, item, teleport_items))
+        if ordered != t.items:
+            report("style-items", where, t.id, f"'{t.text}' should list its items in the order you use them: {ordered}")
+
+        stages = [RULES["widget_order"].get(component, 3) for component, _ in t.widgets]
+        if stages != sorted(stages):
+            ordered = [w[0] for w in sorted(t.widgets, key=lambda w: RULES["widget_order"].get(w[0], 3))]
+            report("style-widgets", where, t.id, f"'{t.text}' should list its highlights in the order you click them: {ordered}")
+        for widget in t.data.get("widgetIds") or []:
+            if list(widget) not in (["componentId"], ["componentId", "childIndex"]):
+                report("style-widgets", where, t.id, f"'{t.text}' should list componentId, then childIndex")
 
 
 def check_highlights(where, variant, tags):
@@ -331,6 +394,8 @@ def main():
     for (variant, tier), tags in all_tags.items():
         where = f"{variant} {tier}"
         check_format(where, tags)
+        check_file_format(variant, tier, tags)
+        check_style(where, tags)
         check_highlights(where, variant, tags)
         if tier != "beginner":
             check_banking(where, tier, tags, load_bank(variant, tier))

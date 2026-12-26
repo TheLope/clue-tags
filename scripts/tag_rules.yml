@@ -47,6 +47,35 @@ other_digs: [
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
+# Style: items go in the order you use them. First these, then the teleport, then items for the
+# step with the spade last, then the suicide kit.
+start_items: [19939, 23183, 13140]  # Strange devices, Kandarin headgear 4
+suicide_kit:
+  - [21800]  # Enchanted symbol
+  - [27652]  # Webweaver bow (u)
+  - [21820]  # Revenant cave shard
+  - [13280, 13342, 13069]  # Max cape, Achievement diary cape
+  - [23742, 24644]  # Divine ranging and bastion potion(1)
+  - [24621]  # Blighted vengeance sack
+  - [10016]  # Snowy knight
+# Suicide steps where a cape is the teleport, so it goes there and not with the kit
+cape_teleports:
+  DIA: [13069]
+  MAX: [13280, 13342]
+  OBEL: [13280, 13342, 9790]
+
+# Style: highlights go in the order you click them. Anything not listed is the destination (3).
+widget_order:
+  10747960: 0  # Equipment tab
+  10747961: 0  # Prayer tab
+  10747962: 0  # Magic tab
+  10747942: 0  # Chat-channel tab
+  10747947: 0  # Music tab
+  14286997: 1  # Spellbook Swap
+  46333957: 1  # Grouping tab
+  14352385: 2  # Spellbook Swap menu
+  10747946: 4  # Emotes tab
+
 # Emote names used in tags. Some are shortened, see the FAQ.
 emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Flap, Goblin, Jig, Jump, Kiss, Laugh, Panic, Rasp, Salute, Shrug, Slap, Spin, Stamp, Swing, Think, Wave, Yawn]
 
