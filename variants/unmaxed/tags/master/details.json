@@ -768,7 +768,7 @@
     },
     {
         "id": 563,
-        "text": "HILT: sara camp",
+        "text": "HILT: sara encamp",
         "color": "#FFFF5A00",
         "itemIds": [
             27553
@@ -2100,7 +2100,7 @@
     },
     {
         "id": 666,
-        "text": "+GLIDE L Und: dig",
+        "text": "+GLIDE L Undri: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2759,7 +2759,7 @@
     },
     {
         "id": 713,
-        "text": "DIA G: pond dig",
+        "text": "DIA G: mill pond dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

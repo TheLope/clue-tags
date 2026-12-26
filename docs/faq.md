@@ -33,20 +33,20 @@ Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 
 ### General shorthand
 
-| Shorthand | Explanation                                                                                              |
-| --------- | -------------------------------------------------------------------------------------------------------- |
-| +         | Bank first                                                                                               |
-| -         | Degear for wildy                                                                                         |
-| BANK      | Any bank, for steps done with banked items                                                               |
-| BOAT      | Teleport to Boat, then the boat named after it                                                           |
-| BOX       | POH jewellery box                                                                                        |
-| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius, `Sind` is Sindarpos and `L Und` is Lemantolly Undri |
-| HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                  |
-| NEX       | POH portal nexus                                                                                         |
-| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                         |
-| POD       | Royal seed pod                                                                                           |
-| TREE      | POH spirit tree                                                                                          |
-| ZANA      | Fairy ring to Zanaris                                                                                    |
+| Shorthand | Explanation                                                                                                |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| +         | Bank first                                                                                                 |
+| -         | Degear for wildy                                                                                           |
+| BANK      | Any bank, for steps done with banked items                                                                 |
+| BOAT      | Teleport to Boat, then the boat named after it                                                             |
+| BOX       | POH jewellery box                                                                                          |
+| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius, `Sind` is Sindarpos and `L Undri` is Lemantolly Undri |
+| HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                    |
+| NEX       | POH portal nexus                                                                                           |
+| OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                           |
+| POD       | Royal seed pod                                                                                             |
+| TREE      | POH spirit tree                                                                                            |
+| ZANA      | Fairy ring to Zanaris                                                                                      |
 
 ### Teleport shorthand
 Click a group to open it.
