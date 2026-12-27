@@ -84,7 +84,7 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Some routes can't be measured on the map, such as ones through webs or quest areas. Those tags haven't been compared as closely
-- The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details
+- The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport
 
 ??? note "Tags kept, though another route looks faster"
 
