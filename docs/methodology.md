@@ -72,7 +72,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 ### Running
 
-Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
+Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible. The four checked in game so far were all within 1 tick of the map: two routes to 3548, and two to master 693.
 
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
@@ -96,7 +96,6 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
     | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
     | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that takes up a slot |
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
-    | Elite  | 19801 | `DIA A: bloodveld` | 24 | Slayer ring, Stronghold | 19 | Not compared in game yet |
     | Master | 528   | `PADD: -air dig` | 76 | Giantsoul amulet, Bryophyta | 73 | Not compared in game yet |
     | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 
