@@ -1,10 +1,11 @@
 # Tag generator
 
 Generates other versions of the tags from the maxed ones, by taking items away and working out what changes. The first is
-unmaxed. **The site doesn't use it yet.** For now it only checks that it can recreate `variants/unmaxed` exactly.
+unmaxed. **The site doesn't use it yet.** For now it only checks that it can recreate `variants/unmaxed` exactly, and that it
+agrees with what each setup carries.
 
 ```
-node generator/run.mjs             lists every difference from variants/unmaxed
+node generator/run.mjs             lists every difference from variants/unmaxed and the setups
 node generator/run.mjs --routes    also shows each new teleport, and the next best one
 node generator/run.mjs --write     writes the generated tags over the current ones
 ```
@@ -17,6 +18,8 @@ node generator/run.mjs --write     writes the generated tags over the current on
 | `unmaxed.json` | What unmaxed doesn't have, what replaces it, and the exceptions |
 | `teleports.json` | Each teleport's time, and the items and buttons it highlights |
 | `routes.json` | For each step, how far the run is from each teleport |
+| `setups.json` | What goes in each setup: free slots, fixed items, combat gear, and how often each step comes up |
+| `setup.js` | Works out which teleport items to carry |
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
 
 Each route in `routes.json` is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `calm` or
@@ -29,6 +32,22 @@ game. The [methodology page](../docs/methodology.md) explains how.
 2. **Another teleport goes to the same place:** it's swapped, such as `MAX C` for `CON 3`.
 3. **Neither:** the fastest teleport you still have is used, from the items in that version's bank tag. Words about the step
    stay, words about the route go, and the direction is worked out again.
+
+## How a setup is chosen
+
+Easy to master are checked, for both maxed and unmaxed. Beginner isn't.
+
+| Part | Where it comes from |
+| ---- | ------------------- |
+| Free slots, fixed items and combat gear | Listed by hand in `setups.json`. Fixed items are the clue, spade, rune pouch, runes, potion and weapon switches. Easy and medium also carry a reward casket, as they rarely bank |
+| Items a step needs, such as the sled | Read from the tags |
+| Teleport items | Chosen to fill the slots that are left |
+
+A teleport item is worth the time it saves over the next best option, times how often those steps come up. An item you don't
+carry costs a bank trip. One teleport item can be worn for free in each slot that has no combat gear.
+
+The current items stay if the best set saves less than 0.05 ticks per clue. That counts as a tie, and the output says which
+items would do just as well. Everything else in the setup needs a reason, or the check fails.
 
 ## Exceptions
 
@@ -43,5 +62,6 @@ The aim is to have as few as possible. An exception that isn't needed any more i
 
 ## What it depends on
 
-- **Setups and bank tags aren't generated.** It reads this version's bank tags to see what you carry and what you can bank for.
+- **Bank tags aren't generated.** It reads this version's bank tags to see what you carry and what you can bank for. Setups are
+  worked out and compared, but not written.
 - **A step with no measured route** can't get a new teleport. It would say `No route`, though no unmaxed step does.

@@ -1,0 +1,185 @@
+{
+  "about": "What goes in each setup. An inventory has 28 slots: some are left free, some always hold the same things, and the rest go to whichever teleport items save the most time. Combat gear is listed by hand.",
+  "spare": "Items in the bank tag next to the setup that aren't carried, such as bone fragments to recharge the Skull sceptre.",
+  "closeEnough": 0.05,
+  "clues": {
+    "about": "How often each step comes up. Each step type is as likely as the others in master, then each step within it. Master cryptics are skipped, as they're done with a saved triple step.",
+    "easy": {
+      "steps": 3,
+      "outOf": 166
+    },
+    "medium": {
+      "steps": 4,
+      "outOf": 167
+    },
+    "hard": {
+      "steps": 5,
+      "outOf": 185
+    },
+    "elite": {
+      "steps": 6,
+      "outOf": 138
+    },
+    "master": {
+      "types": [
+        ["Anagram", 500, 515],
+        ["Coordinate", 516, 542],
+        ["Emote", 575, 599],
+        ["Sherlock", 0, 0],
+        ["Hot Cold", 645, 780]
+      ]
+    }
+  },
+  "sherlock": [
+    [400, 424],
+    [12113, 12127]
+  ],
+  "skippedCryptics": [543, 574],
+  "optional": [4657, 558, 561, 1963, 22599, 8012, 19617, 19625, 8940, 8941, 12780, 23171],
+  "wornSlot": {
+    "Quest point cape": "cape",
+    "Music cape": "cape",
+    "Achievement diary cape": "cape",
+    "Ardougne cloak": "cape",
+    "Mythical cape": "cape",
+    "Amulet of glory": "neck",
+    "Games necklace": "neck",
+    "Skills necklace": "neck",
+    "Necklace of passage": "neck",
+    "Burning amulet": "neck",
+    "Digsite pendant": "neck",
+    "Giantsoul amulet": "neck",
+    "Pendant of Ates": "neck",
+    "Camulet": "neck",
+    "Desert amulet": "neck",
+    "Drakan's medallion": "neck",
+    "Sailors' amulet": "neck",
+    "Rada's blessing": "ammo",
+    "Skull sceptre": "weapon",
+    "Pharaoh's sceptre": "weapon",
+    "Western banner": "weapon",
+    "Wilderness sword": "weapon",
+    "Book of the Dead": "shield",
+    "Chronicle": "shield",
+    "Morytania legs": "legs",
+    "Combat bracelet": "gloves",
+    "Karamja gloves": "gloves",
+    "Fremennik sea boots": "boots",
+    "Ring of dueling": "ring",
+    "Ring of wealth": "ring",
+    "Slayer ring": "ring",
+    "Ring of the elements": "ring",
+    "Explorer's ring": "ring",
+    "Ring of shadows": "ring",
+    "Kandarin headgear": "head"
+  },
+  "tiers": {
+    "easy": {
+      "free": 4,
+      "fixed": [
+        { "name": "Clue scroll", "item": 10218 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Stamina potion", "item": 31638 },
+        { "name": "Reward casket", "item": 20546 }
+      ],
+      "spare": [25139, 11242],
+      "runes": [563, 4696, 4694],
+      "gear": {
+        "torso": 11854,
+        "legs": 11856,
+        "boots": 11860
+      }
+    },
+    "medium": {
+      "free": 4,
+      "fixed": [
+        { "name": "Clue scroll", "item": 10274 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Stamina potion", "item": 31638 },
+        { "name": "Reward casket", "item": 20545 },
+        { "name": "Aether rune", "item": 30843 }
+      ],
+      "spare": [11248],
+      "runes": [563, 4696, 4694, 9075],
+      "gear": {
+        "head": 26382,
+        "torso": 26384,
+        "weapon": 27690
+      }
+    },
+    "hard": {
+      "free": 5,
+      "fixed": [
+        { "name": "Clue scroll", "item": 21527 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Crimson kisten", "item": 33631 },
+        { "name": "Super combat potion", "item": 23685 },
+        { "name": "Blood rune", "item": 565 },
+        { "name": "Aether rune", "item": 30843 }
+      ],
+      "gear": {
+        "head": 26382,
+        "cape": 24224,
+        "neck": 29801,
+        "torso": 24175,
+        "gloves": 7462,
+        "boots": 11840,
+        "ring": 28307
+      }
+    },
+    "elite": {
+      "free": 4,
+      "fixed": [
+        { "name": "Clue scroll", "item": 23146 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Zorya's tome", "item": 34725 },
+        { "name": "Saturated heart", "item": 27641 },
+        { "name": "Blood rune", "item": 565 },
+        { "name": "Aether rune", "item": 30843 }
+      ],
+      "gear": {
+        "head": 21018,
+        "cape": 21791,
+        "neck": 12002,
+        "torso": 21021,
+        "gloves": 31106,
+        "boots": 31097,
+        "ring": 28327
+      }
+    },
+    "master": {
+      "free": 4,
+      "fixed": [
+        { "name": "Clue scroll", "item": 19835 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Inquisitor's mace", "item": 24417 },
+        { "name": "Super combat potion", "item": 23685 },
+        { "name": "Blood rune", "item": 565 },
+        { "name": "Death rune", "item": 560 },
+        { "name": "Aether rune", "item": 30843 }
+      ],
+      "alwaysCarry": {
+        "Combat bracelet": "A placeholder for whatever your saved triple step needs",
+        "Kandarin headgear": "Takes you back to Sherlock after each of his steps"
+      },
+      "twoHanded": true,
+      "gear": {
+        "head": 24419,
+        "cape": 24224,
+        "neck": 29801,
+        "ammo": 20220,
+        "weapon": 33631,
+        "torso": 24420,
+        "legs": 24421,
+        "gloves": 22981,
+        "boots": 31097,
+        "ring": 28307
+      }
+    }
+  }
+}

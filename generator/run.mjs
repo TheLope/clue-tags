@@ -8,12 +8,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generate, readBank, serialise } from "./generate.js";
+import { chooseTeleports } from "./setup.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const data = (name) => JSON.parse(read(`generator/${name}.json`));
 
-const [rules, teleports, routes] = ["rules", "teleports", "routes"].map(data);
+const [rules, teleports, routes, setups] = ["rules", "teleports", "routes", "setups"].map(data);
 const options = new Set(process.argv.slice(2));
 let different = 0;
 
@@ -64,5 +65,35 @@ for (const name of ["unmaxed"]) {
     console.log(`${name}.json: the exception for ${id} isn't needed any more, so remove it`);
   }
   if (!options.has("--write")) console.log(`${name}: ${same} tags are the same as ${version.folder}, and ${different} are different.`);
+}
+/** Works out each setup from the tags, and compares it with the carried items in the bank tag. */
+function checkSetup(name, version, folder, tier) {
+  const bank = readBank(read(`${folder}tags/${tier}/bank.txt`), rules.carriedSlots[tier]);
+  const tags = JSON.parse(read(`tags/${tier}/details.json`));
+  const has = (teleport) => (teleport.items ?? []).flat().some((item) => bank.carried.has(item));
+  const current = new Set(Object.values(teleports).filter(has).map((teleport) => teleport.uses));
+  const result = chooseTeleports({ tags, tier, version, setups, rules, teleports, routes, current });
+  const only = (a, b) => [...a].filter((item) => !b.has(item));
+  const problems = [];
+  if (!result.tied) {
+    problems.push(`carrying ${only(result.best, current).join(", ")} instead of ${only(current, result.best).join(", ") || "nothing"} saves ${(result.currentCost - result.cost).toFixed(2)} ticks per clue`);
+  }
+  // Everything carried should have a reason
+  const setup = setups.tiers[tier];
+  const teleportItems = Object.values(teleports).filter((t) => result.chosen.has(t.uses)).flatMap((t) => (t.items ?? []).flat());
+  const explained = new Set([...teleportItems, ...result.stepItems, ...setup.fixed.map((entry) => entry.item), ...Object.values(setup.gear), ...(setup.runes ?? []), ...(setup.spare ?? [])]);
+  for (const item of only(bank.carried, explained)) problems.push(`item ${item} is carried, but nothing explains it`);
+  for (const { name: label, item } of setup.fixed) if (!bank.carried.has(item)) problems.push(`${label} (${item}) should be carried, but isn't`);
+
+  const swaps = only(result.best, current);
+  const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";
+  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches, with ${result.slots} slots for teleports and ${setup.free} free${note}`}`);
+  for (const problem of problems) console.log(`    ${problem}`);
+  return problems.length;
+}
+
+if (!options.has("--write")) {
+  for (const tier of Object.keys(setups.tiers)) different += checkSetup("maxed", { without: [], has: [] }, "", tier);
+  for (const tier of Object.keys(setups.tiers)) different += checkSetup("unmaxed", data("unmaxed"), "variants/unmaxed/", tier);
 }
 process.exit(different ? 1 : 0);
