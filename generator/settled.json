@@ -56,6 +56,7 @@
     "19791": { "teleport": "MAX I", "reason": "faster in game than the Watchtower, by climbing the wall" },
     "19798": { "teleport": "MAX J", "reason": "the whirlpool route is slow" },
     "19804": { "teleport": "PHAR 1", "reason": "22 ticks in game" },
+    "19810": { "teleport": "LEGS", "reason": "faster in game than the Slayer ring to Tarn's Lair" },
     "19844": { "teleport": "3 BARRO", "reason": "faster in game than LEGS" },
     "19890": { "teleport": "RATS 3", "reason": "faster in game than the fairy ring" },
     "21524": { "teleport": "DIGS 2", "reason": "faster in game than DIGS 3" },
