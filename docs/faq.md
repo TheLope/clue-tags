@@ -214,11 +214,14 @@ Click a group to open it.
     | n, e, s, w      | Compass direction from where you land                         |
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
+    | balloon         | Take the hot air balloon                                      |
+    | cart            | Take the minecart. The letter after it is the hotkey          |
     | gp              | Take the charter ship. The number after it is the hotkey      |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
     | row             | Take the rowboat or small boat                                |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
+    | zip             | Take the zip line                                             |
 
 ??? note "Emotes"
 
