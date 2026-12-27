@@ -235,7 +235,7 @@ swaps:
   CLOAK: {item: "Ardougne*", options: ["*Monastery*", "*Farm*"]}
   ROS: {item: "Ring of shadows", options: [The Ancient Vault, Ghorrock dungeon, The scar, Lassar undercity, The stranglewood]}
   SAIL: {item: "Sailors' amulet", options: [The Pandemonium, Port Roberts, Red Rock, Deepfin Point]}
-  HUNT: {item: "Hunter cape*", options: ["Feldip*", "Black*", "*Hunter guild*"]}
+  HUNT: {item: "Hunter cape*", options: ["Carnivorous*", "Black*", "*Hunter guild*"]}
   CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
   MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
   DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
