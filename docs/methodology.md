@@ -128,6 +128,8 @@ A step that comes up more often is worth more, so savings are given per clue or 
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
 - **Green logs** leave out 3rd age and gilded items. Elite and master are the OSRS Wiki's averages, and the rest are calculated from its drop rates.
 
+**Beginner** clues have 1 to 3 steps, counted as 2 on average. Each step is equally likely, 1 in 39.
+
 That steps are equally likely is an assumption, and hasn't been confirmed.
 
 ### Pace
@@ -136,6 +138,7 @@ Cooldowns and run energy depend on how fast you go. These are the clues solved p
 
 | Tier   | Solved per hour | Ticks per step |
 | ------ | --------------- | -------------- |
+| Beginner | 60 | 50 |
 | Easy   | 60 | 33 |
 | Medium | 32 | 47 |
 | Hard   | 22 | 55 |
@@ -237,6 +240,14 @@ The 28 slots are filled in this order:
 
 Combat gear is chosen separately, by its [kill times](#fights).
 
+**Scroll boxes** don't get a slot in any tier. Clues are assumed to be opened before you start and left on the floor, ready to pick up.
+
+**Beginner** works differently, so it isn't in the table:
+
+- **No free slots needed:** everything a step needs is already worn or carried. The only reason to bank is to restock the 8 items Charlie can ask for, as he takes them
+- **Teleport items:** it carries the 11 that save the most time, chosen the same way as in the other tiers
+- **Two slots are empty:** the best things to fill them with, such as a spare of Charlie's items, would save less than 10 seconds an hour
+
 ### Choosing the teleport items
 
 An item is worth the time it saves per clue, so one that saves a little on common steps can beat one that saves a lot on a rare step.
@@ -280,6 +291,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
+| Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.26 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
