@@ -70,6 +70,8 @@ Measured in game, including any menus. The bank trip is an assumption:
 
 **The Crafting Guild is a preference.** Most players are used to it, and it's where clues are usually dropped, ready for the next one. On the map, Catherby Teleport is about 2 ticks closer to a bank, but that hasn't been timed.
 
+**House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
+
 In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. It's counted as the same 10 ticks, going by the distance on a map. It hasn't been timed.
 
 ### Running
@@ -119,12 +121,12 @@ A step that comes up more often is worth more, so savings are given per clue or 
 | Tier   | Steps per clue | Chance of each step | Clues per green log |
 | ------ | -------------- | ------------------- | ------------------- |
 | Easy   | 3 | All equal, 1 in 166 | 7,900 |
-| Medium | 4 | All equal, 1 in 167 | 2,100 |
+| Medium | 4 | All equal, 1 in 166 | 2,100 |
 | Hard   | 5 | All equal, 1 in 185 | 5,500 |
 | Elite  | 6 | All equal, 1 in 138 | 8,100 |
 | Master | 7 | Each of the 7 step types is equal, then each step within it | 7,800 |
 
-- **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 136 Hot Cold digs.
+- **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 135 Hot Cold digs.
 - **The master types** are anagrams, coordinates, cryptics, emotes, Falo, Hot Cold and Sherlock.
 - **Challenge scrolls, puzzle boxes and keys** are counted as part of the step that gives them.
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
