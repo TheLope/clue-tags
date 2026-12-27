@@ -40,10 +40,11 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Three steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry` and `+PHAR 1: +robes Yawn`.
+- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
-- **House routes lose close calls** to a Spellbook Swap, as loading the house can take longer than measured. The exception is before a fight, as they pass the pool.
+- **House routes lose close calls** to a Spellbook Swap, as loading the house can take longer than measured. The exception is when the pool is useful: before a fight, or in master, where Special Attack and Hitpoints run down more.
 - **Balloons, gliders, minecarts and mushtrees** are compared by hand, and only where they looked useful. Other routes are all compared automatically.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
@@ -76,6 +77,7 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 - 2 tiles per tick, rounded up, and energy never runs out
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
+- Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
@@ -228,6 +230,8 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 
 - **Order:** the teleport first, then each thing in the order you do it.
 - **Directions:** the way to start running when you land, for places you might not recognise. They're left out where most players already know the way, such as a well-known NPC. Older tags don't all follow this.
+- **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
+- **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
@@ -292,6 +296,7 @@ These aren't calculated, so they come down to what most people would rather have
 - Counting an extra bank trip as worth it for any saving, however small
 - Which places are well known enough not to need a direction
 - How much risk is acceptable in the Wilderness
+- How much detail digs need, now that the Clue Scroll plugin's *Identify* option highlights the tile. That tile isn't always the closest one you can dig from
 
 ## What's least certain
 
