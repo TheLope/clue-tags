@@ -23,6 +23,7 @@ theme:
 nav:
   - Home: index.md
   - FAQ: faq.md
+  - Methodology: methodology.md
   - Changelog: changelog.md
   - Clue Details:
     - Clue Details: details/index.md
