@@ -77,7 +77,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 ### Running
 
-Most runs are measured on a map, not timed in game, so they can be a few ticks out. Where it was close, both routes were usually compared in game. That settled about 30 steps. Six have been checked against the map so far: two routes each to 3548, master 693 and master 528. Four were within 1 tick, one was 3 ticks longer, and one was 11 longer because of an obstacle pipe.
+Most runs are measured on a map, so they can be a few ticks out. Where it was close, both routes were usually compared in game.
 
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
@@ -87,7 +87,7 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
-- Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is the same for every teleport. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
+- Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
 - A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport
 
