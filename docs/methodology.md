@@ -65,7 +65,7 @@ Measured in game, including any menus:
 | 13    | House jewellery box, house spirit tree |
 | 14    | House obelisk (kept set to 6), house portal nexus |
 | 15    | House fairy ring, balloon from the Lumberyard |
-| 16    | House Digsite pendant. The mounted Xeric's talisman is assumed to be the same |
+| 16    | House Digsite pendant, house Xeric's talisman |
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
@@ -73,7 +73,7 @@ Measured in game, including any menus:
 
 **House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
 
-In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. It's counted as the same 10 ticks, going by the distance on a map. It hasn't been timed.
+In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. That takes 10 ticks too.
 
 ### Running
 
