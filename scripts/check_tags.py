@@ -298,6 +298,9 @@ def check_teleports(where, tags):
             report("minigame-highlight", where, t.id, f"'{t.text}' should highlight {expected}, not {grouping}")
         if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"]:
             report("plus", where, t.id, f"'{t.text}' starts with +, but doesn't highlight anything to bank for")
+        tools = {SPADE, STRANGE_DEVICE, *RULES["start_items"]} | CAPES["maxed"] | CAPES["unmaxed"]
+        if t.teleport == "BANK" and not set(t.items) - tools:
+            report("bank-step", where, t.id, f"'{t.text}' goes to any bank, but doesn't highlight anything to bank for")
         if name and not t.suicide:
             worn[name].append(t)
     # A worn item is worn for every step in the tier
@@ -449,6 +452,8 @@ def check_variants(tier, maxed, unmaxed):
         if m.text == u.text:
             if set(m.items) - capes != set(u.items) - capes or set(m.widgets) != set(u.widgets):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
+            elif bool(set(m.items) & capes) != bool(set(u.items) & capes):
+                report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
         elif not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
 
