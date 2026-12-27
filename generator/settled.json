@@ -3,7 +3,7 @@
   "steps": {
     "13": { "teleport": "DIA D", "reason": "faster in game than COMB 2" },
     "506": { "teleport": "ROW", "reason": "faster in game" },
-    "524": { "teleport": "BKR", "reason": "about even, and it passes the house pool" },
+    "524": { "teleport": "BKR", "reason": "the Mort'ton scroll needs coins for the swamp boat" },
     "528": { "teleport": "PADD", "reason": "37 ticks in game, against 42 for GSA 1" },
     "591": { "teleport": "BOX Q", "reason": "about even, and it passes the house pool" },
     "592": { "teleport": "1 VARR", "reason": "faster in game, through the shortcut" },
