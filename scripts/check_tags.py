@@ -421,6 +421,8 @@ def check_banking(where, tier, tags, bank):
             report("plus", where, t.id, f"'{t.text}' starts with +, but everything it highlights is carried")
         if "+" not in t.text and any(i in banked for i in items) and not any(i in carried for i in items):
             report("plus", where, t.id, f"'{t.text}' needs a banked item, but has no +")
+        if t.banks_first and "+" in t.text[1:]:
+            report("plus", where, t.id, f"'{t.text}' only needs the first +, as one bank trip covers everything")
 
     # The same teleport is either carried or banked, not both
     seen = defaultdict(lambda: defaultdict(list))

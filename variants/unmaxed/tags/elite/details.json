@@ -1939,7 +1939,7 @@
     },
     {
         "id": 414,
-        "text": "+SAIL 4: +mith 2h",
+        "text": "+SAIL 4: mith 2h",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -2052,7 +2052,7 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +shayz plate",
+        "text": "+SAIL 4: shayz plate",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -2063,7 +2063,7 @@
     },
     {
         "id": 424,
-        "text": "+SAIL 4: +nickel",
+        "text": "+SAIL 4: nickel",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
