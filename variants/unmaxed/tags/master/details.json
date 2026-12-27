@@ -2160,7 +2160,7 @@
     },
     {
         "id": 670,
-        "text": "FELDIP: e dig",
+        "text": "FELDIP: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3243,11 +3243,18 @@
     },
     {
         "id": 746,
-        "text": "REV 1: -ruins dig",
+        "text": "GAME 3: -ruins dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            21802,
+            3853,
+            3855,
+            3857,
+            3859,
+            3861,
+            3863,
+            3865,
+            3867,
             952,
             21800,
             27652,

@@ -2209,7 +2209,7 @@
     },
     {
         "id": 23168,
-        "text": "REV 1: -chin dig",
+        "text": "REV 1: -s dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -2470,7 +2470,7 @@
     },
     {
         "id": 28916,
-        "text": "+QUET Guild: Soar Lead",
+        "text": "+QUET Guild: w Soar Lead",
         "color": "#FFC15FFF",
         "itemIds": [
             33120,
