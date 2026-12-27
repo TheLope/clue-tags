@@ -7,6 +7,7 @@ icon: clue/master
 
 ## Notes
 - Degear and suicide all wildy steps
+    - Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1). Avoid the Webweaver bow, as the ether stays loaded if you don't die, which makes banking for the next suicide step inconsistent
         - **No tome**: Bring the Toxic blowpipe
 - For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
