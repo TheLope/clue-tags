@@ -10,7 +10,7 @@ import { format, generate, parse, readBank, serialise } from "./generate.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
-const [rules, teleports, routes, unmaxed] = ["rules", "teleports", "routes", "unmaxed"].map((name) => JSON.parse(read(`generator/${name}.json`)));
+const [rules, teleports, routes, unmaxed, settled] = ["rules", "teleports", "routes", "unmaxed", "settled"].map((name) => JSON.parse(read(`generator/${name}.json`)));
 const TIERS = ["beginner", "easy", "medium", "hard", "elite", "master"];
 const MAX_CAPE = rules.items.maxCape;
 const maxed = { without: [], has: [], swaps: {}, exceptions: {} };
@@ -28,6 +28,11 @@ const make = (tier, bank, version) => generate({ tags: tags[tier], tier, bank, m
 for (const tier of TIERS) {
   for (const tag of tags[tier]) if (format(parse(tag.text)) !== tag.text) report("can't be read and written back", tag.text);
   if (serialise(make(tier, maxedBanks[tier], maxed).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+}
+
+for (const [id, { teleport, reason }] of Object.entries(settled.steps)) {
+  const tag = TIERS.flatMap((tier) => tags[tier]).find((entry) => entry.id === Number(id));
+  if (!tag?.text.replace("+", "").startsWith(teleport)) report("already settled, but the tag says something else", `${id}: ${tag?.text}, not ${teleport} (${reason})`);
 }
 
 const isKnown = (name, version) => {

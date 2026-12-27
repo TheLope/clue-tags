@@ -281,7 +281,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.18\* | 1.84\* | 4.57\* | 2.30\* | 1.26\* | 1.55\* |
+    | Achievement diary cape | 1.23\* | 1.84\* | 4.57\* | 2.30\* | 1.26\* | 1.55\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.77 | 1.08 |  |  |
     | Book of the Dead |  | 0.25 | 1.53 | 0.27 | 1.17 | 1.52 |
@@ -289,7 +289,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Camulet |  |  |  | 0.54 |  |  |
     | Catherby tablet |  | 0.54 |  |  |  |  |
     | Chronicle | 0.41 |  |  |  |  |  |
-    | Combat bracelet | 0.41 | 0.92 | 0.86 | 1.05 |  | 0.15\* |
+    | Combat bracelet | 0.31 | 0.92 | 0.86 | 1.05 |  | 0.15\* |
     | Desert amulet |  |  |  |  | 0.43 |  |
     | Digsite pendant |  |  |  |  | 0.87 |  |
     | Drakan's medallion |  |  |  |  | 0.43 | 1.07 |
@@ -318,10 +318,10 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Rada's blessing |  | 0.18 | 0.24 |  |  |  |
     | Ring of dueling |  | 0.52 | 0.65 | 0.51 |  |  |
     | Ring of the elements | 1.03 | 1.08 | 0.67 |  |  |  |
-    | Ring of wealth |  | 1.08 | 1.72 | 2.54 | 1.17 | 0.77 |
+    | Ring of wealth |  | 1.12 | 1.72 | 2.54 | 1.17 | 0.77 |
     | Royal seed pod |  |  |  | 0.81 |  |  |
     | Senntisten tablet | 0.51 | 0.54 |  |  |  |  |
-    | Skills necklace | 0.46 | 1.21 | 0.29 | 0.54 |  |  |
+    | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
     | Slayer ring |  |  | 1.17 |  | 1.22 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
