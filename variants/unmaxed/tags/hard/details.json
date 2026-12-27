@@ -2209,16 +2209,11 @@
     },
     {
         "id": 23168,
-        "text": "REV 1: -s dig",
-        "color": "#FFFF0000",
+        "text": "HUNT 2: dig",
+        "color": "#FFC15FFF",
         "itemIds": [
-            21802,
-            952,
-            21800,
-            27652,
-            21820,
-            13069,
-            23742
+            9949,
+            952
         ]
     },
     {
@@ -2470,17 +2465,11 @@
     },
     {
         "id": 28916,
-        "text": "+QUET Guild: w Soar Lead",
+        "text": "HUNT 3: Soar Lead",
         "color": "#FFC15FFF",
         "itemIds": [
-            33120,
+            9949,
             28917
-        ],
-        "widgetIds": [
-            {
-                "componentId": 62193676,
-                "childIndex": 3
-            }
         ]
     },
     {
