@@ -72,12 +72,13 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 ### Running
 
-Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible. The four checked in game so far were all within 1 tick of the map: two routes to 3548, and two to master 693.
+Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible. Six have been checked against the map so far: two routes each to 3548, master 693 and master 528. Four were within 1 tick, one was 3 ticks longer, and one was 11 longer because of an obstacle pipe.
 
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
+- Some shortcuts, about a quarter of those in the map data, have no time listed. They're counted as almost nothing, so routes through them can take longer than shown
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
@@ -96,7 +97,6 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
     | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
     | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that takes up a slot |
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
-    | Master | 528   | `PADD: -air dig` | 76 | Giantsoul amulet, Bryophyta | 73 | Not compared in game yet |
     | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 
 ### Suicide steps
