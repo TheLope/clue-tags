@@ -11,6 +11,7 @@
     "628": { "teleport": "BANN", "reason": "closer to a furnace than the lyre, and both are banked for" },
     "650": { "teleport": "ROW", "reason": "faster in game" },
     "654": { "teleport": "HILT", "reason": "faster in game" },
+    "657": { "teleport": "PHAR 1", "reason": "about even with the Camulet, counting the pyramid exit timed for 12099" },
     "713": { "teleport": "BOX Q", "reason": "about even, and it passes the house pool" },
     "721": { "teleport": "BKR", "reason": "35 ticks from the fairy ring in game, against 37 for BIP, which also needs the Agility shortcut" },
     "2695": { "teleport": "RATS 4", "reason": "faster in game" },
