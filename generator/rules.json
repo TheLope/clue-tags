@@ -45,7 +45,7 @@
   },
   "carriedSlots": {
     "about": "Which slots of a bank tag are the worn and carried items.",
-    "beginner": { "below": 32, "also": [] },
+    "beginner": { "below": 48, "also": [] },
     "easy": { "below": 48, "also": [] },
     "medium": { "below": 48, "also": [] },
     "hard": { "below": 32, "also": [39, 55] },
