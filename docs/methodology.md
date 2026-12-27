@@ -327,6 +327,7 @@ You run out of room when items left over from a bank step take up slots at an em
 
 - Putting an item back at a bank costs 1 tick, dropping a cheap one costs 1, and an extra bank trip costs 10
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
+- **Caskets:** easy and medium keep theirs in its own slot, as you don't bank between clues. From hard up, it's banked when you pick up the next clue. If you skip that more than about 1 in 5 times in hard, or 2 in 5 in elite, a 5th slot starts to pay off
 - Which items are left over, and which are used up on the step, is judged by their names
 - Master is close enough to go either way. Mains can get the slot for free with a Chugging barrel, as it holds several potions but only works next to a bank
 - Teleport tablets are carried as a stack, so they aren't a good thing to drop. Irons have to make them, so a setup for irons could choose differently
