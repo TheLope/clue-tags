@@ -37,8 +37,9 @@ const isKnown = (name, version) => {
 
 const notItems = ["House", "Spell", "Minigame", "Boat", "Max cape", "Construction cape"];
 const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.uses))].filter((name) => !notItems.includes(name));
-// The sword also cuts webs, so some steps need it whichever way you get there. The scroll book has its own Revenant cave teleports
-const alsoForSteps = ["Wilderness sword", "Revenant cave scroll"];
+// The sword also cuts webs, so some steps need it whichever way you get there. Falo can ask for the hilt, and the scroll book has
+// its own Revenant cave teleports
+const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll"];
 const onlyWay = new Map();
 let changed = 0;
 
