@@ -19,6 +19,7 @@ icon: clue/hard
     - Always use the pool when a route goes through your house
     - Saradomin wizard/Double agent: Restore at your house first if below 50%
     - Zamorak wizard: Fight without restoring
+- **Divine super combat**: Drink a dose before a fight if it isn't active. Fighting without it costs more time than almost any gear choice
 - **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
 - **Suicide steps**: Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
