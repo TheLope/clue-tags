@@ -321,6 +321,7 @@ def check_colours(where, tier, tags):
 def check_methodology(all_tags):
     """The minigame table on the methodology page lists the steps that use one."""
     page = (ROOT / "docs/methodology.md").read_text(encoding="utf-8")
+    page = page.split('"What each step is worth"')[1].split("\n### ")[0]
     for tier in TIERS[1:]:
         shown = {int(i) for i in re.findall(rf"^ *\| {tier.title()} +\| (\d{{3,5}}) +\|", page, re.M)}
         used = {t.id for t in all_tags["maxed", tier] if t.teleport.split(" ")[0] in RULES["minigames"]}
