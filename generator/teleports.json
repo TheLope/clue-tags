@@ -261,9 +261,9 @@
   "KEY": {"name": "Key master scroll", "ticks": 5, "uses": "Master scroll book", "items": [[21389]], "buttons": [39125048], "loose": [13249]},
   "WATSON": {"name": "Watson scroll", "ticks": 5, "uses": "Master scroll book", "items": [[21389]], "buttons": [39125050], "loose": [23387]},
   "SPID": {"name": "Spider cave scroll", "ticks": 5, "uses": "Master scroll book", "items": [[21389]], "buttons": [39125055], "loose": [29782]},
-  "REV 1": {"name": "Revenant cave scroll, level 40 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]]},
-  "REV 2": {"name": "Revenant cave scroll, level 26 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]]},
-  "REV 3": {"name": "Revenant cave scroll, level 17 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]]},
+  "REV 1": {"name": "Revenant cave scroll, level 40 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]], "inBook": {"ticks": 5, "uses": "Master scroll book", "items": [[21389]], "loose": [21802], "buttons": [39125049]}},
+  "REV 2": {"name": "Revenant cave scroll, level 26 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]], "inBook": {"ticks": 5, "uses": "Master scroll book", "items": [[21389]], "loose": [21802], "buttons": [39125049]}},
+  "REV 3": {"name": "Revenant cave scroll, level 17 entrance", "ticks": 4, "uses": "Revenant cave scroll", "items": [[21802]], "inBook": {"ticks": 5, "uses": "Master scroll book", "items": [[21389]], "loose": [21802], "buttons": [39125049]}},
   "ANNA": {"name": "Annakarl teleport tablet", "ticks": 4, "uses": "Annakarl tablet", "items": [[12775]]},
   "CARR tablet": {"tag": "CARR", "name": "Carrallanger teleport tablet", "ticks": 4, "uses": "Carrallanger tablet", "items": [[12776]]},
   "GHOR": {"name": "Ghorrock teleport tablet", "ticks": 4, "uses": "Ghorrock tablet", "items": [[12778]]},
@@ -325,5 +325,8 @@
   "GLIDE Gand": {"name": "Royal seed pod, then a glider: Gandius", "ticks": 19, "uses": "Royal seed pod", "items": [[19564]]},
   "GLIDE L Undri": {"name": "Royal seed pod, then a glider: Lemantolly Undri", "ticks": 19, "uses": "Royal seed pod", "items": [[19564]]},
   "GLIDE Sind": {"name": "Royal seed pod, then a glider: Sindarpos", "ticks": 19, "uses": "Royal seed pod", "items": [[19564]]},
-  "APE ATOLL": {"name": "Ape Atoll Teleport", "ticks": 4, "uses": "Spell", "book": 3}
+  "APE ATOLL": {"name": "Ape Atoll Teleport", "ticks": 4, "uses": "Spell", "book": 3},
+  "XER 5": {"name": "Xeric's talisman: Xeric's Honour", "ticks": 4, "uses": "Xeric's talisman", "items": [[13393]]},
+  "SAIL 4": {"name": "Sailors' amulet: Port Sarim", "ticks": 4, "uses": "Sailors' amulet", "items": [[32399]]},
+  "ROR": {"name": "Ring of returning", "ticks": 4, "uses": "Ring of returning", "items": [[21129]]}
 }

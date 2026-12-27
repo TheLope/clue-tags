@@ -67,6 +67,9 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : parts.teleport;
   };
 
+  /** Revenant cave teleports are in the Master scroll book, unless it's a suicide step. */
+  const inBook = (teleport, suicide) => (teleport?.inBook && !suicide ? { ...teleport, ...teleport.inBook } : teleport);
+
   /** Items in the order you use them: to start the step, to teleport, for the step, then the spade. */
   const inOrder = (teleportItems, others) => {
     const start = others.filter((item) => ITEMS.startOfStep.includes(item));
@@ -139,7 +142,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
 
   /** Whether the step itself needs something from the bank. With a + at the front, that covers its items too. */
   const stepBanks = (tag, parts) => {
-    const old = teleports[keyOf(tag, parts)] ?? {};
+    const old = inBook(teleports[keyOf(tag, parts)], parts.degear) ?? {};
     const notForStep = new Set([...kitItems, ...ITEMS.startOfStep, ITEMS.spade, ...(old.items ?? []).flat(), ...(old.loose ?? [])]);
     return parts.words.some((word) => word.startsWith("+")) ||
       (parts.banks && (tag.itemIds ?? []).some((item) => !notForStep.has(item) && bank.all.has(item) && !bank.carried.has(item)));
@@ -152,8 +155,8 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const entrana = tag.text.toLowerCase().includes(WILD.notWilderness);
     return Object.entries(routes[tag.id] ?? {})
       .map(([key, [run, direction, distance, risk]]) => {
-        const teleport = teleports[key];
         const suicide = !entrana && Boolean(parts.degear || (risk && (risk === "suicide" || WILD.alwaysSuicide.includes(tier))));
+        const teleport = inBook(teleports[key], suicide);
         const items = itemsFor(teleport);
         const isCape = /cape$/.test(teleport.uses) && !["Quest point cape", "Music cape", "Achievement diary cape", "Mythical cape"].includes(teleport.uses);
         const spell = teleport.uses === "Spell";
@@ -208,7 +211,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const text = { ...parts, banks: choice.banks, teleport, degear: parts.degear || choice.suicide, words };
 
     // The old teleport's items and buttons go, unless the new one uses them too
-    const old = teleports[keyOf(tag, parts)] ?? {};
+    const old = inBook(teleports[keyOf(tag, parts)], parts.degear) ?? {};
     const oldItems = [...(old.items ?? []).flat(), ...(old.loose ?? [])];
     const oldButtons = (old.buttons ?? []).map((entry) => JSON.stringify(button(entry)));
     const others_ = (tag.itemIds ?? []).filter((item) => !kitItems.has(item) && !oldItems.includes(item) && !choice.items.includes(item));
@@ -246,7 +249,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     // Any bank will do if the step only needs banked items
     else if (parts.teleport === "CRAFT" && version.swaps.CRAFT && usesItems) made = keep(tag, { ...parts, teleport: version.swaps.CRAFT }, "BANK");
     else if (parts.teleport !== "CRAFT" && version.swaps[parts.teleport]) made = keep(tag, { ...parts, teleport: version.swaps[parts.teleport] }, "CON");
-    else if (blocked(teleports[keyOf(tag, parts)])) made = reroute(tag, parts);
+    else if (blocked(inBook(teleports[keyOf(tag, parts)], parts.degear))) made = reroute(tag, parts);
     else made = keep(tag, parts);
 
     if (!made) {

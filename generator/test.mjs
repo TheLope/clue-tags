@@ -37,8 +37,8 @@ const isKnown = (name, version) => {
 
 const notItems = ["House", "Spell", "Minigame", "Boat", "Max cape", "Construction cape"];
 const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.uses))].filter((name) => !notItems.includes(name));
-// The sword also cuts webs, so some steps need it whichever way you get there
-const alsoForSteps = ["Wilderness sword"];
+// The sword also cuts webs, so some steps need it whichever way you get there. The scroll book has its own Revenant cave teleports
+const alsoForSteps = ["Wilderness sword", "Revenant cave scroll"];
 const onlyWay = new Map();
 let changed = 0;
 
@@ -51,15 +51,15 @@ for (const [name, banks, base] of [["maxed", maxedBanks, maxed], ["unmaxed", unm
       const bank = { all: without(banks[tier].all), carried: without(banks[tier].carried) };
       make(tier, bank, version).tags.forEach((tag, i) => {
         const before = tags[tier][i];
-        if (same(tag, before)) return;
-        changed += 1;
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
-        const [parts, old] = [parse(tag.text), parse(before.text)];
         const items = tag.itemIds ?? [];
+        if (before.text.includes(": ") && !parse(before.text).unobtainable && !alsoForSteps.includes(item) && items.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
+        if (same(tag, before)) return;
+        changed += 1;
+        const [parts, old] = [parse(tag.text), parse(before.text)];
         if (format(parts) !== tag.text || /undefined|null| {2}|:\s*$/.test(tag.text)) report("broken text", where);
         if (hasDuplicates(items) || hasDuplicates(tag.widgetIds)) report("highlights something twice", where);
-        if (!alsoForSteps.includes(item) && items.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
         if (version.without.includes("Max cape") && items.includes(MAX_CAPE)) report("highlights the Max cape in unmaxed", where);
         if (old.degear && !parts.degear) report("doesn't degear any more", where);
         if (parts.degear && !/entrana/i.test(tag.text) && tag.color !== rules.wilderness.colour) report("risky, but not red", where);

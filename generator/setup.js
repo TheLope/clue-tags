@@ -45,7 +45,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     let hub = Infinity;
     const byItem = {};
     for (const [key, [run, , , risk]] of Object.entries(routes[id])) {
-      const teleport = teleports[key];
+      const teleport = { ...teleports[key], ...teleports[key].inBook };
       if (risk === "suicide" || version.without.includes(teleport.uses)) continue;
       const ticks = run + teleport.ticks;
       // Minigames and boats are limited, so they only count for the steps whose tags use them

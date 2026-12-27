@@ -281,15 +281,15 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.18\* | 1.84\* | 4.57\* | 2.24\* | 1.26\* | 1.55\* |
+    | Achievement diary cape | 1.18\* | 1.84\* | 4.57\* | 2.30\* | 1.26\* | 1.55\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.77 | 1.08 |  |  |
-    | Book of the Dead |  | 0.25 | 1.56 | 0.27 | 1.17 | 1.52 |
-    | Burning amulet |  |  |  | 1.59 |  |  |
+    | Book of the Dead |  | 0.25 | 1.53 | 0.27 | 1.17 | 1.52 |
+    | Burning amulet |  |  |  | 1.32 |  |  |
     | Camulet |  |  |  | 0.54 |  |  |
     | Catherby tablet |  | 0.54 |  |  |  |  |
     | Chronicle | 0.41 |  |  |  |  |  |
-    | Combat bracelet | 0.41 | 0.92 | 0.65 | 1.05 |  | 0.15\* |
+    | Combat bracelet | 0.41 | 0.92 | 0.86 | 1.05 |  | 0.15\* |
     | Desert amulet |  |  |  |  | 0.43 |  |
     | Digsite pendant |  |  |  |  | 0.87 |  |
     | Drakan's medallion |  |  |  |  | 0.43 | 1.07 |
@@ -302,21 +302,21 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Ghommal's hilt |  |  |  |  | 1.74 | 0.86 |
     | Giantsoul amulet |  | 0.18 | 0.48 |  |  |  |
     | Kandarin headgear |  | 0.18 |  |  | 13.04 | 10.00 |
-    | Karamja gloves |  |  |  | 0.81 |  |  |
+    | Karamja gloves |  |  |  | 0.76 |  |  |
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.36 |  |  |  |  |
     | Lassar tablet | 0.51 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 1.89 | 1.51 | 2.17 | 4.43 |
-    | Max cape | 0.26\* | 2.69\* | 1.82\* | 2.08\* | 3.65\* | 1.81\* |
+    | Master scroll book |  | 0.38 | 1.89 | 1.73 | 2.13 | 4.43 |
+    | Max cape | 0.26\* | 2.69\* | 1.82\* | 1.81\* | 4.35\* | 1.81\* |
     | Morytania legs |  |  | 0.19 | 0.27 | 0.87 | 0.70 |
     | Music cape |  | 0.16 | 0.41 |  |  | 2.01 |
     | Necklace of passage | 0.51 | 0.34 | 0.81 | 1.35 |  |  |
     | Pendant of Ates |  |  | 0.53 | 0.54 | 1.30 |  |
-    | Pharaoh's sceptre |  |  |  | 0.81 | 0.96 |  |
+    | Pharaoh's sceptre |  |  |  | 0.81 | 0.87 |  |
     | Quest point cape |  | 0.18 | 0.43 |  | 1.30 | 0.65 |
     | Quetzal whistle |  | 0.47 | 0.48 |  | 0.43 | 0.99 |
     | Rada's blessing |  | 0.18 | 0.24 |  |  |  |
-    | Ring of dueling |  | 0.52 | 0.65 | 0.70 |  |  |
+    | Ring of dueling |  | 0.52 | 0.65 | 0.51 |  |  |
     | Ring of the elements | 1.03 | 1.08 | 0.67 |  |  |  |
     | Ring of wealth |  | 1.08 | 1.72 | 2.54 | 1.17 | 0.77 |
     | Royal seed pod |  |  |  | 0.81 |  |  |
@@ -325,7 +325,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
     | Slayer ring |  |  | 1.17 |  | 1.22 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
-    | Xeric's talisman |  | 0.40 | 0.53 |  |  | 0.92 |
+    | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.07 |
 
 ### What a 5th free slot saves
 
