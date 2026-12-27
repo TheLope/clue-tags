@@ -287,7 +287,7 @@ optional_steps:
   elite:
     400-424: Sherlock steps. Chivalry needs no items, so the others aren't banked for
   master:
-    543-573: Cryptic steps. Most are skipped with a saved triple step
+    543-575: Cryptic steps. Most are skipped with a saved triple step
 
 # Banked items that no tag highlights, by tier
 never_highlighted:
