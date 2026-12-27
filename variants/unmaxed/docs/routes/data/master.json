@@ -103,7 +103,7 @@
   {"id": 648, "step": "Miazrqa's tower: Dig", "teleport": "NEX MIND", "ticks": 26, "next": {"route": "+Mind Altar tablet", "ticks": 16}},
   {"id": 649, "step": "Sarah's farm: Dig", "teleport": "+EXPL", "ticks": 24, "next": {"route": "Spirit tree: Port Sarim", "ticks": 44}, "easier": {"route": "+Ring of the elements: Air", "ticks": 42}},
   {"id": 650, "step": "Party Room: Dig", "teleport": "ROW 3", "ticks": 25, "next": {"route": "+Skills necklace: Mining Guild", "ticks": 28}},
-  {"id": 651, "step": "Crafting Guild: Dig", "teleport": "BANK", "ticks": null, "next": {"route": "+Skills necklace: Crafting Guild", "ticks": 12}},
+  {"id": 651, "step": "Crafting Guild: Dig", "teleport": "BOX G", "ticks": 21, "next": {"route": "+Skills necklace: Crafting Guild", "ticks": 12}},
   {"id": 652, "step": "Rimmington mine: Dig", "teleport": "CON 2", "ticks": 18, "next": {"route": "+Rimmington tablet", "ticks": 18}},
   {"id": 653, "step": "Mudskipper Point: Dig", "teleport": "AIQ", "ticks": 19, "next": {"route": "Construction cape: Rimmington", "ticks": 67}},
   {"id": 654, "step": "Troll arena: Dig", "teleport": "HILT", "ticks": 69, "next": {"route": "Trollheim Teleport", "ticks": 81}},

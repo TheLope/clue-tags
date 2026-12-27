@@ -61,7 +61,7 @@
   {"id": 3574, "step": "Dwarf Cannon: Search", "teleport": "COMB 4", "ticks": 46, "next": {"route": "Skills necklace: Fishing Guild", "ticks": 51}},
   {"id": 3575, "step": "Heckel Funch: Talk", "teleport": "POD", "ticks": 27, "next": {"route": "Diary cape: Western", "ticks": 25}, "easier": {"route": "Spirit tree: Gnome Stronghold", "ticks": 41}},
   {"id": 3577, "step": "Gnome trainer: Talk", "teleport": "DIA F", "ticks": 18, "next": {"route": "Spirit tree: Gnome Stronghold", "ticks": 20}},
-  {"id": 3579, "step": "Entrana: Search", "teleport": "GLORY 2", "ticks": null, "next": {"route": "Spirit tree: Port Sarim", "ticks": 64}, "easier": {"route": "Ring of the elements: Air", "ticks": 74}},
+  {"id": 3579, "step": "Entrana: Search", "teleport": "SKIL 3", "ticks": null, "next": {"route": "Spirit tree: Port Sarim", "ticks": 64}, "easier": {"route": "Ring of the elements: Air", "ticks": 74}},
   {"id": 3580, "step": "Karamja Volcano: Dig", "teleport": "DIA 9", "ticks": 43, "next": {"route": "Amulet of glory: Karamja", "ticks": 50}},
   {"id": 7239, "step": "Wilderness Agility south: Dig", "teleport": "ICE", "ticks": 34, "next": {"route": "Ghorrock tablet", "ticks": 69}},
   {"id": 7241, "step": "BLR south-west: Dig", "teleport": "BLR", "ticks": 25, "next": {"route": "+Quest point cape: Legends' Guild", "ticks": 10}, "note": "A close call. The Quest point cape needs a bank trip first"},
