@@ -137,6 +137,14 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     return finish(tag, parts, items, widgets);
   }
 
+  /** Whether the step itself needs something from the bank. With a + at the front, that covers its items too. */
+  const stepBanks = (tag, parts) => {
+    const old = teleports[keyOf(tag, parts)] ?? {};
+    const notForStep = new Set([...kitItems, ...ITEMS.startOfStep, ITEMS.spade, ...(old.items ?? []).flat(), ...(old.loose ?? [])]);
+    return parts.words.some((word) => word.startsWith("+")) ||
+      (parts.banks && (tag.itemIds ?? []).some((item) => !notForStep.has(item) && bank.all.has(item) && !bank.carried.has(item)));
+  };
+
   /** Every teleport this version could use for a step, fastest first. */
   function options(tag, parts) {
     // Sherlock's steps have routes for going back to him, so they don't help with reaching the task
@@ -158,7 +166,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
           !(suicide && (spell || teleport.uses === "House" || teleport.uses === "Master scroll book"));
         const banks = !carried && !suicide;
         // If the step needs something from the bank anyway, getting the teleport too costs nothing extra
-        const extraTrip = banks && !parts.words.some((word) => word.startsWith("+"));
+        const extraTrip = banks && !stepBanks(tag, parts);
         const ticks = run + teleport.ticks + (swapped ? rules.spellbookSwap : 0) + (extraTrip ? rules.bankTrip : 0);
         const needsTab = spell || teleport.uses === "Minigame" || items.some((item) => worn.has(item));
         return { key, teleport, items, direction, distance, suicide, swapped, banks, extraTrip, needsTab, ticks, allowed };
@@ -191,6 +199,10 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     }
     // One bank trip covers everything
     if (choice.banks) words = words.map((word) => word.replace("+", ""));
+    else if (stepBanks(tag, parts) && !words.some((word) => word.startsWith("+"))) {
+      const at = words.findIndex((word) => !COMPASS.test(word));
+      words = words.map((word, i) => (i === at ? `+${word}` : word));
+    }
 
     const teleport = `${choice.swapped ? `${choice.teleport.book} ` : ""}${choice.teleport.tag ?? choice.key}`;
     const text = { ...parts, banks: choice.banks, teleport, degear: parts.degear || choice.suicide, words };
