@@ -7,6 +7,7 @@
     "528": { "teleport": "PADD", "reason": "37 ticks in game, against 42 for GSA 1" },
     "591": { "teleport": "BOX Q", "reason": "about even, and it passes the house pool" },
     "592": { "teleport": "1 VARR", "reason": "faster in game, through the shortcut" },
+    "628": { "teleport": "BANN", "reason": "closer to a furnace than the lyre, and both are banked for" },
     "650": { "teleport": "ROW", "reason": "faster in game" },
     "654": { "teleport": "HILT", "reason": "faster in game" },
     "713": { "teleport": "BOX Q", "reason": "about even, and it passes the house pool" },
