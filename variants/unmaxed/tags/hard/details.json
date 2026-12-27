@@ -1237,6 +1237,12 @@
         "color": "#FFFF00AF",
         "widgetIds": [
             {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286984
+            },
+            {
                 "componentId": 10747946
             }
         ]
