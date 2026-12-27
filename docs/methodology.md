@@ -44,6 +44,8 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Fights:** a route through the house can win a close call, as it passes the pool.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
+[Alternative Routes](routes/index.md) lists the estimated time for each step, and the next best route.
+
 ### Teleport times
 
 Measured in game, including any menus:
@@ -218,6 +220,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Items that move between tiers
+- Tags whose teleport changed without updating Alternative Routes
 - Differences between maxed and unmaxed that aren't because of the Max cape
 
 Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.

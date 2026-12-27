@@ -738,6 +738,43 @@ def define_env(env):
 { setup(tier) }
 """
 
+    @env.macro
+    def routes(tier):
+        with open(f'tags/{ tier }/details.json', encoding='utf-8') as f:
+            tags = {step['id']: step['text'] for step in json.load(f)}
+        with open(f'docs/routes/data/{ tier }.json', encoding='utf-8') as f:
+            rows = json.load(f)
+
+        def cell(route, name):
+            if not route:
+                return ''
+            ticks = route['ticks']
+            return f"{ name } **({ '?' if ticks is None else ticks })**"
+
+        lines = [
+            '| ID | Step | Tag | Next best | Easier to get |',
+            '| -- | ---- | --- | --------- | ------------- |',
+        ]
+        for row in rows:
+            if row['id'] not in tags:
+                continue
+            best, easier = row.get('next'), row.get('easier')
+            best_cell = cell(best, best and best['route']) or 'Not measured'
+            if row.get('note'):
+                best_cell += f"<br>*{ row['note'] }*"
+            lines.append(
+                f"| { row['id'] } | { row['step'] } | { cell(row, '`' + tags[row['id']] + '`') } "
+                f"| { best_cell } | { cell(easier, easier and easier['route']) } |"
+            )
+        table = '\n'.join(lines)
+        return f"""
+{ title(f"{ tier.title() } Alternative Routes", f"Clue_scroll_({ tier })_detail") }
+
+See [Alternative Routes](index.md) for what the columns mean and how the ticks are estimated.
+
+{ table }
+"""
+
     def get_certain_keys(data, keys):
         result = []
         for item in data:

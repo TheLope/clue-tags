@@ -325,6 +325,17 @@ def check_methodology(all_tags):
             report("methodology", "docs/methodology.md", step, f"the minigame table and the {tier} tags don't agree on step {step}")
 
 
+def check_routes(variant, tier, tags):
+    """The alternative routes page has the same teleport as each tag."""
+    path = f"docs/routes/data/{tier}.json"
+    teleports = {t.id: t.text.split(":")[0] for t in tags}
+    for row in json.loads(read(variant, path)):
+        if row["id"] not in teleports:
+            report("routes", f"{variant} {path}", row["id"], "isn't a step")
+        elif row["teleport"] != teleports[row["id"]]:
+            report("routes", f"{variant} {path}", row["id"], f"is for {row['teleport']}, but the tag uses {teleports[row['id']]}. Update its ticks and routes")
+
+
 def spellbook(component):
     """1 is Standard, 2 Ancient, 3 Arceuus and 4 Lunar. Teleport to Boat is on all of them."""
     return next((book for book, (first, last) in RULES["spellbooks"].items() if first <= component <= last), None)
@@ -515,6 +526,7 @@ def main():
         check_colours(where, tier, tags)
         bank = load_bank(variant, tier)
         if tier != "beginner":
+            check_routes(variant, tier, tags)
             check_banking(where, tier, tags, bank)
             check_layout(where, tier, bank)
     for tier in TIERS:
