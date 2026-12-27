@@ -1,0 +1,55 @@
+{
+  "about": "How a version of the tags is generated from the maxed ones. See README.md in this folder.",
+
+  "bankTrip": 10,
+  "spellbookSwap": 4,
+  "tie": 2,
+  "spellbook": { "beginner": 1, "easy": 1, "medium": 4, "hard": 4, "elite": 4, "master": 4 },
+
+  "routeWords": {
+    "about": "Words that describe the way there. They are dropped when the teleport changes. Everything else describes the step and stays.",
+    "words": ["balloon", "exit", "gate", "portal", "around", "gp", "row", "cart"]
+  },
+  "directions": {
+    "about": "The direction is recalculated when the teleport changes. A tag without one stays that way, unless you used to land close by and now don't.",
+    "closeBy": 10,
+    "farAway": 20
+  },
+
+  "wilderness": {
+    "about": "Elite and master always suicide in the Wilderness, as their setups cost more to lose. Hard does if you land or finish somewhere risky.",
+    "colour": "#FFFF0000",
+    "alwaysSuicide": ["elite", "master"],
+    "notWilderness": "entrana"
+  },
+  "suicideKit": {
+    "about": "The order items are listed in on suicide steps. The cape is the one you leave with.",
+    "symbol": 21800,
+    "bow": 27652,
+    "order": [21800, 27652, 21820, "cape", 23742, 24644, 24621, 10016]
+  },
+
+  "items": {
+    "spade": 952,
+    "maxCape": 13280,
+    "constructionCape": 9790,
+    "diaryCape": 13069,
+    "startOfStep": [19939, 23183, 13140]
+  },
+  "buttons": {
+    "magicTab": 10747962,
+    "spellbookSwap": 14286997,
+    "swapMenu": 14352385,
+    "equipmentTab": 10747960,
+    "teleportToBoat": 14286931
+  },
+  "carriedSlots": {
+    "about": "Which slots of a bank tag are the worn and carried items.",
+    "beginner": { "below": 32, "also": [] },
+    "easy": { "below": 48, "also": [] },
+    "medium": { "below": 48, "also": [] },
+    "hard": { "below": 32, "also": [39, 47] },
+    "elite": { "below": 32, "also": [39, 47] },
+    "master": { "below": 32, "also": [39, 47] }
+  }
+}

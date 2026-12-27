@@ -26,6 +26,9 @@ jobs:
       - name: Check tags, bank tags, setups and hotkey swaps
         run: python scripts/check_tags.py
 
+      - name: Check that the generator recreates the unmaxed tags
+        run: node generator/run.mjs
+
   build-site:
     runs-on: ubuntu-latest
     timeout-minutes: 10

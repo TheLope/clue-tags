@@ -1,0 +1,40 @@
+{
+  "about": "The unmaxed version: no Max cape. It has the Construction, Fishing and Strength capes instead.",
+  "folder": "variants/unmaxed",
+  "without": ["Max cape"],
+  "has": ["Construction cape", "Fishing cape", "Strength cape"],
+
+  "swaps": {
+    "about": "Teleports that go to the same place another way, so nothing else in the tag changes.",
+    "MAX A": "CON 1",
+    "MAX B": "CON 2",
+    "MAX C": "CON 3",
+    "MAX D": "CON 4",
+    "MAX E": "CON 5",
+    "MAX F": "CON 6",
+    "MAX G": "CON 7",
+    "MAX H": "CON 8",
+    "MAX I": "CON 9",
+    "MAX J": "CON A",
+    "MAX K": "BOAT",
+    "CRAFT": "BANK"
+  },
+
+  "exceptions": {
+    "625": {
+      "type": "needed for the step",
+      "reason": "Falo wants the whole Graceful outfit. The Max cape counts as its cape, but the Construction cape doesn't",
+      "replaceItem": { "9790": 11852 }
+    },
+    "2811": {
+      "type": "undecided",
+      "reason": "The rules add a direction, as you now land 96 tiles away: GAME 2: s +rope dig",
+      "keepWords": true
+    },
+    "10236": {
+      "type": "undecided",
+      "reason": "The Skills necklace takes the same 21 ticks and needs no tab change, so the rules pick SKIL 1: Rasp",
+      "teleport": "FISH"
+    }
+  }
+}

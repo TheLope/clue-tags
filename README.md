@@ -63,6 +63,11 @@ Build the whole site locally with:
 scripts/build.sh
 ```
 
+## Generator
+
+`generator/` can recreate the unmaxed tags from the maxed ones. The site doesn't use it yet, see
+[its README](generator/README.md).
+
 ## Checks
 
 Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
