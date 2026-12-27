@@ -386,7 +386,6 @@ It also builds the site, to catch broken pages and links.
 **By hand,** as these need other data or judgement:
 
 - NPCs, digs and enemies against RuneLite's clue data
-- Whether the number after a teleport is the right one, like `GLORY 3`
 - Compass directions against map coordinates
 - Tag length in the inventory
 - Whether a route is the fastest, kill times and scroll supply
@@ -396,7 +395,7 @@ It also builds the site, to catch broken pages and links.
 These aren't calculated, so they come down to what most people would rather have:
 
 - 3 minigame steps per tier
-- Banking at the Crafting Guild, though another bank may be slightly closer
+- Banking at the Crafting Guild
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping items in the same spot across tiers, even if another layout is tidier
 - Counting an extra bank trip as worth it for any saving, however small
