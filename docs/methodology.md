@@ -383,8 +383,8 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Pace** is tested at [EHC's pace](#pace) for each tier, and at 45, 60 and 80 ticks per step. The gear comparisons come out the same way at all of them.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
-- **Vengeance** is only counted where a page says so.
-- **Not included:** projectile travel time, the cost of supplies, walking to the target, thralls and damage taken.
+- **Vengeance and thralls** are only counted where a page says so.
+- **Not included:** projectile travel time, the cost of supplies, walking to the target and damage taken.
 
 ## Tag text
 
