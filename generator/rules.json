@@ -48,7 +48,7 @@
     "beginner": { "below": 32, "also": [] },
     "easy": { "below": 48, "also": [] },
     "medium": { "below": 48, "also": [] },
-    "hard": { "below": 32, "also": [39, 47] },
+    "hard": { "below": 32, "also": [39, 55] },
     "elite": { "below": 32, "also": [39, 47] },
     "master": { "below": 32, "also": [39, 47] }
   }

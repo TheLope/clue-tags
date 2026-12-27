@@ -229,7 +229,7 @@ The 28 slots are filled in this order:
 | 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
 | 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
 
-1. **Free slots** are for STASH items and anything you bank for. STASH steps need at most 3 items in easy, medium and hard, and equipping a two-handed weapon can take one more. The exact number is still a preference. It stays the same, so a new item has to replace one that saves less.
+1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more. A 5th has to save more time than the weakest teleport item, and doesn't in any tier. Hard still has one for now, and its gear review fills it with something cheap that you can drop when you need the room.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
@@ -312,6 +312,24 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Slayer ring |  | 1.17 |  | 1.22 |  |
     | Western banner |  |  | 0.54 | 0.43 |  |
     | Xeric's talisman | 0.40 | 0.53 |  |  | 0.92 |
+
+### What a 5th free slot saves
+
+You run out of room when items left over from a bank step take up slots at an emote step. In ticks per clue:
+
+| Tier   | 5th free slot saves | Weakest teleport item saves |
+| ------ | ------------------- | --------------------------- |
+| Easy   | 0    | 0.16 |
+| Medium | 0    | 0.29 |
+| Hard   | 0.14 | 0.32, for the next item that would go there |
+| Elite  | 0.11 | 0.43 |
+| Master | 0.8  | 0.65, or 0.77 with the gear in review |
+
+- Putting an item back at a bank costs 1 tick, dropping a cheap one costs 1, and an extra bank trip costs 10
+- Leftovers worth under 5k are dropped. Anything else needs the extra trip
+- Which items are left over, and which are used up on the step, is judged by their names
+- Master is close enough to go either way. Mains can get the slot for free with a Chugging barrel, as it holds several potions but only works next to a bank
+- Teleport tablets are carried as a stack, so dropping them costs the whole stack. Irons have to make them, so a setup for irons could choose differently
 
 ### Run energy
 
@@ -422,7 +440,7 @@ It also builds the site, to catch broken pages and links.
 
 These aren't calculated, so they come down to what most people would rather have:
 
-- 3 minigame steps per tier, and how many slots to leave free
+- 3 minigame steps per tier
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping items in the same spot across tiers, even if another layout is tidier
 - Counting an extra bank trip as worth it for any saving, however small
