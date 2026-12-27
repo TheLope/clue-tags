@@ -154,10 +154,10 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
   function options(tag, parts) {
     // Sherlock's steps have routes for going back to him, so they don't help with reaching the task
     if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && rules.sherlockTasks.steps.some(([first, last]) => tag.id >= first && tag.id <= last)) return [];
-    const entrana = tag.text.toLowerCase().includes(WILD.notWilderness);
+    const notWilderness = WILD.notWilderness.some((word) => tag.text.toLowerCase().includes(word));
     return Object.entries(routes[tag.id] ?? {})
       .map(([key, [run, direction, distance, risk]]) => {
-        const suicide = !entrana && Boolean(parts.degear || (risk && (risk === "suicide" || WILD.alwaysSuicide.includes(tier))));
+        const suicide = !notWilderness && Boolean(parts.degear || (risk && (risk === "suicide" || WILD.alwaysSuicide.includes(tier))));
         const teleport = inBook(teleports[key], suicide);
         const items = itemsFor(teleport);
         const isSkillCape = isCape(teleport.uses) && !["Quest point cape", "Music cape", "Achievement diary cape", "Mythical cape"].includes(teleport.uses);

@@ -303,13 +303,13 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Eternal teleport crystal |  |  |  |  | 1.30 | 1.90 |
     | Explorer's ring |  | 0.25 |  |  |  |  |
     | Fremennik sea boots |  |  | 0.41 |  |  |  |
-    | Games necklace |  | 0.43 | 0.67 |  |  |  |
+    | Games necklace |  | 0.27 | 0.67 |  |  |  |
     | Ghommal's hilt |  |  |  |  | 1.74 | 0.86 |
     | Giantsoul amulet |  | 0.18 | 0.48 |  |  |  |
     | Kandarin headgear |  | 0.18 |  |  | 13.04 | 10.00 |
     | Karamja gloves |  |  |  | 0.76 |  |  |
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
-    | Khazard tablet |  | 0.36 |  |  |  |  |
+    | Khazard tablet |  | 0.18 |  |  |  |  |
     | Lassar tablet | 0.51 |  |  |  |  |  |
     | Master scroll book |  | 0.38 | 1.90 | 1.73 | 2.04 | 4.36 |
     | Max cape | 0.26\* | 2.69\* | 1.83\* | 1.81\* | 4.35\* | 1.81\* |

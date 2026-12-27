@@ -79,7 +79,7 @@ for (const [name, banks, base] of [["maxed", maxedBanks, maxed], ["unmaxed", unm
         if (hasDuplicates(items) || hasDuplicates(tag.widgetIds)) report("highlights something twice", where);
         if (version.without.includes("Max cape") && items.includes(MAX_CAPE)) report("highlights the Max cape in unmaxed", where);
         if (old.degear && !parts.degear) report("doesn't degear any more", where);
-        if (parts.degear && !/entrana/i.test(tag.text) && tag.color !== rules.wilderness.colour) report("risky, but not red", where);
+        if (parts.degear && !/entrana|naked/i.test(tag.text) && tag.color !== rules.wilderness.colour) report("risky, but not red", where);
         if (parts.banks && !old.banks && parts.words.some((word) => word.startsWith("+"))) report("has two + signs", where);
         if (/^[1-4] /.test(parts.teleport) && rules.spellbook[tier] === 1) report("needs Spellbook Swap, which isn't on this spellbook", where);
         if (parts.teleport !== old.teleport && !isKnown(parts.teleport, version)) report("unknown teleport", where);

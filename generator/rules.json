@@ -24,7 +24,7 @@
     "about": "Elite and master always suicide in the Wilderness, as their setups cost more to lose. Hard does if you land or finish somewhere risky.",
     "colour": "#FFFF0000",
     "alwaysSuicide": ["elite", "master"],
-    "notWilderness": "entrana"
+    "notWilderness": ["entrana", "naked"]
   },
   "suicideKit": {
     "about": "The order items are listed in on suicide steps. The cape is the one you leave with.",

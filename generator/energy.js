@@ -30,7 +30,7 @@ export function potionValue({ tags, tier, setups, teleports, routes }) {
     if (!type || setups.savedSherlock.some(([first, last]) => tag.id >= first && tag.id <= last)) continue;
     const name = parts.teleport.replace(/^[123] /, "");
     if (!groups.has(type)) groups.set(type, []);
-    groups.get(type).push({ run: routes[tag.id]?.[name]?.[0], house: teleports[name]?.uses === "House", dies: parts.degear && !/entrana/i.test(tag.text) });
+    groups.get(type).push({ run: routes[tag.id]?.[name]?.[0], house: teleports[name]?.uses === "House", dies: parts.degear && !/entrana|naked/i.test(tag.text) });
   }
   const types = [...groups.values()];
   for (const steps of types) {
