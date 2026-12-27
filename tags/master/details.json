@@ -97,7 +97,7 @@
     },
     {
         "id": 510,
-        "text": "QPC: Radimus",
+        "text": "+QPC: Radimus",
         "color": "#FFFF5A00",
         "itemIds": [
             13068
@@ -2402,12 +2402,26 @@
     },
     {
         "id": 693,
-        "text": "QPC: s dig",
+        "text": "1 ARDY: e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13068,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286892
+            }
         ]
     },
     {

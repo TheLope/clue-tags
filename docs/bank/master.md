@@ -19,6 +19,7 @@ icon: clue/master
     - **Death Charge**: Optional. Cast Spellbook Swap while running to a fight, then Death Charge and Vengeance as you arrive. It restores 15% Special Attack on the kill
     - **Surge potion**: Optional, if you can spare a slot. Drink it at 75% Special Attack or less while travelling
         - **Mains**: To save the slot, replace the Divine super combat with a Chugging barrel holding both potions. It only works next to a bank
+- **Extended stamina potion**: Drink a dose when you're below about 60% run energy. If you run out, cast Vile Vigour with a Spellbook Swap, which turns prayer into run energy and can be cast while running
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
 - **Obligator** > **Inquisitor's mace** (close alternative)
     - Use Smash (3 ticks, compared to 4 for the mace), then Thrust (5 ticks) to finish at about 30 HP or less
@@ -33,7 +34,8 @@ icon: clue/master
 - **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - To reduce inventory space, remove items as needed:
-    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc.
+    - **Ring of wealth**: Saves about 0.8 ticks per clue
+    - **Extended stamina potion**: Saves about 0.9 ticks per clue
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
