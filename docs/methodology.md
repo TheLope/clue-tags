@@ -50,7 +50,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 ### Teleport times
 
-Measured in game, including any menus:
+Measured in game, including any menus. The bank trip is an assumption:
 
 | Ticks | Teleport |
 | ----- | -------- |
@@ -67,6 +67,8 @@ Measured in game, including any menus:
 | 16    | House Digsite pendant. The mounted Xeric's talisman is assumed to be the same |
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
+
+**The Crafting Guild is a preference.** Most players are used to it, and it's where clues are usually dropped, ready for the next one. On the map, Catherby Teleport is about 2 ticks closer to a bank, but that hasn't been timed.
 
 In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. It's counted as the same 10 ticks, going by the distance on a map. It hasn't been timed.
 
@@ -458,6 +460,7 @@ It also builds the site, to catch broken pages and links.
 These aren't calculated, so they come down to what most people would rather have:
 
 - 3 minigame steps per tier
+- Banking at the Crafting Guild, though another bank may be slightly closer
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping items in the same spot across tiers, even if another layout is tidier
 - Counting an extra bank trip as worth it for any saving, however small
