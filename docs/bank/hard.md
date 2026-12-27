@@ -21,5 +21,7 @@ icon: clue/hard
     - Zamorak wizard: Fight without restoring
 - **Suicide steps**: Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
+- **Carrallanger teleport**: Bring a small stack, such as 5. They're used about once every 18 clues, so drop or bank the stack whenever you need a 5th free slot
+    - **Irons**: Leave it out, and cast Carrallanger Teleport with a Spellbook Swap instead
 - Book of the Dead is only used for 1 step, drop as needed
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
