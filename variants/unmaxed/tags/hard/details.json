@@ -43,7 +43,7 @@
     },
     {
         "id": 2727,
-        "text": "ROR: -web",
+        "text": "ROR: -web dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -58,7 +58,7 @@
     },
     {
         "id": 2729,
-        "text": "ROR: -hut",
+        "text": "ROR: -hut dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -87,7 +87,7 @@
     },
     {
         "id": 2733,
-        "text": "REV 1: -s hill",
+        "text": "REV 1: -s hill dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -101,7 +101,7 @@
     },
     {
         "id": 2735,
-        "text": "GHOR: -altar",
+        "text": "GHOR: -altar dig",
         "color": "#FFFF0000",
         "itemIds": [
             12778,
@@ -115,7 +115,7 @@
     },
     {
         "id": 2737,
-        "text": "BURN 3: -kbd",
+        "text": "BURN 3: -kbd dig",
         "color": "#FFFF0000",
         "itemIds": [
             21166,
@@ -330,7 +330,7 @@
     },
     {
         "id": 2783,
-        "text": "CLOAK 1: zoo",
+        "text": "CLOAK 1: zoo dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13124,
@@ -468,7 +468,7 @@
     },
     {
         "id": 3520,
-        "text": "1 YANIL: anvil",
+        "text": "1 YANIL: anvil dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -571,7 +571,7 @@
     },
     {
         "id": 3530,
-        "text": "DIA 8: isle",
+        "text": "DIA 8: isle dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -635,7 +635,7 @@
     },
     {
         "id": 3542,
-        "text": "BIP: grotto",
+        "text": "BIP: grotto dig",
         "color": "#FFC15FFF",
         "itemIds": [
             9790,
@@ -653,7 +653,7 @@
     },
     {
         "id": 3546,
-        "text": "CON 9: gu\u0027t",
+        "text": "CON 9: gu\u0027t dig",
         "color": "#FFC15FFF",
         "itemIds": [
             9790,
@@ -662,7 +662,7 @@
     },
     {
         "id": 3548,
-        "text": "GLIDE L Undri: cave",
+        "text": "GLIDE L Undri: cave dig",
         "color": "#FFC15FFF",
         "itemIds": [
             19564,
@@ -923,7 +923,7 @@
     },
     {
         "id": 3580,
-        "text": "DIA 9: eggs",
+        "text": "DIA 9: eggs dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -1094,7 +1094,7 @@
     },
     {
         "id": 7256,
-        "text": "PASS 2: gate",
+        "text": "PASS 2: gate dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21146,
@@ -1155,7 +1155,7 @@
     },
     {
         "id": 7264,
-        "text": "BURN 1: ne s",
+        "text": "BURN 1: ne s dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21166,
@@ -1532,7 +1532,7 @@
     },
     {
         "id": 12564,
-        "text": "BURN 1: ne n",
+        "text": "BURN 1: ne n dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21166,
@@ -2172,7 +2172,7 @@
     },
     {
         "id": 21527,
-        "text": "DIGS 2: zip",
+        "text": "DIGS 2: zip dig",
         "color": "#FFC15FFF",
         "itemIds": [
             9790,
@@ -2181,7 +2181,7 @@
     },
     {
         "id": 23045,
-        "text": "SKIL 6: sw far",
+        "text": "SKIL 6: sw far dig",
         "color": "#FFC15FFF",
         "itemIds": [
             11968,

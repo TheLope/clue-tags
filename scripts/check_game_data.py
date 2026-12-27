@@ -19,7 +19,7 @@ from collections import defaultdict
 
 import yaml
 
-from check_tags import RULES, TIERS, VARIANTS, load_bank, load_tags, read
+from check_tags import RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
@@ -78,25 +78,36 @@ def check_steps(all_tags):
     release = dict(line.split("=", 1) for line in download(PLUGIN).splitlines() if "=" in line)
     repository = re.search(r"github\.com/(.+?)(?:\.git)?$", release["repository"])[1]
     source = download(CLUES.format(repository=repository, commit=release["commit"]))
-    steps = {int(i) for i in re.findall(r"new Clues\((\d+),", source)}
-    item_steps = re.findall(r'new Clues\("(?:[^"\\]|\\.)*", ItemID\.(\w+), ClueTier\.(\w+)', source)
-    expect("Clue Details steps", len(steps) + len(item_steps), 1000)
+    found = re.findall(r'new Clues\((?:(\d+), )?"((?:[^"\\]|\\.)*)", \w+\.(\w+)', source)
+    expect("Clue Details steps", len(found), 1000)
 
     # The first clue, key and challenge of each tier has no number in RuneLite's old names
     first = {"CLUE_SCROLL_EASY": 2677, "CLUE_SCROLL_MEDIUM": 2801, "CLUE_SCROLL_HARD": 2722, "CLUE_SCROLL_ELITE": 12073,
              "KEY_MEDIUM": 2832, "CHALLENGE_SCROLL_MEDIUM": 2842, "CHALLENGE_SCROLL_HARD": 7269}
-    for name, _ in item_steps:
-        number = re.search(r"_(\d+)$", name)
-        if number or name in first:
-            steps.add(int(number[1]) if number else first[name])
+    steps = {}
+    for step, description, item in found:
+        number = step or first.get(item) or next(iter(re.findall(r"_(\d+)$", item)), None)
+        if number:
+            steps[int(number)] = description
         else:
-            report("Clue Details", f"can't tell which step {name} is")
+            report("Clue Details", f"can't tell which step {item} is")
 
     tagged = {t.id: (tier, t.text) for (variant, tier), tags in all_tags.items() if variant == "maxed" for t in tags}
-    for step in sorted(steps - set(tagged)):
+    for step in sorted(set(steps) - set(tagged)):
         report(f"step {step}", "is in Clue Details, but has no tag")
-    for step in sorted(set(tagged) - steps):
+    for step in sorted(set(tagged) - set(steps)):
         report(f"step {step}", f"'{tagged[step][1]}' isn't in Clue Details")
+
+    # Long tags leave out the word dig, but every dig still highlights the spade
+    for (variant, tier), tags in all_tags.items():
+        for t in tags:
+            digs = steps.get(t.id, "").endswith(": Dig") or t.id in RULES["also_digs"]
+            if t.text.startswith("Unobtainable"):
+                continue
+            if digs and SPADE not in t.items:
+                report(f"{variant} {tier}, {t.id}", f"'{t.text}' is a dig, but doesn't highlight the spade")
+            elif SPADE in t.items and not digs:
+                report(f"{variant} {tier}, {t.id}", f"'{t.text}' highlights the spade, but Clue Details calls it '{steps.get(t.id)}'")
     return len(steps)
 
 

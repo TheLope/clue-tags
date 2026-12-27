@@ -31,7 +31,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 
 The unmaxed version only changes what the Max cape does. It uses the Construction, Fishing and Strength capes instead, and still assumes everything else on this list.
 
-`XER 3: sw dig` in hard, and `DIGS 2: zip` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
+`XER 3: sw dig` in hard, and `DIGS 2: zip dig` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
 
 ## How a teleport is chosen
 
@@ -229,13 +229,15 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 
 - **Order:** the teleport first, then each thing in the order you do it.
 - **Directions:** the way to start running when you land, for places you might not recognise. They're left out where most players already know the way, such as a well-known NPC. Older tags don't all follow this.
+- **`dig`** is in every dig tag, unless it would make the line longer than 50 pixels.
+- **`-`** means you degear first. That's for the Wilderness, or for Entrana, where weapons aren't allowed.
 - **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
 
-- **Colours:** one for each tier, red for suicide steps, and separate ones for hard's Uri steps and elite's Sherlock steps.
+- **Red** is a warning that you might teleport into the Wilderness with something to lose. Other tags use their tier's colour, with separate ones for hard's Uri steps and elite's Sherlock steps.
 - **Medium's `stash`, and the exact wording of each tag,** are preferences. Better wording is welcome.
 
 ### What gets highlighted

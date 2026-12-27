@@ -5,17 +5,6 @@
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
-  tablet:
-    569: The master page lists it as the item to carry for a saved triple step
-  order:
-    12139: Shared by every elite anagram, so it goes at the end
-  wilderness-colour:
-    3579: "The - is for Entrana, where you can't bring weapons. It isn't in the Wilderness"
-  cape:
-    580: Entrana step, so you leave by boat and not by cape
-    3579: Entrana step, so you leave by boat and not by cape
-  plus:
-    549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
   missing-from-bank-tag:
     607: Any defender works. Changed in the gear PR (#170), so remove this then
   suicide-kit:
@@ -23,7 +12,6 @@ exceptions:
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
   variants:
     625: Unmaxed needs the Graceful cape, as there's no Max cape
-    12091: Drakan's medallion is only carried in maxed
   setup-position:
     Combat bracelet: Master has the teleport crystal in this spot, to match elite
     Kandarin headgear 4: Master has the Strange device in this spot, to match beginner
@@ -37,15 +25,22 @@ steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283
 
 wilderness_colour: "#FFFF0000"
 
-# Digs whose tag doesn't say dig. Every dig highlights the spade.
-other_digs: [
-  526, 535, 543, 546, 552, 553, 555, 556, 558, 559, 562, 563, 566, 571, 572, 574, 682, 709, 710,
-  726, 727, 762, 770, 781, 2727, 2729, 2733, 2735, 2737, 2739, 2776, 2783, 2811, 2815, 2817, 3520,
-  3530, 3532, 3534, 3542, 3546, 3548, 3554, 3580, 7256, 7264, 7317, 12039, 12045, 12047, 12049,
-  12085, 12086, 12091, 12092, 12093, 12095, 12096, 12097, 12104, 12105, 12106, 12108, 12110, 12111,
-  12143, 12150, 12158, 12560, 12562, 12564, 19782, 19784, 19809, 19810, 19844, 19848, 21527, 22000,
-  23045, 23136, 23137, 23144, 24253, 25788, 25791,
-]
+# How many pixels fit on a line before the text covers the next item, and the letters that are
+# each width in RuneLite's small font. Digs leave out the word if it doesn't fit.
+line_width: 50
+letter_widths:
+  3: "ilI :."
+  4: "t1'"
+  5: "cfjkrEFLTY4-"
+  6: "abdeghnopqsuyzJK357"
+  7: "mvwxABCDGHNOPQRSUVXZ02689+"
+  8: "M"
+  9: "W"
+
+# Digs that Clue Details calls something else. The Clue Scroll plugin agrees with the tags
+also_digs:
+  7236: Clue Details calls it a search
+  31272: Clue Details calls it a talk step
 
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
@@ -369,8 +364,8 @@ teleport_items:
   VM: [21541]
   W CRAB: [24251]
   XER: [13393]
-# These steps use the one mounted in the house, so they highlight a cape instead
-mounted_steps: [19842, 21527, 23137]
+# Teleports you can mount in your house. If the setup doesn't have the item, the tag means that one
+mounted: [DIGS, XER]
 
 # Colours used in each tier. Hard's second is for Uri, and elite's is for Sherlock.
 colours:

@@ -190,7 +190,7 @@
     },
     {
         "id": 12086,
-        "text": "TB: island",
+        "text": "TB: island dig",
         "color": "#FFB7FF00",
         "itemIds": [
             8941,
@@ -249,7 +249,7 @@
     },
     {
         "id": 12091,
-        "text": "+DRAK 1: w wall",
+        "text": "+DRAK 1: w wall dig",
         "color": "#FFB7FF00",
         "itemIds": [
             22400,
@@ -314,7 +314,7 @@
     },
     {
         "id": 12096,
-        "text": "3 APE ATOLL: w",
+        "text": "3 APE ATOLL: w dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -420,7 +420,7 @@
     },
     {
         "id": 12104,
-        "text": "SLAY 3: camp",
+        "text": "SLAY 3: camp dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21268,
@@ -429,7 +429,7 @@
     },
     {
         "id": 12105,
-        "text": "BOAT Bucc: row",
+        "text": "BOAT Bucc: row dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -484,7 +484,7 @@
     },
     {
         "id": 12108,
-        "text": "3 FENK: ship",
+        "text": "3 FENK: ship dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -522,7 +522,7 @@
     },
     {
         "id": 12110,
-        "text": "TAI BWO: ne",
+        "text": "TAI BWO: ne dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
@@ -537,7 +537,7 @@
     },
     {
         "id": 12111,
-        "text": "IORW: nw",
+        "text": "IORW: nw dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
@@ -750,6 +750,11 @@
         ]
     },
     {
+        "id": 12139,
+        "text": "Challenge",
+        "color": "#FF00FF00"
+    },
+    {
         "id": 12140,
         "text": "ETC 1: Mawrth",
         "color": "#FFB7FF00",
@@ -873,7 +878,7 @@
     },
     {
         "id": 12150,
-        "text": "DIA E: -law",
+        "text": "DIA E: -law dig",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -985,7 +990,7 @@
     },
     {
         "id": 12158,
-        "text": "D AMU Cave: in",
+        "text": "D AMU Cave: in dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13136,
@@ -1006,7 +1011,7 @@
     },
     {
         "id": 19782,
-        "text": "KHAZ: +dive",
+        "text": "KHAZ: +dive dig",
         "color": "#FFB7FF00",
         "itemIds": [
             32386,
@@ -1038,7 +1043,7 @@
     },
     {
         "id": 19784,
-        "text": "DIA E: -soul",
+        "text": "DIA E: -soul dig",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
@@ -1351,7 +1356,7 @@
     },
     {
         "id": 19809,
-        "text": "W BIRTH: dks",
+        "text": "W BIRTH: dks dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1367,7 +1372,7 @@
     },
     {
         "id": 19810,
-        "text": "LEGS: batta",
+        "text": "LEGS: batta dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13115,
@@ -1425,7 +1430,7 @@
     },
     {
         "id": 22000,
-        "text": "DIGS 3: up",
+        "text": "DIGS 3: up dig",
         "color": "#FFB7FF00",
         "itemIds": [
             11194,
@@ -1506,7 +1511,7 @@
     },
     {
         "id": 24253,
-        "text": "W BIRTH: stone",
+        "text": "W BIRTH: stone dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -2065,10 +2070,5 @@
             32399,
             23680
         ]
-    },
-    {
-        "id": 12139,
-        "text": "Challenge",
-        "color": "#FF00FF00"
     }
 ]

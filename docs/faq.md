@@ -51,7 +51,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 | Shorthand | Explanation                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
 | +         | Bank first. Before the teleport, it's for the teleport's item. After it, it's for an item the step needs   |
-| -         | Degear for wildy                                                                                           |
+| -         | Degear first, for the Wilderness or Entrana                                                                |
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |
 | BOX       | POH jewellery box                                                                                          |
@@ -264,7 +264,7 @@ Click a group to open it.
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
 
 ## 4. Boats
-Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row`.
+Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row dig`.
 
 ### Non-master boats
 1. Tear of the Soul (Hard): `Tear`

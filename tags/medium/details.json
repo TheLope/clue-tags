@@ -1,10 +1,11 @@
 [
     {
         "id": 2801,
-        "text": "GLORY 3: ham",
+        "text": "GLORY 3: ham dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            19707
+            19707,
+            952
         ],
         "widgetIds": [
             {
@@ -54,7 +55,7 @@
     },
     {
         "id": 2811,
-        "text": "MAX 5: +rope",
+        "text": "MAX 5: +rope dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -1466,7 +1467,7 @@
     },
     {
         "id": 12039,
-        "text": "MAX G: potato",
+        "text": "MAX G: potato dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -1493,7 +1494,7 @@
     },
     {
         "id": 12045,
-        "text": "PISC: row s",
+        "text": "PISC: row s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
@@ -1508,7 +1509,7 @@
     },
     {
         "id": 12047,
-        "text": "PISC: row n",
+        "text": "PISC: row n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
@@ -1523,7 +1524,7 @@
     },
     {
         "id": 12049,
-        "text": "COMB 4: nw far",
+        "text": "COMB 4: nw far dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             11972,
@@ -2212,7 +2213,7 @@
     },
     {
         "id": 23137,
-        "text": "DIGS 2: zip",
+        "text": "DIGS 2: zip dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,

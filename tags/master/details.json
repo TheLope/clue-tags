@@ -406,7 +406,7 @@
     },
     {
         "id": 535,
-        "text": "MAX K Bucc: row",
+        "text": "MAX K Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -635,7 +635,7 @@
     },
     {
         "id": 552,
-        "text": "HILT: kamil",
+        "text": "HILT: kamil dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -644,7 +644,7 @@
     },
     {
         "id": 553,
-        "text": "ICE: -dwd",
+        "text": "ICE: -dwd dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -663,7 +663,7 @@
     },
     {
         "id": 555,
-        "text": "ETC 2: onion",
+        "text": "ETC 2: onion dig",
         "color": "#FFFF5A00",
         "itemIds": [
             23946,
@@ -699,7 +699,7 @@
     },
     {
         "id": 558,
-        "text": "REV 1: -maze",
+        "text": "REV 1: -maze dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -710,7 +710,7 @@
     },
     {
         "id": 559,
-        "text": "ICE: -lake",
+        "text": "ICE: -lake dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -959,7 +959,7 @@
     {
         "id": 580,
         "text": "ENTRANA: -Cheer",
-        "color": "#FFFF0000",
+        "color": "#FFFF5A00",
         "itemIds": [
             11232,
             314
@@ -2237,7 +2237,7 @@
     },
     {
         "id": 682,
-        "text": "MAX K Bucc: row",
+        "text": "MAX K Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

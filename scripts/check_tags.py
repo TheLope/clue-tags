@@ -69,7 +69,9 @@ class Tag:
         self.widgets = [(w["componentId"], w.get("childIndex")) for w in data.get("widgetIds") or []]
         self.components = {component for component, _ in self.widgets}
         self.banks_first = self.text.startswith("+")
-        self.suicide = ": -" in self.text
+        self.degear = ": -" in self.text
+        # Entrana doesn't allow weapons either, but it isn't in the Wilderness
+        self.suicide = self.degear and "entrana" not in self.text.lower()
         teleport, _, self.directions = self.text.partition(":")
         self.teleport = teleport.lstrip("+").strip()
 
@@ -117,7 +119,7 @@ def check_format(where, tags):
         if len(set(t.widgets)) < len(t.widgets):
             report("format", where, t.id, f"'{t.text}' lists a highlight twice")
         if t.suicide != (t.data.get("color") == RULES["wilderness_colour"]):
-            report("wilderness-colour", where, t.id, f"'{t.text}': only steps with ': -' should be red")
+            report("wilderness-colour", where, t.id, f"'{t.text}': only steps where you degear for the Wilderness should be red")
 
 
 FIELDS = ["id", "text", "color", "itemIds", "widgetIds"]
@@ -212,7 +214,9 @@ def check_highlights(where, variant, tags):
                 report("spellbook-swap", where, t.id, f"'{t.text}' should highlight Spellbook Swap and option {swap[1]}")
 
         # A tablet only skips the swap for free if the step banks anyway
-        if swap and "+" not in t.text and set(t.items) & set(RULES["swap_tablets"]):
+        # Master cryptic steps show what to carry for a saved triple step
+        triple = "master" in where and any(t.id in step_range(key) for key in RULES["optional_steps"]["master"])
+        if swap and "+" not in t.text and not triple and set(t.items) & set(RULES["swap_tablets"]):
             report("tablet", where, t.id, f"'{t.text}' suggests a tablet, but doesn't bank")
 
         # The house jewellery box: BOX 1-9, then A onwards
@@ -243,11 +247,14 @@ def check_highlights(where, variant, tags):
 
         if re.search(rf"\b(stash|{'|'.join(RULES['emotes'])})\b", t.directions) and EMOTE_TAB not in t.components:
             report("emote-tab", where, t.id, f"'{t.text}' doesn't highlight the emotes tab")
-        digs = re.search(r"\bdig\b", t.directions) or t.id in RULES["other_digs"]
-        if digs and SPADE not in t.items:
+        # Digs say so, unless it makes the tag too long to read. check_game_data.py finds
+        # digs that have neither the word nor the spade.
+        says_dig = re.search(r"\bdig\b", t.directions)
+        digs = says_dig or SPADE in t.items
+        if says_dig and SPADE not in t.items:
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
-        if SPADE in t.items and not digs:
-            report("spade", where, t.id, f"'{t.text}' highlights the spade, but isn't a dig")
+        if SPADE in t.items and not says_dig and not name.startswith("Unobtainable") and width(f"{t.directions.strip()} dig") <= RULES["line_width"]:
+            report("dig", where, t.id, f"'{t.text}' highlights the spade, and has room to say dig")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
             report("web", where, t.id, f"'{t.text}' goes through the Deserted Keep's web, but doesn't highlight the Wilderness sword")
         if WEBWEAVER_BOW in t.items:
@@ -278,7 +285,7 @@ def check_highlights(where, variant, tags):
                 report("charges", where, t.id, f"'{t.text}' is missing {family} versions {sorted(missing)}")
 
 
-def check_teleports(where, tags):
+def check_teleports(where, tags, bank):
     """The teleport in the text matches what is highlighted."""
     worn = defaultdict(list)
     for t in tags:
@@ -288,8 +295,9 @@ def check_teleports(where, tags):
         name = next((n for n in (" ".join(words[:2]), words[0]) if n in RULES["teleport_items"]), None)
         if name and t.teleport not in RULES["scrolls"]:
             wanted = set(RULES["teleport_items"][name])
-            if t.id in RULES["mounted_steps"]:
-                wanted |= {13280, 9790}
+            # Without the item, you use the one mounted in your house
+            if name in RULES["mounted"] and not t.banks_first and not wanted & set(bank.values()):
+                wanted = {13280, 9790}
             if not wanted & set(t.items):
                 report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
         minigame = RULES["minigames"].get(words[0])
@@ -328,6 +336,11 @@ def check_methodology(all_tags):
         used = {t.id for t in all_tags["maxed", tier] if t.teleport.split(" ")[0] in RULES["minigames"]}
         for step in sorted(shown ^ used):
             report("methodology", "docs/methodology.md", step, f"the minigame table and the {tier} tags don't agree on step {step}")
+
+
+def width(text):
+    """How many pixels wide some text is on a clue, in RuneLite's small font."""
+    return sum(next((size for size, letters in RULES["letter_widths"].items() if letter in letters), 6) for letter in text)
 
 
 def spellbook(component):
@@ -399,7 +412,7 @@ def check_banking(where, tier, tags, bank):
     always = {SPADE, STRANGE_DEVICE} | CAPES["maxed"] | CAPES["unmaxed"]
 
     for t in tags:
-        if t.suicide or t.teleport in ("CRAFT", "BANK"):
+        if t.degear or ":" not in t.text or t.teleport in ("CRAFT", "BANK"):
             continue
         items = [i for i in t.items if i not in always and i not in RULES["optional_items"]]
         if not items:
@@ -427,7 +440,7 @@ def check_banking(where, tier, tags, bank):
     for t in tags:
         if any(t.id in steps for steps in optional):
             continue
-        if "+" not in t.text and not t.suicide:
+        if "+" not in t.text and not t.degear:
             continue
         for item in t.items:
             family = next((f for f in families if item in f), {item})
@@ -456,7 +469,8 @@ def check_variants(tier, maxed, unmaxed):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
             elif bool(set(m.items) & capes) != bool(set(u.items) & capes):
                 report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
-        elif not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
+        # An item can be carried in one version and banked in the other. check_banking checks which
+        elif m.text.lstrip("+") != u.text.lstrip("+") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
 
 
@@ -518,9 +532,9 @@ def main():
         check_style(where, tags)
         check_highlights(where, variant, tags)
         check_limits(where, tier, tags, faq)
-        check_teleports(where, tags)
         check_colours(where, tier, tags)
         bank = load_bank(variant, tier)
+        check_teleports(where, tags, bank)
         if tier != "beginner":
             check_banking(where, tier, tags, bank)
             check_layout(where, tier, bank)
