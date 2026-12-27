@@ -171,11 +171,25 @@
     },
     {
         "id": 2743,
-        "text": "CARR: ne dig",
+        "text": "2 CARR: ne dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            12776,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 2
+            },
+            {
+                "componentId": 14286953
+            }
         ]
     },
     {
@@ -349,11 +363,25 @@
     },
     {
         "id": 2786,
-        "text": "CARR: se dig",
+        "text": "2 CARR: se dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            12776,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 2
+            },
+            {
+                "componentId": 14286953
+            }
         ]
     },
     {

@@ -20,11 +20,10 @@ icon: clue/hard
     - Saradomin wizard/Double agent: Restore at your house first if below 50%
     - Zamorak wizard: Fight without restoring
 - **Divine super combat**: Drink a dose before a fight if it isn't active. Fighting without it costs more time than almost any gear choice
+- **Vengeance**: Cast it after your last teleport, as entering your house removes it. Don't use a protection prayer until it triggers
 - **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
 - **Suicide steps**: Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 - **Need a 5th free slot?** Drop the Ring of dueling. It's cheap, and easy to replace the next time you bank
-- **Carrallanger teleport**: Used about once every 18 clues
-    - **Irons**: Leave it out, and cast Carrallanger Teleport with a Spellbook Swap instead
 - Book of the Dead is only used for 1 step, drop as needed
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
