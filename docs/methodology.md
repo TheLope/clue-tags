@@ -236,7 +236,7 @@ The 28 slots are filled in this order:
 | 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
 | 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
 
-1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more. A 5th has to save more time than the weakest teleport item, and doesn't in any tier. Hard still has one for now, and its gear review fills it. If you need the room, drop something cheap that's easy to replace, like a Ring of dueling.
+1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead. That's why unmaxed medium carries a Hunter cape and not the key ring.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
