@@ -3,6 +3,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 // rules.json has the rules, and each version has its own file, such as unmaxed.json.
 
+const STANDARD = 1;
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
@@ -53,7 +54,18 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
   const { items: ITEMS, buttons: BUTTONS, suicideKit: KIT, wilderness: WILD } = rules;
   const kitItems = new Set([...KIT.order.filter(Number), ITEMS.maxCape, ITEMS.diaryCape]);
   const blocked = (teleport) => version.without.includes(teleport?.uses);
+  const noMaxCape = version.without.includes("Max cape");
+  const homeCape = noMaxCape ? ITEMS.constructionCape : ITEMS.maxCape;
+  // The cape you leave the Wilderness with
+  const leaveCape = !noMaxCape ? ITEMS.maxCape : version.without.includes("Achievement diary cape") ? ITEMS.constructionCape : ITEMS.diaryCape;
   const notes = [];
+
+  /** The teleport a tag uses, by its name in teleports.json. A tablet has the same name in a tag as the spell. */
+  const keyOf = (tag, parts) => {
+    if (parts.teleport.startsWith("GLIDE")) return "POD";
+    const tablet = `${parts.teleport} tablet`;
+    return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : parts.teleport;
+  };
 
   /** Items in the order you use them: to start the step, to teleport, for the step, then the spade. */
   const inOrder = (teleportItems, others) => {
@@ -64,7 +76,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
 
   /** A teleport item can come in several versions. Use the one that's in this setup. */
   const itemsFor = (teleport) => {
-    if (teleport.uses === "House") return [ITEMS.constructionCape];
+    if (teleport.uses === "House") return [homeCape];
     const found = (teleport.items ?? []).find((set) => set.some((item) => bank.all.has(item))) ?? teleport.items?.[0] ?? [];
     return [...found, ...(teleport.loose ?? [])];
   };
@@ -74,7 +86,11 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     tags.filter((tag) => tag.widgetIds?.some((w) => w.componentId === BUTTONS.equipmentTab)).flatMap((tag) => tag.itemIds ?? []),
   );
 
-  const finish = (tag, parts, itemIds, widgetIds, color = tag.color) => {
+  const goneFromStart = Object.values(teleports).filter(blocked).flatMap((teleport) => (teleport.items ?? []).flat()).filter((item) => ITEMS.startOfStep.includes(item));
+
+  const finish = (tag, parts, allItems, widgetIds, color = tag.color) => {
+    // The headgear is for going back to Sherlock, so it isn't shown if you don't have it
+    const itemIds = [...new Set(allItems)].filter((item) => !goneFromStart.includes(item));
     const result = { id: tag.id, text: format(parts), color };
     if (itemIds.length) result.itemIds = itemIds;
     if (widgetIds.length) result.widgetIds = widgetIds;
@@ -91,17 +107,20 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
       const cast = [BUTTONS.magicTab, BUTTONS.spellbookSwap, [BUTTONS.swapMenu, 1], BUTTONS.teleportToBoat];
       return finish(tag, parts, rest, [...cast.map(button), ...widgets]);
     }
-    if (isSwap === "BANK") return finish(tag, parts, rest.includes(ITEMS.diaryCape) ? rest : inOrder([ITEMS.diaryCape], rest), widgets);
+    if (isSwap === "BANK") {
+      const cape = blocked({ uses: "Achievement diary cape" }) ? [] : [ITEMS.diaryCape];
+      return finish(tag, parts, inOrder(cape, rest.filter((item) => item !== ITEMS.diaryCape)), widgets);
+    }
     if (isSwap) return finish(tag, parts, inOrder([ITEMS.constructionCape], rest), widgets);
 
-    if (items.includes(ITEMS.maxCape)) {
+    if (noMaxCape && items.includes(ITEMS.maxCape)) {
       const house = teleports[parts.teleport]?.uses === "House" || /^(OBEL|NEX|TREE|BOX) /.test(parts.teleport);
       if (house && parts.degear) {
         // One cape to reach the house, and another to leave the Wilderness with
-        const kit = KIT.order.flatMap((item) => (item === "cape" && rest.length > 1 ? [ITEMS.diaryCape] : rest.includes(item) ? [item] : []));
+        const kit = KIT.order.flatMap((item) => (item === "cape" && rest.length > 1 ? [leaveCape] : rest.includes(item) ? [item] : []));
         return finish(tag, parts, [ITEMS.constructionCape, ...rest.filter((item) => !kitItems.has(item)), ...kit], widgets);
       }
-      const cape = rest.includes(ITEMS.diaryCape) ? [] : [parts.degear ? ITEMS.diaryCape : ITEMS.constructionCape];
+      const cape = rest.includes(ITEMS.diaryCape) ? [] : [parts.degear ? leaveCape : homeCape];
       const at = items.indexOf(ITEMS.maxCape);
       return finish(tag, parts, [...rest.slice(0, at), ...cape, ...rest.slice(at)], widgets);
     }
@@ -120,6 +139,8 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
 
   /** Every teleport this version could use for a step, fastest first. */
   function options(tag, parts) {
+    // Sherlock's steps have routes for going back to him, so they don't help with reaching the task
+    if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && rules.sherlockTasks.steps.some(([first, last]) => tag.id >= first && tag.id <= last)) return [];
     const entrana = tag.text.toLowerCase().includes(WILD.notWilderness);
     return Object.entries(routes[tag.id] ?? {})
       .map(([key, [run, direction, distance, risk]]) => {
@@ -132,7 +153,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
         const inBank = teleport.uses === "House" || spell || items.some((item) => bank.all.has(item));
         const carried = teleport.uses === "House" || spell || items.some((item) => bank.carried.has(item));
         const allowed =
-          !blocked(teleport) && inBank && !(isCape && !version.has.includes(teleport.uses)) &&
+          !blocked(teleport) && inBank && !(swapped && rules.spellbook[tier] === STANDARD) && !(isCape && !version.has.includes(teleport.uses)) &&
           // You keep four items on suicide steps, so the house, spells and the scroll book are out
           !(suicide && (spell || teleport.uses === "House" || teleport.uses === "Master scroll book"));
         const banks = !carried && !suicide;
@@ -157,7 +178,9 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
       .sort((a, b) => a.extraTrip - b.extraTrip || a.ticks - b.ticks || a.needsTab - b.needsTab)[0];
 
     let words = parts.words.filter((word) => !rules.routeWords.words.includes(word.replace("+", "")));
-    const [, oldDirection, oldDistance] = routes[tag.id][parts.teleport] ?? [];
+    // If it's all the tag says, it's the step
+    if (!words.length) words = parts.words;
+    const [, oldDirection, oldDistance] = routes[tag.id][keyOf(tag, parts)] ?? [];
     const sameLanding = oldDirection === choice.direction && oldDistance === choice.distance;
     if (sameLanding || exception?.keepWords) {
       // The directions still work
@@ -172,18 +195,22 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const teleport = `${choice.swapped ? `${choice.teleport.book} ` : ""}${choice.teleport.tag ?? choice.key}`;
     const text = { ...parts, banks: choice.banks, teleport, degear: parts.degear || choice.suicide, words };
 
-    const others_ = (tag.itemIds ?? []).filter((item) => !kitItems.has(item));
-    let itemIds = inOrder(choice.items, others_);
+    // The old teleport's items and buttons go, unless the new one uses them too
+    const old = teleports[keyOf(tag, parts)] ?? {};
+    const oldItems = [...(old.items ?? []).flat(), ...(old.loose ?? [])];
+    const oldButtons = (old.buttons ?? []).map((entry) => JSON.stringify(button(entry)));
+    const others_ = (tag.itemIds ?? []).filter((item) => !kitItems.has(item) && !oldItems.includes(item) && !choice.items.includes(item));
+    const itemIds = inOrder(choice.items, others_);
     if (choice.suicide) {
       const maxedKit = parts.degear ? (tag.itemIds ?? []).filter((item) => kitItems.has(item)) : usualKit();
-      itemIds.push(...KIT.order.flatMap((item) => (item === "cape" ? [ITEMS.diaryCape] : maxedKit.includes(item) ? [item] : [])));
+      itemIds.push(...KIT.order.flatMap((item) => (item === "cape" ? [leaveCape] : maxedKit.includes(item) ? [item] : [])));
     }
 
     const cast = choice.teleport.uses === "Spell"
       ? [BUTTONS.magicTab, ...(choice.swapped ? [BUTTONS.spellbookSwap, [BUTTONS.swapMenu, choice.teleport.book]] : [])]
       : choice.items.some((item) => worn.has(item)) ? [BUTTONS.equipmentTab] : [];
     const widgetIds = [...cast, ...(choice.teleport.buttons ?? [])].map(button)
-      .concat((tag.widgetIds ?? []).filter((w) => w.componentId !== BUTTONS.equipmentTab));
+      .concat((tag.widgetIds ?? []).filter((w) => w.componentId !== BUTTONS.equipmentTab && !oldButtons.includes(JSON.stringify(w))));
     notes.push({ id: tag.id, tier, from: tag.text, to: format(text), ticks: choice.ticks, next: found.find((option) => option !== choice) });
     return finish(tag, text, itemIds, widgetIds, choice.suicide ? WILD.colour : tag.color);
   }
@@ -207,7 +234,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     // Any bank will do if the step only needs banked items
     else if (parts.teleport === "CRAFT" && version.swaps.CRAFT && usesItems) made = keep(tag, { ...parts, teleport: version.swaps.CRAFT }, "BANK");
     else if (parts.teleport !== "CRAFT" && version.swaps[parts.teleport]) made = keep(tag, { ...parts, teleport: version.swaps[parts.teleport] }, "CON");
-    else if (blocked(teleports[parts.teleport])) made = reroute(tag, parts);
+    else if (blocked(teleports[keyOf(tag, parts)])) made = reroute(tag, parts);
     else made = keep(tag, parts);
 
     if (!made) {

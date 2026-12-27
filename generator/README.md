@@ -10,6 +10,7 @@ node generator/run.mjs --routes    also shows each new teleport, and the next be
 node generator/run.mjs --setups    also shows what each teleport item saves, in ticks per clue
 node generator/run.mjs --page      updates the table of those on the methodology page
 node generator/run.mjs --write     writes the generated tags over the current ones
+node generator/test.mjs            takes away one teleport item at a time, and looks for broken tags
 ```
 
 ## Files
@@ -23,6 +24,7 @@ node generator/run.mjs --write     writes the generated tags over the current on
 | `setups.json` | What goes in each setup: free slots, fixed items, combat gear, and how often each step comes up |
 | `setup.js` | Works out which teleport items to carry |
 | `energy.js` | Works out what a stamina potion saves |
+| `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
 
 Each route in `routes.json` is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `calm` or
@@ -78,4 +80,5 @@ The aim is to have as few as possible. An exception that isn't needed any more i
 
 - **Bank tags aren't generated.** It reads this version's bank tags to see what you carry and what you can bank for. Setups are
   worked out and compared, but not written.
-- **A step with no measured route** can't get a new teleport. It would say `No route`, though no unmaxed step does.
+- **A step with no measured route** can't get a new teleport. It would say `No route`, though no unmaxed step does. The same goes for
+  Sherlock's tasks, as their routes are for going back to him.

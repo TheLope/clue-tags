@@ -10,6 +10,10 @@
     "about": "Words that describe the way there. They are dropped when the teleport changes. Everything else describes the step and stays.",
     "words": ["balloon", "exit", "gate", "portal", "around", "gp", "row", "cart"]
   },
+  "sherlockTasks": {
+    "about": "Steps whose routes go back to Sherlock, not to where the task is. A task that loses its teleport needs a new one by hand.",
+    "steps": [[400, 424], [619, 644], [12113, 12127]]
+  },
   "directions": {
     "about": "The direction is recalculated when the teleport changes. A tag without one stays that way, unless you used to land close by and now don't.",
     "closeBy": 10,
