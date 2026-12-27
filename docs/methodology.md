@@ -117,7 +117,7 @@ Elite and master suicide on almost every Wilderness step, as their setups cost m
 
 ## How steps are weighted
 
-A step that comes up more often is worth more, so savings are given per clue or over an average green log.
+A step that comes up more often is worth more, so savings are given per clue or over an average green log. Master steps come in 7 types: anagrams, coordinates, cryptics, emotes, Falo, Hot Cold and Sherlock.
 
 | Tier   | Steps per clue | Chance of each step | Clues per green log |
 | ------ | -------------- | ------------------- | ------------------- |
@@ -128,14 +128,13 @@ A step that comes up more often is worth more, so savings are given per clue or 
 | Master | 7 | Each of the 7 step types is equal, then each step within it | 7,800 |
 
 - **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 135 Hot Cold digs.
-- **The master types** are anagrams, coordinates, cryptics, emotes, Falo, Hot Cold and Sherlock.
 - **Challenge scrolls, puzzle boxes and keys** are counted as part of the step that gives them.
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
 - **Green logs** leave out 3rd age and gilded items. Elite and master are the OSRS Wiki's averages, and the rest are calculated from its drop rates.
 
 **Beginner** clues have 1 to 3 steps, counted as 2 on average. Each step is equally likely, 1 in 39.
 
-That steps are equally likely is an assumption, and hasn't been confirmed.
+The only assumption here is how likely each step is: that steps are equal within a tier, and that master's types are equal too.
 
 ### Pace
 
