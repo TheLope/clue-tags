@@ -1007,7 +1007,7 @@
     },
     {
         "id": 7303,
-        "text": "BIQ: camp",
+        "text": "BIQ: +camp",
         "color": "#FF4BB7FF",
         "itemIds": [
             9790,
@@ -1429,17 +1429,11 @@
     },
     {
         "id": 12033,
-        "text": "FELDIP: se dig",
+        "text": "HUNT 1: se dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21389,
-            12404,
+            9949,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
         ]
     },
     {
@@ -2195,16 +2189,10 @@
     },
     {
         "id": 23133,
-        "text": "FELDIP: s Madame",
+        "text": "HUNT 1: s Madame",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21389,
-            12404
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
+            9949
         ]
     },
     {
