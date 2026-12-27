@@ -201,7 +201,7 @@ Scrolls are treated as free when caskets give more than the tags use:
 | Lumberyard   | Hard   | 0.03  | 0.15 |
 | Feldip hills | Medium, unmaxed | 0.05 | 0.09 |
 | Feldip hills | Hard   | 0.03  | 0.15 |
-| Feldip hills | Elite  | 0.10  | 0.25 |
+| Feldip hills | Elite  | 0.04  | 0.25 |
 | Feldip hills | Master | 0.01 (0.03 unmaxed) | 0.31 |
 | Lunar isle   | Master | 0.01  | 0.31 |
 

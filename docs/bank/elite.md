@@ -10,6 +10,6 @@ icon: clue/elite
 - **Master scroll book**: Set Feldip Hills as the default teleport, so it's the left click. If you mix tiers, leave it on Zul-Andra instead
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items in this order:
-    - **Desert amulet**, **Quetzal whistle** or **Drakan's medallion**: Each saves about 0.43 ticks per clue. The medallion saves more in unmaxed, so keep it there
+    - **Desert amulet**, **Quetzal whistle** or **Drakan's medallion**: Each saves about 0.43 ticks per clue. Unmaxed doesn't carry the medallion
     - **Digsite pendant** or **Sled**: Each saves about 0.87 ticks per clue
     - **Ring of wealth**: Saves about 1.2 ticks per clue
