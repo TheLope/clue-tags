@@ -42,7 +42,7 @@ icon: clue/master
 - To reduce inventory space, remove items as needed:
     - **Ring of wealth**: Saves about 0.8 ticks per clue
     - **Extended stamina potion**: Saves about 0.9 ticks per clue
-    - **Death runes**: Used for Vengeance for extra DPS
+    - **Death runes**: Used for Vengeance, which saves about 2 ticks per clue
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
 - **Combat bracelet**: Replace as needed for your cryptic clue. If your clue doesn't need an item, bring Morytania legs 4 instead
