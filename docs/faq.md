@@ -50,7 +50,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 
 | Shorthand | Explanation                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
-| +         | Bank first. Before the teleport, it's for the teleport's item. After it, it's for an item the step needs   |
+| +         | Bank first. At the start, it's for the teleport's item and anything else the step needs. After the teleport, it's only for the step's item |
 | -         | Degear first, for the Wilderness or Entrana                                                                |
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |

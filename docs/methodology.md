@@ -39,7 +39,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
-- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Three steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry` and `+PHAR 1: +robes Yawn`.
+- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Three steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry` and `+PHAR 1: robes Yawn`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
@@ -357,7 +357,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 **On every pull request,** a [script](https://github.com/TheLope/clue-tags/blob/master/scripts/check_tags.py) looks for:
 
 - Missing or wrong highlights, spellbooks and suicide items
-- `+` tags that don't need a bank, and banked items without a `+`
+- `+` tags that don't need a bank, banked items without a `+`, and a second `+` in the same tag
 - Items missing from a bank tag, or in one that no tag highlights
 - Teleports that don't match the highlighted item or menu
 - A setup that gains or loses a free slot
