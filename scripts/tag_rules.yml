@@ -12,6 +12,8 @@ exceptions:
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
   variants:
     625: Unmaxed needs the Graceful cape, as there's no Max cape
+  free-slots:
+    hard: Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
   setup-position:
     Combat bracelet: Master has the teleport crystal in this spot, to match elite
     Kandarin headgear 4: Master has the Strange device in this spot, to match beginner
@@ -59,6 +61,7 @@ suicide_kit:
 # Suicide steps where a cape is the teleport, so it goes there and not with the kit
 cape_teleports:
   DIA: [13069]
+  HUNT: [9949]
   MAX: [13280]
   OBEL: [13280, 9790]
 
@@ -231,6 +234,7 @@ swaps:
   CLOAK: {item: "Ardougne*", options: ["*Monastery*", "*Farm*"]}
   ROS: {item: "Ring of shadows", options: [The Ancient Vault, Ghorrock dungeon, The scar, Lassar undercity, The stranglewood]}
   SAIL: {item: "Sailors' amulet", options: [The Pandemonium, Port Roberts, Red Rock, Deepfin Point]}
+  HUNT: {item: "Hunter cape*", options: ["Feldip*", "Black*", "*Hunter guild*"]}
   CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
   MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
   DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
@@ -338,6 +342,7 @@ teleport_items:
   GVS: [11060]
   HEAD: [13140]
   HILT: [27553, 25936]
+  HUNT: [9949]
   ICE: [24963]
   LEGS: [13115]
   LYRE: [23458]
