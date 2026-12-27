@@ -287,7 +287,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Achievement diary cape | 1.23\* | 1.84\* | 4.60\* | 2.30\* | 1.26\* | 1.19\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.77 | 1.08 |  |  |
-    | Book of the Dead |  | 0.25 | 1.54 | 0.27 | 1.17 | 1.52 |
+    | Book of the Dead |  | 0.25 | 1.49 | 0.27 | 1.17 | 1.52 |
     | Burning amulet |  |  |  | 1.32 |  |  |
     | Camulet |  |  |  | 0.54 |  |  |
     | Catherby tablet |  | 0.54 |  |  |  |  |
@@ -309,7 +309,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.18 |  |  |  |  |
     | Lassar tablet | 0.51 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 1.90 | 1.73 | 2.04 | 4.36 |
+    | Master scroll book |  | 0.38 | 1.90 | 1.73 | 1.96 | 4.36 |
     | Max cape | 0.26\* | 2.69\* | 1.83\* | 1.81\* | 4.35\* | 1.81\* |
     | Morytania legs |  |  | 0.19 | 0.27 | 0.87 | 0.70 |
     | Music cape |  | 0.16 | 0.41 |  |  | 2.00 |
@@ -328,7 +328,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
     | Slayer ring |  |  | 1.18 |  | 1.22 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
-    | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.07 |
+    | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.00 |
 
 ### What a 5th free slot saves
 
