@@ -45,7 +45,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
 - **House routes lose close calls** to a Spellbook Swap, as loading the house can take longer than measured. The exception is when the pool is useful: before a fight, or in master, where Special Attack and Hitpoints run down more.
-- **Balloons, gliders, minecarts and mushtrees** are compared by hand, and only where they looked useful. Other routes are all compared automatically.
+- **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
 ### Teleport times
@@ -81,7 +81,8 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
-- Some routes can't be measured on the map, such as ones through webs or quest areas. Those tags haven't been compared as closely
+- Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is the same for every teleport. Minecart rides are guessed at 8 ticks
+- A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport
 
 ??? note "Tags kept, though another route looks faster"
@@ -200,6 +201,7 @@ Scrolls are treated as free when caskets give more than the tags use:
 | Lumberyard   | Medium | 0.05  | 0.09 |
 | Lumberyard   | Hard   | 0.03  | 0.15 |
 | Feldip hills | Medium, unmaxed | 0.05 | 0.09 |
+| Feldip hills | Hard   | 0.03  | 0.15 |
 | Feldip hills | Elite  | 0.10  | 0.25 |
 | Feldip hills | Master | 0.01 (0.03 unmaxed) | 0.31 |
 | Lunar isle   | Master | 0.01  | 0.31 |
