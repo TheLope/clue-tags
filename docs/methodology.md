@@ -74,7 +74,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
 
-- 2 tiles per tick, rounded up, and energy never runs out
+- 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#setups)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
@@ -229,6 +229,7 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 - **What it saves** is the difference between carrying it and the next best option. That's either another route, or a 10 tick bank trip to get it.
 - **How often** comes from the [chance of each step](#how-steps-are-weighted).
 - **Items are judged as a set.** Two items that go to nearly the same place are each worth less, as one covers for the other.
+- **Run energy items** are judged the same way as teleports. They save the trips to the house pool you'd otherwise make, after counting the free ways to restore energy: passing through the house, dying in the Wilderness, Vile Vigour in medium to master, and the Explorer's ring where it's worn. The faster you go, the more a stamina potion is worth, as there's less time to recover.
 - **Worn items don't use a slot.** One teleport item can be worn wherever there's no combat gear.
 - **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs, and the Kandarin headgear, which takes you back to Sherlock.
 - **Steps with no measured route** keep the item their tag uses. The same goes for elite and master Sherlock steps and master cryptics, which aren't counted here.
