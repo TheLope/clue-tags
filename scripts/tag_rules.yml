@@ -81,7 +81,7 @@ emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Flap, Goblin, 
 carried_slots:
   easy: {below: 48, also: []}
   medium: {below: 48, also: []}
-  hard: {below: 32, also: [39, 47]}
+  hard: {below: 32, also: [39, 55]}
   elite: {below: 32, also: [39, 47]}
   master: {below: 32, also: [39, 47]}
 
@@ -135,6 +135,7 @@ spell_items:
   12780: Lassar teleport tablet
   9799: Fishing cape
   12775: Annakarl teleport tablet
+  12776: Carrallanger teleport tablet
   12779: Kharyrll teleport tablet
   12782: Senntisten teleport tablet
   19627: Cemetery teleport tablet
