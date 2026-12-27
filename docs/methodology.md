@@ -149,8 +149,6 @@ Cooldowns and run energy depend on how fast you go. These are the clues solved p
 | Elite  | 15 | 67 |
 | Master | 10 | 86 |
 
-The fastest players may do 1 to 1.5 more elites and masters per hour with Zorya's tome. Slower players recover more energy and wait on fewer cooldowns, so both matter less to them.
-
 ## Limits and upkeep
 
 ### Minigame teleports
