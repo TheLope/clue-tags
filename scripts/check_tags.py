@@ -31,7 +31,8 @@ SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
 
 SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
 WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
-CAPES = {"maxed": {13280, 13342}, "unmaxed": {9790, 13069}}
+CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
+WORN_MAX_CAPE = 13342
 
 problems = []
 used_exceptions = set()
@@ -265,8 +266,8 @@ def check_highlights(where, variant, tags):
         if re.match(r"(MAX|CON|TREE|BOX|NEX) ", name) and not CAPES[variant] & set(t.items):
             report("cape", where, t.id, f"'{t.text}' doesn't highlight a cape to teleport with")
 
-        if len(CAPES["maxed"] & set(t.items)) == 1:
-            report("cape", where, t.id, f"'{t.text}' should highlight the Max cape both worn and carried")
+        if WORN_MAX_CAPE in t.items:
+            report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use 13280")
         if t.suicide and not CAPES[variant] & set(t.items):
             report("cape", where, t.id, f"'{t.text}' is a suicide step, but doesn't highlight a cape")
 
