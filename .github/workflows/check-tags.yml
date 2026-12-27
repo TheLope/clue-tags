@@ -31,12 +31,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The changelog reads the whole history
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
 
       - run: pip install mkdocs-material mkdocs-macros-plugin
+
+      - name: Generate the changelog
+        run: python scripts/changelog.py
 
       - name: Build the maxed and unmaxed sites
         run: scripts/build.sh
