@@ -95,6 +95,7 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
     | Elite  | 19801 | `DIA A: bloodveld` | 24 | Slayer ring, Stronghold | 19 | Not compared in game yet |
     | Master | 528   | `PADD: -air dig` | 76 | Giantsoul amulet, Bryophyta | 73 | Not compared in game yet |
+    | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
     | Master, unmaxed | 746 | `REV 1: -ruins dig` | 53 | Carrallanger tablet | 41 | Not compared in game yet |
 
 ### Suicide steps
