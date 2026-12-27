@@ -121,12 +121,12 @@ A step that comes up more often is worth more, so savings are given per clue or 
 | Tier   | Steps per clue | Chance of each step | Clues per green log |
 | ------ | -------------- | ------------------- | ------------------- |
 | Easy   | 3 | All equal, 1 in 166 | 7,900 |
-| Medium | 4 | All equal, 1 in 167 | 2,100 |
+| Medium | 4 | All equal, 1 in 166 | 2,100 |
 | Hard   | 5 | All equal, 1 in 185 | 5,500 |
 | Elite  | 6 | All equal, 1 in 138 | 8,100 |
 | Master | 7 | Each of the 7 step types is equal, then each step within it | 7,800 |
 
-- **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 136 Hot Cold digs.
+- **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 135 Hot Cold digs.
 - **The master types** are anagrams, coordinates, cryptics, emotes, Falo, Hot Cold and Sherlock.
 - **Challenge scrolls, puzzle boxes and keys** are counted as part of the step that gives them.
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
