@@ -214,11 +214,14 @@ Click a group to open it.
     | n, e, s, w      | Compass direction from where you land                         |
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
+    | balloon         | Take the hot air balloon                                      |
+    | cart            | Take the minecart. The letter after it is the hotkey          |
     | gp              | Take the charter ship. The number after it is the hotkey      |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
     | row             | Take the rowboat or small boat                                |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
+    | zip             | Take the zip line                                             |
 
 ??? note "Emotes"
 
@@ -243,8 +246,11 @@ Click a group to open it.
     | An item, then Charlie | The item Charlie the Tramp asks for      |
     | Challenge             | Elite challenge scroll                   |
     | Chivalry              | Turn on the Chivalry prayer              |
+    | DEATH                 | Go to the Death Altar                    |
+    | ENTRANA               | Take a balloon to Entrana                |
     | HOTNCOLD              | Hot Cold step, so use the Strange device |
     | Unobtainable          | Step you can't be given                  |
+    | VIGGORA               | Your Viggora is in 1 of 3 fixed places   |
 
 ## 3. Suicide Steps
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.

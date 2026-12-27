@@ -905,15 +905,15 @@
     },
     {
         "id": 3579,
-        "text": "GLORY 2: -entrana",
+        "text": "SKIL 3: -entrana",
         "color": "#FFC15FFF",
         "itemIds": [
-            11978,
-            11976,
-            1712,
-            1710,
-            1708,
-            1706
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ],
         "widgetIds": [
             {
@@ -1236,6 +1236,12 @@
         "text": "FISH: Rasp",
         "color": "#FFFF00AF",
         "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286984
+            },
             {
                 "componentId": 10747946
             }
@@ -2203,7 +2209,7 @@
     },
     {
         "id": 23168,
-        "text": "REV 1: -chin dig",
+        "text": "REV 1: -s dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -2464,7 +2470,7 @@
     },
     {
         "id": 28916,
-        "text": "+QUET Guild: Soar Lead",
+        "text": "+QUET Guild: w Soar Lead",
         "color": "#FFC15FFF",
         "itemIds": [
             33120,
