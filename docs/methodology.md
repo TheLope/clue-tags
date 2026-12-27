@@ -69,7 +69,7 @@ Measured in game, including any menus:
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
-**The Crafting Guild is a preference.** Most players are used to it, and it's where clues are usually dropped, ready for the next one. On the map, Catherby Teleport is about 2 ticks closer to a bank, but that hasn't been timed.
+**The Crafting Guild** is used for banking.
 
 **House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
 
