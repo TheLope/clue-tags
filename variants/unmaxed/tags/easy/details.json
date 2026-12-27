@@ -1054,7 +1054,7 @@
     },
     {
         "id": 10212,
-        "text": "GAME 1: down naked Cheer",
+        "text": "GAME 1: -down naked Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
             3853,
@@ -1147,7 +1147,7 @@
     },
     {
         "id": 10224,
-        "text": "KHAZ: e naked Panic",
+        "text": "KHAZ: -e naked Panic",
         "color": "#FF4CCA27",
         "itemIds": [
             24957

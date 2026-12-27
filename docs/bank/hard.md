@@ -18,6 +18,7 @@ icon: clue/hard
         - 100% Special Attack for Saradomin wizard/Double agent
         - 50% Special Attack for Zamorak wizard
 - Book of the Dead is only used for 1 step, drop as needed
+- **Naked emote** (`ALQ: -naked Panic`): Bank what you're wearing first, but bring your fight gear in your inventory, as a Double agent attacks after the emote
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items in this order:

@@ -51,7 +51,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 | Shorthand | Explanation                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
 | +         | Bank first. At the start, it's for the teleport's item and anything else the step needs. After the teleport, it's only for the step's item |
-| -         | Degear first, for the Wilderness or Entrana                                                                |
+| -         | Degear at a bank first, for the Wilderness, Entrana or a `naked` emote                                     |
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |
 | BOX       | POH jewellery box                                                                                          |
