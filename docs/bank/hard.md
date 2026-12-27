@@ -19,6 +19,7 @@ icon: clue/hard
     - Always use the pool when a route goes through your house
     - Saradomin wizard/Double agent: Restore at your house first if below 50%
     - Zamorak wizard: Fight without restoring
+- **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
 - **Suicide steps**: Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 - **Need a 5th free slot?** Drop the Ring of dueling. It's cheap, and easy to replace the next time you bank
