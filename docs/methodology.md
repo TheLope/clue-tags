@@ -44,7 +44,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
-- **House routes lose close calls** to a Spellbook Swap, as loading the house can take longer than measured. The exception is when the pool is useful: before a fight, or in master, where Special Attack and Hitpoints run down more.
+- **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
 - **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
@@ -72,7 +72,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 ### Running
 
-Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible. Six have been checked against the map so far: two routes each to 3548, master 693 and master 528. Four were within 1 tick, one was 3 ticks longer, and one was 11 longer because of an obstacle pipe.
+Most runs are measured on a map, not timed in game, so they can be a few ticks out. Where it was close, both routes were usually compared in game. That settled about 30 steps. Six have been checked against the map so far: two routes each to 3548, master 693 and master 528. Four were within 1 tick, one was 3 ticks longer, and one was 11 longer because of an obstacle pipe.
 
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
