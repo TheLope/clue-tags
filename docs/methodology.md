@@ -29,7 +29,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
 
-The unmaxed version only changes what the Max cape does. It still assumes everything else on this list.
+The unmaxed version only changes what the Max cape does. It uses the Construction, Fishing and Strength capes instead, and still assumes everything else on this list.
 
 `XER 3: sw dig` in hard, and `DIGS 2: zip` in medium and hard, use the teleports mounted in the house. Those setups don't carry the item, so the tags highlight a cape to go home with.
 
@@ -81,6 +81,11 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 `-` steps don't count a bank trip, as you degear at a bank first. You keep four items on death: the clue, the Enchanted symbol, a cape to teleport away with, and one weapon.
 
 The Master scroll book stays behind, so these steps use loose scrolls.
+
+Elite and master suicide on almost every Wilderness step, as their setups cost more to lose. Hard keeps its normal gear if both the landing spot and the step are:
+
+- under level 20, where any teleport works, or
+- no more than about 10 tiles past level 30, and over 30 tiles from places PKers visit, such as bosses and the Revenant caves
 
 ## How steps are weighted
 
@@ -193,6 +198,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules for writing one:
 
 - **Order:** the teleport first, then each thing in the order you do it.
+- **Directions:** the way to start running when you land, for places you might not recognise. They're left out where most players already know the way, such as a well-known NPC. Older tags don't all follow this.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
