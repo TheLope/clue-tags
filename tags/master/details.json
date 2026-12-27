@@ -3385,12 +3385,20 @@
     },
     {
         "id": 762,
-        "text": "XER 5: cart B w",
+        "text": "RADA 1: cart B w",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13393,
+            22947,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            },
+            {
+                "componentId": 10747946
+            }
         ]
     },
     {
@@ -3497,12 +3505,20 @@
     },
     {
         "id": 770,
-        "text": "XER 5: cart A se",
+        "text": "RADA 1: cart A se",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13393,
+            22947,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            },
+            {
+                "componentId": 10747946
+            }
         ]
     },
     {

@@ -19,7 +19,7 @@ The teleport comes first, then what to do in the order you do it.
 
 Tags are kept short so they're readable on the clue scroll in your inventory. Words are only shortened when the text would run too far over the next item, or cover a letter you need.
 
-- e.g. `XER 5: cart B w` instead of `minecart`, so the `w` stays readable.
+- e.g. `RADA 1: cart B w` instead of `minecart`, so the `w` stays readable.
 
 ### Spellbook Swap
 A teleport name preceded by a number indicates the spellbook associated with the teleport.

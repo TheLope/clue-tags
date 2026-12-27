@@ -33,8 +33,9 @@ icon: clue/master
 - **Crimson kisten** > (Use Oathplate chest, Torva helm and legs if no kisten) Dragon claws
 - **Hilt**: If you do not have Master or Grandmaster CAs, take a hilt in your inventory. In Clue Details, use *Replace item* to swap the defender for your hilt
     - For Falo's defender step (`MUSIC: defender`), bank for a Dragon or Avernic defender if you use a hilt
-- **Blessing**: Holy blessing taken with Zammy affiliated armor, otherwise take Unholy
-    - If no Zammy item in setup, bank for one for the *outside K'ril Tsutsaroth's chamber* step
+- **Zamorak item**: Inquisitor's armour counts as one. If your setup doesn't have any, bank for one for the *outside K'ril Tsutsaroth's chamber* and spiritual mage steps
+    - For the spiritual mage step (`HILT: mage`), kill the **Zamorak** mage. It only counts if you're wearing an item of the same god
+    - Don't wear a Saradomin or Guthix item, such as a Holy blessing. The Mage of Zamorak won't talk to you with one on
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
