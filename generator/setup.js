@@ -6,6 +6,8 @@ import { parse } from "./generate.js";
 /** Teleports that don't need an item in the inventory. */
 const NO_ITEM = ["Minigame", "Boat"];
 
+const STANDARD = 1;
+
 /** How likely a step is to come up in one clue. */
 function weigh(id, tier, clues) {
   const tierClues = clues[tier];
@@ -52,8 +54,8 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
       } else if (teleport.uses === "House") hub = Math.min(hub, ticks);
       else if (teleport.uses === "Spell") {
         const swap = teleport.book !== rules.spellbook[tier];
-        // Easy is on the Standard spellbook, which has no Spellbook Swap
-        if (!swap || tier !== "easy") hub = Math.min(hub, ticks + (swap ? rules.spellbookSwap : 0));
+        // Beginner and easy are on the Standard spellbook, which has no Spellbook Swap
+        if (!swap || rules.spellbook[tier] !== STANDARD) hub = Math.min(hub, ticks + (swap ? rules.spellbookSwap : 0));
       } else if (candidates.includes(teleport.uses)) byItem[teleport.uses] = Math.min(byItem[teleport.uses] ?? Infinity, ticks);
     }
     steps.push({ weight, hub, byItem, trip });
@@ -92,7 +94,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     }
   }
 
-  const slots = 28 - setup.free - setup.fixed.length - stepItems.size;
+  const slots = 28 - setup.free - (setup.empty ?? 0) - setup.fixed.length - stepItems.size;
   const freeToWear = (name) => {
     const slot = setups.wornSlot[name];
     return slot && !setup.gear[slot] && !(slot === "shield" && setup.twoHanded) ? slot : undefined;

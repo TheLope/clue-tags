@@ -39,7 +39,7 @@ game. The [methodology page](../docs/methodology.md) explains how.
 
 ## How a setup is chosen
 
-Easy to master are checked, for both maxed and unmaxed. Beginner isn't.
+Every tier is checked, for both maxed and unmaxed.
 
 | Part | Where it comes from |
 | ---- | ------------------- |
@@ -56,6 +56,9 @@ items would do just as well. Everything else in the setup needs a reason, or the
 
 A stamina potion is carried if it saves more than the weakest teleport item. `energy.js` works that out by following run energy
 over 20,000 clues, with the assumptions in `setups.json`. The random numbers are seeded, so the result doesn't change between runs.
+
+Beginner has two `empty` slots, as no step needs them free and nothing is worth putting in them. That's checked too: the check fails if
+a teleport item would save more than `worthFilling`, which is about 10 seconds an hour. A potion can stay while there are empty slots.
 
 Setups the rules disagree with are listed under `undecided` in `setups.json`, with a reason. They're reported, but don't fail the
 check. One that isn't needed any more does.

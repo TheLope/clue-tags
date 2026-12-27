@@ -106,8 +106,11 @@ function checkSetup(name, version, folder, tier) {
   const carriesPotion = setups.energy.potions.some((item) => bank.carried.has(item));
   const [weakestName, weakestSaves] = result.weakest;
   const versus = `a stamina potion saves ${energy.saves.toFixed(2)} ticks per clue, and ${weakestName} saves ${weakestSaves.toFixed(2)}`;
+  // Slots are only left empty if nothing is worth putting in them
+  const { empty = 0 } = setups.tiers[tier];
+  if (empty && result.nextBest[1] > setups.worthFilling) disagree("empty slots", `there are ${empty} empty slots, and ${result.nextBest[0]} would save ${result.nextBest[1].toFixed(2)} ticks per clue in one`);
   // With the Explorer's ring it depends on how many you do in a day, so there's no single answer
-  if (!energy.ring && Math.abs(energy.saves - weakestSaves) > setups.closeEnough && energy.saves > weakestSaves !== carriesPotion) disagree("energy", versus);
+  if (!energy.ring && !(empty && carriesPotion) && Math.abs(energy.saves - weakestSaves) > setups.closeEnough && energy.saves > weakestSaves !== carriesPotion) disagree("energy", versus);
 
   // Everything carried should have a reason
   const setup = setups.tiers[tier];
@@ -119,7 +122,7 @@ function checkSetup(name, version, folder, tier) {
 
   const swaps = only(result.best, current);
   const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";
-  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches${undecided.length ? " apart from what's undecided" : ""}, with ${result.slots} slots for teleports and ${setup.free} free${note}`}`);
+  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches${undecided.length ? " apart from what's undecided" : ""}, with ${result.slots} slots for teleports and ${empty ? `${empty} empty` : `${setup.free} free`}${note}`}`);
   for (const problem of [...problems, ...undecided]) console.log(`    ${problem}`);
   if (options.has("--setups")) console.log(`    Run energy: ${versus}${energy.ring ? `, but only after the Explorer's ring's ${energy.ring} refills` : ""}`);
   if (name === "maxed") worth[tier] = result;
@@ -148,7 +151,7 @@ if (!options.has("--write")) {
   const text = read(page).replaceAll("\r\n", "\n");
   if (!text.includes(`\n${worthTable()}\n\n`)) {
     if (options.has("--page")) {
-      writeFileSync(join(root, page), text.replace(/    \| Item \| Easy \|.*\n(    \|.*\n)*/, () => `${worthTable()}\n`));
+      writeFileSync(join(root, page), text.replace(/    \| Item \| (Beginner|Easy) \|.*\n(    \|.*\n)*/, () => `${worthTable()}\n`));
       console.log(`Updated the table in ${page}`);
     } else {
       console.log(`The table of what each item saves in ${page} is out of date. Run this again with --page to update it.`);

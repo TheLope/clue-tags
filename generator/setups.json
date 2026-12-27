@@ -2,6 +2,7 @@
   "about": "What goes in each setup. An inventory has 28 slots: some are left free, some always hold the same things, and the rest go to whichever teleport items save the most time. Combat gear is listed by hand.",
   "spare": "Items in the bank tag next to the setup that aren't carried, such as bone fragments to recharge the Skull sceptre.",
   "closeEnough": 0.05,
+  "worthFilling": 0.28,
   "undecided": {
     "about": "Setups the rules disagree with, and why they haven't changed. They're listed, but don't fail the check.",
     "unmaxed master teleports": "Skills necklace instead of Quest point cape. The cape's slot might go to a stamina potion instead",
@@ -12,6 +13,10 @@
   },
   "clues": {
     "about": "How often each step comes up. Each step type is as likely as the others in master, then each step within it. Master cryptics are skipped, as they're done with a saved triple step.",
+    "beginner": {
+      "steps": 2,
+      "outOf": 39
+    },
     "easy": {
       "steps": 3,
       "outOf": 166
@@ -96,6 +101,7 @@
     "simulate": 20000,
     "potions": [31638],
     "tiers": {
+      "beginner": { "pace": 50, "weight": 0 },
       "easy": { "pace": 33.3, "weight": 0, "ring": 3 },
       "medium": { "pace": 46.9, "weight": 32.9, "prayer": 1 },
       "hard": { "pace": 54.5, "weight": 31.9, "prayer": 0.5, "poolTrips": 0.8 },
@@ -104,6 +110,30 @@
     }
   },
   "tiers": {
+    "beginner": {
+      "free": 0,
+      "empty": 2,
+      "fixed": [
+        { "name": "Clue scroll", "item": 23182 },
+        { "name": "Spade", "item": 952 },
+        { "name": "Rune pouch", "item": 27509 },
+        { "name": "Stamina potion", "item": 31638 },
+        { "name": "Reward casket", "item": 23245 }
+      ],
+      "spare": [25139, 11240],
+      "runes": [563, 4696, 4694],
+      "gear": {
+        "head": 1949,
+        "cape": 1007,
+        "neck": 1654,
+        "weapon": 1351,
+        "torso": 11854,
+        "legs": 11856,
+        "gloves": 11858,
+        "boots": 1061,
+        "ring": 24736
+      }
+    },
     "easy": {
       "free": 4,
       "fixed": [
