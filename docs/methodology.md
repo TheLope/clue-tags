@@ -50,7 +50,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 ### Teleport times
 
-Measured in game, including any menus. The bank trip is an assumption:
+Measured in game, including any menus:
 
 | Ticks | Teleport |
 | ----- | -------- |
@@ -321,7 +321,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Enemies** come from RuneLite's clue data, and their stats from the OSRS Wiki.
 - **Kill times** count from your first attack to the one that kills, so a kill in one attack is 0 ticks.
 - **Special Attack** is followed over whole clues, as using it now leaves less for the next fight. It regenerates 10% every 50 ticks, or every 25 with a Lightbearer. Dying doesn't restore it.
-- **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
+- **A separate trip to the house pool** adds 9 ticks, timed in game. If you're already passing through the house, it adds 2–3.
 - **Pace** is tested at [EHC's pace](#pace) for each tier, and at 45, 60 and 80 ticks per step. The gear comparisons come out the same way at all of them.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
