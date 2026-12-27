@@ -1006,13 +1006,19 @@
     },
     {
         "id": 19782,
-        "text": "+KHAZ: dive",
+        "text": "KHAZ: +dive",
         "color": "#FFB7FF00",
         "itemIds": [
-            24957,
             32386,
-            13069,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286976
+            }
         ]
     },
     {
