@@ -352,7 +352,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
-| Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.26 | Yes, as there are empty slots |
+| Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.41 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
