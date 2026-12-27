@@ -26,4 +26,5 @@ icon: clue/hard
     - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 - **Need a 5th free slot?** Drop the Ring of dueling. It's cheap, and easy to replace the next time you bank
 - Book of the Dead is only used for 1 step, so drop it as needed if you don't use thralls
+- **Daer Krand** (`+DRAK 3: Daer`): Needs the Slepe teleport on Drakan's medallion, unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. It lands inside the Sisterhood Sanctuary. Without it, use the Spider cave scroll and run southeast
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
