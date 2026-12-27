@@ -215,6 +215,7 @@ Scrolls are treated as free when caskets give more than the tags use:
 
 ## Setups
 
+- **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
 - **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
