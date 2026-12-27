@@ -12,7 +12,7 @@ icon: clue/hard
     - **Significant items lost in the event of a PK death**:
         - **Master scroll book**: Only keep a small amount of teleport scrolls inside you're comfortable risking (30-50 ea)
         - **Pharaoh's sceptre**
-        - **Aranea boots**: To reduce risk by about 500k, wear Dragon boots instead. They have the same Strength bonus, but you'll need to cut the web in `1 YANIL: dungeon`
+        - **Aranea boots**: To reduce risk, wear Dragon boots instead. They have the same Strength bonus, but you'll need to cut the web in `1 YANIL: dungeon`
     - **Lower risk option**: Wear an Amulet of strength and Ferocious gloves instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, and has the same max hit
 - **Crimson kisten** (with Zeal) > Dragon claws
 - Depends on Special Attack for fights
