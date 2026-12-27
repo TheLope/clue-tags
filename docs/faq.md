@@ -50,7 +50,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 
 | Shorthand | Explanation                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
-| +         | Bank first                                                                                                 |
+| +         | Bank first. Before the teleport, it's for the teleport's item. After it, it's for an item the step needs   |
 | -         | Degear for wildy                                                                                           |
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |
@@ -221,9 +221,11 @@ Click a group to open it.
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
     | gp              | Take the charter ship. The number after it is the hotkey      |
+    | l, r            | The left or right one of two things next to each other        |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
     | row             | Take the rowboat or small boat                                |
+    | song            | Play the song on the clue for Cecilia                         |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
 
 ??? note "Emotes"
