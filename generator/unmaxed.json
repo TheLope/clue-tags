@@ -6,7 +6,7 @@
 
   "withoutInTier": {
     "about": "Items this version leaves out of one tier's setup, to make room for something else.",
-    "hard": ["Carrallanger tablet"]
+    "hard": ["Death rune"]
   },
   "free": {
     "about": "Free slots, where they differ from setups.json.",

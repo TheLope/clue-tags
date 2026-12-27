@@ -114,11 +114,12 @@ function checkSetup(name, version, folder, tier) {
 
   // Everything carried should have a reason
   const setup = setups.tiers[tier];
+  const fixed = setup.fixed.filter((entry) => !version.withoutInTier?.[tier]?.includes(entry.name));
   const teleportItems = Object.values(teleports).filter((t) => result.chosen.has(t.uses)).flatMap((t) => (t.items ?? []).flat());
   if (undecided.length) for (const t of Object.values(teleports)) if (current.has(t.uses)) teleportItems.push(...(t.items ?? []).flat());
-  const explained = new Set([...teleportItems, ...result.stepItems, ...setup.fixed.map((entry) => entry.item), ...Object.values(setup.gear), ...(setup.runes ?? []), ...(setup.spare ?? [])]);
+  const explained = new Set([...teleportItems, ...result.stepItems, ...fixed.map((entry) => entry.item), ...Object.values(setup.gear), ...(setup.runes ?? []), ...(setup.spare ?? [])]);
   for (const item of only(bank.carried, explained)) problems.push(`item ${item} is carried, but nothing explains it`);
-  for (const { name: label, item } of setup.fixed) if (!bank.carried.has(item)) problems.push(`${label} (${item}) should be carried, but isn't`);
+  for (const { name: label, item } of fixed) if (!bank.carried.has(item)) problems.push(`${label} (${item}) should be carried, but isn't`);
 
   const swaps = only(result.best, current);
   const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";

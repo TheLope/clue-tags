@@ -39,7 +39,8 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     (!skillCapes.includes(name) || name === homeCape || version.has.includes(name)));
 
   const teleportItems = new Set(Object.values(teleports).flatMap((teleport) => [...(teleport.items ?? []).flat(), ...(teleport.loose ?? [])]));
-  const fixedItems = new Set([...setup.fixed.map((entry) => entry.item), ITEMS.maxCape, ITEMS.diaryCape, ...Object.values(setup.gear)]);
+  const fixed = setup.fixed.filter((entry) => !without.includes(entry.name));
+  const fixedItems = new Set([...fixed.map((entry) => entry.item), ITEMS.maxCape, ITEMS.diaryCape, ...Object.values(setup.gear)]);
   const always = new Set([homeCape, "Achievement diary cape", ...Object.keys(setup.alwaysCarry ?? {})]);
   const stepItems = new Set();
   const steps = [];
@@ -99,7 +100,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     }
   }
 
-  const slots = 28 - (version.free?.[tier] ?? setup.free) - (setup.empty ?? 0) - setup.fixed.length - stepItems.size;
+  const slots = 28 - (version.free?.[tier] ?? setup.free) - (setup.empty ?? 0) - fixed.length - stepItems.size;
   const freeToWear = (name) => {
     const slot = setups.wornSlot[name];
     return slot && !setup.gear[slot] && !(slot === "shield" && setup.twoHanded) ? slot : undefined;
