@@ -78,7 +78,7 @@ Most runs are measured on a map, not timed in game, so they can be a few ticks o
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
-- Some shortcuts, about a quarter of those in the map data, have no time listed. They're counted as almost nothing, so routes through them can take longer than shown
+- Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
@@ -166,21 +166,21 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
     | Tier   | ID    | Step                 | Saves (ticks) | Net gain per green log |
     | ------ | ----- | -------------------- | ------------- | ---------------------- |
-    | Easy   | 19824 | The Face             | 7  | 4 min |
-    | Easy   | 2695  | Fish crate           | 5  | 2 min |
-    | Easy   | 3496  | Tobias               | 3  | Under 1 min |
-    | Medium | 19736 | Dominic              | 6  | 2 min |
-    | Medium | 12061 | Tobias               | 3  | 1 min |
-    | Hard   | 19890 | Drunken Dwarf        | 16 | 13 min |
-    | Hard   | 3568  | Hamid                | 12 | 8 min |
-    | Hard   | 2778  | Gerrant              | 5  | 1 min |
-    | Elite  | 12157 | Dominic              | 6  | 13 min |
-    | Elite  | 12086 | Island               | 4  | 7 min |
+    | Easy   | 19824 | The Face             | 9  | 4 min |
+    | Easy   | 2695  | Fish crate           | 7  | 3 min |
+    | Easy   | 3496  | Tobias               | 5  | 1 min |
+    | Medium | 19736 | Dominic              | 8  | 2 min |
+    | Medium | 12061 | Tobias               | 5  | 1 min |
+    | Hard   | 19890 | Drunken Dwarf        | 18 | 14 min |
+    | Hard   | 3568  | Hamid                | 14 | 10 min |
+    | Hard   | 2778  | Gerrant              | 7  | 2 min |
+    | Elite  | 12157 | Dominic              | 8  | 18 min |
+    | Elite  | 12086 | Island               | 4  | 6 min |
     | Master | 686   | Isle of Souls mine   | About 50 | 24 min |
     | Master | 519   | Island               | 4  | 7 min |
     | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time, even if you're 25% faster. The closest is Tobias in easy, then Tobias in medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest are Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 
