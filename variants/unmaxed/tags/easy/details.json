@@ -2001,16 +2001,10 @@
     },
     {
         "id": 28913,
-        "text": "QUET Guild: w up pot",
+        "text": "+HUNT 3: up pot",
         "color": "#FF4CCA27",
         "itemIds": [
-            33120
-        ],
-        "widgetIds": [
-            {
-                "componentId": 62193676,
-                "childIndex": 3
-            }
+            9949
         ]
     },
     {
