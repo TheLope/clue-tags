@@ -26,6 +26,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
 - STASH units built and filled for every emote step, apart from the three where the tag banks for the items
+- The Slepe teleport on Drakan's medallion (`DRAK 3`), unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. Only one hard step uses it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
 
