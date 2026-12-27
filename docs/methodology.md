@@ -74,7 +74,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
 
-- 2 tiles per tick, rounded up, and energy never runs out
+- 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#setups)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
@@ -201,6 +201,7 @@ Scrolls are treated as free when caskets give more than the tags use:
 - **Free slots** are for STASH items and anything you bank for. How many to leave is a preference, not something that was calculated.
 - **Free slots stay the same:** 5 in hard, and 4 in easy, medium, elite and master. A new item has to replace one that saves less.
 - **What an item is worth** is how much it saves over the next best route, times how often its steps come up.
+- **Run energy items** are judged the same way. They save the trips to the house pool you'd otherwise make, after counting the free ways to restore energy: passing through the house, dying in the Wilderness, Vile Vigour in medium to master, and the Explorer's ring where it's worn. The faster you go, the more a stamina potion is worth, as there's less time to recover.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
 - **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
