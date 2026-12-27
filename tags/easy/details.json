@@ -237,8 +237,7 @@
         "text": "TREE 7: w Bartend",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -259,8 +258,7 @@
         "text": "MAX C: e Doric",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -268,8 +266,7 @@
         "text": "MAX C: sw Gaius",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -500,8 +497,7 @@
         "text": "MAX I: se drawer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -523,8 +519,7 @@
         "text": "MAX B: se stair",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -532,8 +527,7 @@
         "text": "MAX B: e up chest",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -582,8 +576,7 @@
         "text": "MAX C: sw box",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -591,8 +584,7 @@
         "text": "MAX C: s drawer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -792,7 +784,6 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
-            13342,
             952
         ]
     },
@@ -904,8 +895,7 @@
         "text": "AIQ: Wave",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ],
         "widgetIds": [
             {
@@ -918,8 +908,7 @@
         "text": "TREE 7: s Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ],
         "widgetIds": [
             {
@@ -990,8 +979,7 @@
         "text": "MAX B: mine Shrug",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ],
         "widgetIds": [
             {
@@ -1056,8 +1044,7 @@
         "text": "MAX C: ne Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ],
         "widgetIds": [
             {
@@ -1476,8 +1463,7 @@
         "text": "MAX C: s Jatix",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1539,8 +1525,7 @@
         "text": "MAX B: mine wheel",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1565,8 +1550,7 @@
         "text": "MAX C: climb",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1619,8 +1603,7 @@
         "text": "MAX E: s drawer",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1662,8 +1645,7 @@
         "text": "MAX B: w Chemist",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1696,8 +1678,7 @@
         "text": "TREE A: salt Konoo",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1773,7 +1754,6 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280,
-            13342,
             952
         ]
     },
@@ -1782,8 +1762,7 @@
         "text": "MAX C: crystal box",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1815,8 +1794,7 @@
         "text": "MAX B: sw crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -1939,8 +1917,7 @@
         "text": "TREE 7: pisc Charles",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -2027,8 +2004,7 @@
         "text": "MAX 8: up pot",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ]
     },
     {
@@ -2097,8 +2073,7 @@
         "text": "MAX 9: Jig",
         "color": "#FF4CCA27",
         "itemIds": [
-            13280,
-            13342
+            13280
         ],
         "widgetIds": [
             {
