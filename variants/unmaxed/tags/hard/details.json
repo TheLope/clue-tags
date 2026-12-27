@@ -1233,15 +1233,17 @@
     },
     {
         "id": 10236,
-        "text": "FISH: Rasp",
+        "text": "SKIL 1: Rasp",
         "color": "#FFFF00AF",
+        "itemIds": [
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
+        ],
         "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286984
-            },
             {
                 "componentId": 10747946
             }
