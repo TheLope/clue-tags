@@ -57,15 +57,15 @@ suicide_kit:
   - [21800]  # Enchanted symbol
   - [27652]  # Webweaver bow (u)
   - [21820]  # Revenant cave shard
-  - [13280, 13342, 13069]  # Max cape, Achievement diary cape
+  - [13280, 13069]  # Max cape, Achievement diary cape
   - [23742, 24644]  # Divine ranging and bastion potion(1)
   - [24621]  # Blighted vengeance sack
   - [10016]  # Snowy knight
 # Suicide steps where a cape is the teleport, so it goes there and not with the kit
 cape_teleports:
   DIA: [13069]
-  MAX: [13280, 13342]
-  OBEL: [13280, 13342, 9790]
+  MAX: [13280]
+  OBEL: [13280, 9790]
 
 # Style: highlights go in the order you click them. Anything not listed is the destination (3).
 widget_order:
@@ -267,7 +267,6 @@ versions:
   Zamorak godsword: [11808, 20374]
   Vampyre flail: [24699, 33718]
   Slayer helmet: [11865, 25177, 26674]
-  Max cape: [13280, 13342]
 
 # Hard steps that give a puzzle box. The box's item id is always one more than the step.
 puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
