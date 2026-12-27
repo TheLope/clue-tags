@@ -74,7 +74,7 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
 
-- 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#setups)
+- 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
@@ -130,21 +130,35 @@ A step that comes up more often is worth more, so savings are given per clue or 
 
 That steps are equally likely is an assumption, and hasn't been confirmed.
 
+### Pace
+
+Cooldowns and run energy depend on how fast you go. These are the clues solved per hour used by EHC (efficient hours clogged), counting everything from one clue to the next:
+
+| Tier   | Solved per hour | Ticks per step |
+| ------ | --------------- | -------------- |
+| Easy   | 60 | 33 |
+| Medium | 32 | 47 |
+| Hard   | 22 | 55 |
+| Elite  | 15 | 67 |
+| Master | 10 | 86 |
+
+The fastest players may do 1 to 1.5 more elites and masters per hour with Zorya's tome. Slower players recover more energy and wait on fewer cooldowns, so both matter less to them.
+
 ## Limits and upkeep
 
 ### Minigame teleports
 
 Minigame teleports share a 20 minute cooldown, so using one can block a better one. One is used when it beats the best alternative, even one you'd bank for, with at most 3 steps per tier.
 
-This is how often the cooldown gets in the way when doing one tier back to back, at 60 ticks per step:
+This is how often the cooldown gets in the way when doing one tier back to back, at the [pace](#pace) above:
 
 | Tier   | Steps | Chance of another during the cooldown | Clues between blocked steps |
 | ------ | ----- | ------------------------------------- | --------------------------- |
-| Easy   | 3 | 45% | 49 |
-| Medium | 2 | 33% | 75 |
-| Hard   | 3 | 42% | 35 |
-| Elite  | 2 | 38% | 36 |
-| Master | 3 | 22% | 98 |
+| Easy   | 3 | 67% | 35 |
+| Medium | 2 | 40% | 62 |
+| Hard   | 3 | 45% | 33 |
+| Elite  | 2 | 35% | 38 |
+| Master | 3 | 16% | 131 |
 
 ??? note "What each step is worth"
 
@@ -152,21 +166,21 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
     | Tier   | ID    | Step                 | Saves (ticks) | Net gain per green log |
     | ------ | ----- | -------------------- | ------------- | ---------------------- |
-    | Easy   | 19824 | The Face             | 7  | 5 min |
-    | Easy   | 2695  | Fish crate           | 5  | 3 min |
-    | Easy   | 3496  | Tobias               | 3  | 1 min |
+    | Easy   | 19824 | The Face             | 7  | 4 min |
+    | Easy   | 2695  | Fish crate           | 5  | 2 min |
+    | Easy   | 3496  | Tobias               | 3  | Under 1 min |
     | Medium | 19736 | Dominic              | 6  | 2 min |
     | Medium | 12061 | Tobias               | 3  | 1 min |
     | Hard   | 19890 | Drunken Dwarf        | 16 | 13 min |
-    | Hard   | 3568  | Hamid                | 12 | 9 min |
+    | Hard   | 3568  | Hamid                | 12 | 8 min |
     | Hard   | 2778  | Gerrant              | 5  | 1 min |
-    | Elite  | 12157 | Dominic              | 6  | 12 min |
+    | Elite  | 12157 | Dominic              | 6  | 13 min |
     | Elite  | 12086 | Island               | 4  | 7 min |
-    | Master | 686   | Isle of Souls mine   | About 50 | 23 min |
-    | Master | 519   | Island               | 4  | 5 min |
+    | Master | 686   | Isle of Souls mine   | About 50 | 24 min |
+    | Master | 519   | Island               | 4  | 7 min |
     | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time at 45, 60 or 80 ticks per step. The closest are Gerrant, the Mos Le'Harmless lakes and Tobias, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest is Tobias in easy, then Tobias in medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 
@@ -215,7 +229,7 @@ The 28 slots are filled in this order:
 | 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
 | 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
 
-1. **Free slots** are for STASH items and anything you bank for. How many to leave is a preference, not something that was calculated. The number stays the same, so a new item has to replace one that saves less.
+1. **Free slots** are for STASH items and anything you bank for. STASH steps need at most 3 items in easy, medium and hard, and equipping a two-handed weapon can take one more. The exact number is still a preference. It stays the same, so a new item has to replace one that saves less.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
@@ -229,12 +243,14 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 - **What it saves** is the difference between carrying it and the next best option. That's either another route, or a 10 tick bank trip to get it.
 - **How often** comes from the [chance of each step](#how-steps-are-weighted).
 - **Items are judged as a set.** Two items that go to nearly the same place are each worth less, as one covers for the other.
-- **Run energy items** are judged the same way as teleports. They save the trips to the house pool you'd otherwise make, after counting the free ways to restore energy: passing through the house, dying in the Wilderness, Vile Vigour in medium to master, and the Explorer's ring where it's worn. The faster you go, the more a stamina potion is worth, as there's less time to recover.
 - **Worn items don't use a slot.** One teleport item can be worn wherever there's no combat gear.
-- **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs, and the Kandarin headgear, which takes you back to Sherlock.
-- **Steps with no measured route** keep the item their tag uses. The same goes for elite and master Sherlock steps and master cryptics, which aren't counted here.
-- **Ties stay as they are.** The current items are kept unless another set saves more than 0.05 ticks per clue.
-- **Only teleports already used in the tags** were considered, so an item that isn't in any tier could have been missed.
+- **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs.
+- **The Kandarin headgear** is carried in elite and master for the trips to Sherlock. It saves about 10 ticks each time, which makes it one of the most valuable items.
+- **Steps with no measured route** count as saving a bank trip, which is the most an item can save.
+- **Ties stay as they are.** An item is only swapped if another one is clearly better.
+- **Only teleports already used in the tags** were compared, so an item that isn't in any tier could have been missed.
+
+Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
 
 A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules, and it matches or ties with every setup from easy to master. These are the ties, which come down to preference:
 
@@ -249,7 +265,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     In ticks per clue, for the maxed setups. If you want more free slots, drop the inventory items with the lowest numbers first.
 
-    `*` is for items that are kept whatever they save, or are also used on steps that couldn't be compared. Those can be worth more than this.
+    `*` is for items that are kept whatever they save, or are also used on steps that couldn't be compared. Those can be worth more than this. Trips to Sherlock and Falo aren't counted here yet.
 
     | Item | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -297,6 +313,30 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Western banner |  |  | 0.54 | 0.43 |  |
     | Xeric's talisman | 0.40 | 0.53 |  |  | 0.92 |
 
+### Run energy
+
+**Run energy items** are judged like teleport items, by the ticks they save per clue. They save the trips to the house pool you'd otherwise make, after counting the free ways to restore energy: passing through the house, dying in the Wilderness, Vile Vigour in medium to master, and the Explorer's ring where it's worn. The faster you go, the more a stamina potion is worth, as there's less time to recover.
+
+This is what an Extended stamina potion saves at the [pace](#pace) above, against the weakest teleport item in the inventory:
+
+| Tier   | Potion saves | Weakest item saves | Carried |
+| ------ | ------------ | ------------------ | ------- |
+| Easy   | Nothing until the Explorer's ring runs out, then about 0.4 | 0.16 | Yes, but it's the first to drop |
+| Medium | 0.6 | 0.29 | Yes |
+| Hard   | 0.5 | 0.54 | No |
+| Elite  | 0.4 | 0.43 | No |
+| Master | 0.6 to 1.3 | 0.65 | No, as it depends how often you visit the pool for fights |
+
+It assumes:
+
+- 99 Agility, and the weight of that tier's setup. Lower Agility or heavier gear makes a potion worth more
+- You recover energy whenever you aren't running, using the OSRS Wiki's formulas
+- A separate trip to the house pool costs 9 ticks, or 2–3 if a step already goes through the house. You drink when you're below 60%
+- Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
+- Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
+- The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
+- 0.5 to 2 separate pool trips per master for Special Attack and Hitpoints. This is a guess
+
 ## Fights
 
 Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DPS calculator's code](https://github.com/weirdgloop/osrs-dps-calc).
@@ -306,7 +346,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Kill times** count from your first attack to the one that kills, so a kill in one attack is 0 ticks.
 - **Special Attack** is followed over whole clues, as using it now leaves less for the next fight. It regenerates 10% every 50 ticks, or every 25 with a Lightbearer. Dying doesn't restore it.
 - **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
-- **Pace** is tested at 45, 60 and 80 ticks per step, including travel and fights. That's about 2 to 4 minutes per hard clue, for someone who knows the tags well.
+- **Pace** is tested at 45, 60 and 80 ticks per step, including travel and fights. That's about 2 to 4 minutes per hard clue, for someone who knows the tags well. Masters are slower than that at [EHC's pace](#pace), so they have more time to regenerate Special Attack than this counts.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
 - **Vengeance** is only counted where a page says so.
@@ -393,6 +433,7 @@ These aren't calculated, so they come down to what most people would rather have
 ## What's least certain
 
 - **Run times**, as most are measured on a map and not timed
-- **How long a step takes**, as only the travel part comes from the tags' routes
+- **How long a step takes**, as only the travel part comes from the tags' routes. The [pace](#pace) comes from EHC
+- **Run energy**, as it's calculated from the wiki's formulas and not tested in game
 - **Whether steps are equally likely**
 - **Close calls.** Anything within 2 ticks could go either way, and changing it would barely affect your time

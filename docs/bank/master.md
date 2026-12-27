@@ -17,9 +17,11 @@ icon: clue/master
 - **Master scroll book**: Set Zul-Andra as the default teleport, so it's the left click. If your saved triple step uses the Key master or Watson scroll, set that one instead
 - **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
+- **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items as needed:
-    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc.
-    - **Morytania legs 4**: Equip instead of Torva platelegs for -1 max hit, or bank
+    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc. Saves about 0.65 ticks per clue
+    - **Morytania legs 4**: Equip instead of Torva platelegs for -1 max hit, or bank. Saves about 0.7 ticks per clue
+    - **Ring of wealth**: Saves about 0.8 ticks per clue
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
