@@ -282,9 +282,9 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
-| Medium | 0.6 | 0.29 | Yes |
+| Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
-| Elite  | 0.4 | 0.43 | No |
+| Elite  | 0.6 | 0.43 | No, as it only gains about 1 second an hour |
 | Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
 
 It assumes:
