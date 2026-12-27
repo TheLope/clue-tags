@@ -1591,18 +1591,13 @@
     },
     {
         "id": 628,
-        "text": "+LYRE 3: amulet",
+        "text": "+BANN: amulet",
         "color": "#FFFF5A00",
         "itemIds": [
-            23458,
+            13144,
             2357,
             1615,
             1595
-        ],
-        "widgetIds": [
-            {
-                "componentId": 29229098
-            }
         ]
     },
     {
