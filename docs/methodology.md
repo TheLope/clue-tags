@@ -260,11 +260,11 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
-| Easy   | Nothing until the Explorer's ring runs out, then about 0.4 | 0.16 | Yes, but it's the first to drop |
+| Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.6 | 0.29 | Yes |
-| Hard   | 0.5 | 0.54 | No |
+| Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.4 | 0.43 | No |
-| Master | 0.6 to 1.3 | 0.65 | No, as it depends how often you visit the pool for fights |
+| Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
 
 It assumes:
 
@@ -274,7 +274,7 @@ It assumes:
 - Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
 - Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
-- 0.5 to 2 separate pool trips per master for Special Attack and Hitpoints. This is a guess
+- Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 1.2 per master, from the [fight](#fights) simulations
 
 ## Fights
 
@@ -285,7 +285,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Kill times** count from your first attack to the one that kills, so a kill in one attack is 0 ticks.
 - **Special Attack** is followed over whole clues, as using it now leaves less for the next fight. It regenerates 10% every 50 ticks, or every 25 with a Lightbearer. Dying doesn't restore it.
 - **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
-- **Pace** is tested at 45, 60 and 80 ticks per step, including travel and fights. That's about 2 to 4 minutes per hard clue, for someone who knows the tags well. Masters are slower than that at [EHC's pace](#pace), so they have more time to regenerate Special Attack than this counts.
+- **Pace** is tested at [EHC's pace](#pace) for each tier, and at 45, 60 and 80 ticks per step. The gear comparisons come out the same way at all of them.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
 - **Vengeance** is only counted where a page says so.
