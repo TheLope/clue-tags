@@ -20,6 +20,7 @@ icon: clue/master
     - **Below 50%**: Restore at your house pool first
     - **Surge potion**: Optional. You have to make them yourself, so it's only worth it if you don't drop a teleport item for it. Drink it at 75% Special Attack or less while travelling
         - **Mains**: To save the slot, add it to the Chugging barrel too
+- **Divine super combat**: Drink a dose before a fight if it isn't active. Fighting without it costs more time than almost any gear choice
 - **Extended stamina potion**: Drink a dose when you're below about 60% run energy. If you run out, cast Vile Vigour with a Spellbook Swap, which turns prayer into run energy and can be cast while running
     - **Mains**: To save a slot, put this and the Divine super combat in a Chugging barrel. It only works next to a bank, so drink it whenever you bank and either one is running out
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
