@@ -2034,13 +2034,11 @@
     },
     {
         "id": 660,
-        "text": "+PHAR 3: smoke dig",
+        "text": "+CAMU 2: smoke dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            9044,
-            26948,
-            26950,
+            6707,
             952
         ]
     },
