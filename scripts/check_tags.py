@@ -30,7 +30,7 @@ MAGIC_TAB, EMOTE_TAB, EQUIPMENT_TAB = 10747962, 10747946, 10747960
 SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
 
 SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
-WILDERNESS_SWORD = 13111
+WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
 CAPES = {"maxed": {13280, 13342}, "unmaxed": {9790, 13069}}
 
 problems = []
@@ -180,6 +180,7 @@ def check_style(where, tags):
 
 def check_highlights(where, variant, tags):
     spells, scrolls = RULES["spells"], RULES["scrolls"]
+    tier_has_spells = "beginner" not in where
     for t in tags:
         name = t.teleport
         swap = re.match(r"([123]) (.+)$", name)
@@ -194,6 +195,13 @@ def check_highlights(where, variant, tags):
             report("spell", where, t.id, f"'{t.text}' highlights a spell that isn't in tag_rules.yml")
         if highlighted and MAGIC_TAB not in t.components:
             report("spell", where, t.id, f"'{t.text}' doesn't highlight the magic tab")
+        if wanted and not swap and tier_has_spells and not highlighted and not set(t.items) & set(RULES["spell_items"]):
+            report("spell", where, t.id, f"'{t.text}' doesn't highlight its spell, or an item that does the same")
+        if wanted and highlighted == {wanted}:
+            book = spellbook(wanted)
+            expected = int(swap[1]) if swap else RULES["spellbook"].get(where.split()[1], book)
+            if book and book != expected:
+                report("spellbook", where, t.id, f"'{t.text}' uses spellbook {book}, not {expected}")
         if swap:
             if not highlighted:
                 report("spell", where, t.id, f"'{t.text}' doesn't highlight its spell")
@@ -239,6 +247,10 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' highlights the spade, but isn't a dig")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
             report("web", where, t.id, f"'{t.text}' goes through the Deserted Keep's web, but doesn't highlight the Wilderness sword")
+        if WEBWEAVER_BOW in t.items:
+            missing = [names[0] for names in RULES["bow_kit"].values() if not set(names[1:]) & set(t.items)]
+            if missing:
+                report("suicide-kit", where, t.id, f"'{t.text}' brings the Webweaver bow, but doesn't highlight: {', '.join(missing)}")
         if t.id in RULES["puzzle_steps"] and t.id + 1 not in t.items:
             report("puzzle-box", where, t.id, f"'{t.text}' gives a puzzle box, but doesn't highlight it")
         if digs and any(first <= t.id <= last for first, last in RULES["hot_cold"]) and STRANGE_DEVICE not in t.items:
@@ -261,6 +273,53 @@ def check_highlights(where, variant, tags):
             missing = set(versions) - set(t.items)
             if missing and len(missing) < len(versions):
                 report("charges", where, t.id, f"'{t.text}' is missing {family} versions {sorted(missing)}")
+
+
+def spellbook(component):
+    """1 is Standard, 2 Ancient, 3 Arceuus and 4 Lunar. Teleport to Boat is on all of them."""
+    return next((book for book, (first, last) in RULES["spellbooks"].items() if first <= component <= last), None)
+
+
+def check_limits(where, tier, tags, faq):
+    """Teleports that are limited, and names the FAQ has to explain."""
+    minigames = [t for t in tags if t.teleport.split(" ")[0] in RULES["minigames"]]
+    if len(minigames) > RULES["minigame_limit"]:
+        report("minigames", where, tier, f"{len(minigames)} steps use a minigame teleport, but the limit is {RULES['minigame_limit']}: {[t.id for t in minigames]}")
+
+    # The Max cape's Hunter teleports share 5 a day, so adding steps means checking the limit again
+    for t in tags:
+        if t.teleport in ("MAX 6", "MAX 7") and t.id not in RULES["hunter_steps"]:
+            report("hunter-teleports", where, t.id, f"'{t.text}' shares 5 teleports a day. Check the limit still holds, then add it to hunter_steps")
+
+    section = "### Master boats" if tier == "master" else "### Non-master boats"
+    boats = set(re.findall(r"`(\w+)`", faq.split(section)[1].split("###")[0]))
+    if len(boats) > 5:
+        report("boats", "docs/faq.md", tier, f"lists {len(boats)} boats, but you can only have 5")
+    for t in tags:
+        boat = re.match(r"(?:MAX K|BOAT) (\w+)", t.teleport)
+        if boat and boat[1] not in boats:
+            report("boats", where, t.id, f"'{t.text}' uses a boat that isn't in the FAQ's list for this tier")
+
+    # Fairy ring codes don't need explaining
+    explained = set(re.findall(r"^ *\| ([^|]+?) +\|", faq, re.M)) | set(RULES["plain_names"])
+    for t in tags:
+        name = re.sub(r"^[123] ", "", t.teleport)
+        if ":" not in t.text or not name[:1].isupper() or re.fullmatch(r"[ABCD][IJKL][PQRS]", name):
+            continue
+        words = name.split(" ")
+        if not any(" ".join(words[:n]) in explained for n in range(1, len(words) + 1)):
+            report("faq", where, t.id, f"'{t.text}': the FAQ doesn't explain {name}")
+
+
+def check_layout(where, tier, bank):
+    """The last section of a long bank tag starts with the clue again, after an empty row."""
+    last = RULES["last_section"].get(tier)
+    if not last:
+        return
+    rows = [slot // 8 for slot, item in bank.items() if slot % 8 == 0 and item == last]
+    row = max(rows, default=0)
+    if any(slot // 8 == row - 1 for slot in bank):
+        report("bank-tag-layout", where, tier, f"the last section starts on row {row + 1}, so row {row} should be empty")
 
 
 def step_range(key):
@@ -391,14 +450,18 @@ def check_quotes(all_tags):
 
 def main():
     all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
+    faq = (ROOT / "docs/faq.md").read_text(encoding="utf-8-sig")
     for (variant, tier), tags in all_tags.items():
         where = f"{variant} {tier}"
         check_format(where, tags)
         check_file_format(variant, tier, tags)
         check_style(where, tags)
         check_highlights(where, variant, tags)
+        check_limits(where, tier, tags, faq)
         if tier != "beginner":
-            check_banking(where, tier, tags, load_bank(variant, tier))
+            bank = load_bank(variant, tier)
+            check_banking(where, tier, tags, bank)
+            check_layout(where, tier, bank)
     for tier in TIERS:
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier])
     for variant in VARIANTS:

@@ -4,7 +4,7 @@ icon: material/calculator-variant
 
 # Methodology
 
-How we choose the teleports, setups and tag text, and what we assume along the way.
+How the teleports, setups and tag text are chosen, and what is assumed along the way.
 
 The aim is to finish clues as fast as possible, with enough free inventory slots for emote and item steps.
 
@@ -14,17 +14,20 @@ The most useful feedback is a number or assumption on this page that doesn't mat
 
 - **Your own timing**, with the clue's name or ID, where you started and which teleport you used
 - **A faster route**, and whether its item is already in the setup
-- **Something we assume that isn't true**, such as a limit or requirement we missed
+- **An assumption that isn't true**, such as a missed limit or requirement
 
 See the footer for a Discord invite, or open an issue or pull request on [GitHub](https://github.com/TheLope/clue-tags).
 
-## What we assume you have
+## What you're assumed to have
 
 - The items and gear on that tier's [Bank Tags](bank/index.md) page
 - The quests, skills and diaries needed to use them. The Achievement diary cape means every diary is done
 - A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant and ornate rejuvenation pool
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
+- STASH units built and filled for every emote step
+- Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
+- One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
 
 The unmaxed version only changes what the Max cape does. It still assumes everything else on this list.
 
@@ -32,10 +35,12 @@ The unmaxed version only changes what the Max cape does. It still assumes everyt
 
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
+- **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
+- **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
 - **Fights:** a route through the house can win a close call, as it passes the pool.
-- **Time only:** we don't count clicks or attention, so a slightly slower route you know well can be just as good.
+- **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
 ### Teleport times
 
@@ -49,7 +54,7 @@ Measured in game, including any menus:
 | 7     | Enchanted lyre |
 | 8     | Spellbook Swap, then a spell. Ancient spells take 1 more |
 | 10    | Quetzal whistle |
-| 10    | Bank trip (`+` steps), before the next teleport |
+| 10    | Bank trip (`+` steps), before the next teleport: 9 to the Crafting Guild chest, 1 to grab the item |
 | 13    | House jewellery box, house spirit tree |
 | 14    | House obelisk (kept set to 6), house portal nexus |
 | 15    | House fairy ring, balloon from the Lumberyard |
@@ -59,16 +64,19 @@ Measured in game, including any menus:
 
 ### Running
 
-Most runs are measured on a map, not timed in game, so they can be a few ticks out. We time the close ones when we can.
+Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
 
 - 2 tiles per tick, and energy never runs out
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
+- Some routes can't be measured on the map, such as ones through webs or quest areas. Those tags haven't been compared as closely
 
 ### Suicide steps
 
 `-` steps don't count a bank trip, as you degear at a bank first. You keep four items on death: the clue, the Enchanted symbol, a cape to teleport away with, and one weapon.
+
+The Master scroll book stays behind, so these steps use loose scrolls.
 
 ## How steps are weighted
 
@@ -86,15 +94,15 @@ A step that comes up more often is worth more, so savings are given per clue or 
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
 - **Green logs** leave out 3rd age and gilded items. Elite and master are the OSRS Wiki's averages, and the rest are calculated from its drop rates.
 
-That steps are equally likely is an assumption. We haven't found anything that confirms it.
+That steps are equally likely is an assumption, and hasn't been confirmed.
 
 ## Limits and upkeep
 
 ### Minigame teleports
 
-Minigame teleports share a 20 minute cooldown, so using one can block a better one. We use one when it beats the best alternative, even one you'd bank for, with at most 3 steps per tier.
+Minigame teleports share a 20 minute cooldown, so using one can block a better one. One is used when it beats the best alternative, even one you'd bank for, with at most 3 steps per tier.
 
-To check that limit, we worked out how often the cooldown gets in the way when doing one tier back to back, at 60 ticks per step:
+This is how often the cooldown gets in the way when doing one tier back to back, at 60 ticks per step:
 
 | Tier   | Steps | Chance of another during the cooldown | Clues between blocked steps |
 | ------ | ----- | ------------------------------------- | --------------------------- |
@@ -132,7 +140,7 @@ To check that limit, we worked out how often the cooldown gets in the way when d
 
 ### Boats
 
-You can have 5 boats, so we pick the 5 that save the most. A boat for a single tier is only worth moving if the trip takes less time than it saves.
+You can have 5 boats, so the 5 that save the most are used. A boat for a single tier is only worth moving if the trip takes less time than it saves.
 
 ### Scrolls and charges for irons
 
@@ -159,12 +167,16 @@ Scrolls are treated as free when caskets give more than the tags use:
 - **What an item is worth** is how much it saves over the next best route, times how often its steps come up.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** have to be used up on the step or cheap to drop, so they don't hold a slot afterwards.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards.
+- **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
+- **Items for the same step** go one above the other in the bank tag.
 
 ## Fights
 
 Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DPS calculator's code](https://github.com/weirdgloop/osrs-dps-calc).
 
+- **Stats** are 99, with the best prayer for the style, and the potion or heart from the setup.
+- **Enemies** come from RuneLite's clue data, and their stats from the OSRS Wiki.
 - **Kill times** count from your first attack to the one that kills, so a kill in one attack is 0 ticks.
 - **Special Attack** is followed over whole clues, as using it now leaves less for the next fight. It regenerates 10% every 50 ticks, or every 25 with a Lightbearer. Dying doesn't restore it.
 - **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
@@ -178,14 +190,43 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 
 - **Order:** the teleport first, then each thing in the order you do it.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
-- **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. We only shorten it if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
+- **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
 
-Every pull request is checked by a [script](https://github.com/TheLope/clue-tags/blob/master/scripts/check_tags.py) for things like missing highlights, items missing from the bank tag, and differences between maxed and unmaxed. It can't check whether a route is the fastest.
+### What gets highlighted
 
-## Where we're least sure
+- **Digs:** the spade, plus the Strange device on Hot Cold steps
+- **Hard steps with a puzzle box:** the box
+- **Emotes:** the emotes tab
+- **Jewellery:** every number of charges, so it works until it runs out
+- **Suicide steps:** everything you take, and the tag is red
+- **Emote steps** name the emote, except in medium, where two are needed so the tag says `stash`
+
+## How the tags are checked
+
+**On every pull request,** a [script](https://github.com/TheLope/clue-tags/blob/master/scripts/check_tags.py) looks for:
+
+- Missing or wrong highlights, spellbooks and suicide items
+- `+` tags that don't need a bank, and banked items without a `+`
+- Items missing from a bank tag, or in one that no tag highlights
+- More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
+- Teleport names the FAQ doesn't explain
+- Items that move between tiers
+- Differences between maxed and unmaxed that aren't because of the Max cape
+
+Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.
+
+**By hand,** as these need other data or judgement:
+
+- Emotes, NPCs, digs and enemies against RuneLite's clue data
+- Compass directions against map coordinates
+- Tag length in the inventory
+- Setup pages against their bank tags
+- Whether a route is the fastest, kill times and scroll supply
+
+## What's least certain
 
 - **Run times**, as most are measured on a map and not timed
-- **How long a step takes**, as only the travel part comes from our routes
+- **How long a step takes**, as only the travel part comes from the tags' routes
 - **Whether steps are equally likely**
 - **Close calls.** Anything within 2 ticks could go either way, and changing it would barely affect your time

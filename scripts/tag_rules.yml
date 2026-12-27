@@ -17,7 +17,10 @@ exceptions:
   plus:
     549: The Ring of dueling and Icy basalt are only for narrowing down Wilderness steps
   missing-from-bank-tag:
-    607: Any defender works. Changed in the gear PR (#152), so remove this then
+    607: Any defender works. Changed in the gear PR (#170), so remove this then
+  suicide-kit:
+    586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
+    594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
   variants:
     625: Unmaxed needs the Graceful cape, as there's no Max cape
     12091: Drakan's medallion is only carried in maxed
@@ -122,6 +125,44 @@ spells:
   BARRO: 14287017      # Barrows Teleport
   APE ATOLL: 14287018  # Ape Atoll Teleport (Arceuus)
   BATTL: 14287019      # Battlefront Teleport
+
+# First and last component of each spellbook: 1 Standard, 2 Ancient, 3 Arceuus, 4 Lunar
+spellbooks:
+  1: [14286860, 14286930]
+  2: [14286932, 14286960]
+  4: [14286961, 14287000]
+  3: [14287001, 14287030]
+# The spellbook each tier is on. Tags with no number use this one.
+spellbook: {easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
+
+# Items that go to the same place as a spell, so the spell isn't highlighted
+spell_items:
+  9799: Fishing cape
+  12775: Annakarl teleport tablet
+  12779: Kharyrll teleport tablet
+  12782: Senntisten teleport tablet
+  19627: Cemetery teleport tablet
+  24957: Khazard teleport tablet
+  24961: Catherby teleport tablet
+
+# Minigame teleports share a 20 minute cooldown, so each tier only uses a few
+minigames: [MTA, NMZ, RATS, SOUL, TB]
+minigame_limit: 3
+
+# Steps that use the Max cape's Hunter teleports, which share 5 a day
+hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749]
+
+# Teleport names that are clear without the FAQ
+plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
+
+# The clue that starts the last section of the longer bank tags
+last_section: {elite: 23146, master: 19835}
+
+# What the Webweaver bow always goes with on suicide steps: a name, then any of these items
+bow_kit:
+  symbol: [Enchanted symbol, 21800]
+  shard: [Revenant cave shard, 21820]
+  potion: [Divine ranging or bastion potion, 23742, 24644]
 
 # House jewellery box: each section's component, and the keys it lists
 jewellery_box:
