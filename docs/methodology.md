@@ -70,6 +70,8 @@ Measured in game, including any menus. The bank trip is an assumption:
 
 **The Crafting Guild is a preference.** Most players are used to it, and it's where clues are usually dropped, ready for the next one. On the map, Catherby Teleport is about 2 ticks closer to a bank, but that hasn't been timed.
 
+**House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
+
 In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. It's counted as the same 10 ticks, going by the distance on a map. It hasn't been timed.
 
 ### Running
