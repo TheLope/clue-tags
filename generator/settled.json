@@ -29,7 +29,7 @@
     "3582": { "teleport": "DIA C", "reason": "preferred" },
     "7238": { "teleport": "KHAR", "reason": "faster in game" },
     "7241": { "teleport": "BLR", "reason": "not worth banking for the Quest point cape" },
-    "7252": { "teleport": "YANIL", "reason": "faster in game, as the Watchtower means climbing down ladders" },
+    "7252": { "teleport": "1 YANIL", "reason": "faster in game, as the Watchtower means climbing down ladders" },
     "7278": { "teleport": "3 W ARDY", "reason": "the other route has a slow door" },
     "7303": { "teleport": "BIQ", "reason": "faster in game than MAX D" },
     "7315": { "teleport": "MAX G", "reason": "preferred over the fairy rings" },
