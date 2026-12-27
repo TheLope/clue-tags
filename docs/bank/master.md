@@ -17,13 +17,14 @@ icon: clue/master
 - **Lightbearer**: Wear it between fights, and swap to the Ultor ring just before your first attack. Taking it off resets progress towards your next 10% Special Attack
 - **Special Attack**: Your Special Attack energy determines how to prepare for each fight
     - **50% or more**: Start the fight. Only use the pool if you're already passing through your house
-    - **Below 50%**: Restore at your house pool first
+    - **Below 50%, or below 40 Hitpoints**: Restore at your house pool first
     - **Surge potion**: Optional. You have to make them yourself, so it's only worth it if you don't drop a teleport item for it. Drink it at 75% Special Attack or less while travelling
         - **Mains**: To save the slot, add it to the Chugging barrel too
 - **Divine super combat**: Drink a dose before a fight if it isn't active. Fighting without it costs more time than almost any gear choice
 - **Extended stamina potion**: Drink a dose when you're below about 60% run energy. If you run out, cast Vile Vigour with a Spellbook Swap, which turns prayer into run energy and can be cast while running
     - **Mains**: To save a slot, put this and the Divine super combat in a Chugging barrel. It only works next to a bank, so drink it whenever you bank and either one is running out
 - **Vengeance**: Cast it after your last teleport, as entering your house removes it
+- **Ancient Wizards**: Turn on Protect from Melee as soon as Vengeance triggers. The melee wizard can hit 36, and it's the biggest risk of dying in master
 - **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
     - **Death Charge** works the same way and restores 15% Special Attack on the kill, but a thrall saves more time. Each Spellbook Swap only gives you one spell
 - **Obligator** > **Inquisitor's mace** (close alternative)
