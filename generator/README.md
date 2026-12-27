@@ -22,6 +22,7 @@ node generator/run.mjs --write     writes the generated tags over the current on
 | `routes.json` | For each step, how far the run is from each teleport |
 | `setups.json` | What goes in each setup: free slots, fixed items, combat gear, and how often each step comes up |
 | `setup.js` | Works out which teleport items to carry |
+| `energy.js` | Works out what a stamina potion saves |
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
 
 Each route in `routes.json` is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `calm` or
@@ -46,10 +47,17 @@ Easy to master are checked, for both maxed and unmaxed. Beginner isn't.
 | Teleport items | Chosen to fill the slots that are left |
 
 A teleport item is worth the time it saves over the next best option, times how often those steps come up. An item you don't
-carry costs a bank trip. One teleport item can be worn for free in each slot that has no combat gear.
+carry costs a bank trip. That's also what an item saves on a step with no measured route. Trips to Sherlock are counted, and
+Falo's steps only save the time to grab the item, as you're already at a bank. One teleport item can be worn for free in each slot that has no combat gear.
 
 The current items stay if the best set saves less than 0.05 ticks per clue. That counts as a tie, and the output says which
 items would do just as well. Everything else in the setup needs a reason, or the check fails.
+
+A stamina potion is carried if it saves more than the weakest teleport item. `energy.js` works that out by following run energy
+over 20,000 clues, with the assumptions in `setups.json`. The random numbers are seeded, so the result doesn't change between runs.
+
+Setups the rules disagree with are listed under `undecided` in `setups.json`, with a reason. They're reported, but don't fail the
+check. One that isn't needed any more does.
 
 ## Exceptions
 

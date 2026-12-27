@@ -252,64 +252,64 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 
 Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
 
-A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules, and it matches or ties with every setup from easy to master. These are the ties, which come down to preference:
+A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules. It matches or ties with every setup from easy to master, apart from one item in unmaxed master.
 
-| Tier | Carried | Just as good |
-| ---- | ------- | ------------ |
-| Easy, unmaxed | Music cape | Sailors' amulet |
-| Elite | Western banner, Desert amulet, Quetzal whistle | Combat bracelet, Giantsoul amulet, Volcanic Mine tablet |
-| Elite, unmaxed | Western banner, Desert amulet, Quetzal whistle | Combat bracelet, Giantsoul amulet, Drakan's medallion |
-| Master | Ring of wealth, Quest point cape | Skills necklace, Dorgesh-kaan sphere |
+| Tier | Carried | Just as good, or better |
+| ---- | ------- | ----------------------- |
+| Easy, unmaxed | Music cape | Sailors' amulet, a tie |
+| Elite | Quetzal whistle | Combat bracelet, a tie |
+| Elite, unmaxed | Western banner, Desert amulet, Quetzal whistle | Combat bracelet, Drakan's medallion, Fishing cape, a tie |
+| Master, unmaxed | Quest point cape | Skills necklace, which saves 0.13 ticks per clue more. Not changed yet, as the slot might go to a stamina potion |
 
 ??? note "What each teleport item saves"
 
     In ticks per clue, for the maxed setups. If you want more free slots, drop the inventory items with the lowest numbers first.
 
-    `*` is for items that are kept whatever they save, or are also used on steps that couldn't be compared. Those can be worth more than this. Trips to Sherlock and Falo aren't counted here yet.
+    `*` is for items that are kept whatever they save.
 
     | Item | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.84\* | 3.81\* | 2.14\* | 0.83\* | 1.53\* |
+    | Achievement diary cape | 1.84\* | 4.57\* | 2.24\* | 1.26\* | 1.55\* |
     | Amulet of glory | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  | 0.77 | 1.08 |  |  |
-    | Book of the Dead | 0.25 | 1.56 | 0.27 | 1.17 | 1.36\* |
+    | Book of the Dead | 0.25 | 1.56 | 0.27 | 1.17 | 1.52 |
     | Burning amulet |  |  | 1.59 |  |  |
     | Camulet |  |  | 0.54 |  |  |
     | Catherby tablet | 0.36 |  |  |  |  |
-    | Combat bracelet | 0.89\* | 0.65 | 0.92\* |  | 0.15\* |
+    | Combat bracelet | 1.07 | 0.65 | 1.19 |  | 0.15\* |
     | Desert amulet |  |  |  | 0.43 |  |
     | Digsite pendant |  |  |  | 0.87 |  |
     | Drakan's medallion |  |  |  | 0.43 | 1.07 |
     | Draynor Manor tablet | 0.54 |  |  |  |  |
     | Enchanted lyre |  |  |  | 1.87 |  |
-    | Eternal teleport crystal |  |  |  | 1.30 | 1.11\* |
+    | Eternal teleport crystal |  |  |  | 1.30 | 1.90 |
     | Explorer's ring | 0.25 |  |  |  |  |
     | Fremennik sea boots |  | 0.41 |  |  |  |
-    | Games necklace | 0.43 | 0.62 |  |  |  |
-    | Ghommal's hilt |  |  |  | 0.43\* | 0.07\* |
-    | Giantsoul amulet | 0.18 | 0.24\* |  |  |  |
-    | Kandarin headgear | 0.18 |  |  | 0.00\* | 0.00\* |
-    | Karamja gloves |  |  | 0.76 |  |  |
+    | Games necklace | 0.43 | 0.67 |  |  |  |
+    | Ghommal's hilt |  |  |  | 1.74 | 0.86 |
+    | Giantsoul amulet | 0.18 | 0.48 |  |  |  |
+    | Kandarin headgear | 0.18 |  |  | 13.04 | 10.00 |
+    | Karamja gloves |  |  | 0.81 |  |  |
     | Kharyrll tablet | 0.16 | 0.36 |  |  |  |
     | Khazard tablet | 0.36 |  |  |  |  |
-    | Master scroll book | 0.20\* | 1.17\* | 1.43 | 1.65\* | 4.13\* |
-    | Max cape | 2.69\* | 1.58\* | 1.81\* | 3.57\* | 1.38\* |
+    | Master scroll book | 0.38 | 1.89 | 1.43 | 2.17 | 4.43 |
+    | Max cape | 2.69\* | 1.82\* | 2.08\* | 3.65\* | 1.81\* |
     | Morytania legs |  | 0.19 | 0.27 | 0.87 | 0.70 |
-    | Music cape | 0.16 | 0.41 |  |  | 0.00\* |
+    | Music cape | 0.16 | 0.41 |  |  | 2.01 |
     | Necklace of passage | 0.34 | 0.81 | 1.35 |  |  |
-    | Pendant of Ates |  | 0.53 | 0.54 | 0.43\* |  |
-    | Pharaoh's sceptre |  |  | 0.27\* | 0.96 |  |
-    | Quest point cape | 0.18 | 0.19\* |  | 0.87\* | 0.65 |
-    | Quetzal whistle | 0.47 | 0.48 |  | 0.43 | 0.92\* |
-    | Rada's blessing | 0.00\* | 0.24 |  |  |  |
+    | Pendant of Ates |  | 0.53 | 0.54 | 1.30 |  |
+    | Pharaoh's sceptre |  |  | 0.81 | 0.96 |  |
+    | Quest point cape | 0.18 | 0.43 |  | 1.30 | 0.65 |
+    | Quetzal whistle | 0.47 | 0.48 |  | 0.43 | 0.99 |
+    | Rada's blessing | 0.18 | 0.24 |  |  |  |
     | Ring of dueling | 0.52 | 0.65 | 0.70 |  |  |
-    | Ring of the elements | 0.90\* | 0.67 |  |  |  |
-    | Ring of wealth | 1.08 | 1.72 | 2.54 | 1.17 | 0.69 |
-    | Royal seed pod |  |  | 0.00\* |  |  |
+    | Ring of the elements | 1.08 | 0.67 |  |  |  |
+    | Ring of wealth | 1.08 | 1.72 | 2.54 | 1.17 | 0.77 |
+    | Royal seed pod |  |  | 1.08 |  |  |
     | Senntisten tablet | 0.54 |  |  |  |  |
-    | Skills necklace | 1.21 | 0.29 | 0.24\* |  |  |
+    | Skills necklace | 1.21 | 0.29 | 0.57 |  |  |
     | Skull sceptre | 0.72 | 0.67 |  |  |  |
-    | Slayer ring |  | 1.17 |  | 1.04 |  |
+    | Slayer ring |  | 1.17 |  | 1.22 |  |
     | Western banner |  |  | 0.54 | 0.43 |  |
     | Xeric's talisman | 0.40 | 0.53 |  |  | 0.92 |
 
@@ -321,11 +321,11 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
-| Easy   | Nothing until the Explorer's ring runs out, then about 0.4 | 0.16 | Yes, but it's the first to drop |
+| Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.6 | 0.29 | Yes |
-| Hard   | 0.5 | 0.54 | No |
+| Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.4 | 0.43 | No |
-| Master | 0.6 to 1.3 | 0.65 | No, as it depends how often you visit the pool for fights |
+| Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
 
 It assumes:
 
@@ -335,7 +335,7 @@ It assumes:
 - Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
 - Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
-- 0.5 to 2 separate pool trips per master for Special Attack and Hitpoints. This is a guess
+- Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 1.2 per master, from the [fight](#fights) simulations
 
 ## Fights
 
@@ -346,7 +346,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Kill times** count from your first attack to the one that kills, so a kill in one attack is 0 ticks.
 - **Special Attack** is followed over whole clues, as using it now leaves less for the next fight. It regenerates 10% every 50 ticks, or every 25 with a Lightbearer. Dying doesn't restore it.
 - **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
-- **Pace** is tested at 45, 60 and 80 ticks per step, including travel and fights. That's about 2 to 4 minutes per hard clue, for someone who knows the tags well. Masters are slower than that at [EHC's pace](#pace), so they have more time to regenerate Special Attack than this counts.
+- **Pace** is tested at [EHC's pace](#pace) for each tier, and at 45, 60 and 80 ticks per step. The gear comparisons come out the same way at all of them.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
 - **Vengeance** is only counted where a page says so.

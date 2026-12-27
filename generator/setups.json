@@ -2,6 +2,12 @@
   "about": "What goes in each setup. An inventory has 28 slots: some are left free, some always hold the same things, and the rest go to whichever teleport items save the most time. Combat gear is listed by hand.",
   "spare": "Items in the bank tag next to the setup that aren't carried, such as bone fragments to recharge the Skull sceptre.",
   "closeEnough": 0.05,
+  "undecided": {
+    "about": "Setups the rules disagree with, and why they haven't changed. They're listed, but don't fail the check.",
+    "unmaxed master teleports": "Skills necklace instead of Quest point cape. The cape's slot might go to a stamina potion instead",
+    "maxed master energy": "Adding a stamina potion is being looked at with the master gear changes",
+    "unmaxed master energy": "Adding a stamina potion is being looked at with the master gear changes"
+  },
   "clues": {
     "about": "How often each step comes up. Each step type is as likely as the others in master, then each step within it. Master cryptics are skipped, as they're done with a saved triple step.",
     "easy": {
@@ -21,19 +27,24 @@
       "outOf": 138
     },
     "master": {
+      "steps": 7,
       "types": [
         ["Anagram", 500, 515],
         ["Coordinate", 516, 542],
         ["Emote", 575, 599],
-        ["Sherlock", 0, 0],
+        ["Falo", 600, 618],
+        ["Sherlock", 619, 644],
         ["Hot Cold", 645, 780]
       ]
     }
   },
-  "sherlock": [
-    [400, 424],
-    [12113, 12127]
-  ],
+  "sherlockVisits": {
+    "about": "Trips to Sherlock. Elite goes to him for the task and again afterwards, and master only goes back.",
+    "steps": [[12113, 12127, 2], [619, 644, 1]]
+  },
+  "savedSherlock": [[400, 424]],
+  "falo": [600, 618],
+  "grab": 2,
   "skippedCryptics": [543, 574],
   "optional": [4657, 558, 561, 1963, 22599, 8012, 19617, 19625, 8940, 8941, 12780, 23171],
   "wornSlot": {
@@ -72,6 +83,23 @@
     "Explorer's ring": "ring",
     "Ring of shadows": "ring",
     "Kandarin headgear": "head"
+  },
+  "energy": {
+    "about": "Run energy. pace is in ticks per step, from the EHC solve rates. weight is in kg, from the OSRS Wiki. prayer is how much is left for Vile Vigour. poolTrips is how many separate trips per clue you already make for fights, from the fight simulations. ring is for the Explorer's ring's 3 refills a day.",
+    "agility": 99,
+    "separatePool": 9,
+    "passingPool": 2.5,
+    "drinkBelow": 0.6,
+    "unknownRun": 20,
+    "simulate": 20000,
+    "potions": [31638],
+    "tiers": {
+      "easy": { "pace": 33.3, "weight": 0, "ring": 3 },
+      "medium": { "pace": 46.9, "weight": 32.9, "prayer": 1 },
+      "hard": { "pace": 54.5, "weight": 31.9, "prayer": 0.5, "poolTrips": 0.8 },
+      "elite": { "pace": 66.7, "weight": 31.7, "prayer": 0.5 },
+      "master": { "pace": 85.7, "weight": 46.4, "prayer": 0.5, "poolTrips": 1.2 }
+    }
   },
   "tiers": {
     "easy": {
@@ -164,8 +192,7 @@
         { "name": "Aether rune", "item": 30843 }
       ],
       "alwaysCarry": {
-        "Combat bracelet": "A placeholder for whatever your saved triple step needs",
-        "Kandarin headgear": "Takes you back to Sherlock after each of his steps"
+        "Combat bracelet": "A placeholder for whatever your saved triple step needs"
       },
       "twoHanded": true,
       "gear": {

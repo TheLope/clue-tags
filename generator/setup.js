@@ -32,42 +32,54 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const always = new Set([homeCape, "Achievement diary cape", ...Object.keys(setup.alwaysCarry ?? {})]);
   const stepItems = new Set();
   const steps = [];
+  const within = (id, ranges) => ranges.some(([first, last]) => id >= first && id <= last);
+  const atBank = (parts) => ["CRAFT", "BANK"].includes(parts.teleport);
+
+  /** Adds a step with the time of every teleport to it. */
+  const compare = (id, weight, trip) => {
+    let hub = Infinity;
+    const byItem = {};
+    for (const [key, [run, , , risk]] of Object.entries(routes[id])) {
+      const teleport = teleports[key];
+      if (risk === "suicide" || version.without.includes(teleport.uses)) continue;
+      const ticks = run + teleport.ticks;
+      if (teleport.uses === "House") hub = Math.min(hub, ticks);
+      else if (teleport.uses === "Spell") {
+        const swap = teleport.book !== rules.spellbook[tier];
+        // Easy is on the Standard spellbook, which has no Spellbook Swap
+        if (!swap || tier !== "easy") hub = Math.min(hub, ticks + (swap ? rules.spellbookSwap : 0));
+      } else if (candidates.includes(teleport.uses)) byItem[teleport.uses] = Math.min(byItem[teleport.uses] ?? Infinity, ticks);
+    }
+    steps.push({ weight, hub, byItem, trip });
+  };
 
   for (const tag of tags) {
     const parts = parse(tag.text);
     if (!parts.hasDirections || parts.degear || parts.unobtainable) continue;
     const weight = weigh(tag.id, tier, setups.clues);
-    const sherlock = setups.sherlock.some(([first, last]) => tag.id >= first && tag.id <= last);
-    const options = routes[tag.id];
     const name = parts.teleport.replace(/^[123] /, "");
-    const cryptic = tier === "master" && tag.id >= setups.skippedCryptics[0] && tag.id <= setups.skippedCryptics[1];
+    const saved = within(tag.id, setups.savedSherlock) || (tier === "master" && within(tag.id, [setups.skippedCryptics]));
     const banksForItems = parts.words.some((word) => word.startsWith("+"));
+    const trip = banksForItems || parts.banks || atBank(parts) ? setups.grab : rules.bankTrip;
+    const visits = setups.sherlockVisits.steps.find(([first, last]) => tag.id >= first && tag.id <= last)?.[2];
 
-    if (!weight || sherlock || !options?.[name]) {
-      // It can't be compared, so keep what the tag uses. Skipped cryptics don't need anything
-      const teleport = teleports[name.startsWith("GLIDE") ? "POD" : name];
-      // If the tag doesn't highlight the item, it means the one mounted in the house
-      const carries = (teleport?.items ?? []).flat().some((item) => tag.itemIds?.includes(item));
-      if (carries && !parts.banks && !cryptic && candidates.includes(teleport.uses)) always.add(teleport.uses);
-    } else {
-      let hub = Infinity;
-      const byItem = {};
-      for (const [key, [run, , , risk]] of Object.entries(options)) {
-        const teleport = teleports[key];
-        if (risk === "suicide" || version.without.includes(teleport.uses)) continue;
-        const ticks = run + teleport.ticks;
-        if (teleport.uses === "House") hub = Math.min(hub, ticks);
-        else if (teleport.uses === "Spell") {
-          const swap = teleport.book !== rules.spellbook[tier];
-          // Easy is on the Standard spellbook, which has no Spellbook Swap
-          if (!swap || tier !== "easy") hub = Math.min(hub, ticks + (swap ? rules.spellbookSwap : 0));
-        } else if (candidates.includes(teleport.uses)) byItem[teleport.uses] = Math.min(byItem[teleport.uses] ?? Infinity, ticks);
+    if (weight && !saved) {
+      if (visits) compare(tag.id, weight * visits, rules.bankTrip);
+      // The routes of Sherlock's own steps are for going back to him, not for where the task is
+      const onlySherlock = visits && name === "HEAD";
+      const falo = tier === "master" && within(tag.id, [setups.falo]);
+      if (!onlySherlock && !visits && !falo && routes[tag.id]?.[name]) compare(tag.id, weight, trip);
+      else if (!onlySherlock) {
+        // It can't be compared, so the most its item can save is the trip to bank for it
+        const teleport = teleports[name.startsWith("GLIDE") ? "POD" : name];
+        // If the tag doesn't highlight the item, it means the one mounted in the house
+        const carries = (teleport?.items ?? []).flat().some((item) => tag.itemIds?.includes(item));
+        if (carries && candidates.includes(teleport.uses)) steps.push({ weight, hub: Infinity, byItem: { [teleport.uses]: teleport.ticks }, trip });
       }
-      steps.push({ weight, hub, byItem, trip: banksForItems ? 0 : rules.bankTrip });
     }
 
     // Things a step needs that aren't teleports, such as the sled
-    if (!parts.banks && !banksForItems && !["CRAFT", "BANK"].includes(parts.teleport) && !sherlock && !cryptic) {
+    if (trip !== setups.grab && !saved && !(visits && tier === "master")) {
       for (const item of tag.itemIds ?? []) {
         if (!teleportItems.has(item) && !fixedItems.has(item) && !setups.optional.includes(item) && item !== tag.id + 1) stepItems.add(item);
       }
@@ -80,7 +92,8 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     return slot && !setup.gear[slot] && !(slot === "shield" && setup.twoHanded) ? slot : undefined;
   };
   // One item can be worn in each slot that has no gear
-  const fits = (set) => set.size - new Set([...set].map(freeToWear).filter(Boolean)).size <= slots;
+  const inInventory = (set) => set.size - new Set([...set].map(freeToWear).filter(Boolean)).size;
+  const fits = (set) => inInventory(set) <= slots;
   const cost = (set) => steps.reduce((total, { weight, hub, byItem, trip }) => {
     let best = hub;
     for (const name in byItem) best = Math.min(best, byItem[name] + (set.has(name) ? 0 : trip));
@@ -114,5 +127,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const worth = [...kept].map((name) => [name, cost(new Set([...kept].filter((other) => other !== name))) - cost(kept)]).sort((a, b) => b[1] - a[1]);
   // The item left out that would save the most, if there was one more slot
   const [nextBest] = candidates.filter((name) => !kept.has(name)).map((name) => [name, cost(kept) - cost(new Set(kept).add(name))]).sort((a, b) => b[1] - a[1]);
-  return { chosen: kept, nextBest, best: chosen, worth, tied, slots, always, stepItems, cost: chosenCost, currentCost, compared: steps.length };
+  // What giving up one inventory slot would cost. Dropping something that's worn doesn't free one
+  const weakest = worth.findLast(([name]) => !always.has(name) && inInventory(new Set([...kept].filter((other) => other !== name))) < inInventory(kept));
+  return { chosen: kept, nextBest, weakest, best: chosen, worth, tied, slots, always, stepItems, cost: chosenCost, currentCost, compared: steps.length };
 }

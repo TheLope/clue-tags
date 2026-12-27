@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generate, readBank, serialise } from "./generate.js";
 import { chooseTeleports } from "./setup.js";
+import { potionValue } from "./energy.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -90,20 +91,37 @@ function checkSetup(name, version, folder, tier) {
   const result = chooseTeleports({ tags, tier, version, setups, rules, teleports, routes, current });
   const only = (a, b) => [...a].filter((item) => !b.has(item));
   const problems = [];
+  const undecided = [];
+  const disagree = (part, message) => {
+    const reason = setups.undecided[`${name} ${tier} ${part}`];
+    usedReasons.add(`${name} ${tier} ${part}`);
+    if (reason) undecided.push(`${message}. Undecided: ${reason}`);
+    else problems.push(message);
+  };
   if (!result.tied) {
-    problems.push(`carrying ${only(result.best, current).join(", ")} instead of ${only(current, result.best).join(", ") || "nothing"} saves ${(result.currentCost - result.cost).toFixed(2)} ticks per clue`);
+    disagree("teleports", `carrying ${only(result.best, current).join(", ")} instead of ${only(current, result.best).join(", ") || "nothing"} saves ${(result.currentCost - result.cost).toFixed(2)} ticks per clue`);
   }
+  // A stamina potion should save more than the weakest teleport item, or it isn't worth its slot
+  const energy = potionValue({ tags, tier, setups, teleports, routes });
+  const carriesPotion = setups.energy.potions.some((item) => bank.carried.has(item));
+  const [weakestName, weakestSaves] = result.weakest;
+  const versus = `a stamina potion saves ${energy.saves.toFixed(2)} ticks per clue, and ${weakestName} saves ${weakestSaves.toFixed(2)}`;
+  // With the Explorer's ring it depends on how many you do in a day, so there's no single answer
+  if (!energy.ring && Math.abs(energy.saves - weakestSaves) > setups.closeEnough && energy.saves > weakestSaves !== carriesPotion) disagree("energy", versus);
+
   // Everything carried should have a reason
   const setup = setups.tiers[tier];
   const teleportItems = Object.values(teleports).filter((t) => result.chosen.has(t.uses)).flatMap((t) => (t.items ?? []).flat());
+  if (undecided.length) for (const t of Object.values(teleports)) if (current.has(t.uses)) teleportItems.push(...(t.items ?? []).flat());
   const explained = new Set([...teleportItems, ...result.stepItems, ...setup.fixed.map((entry) => entry.item), ...Object.values(setup.gear), ...(setup.runes ?? []), ...(setup.spare ?? [])]);
   for (const item of only(bank.carried, explained)) problems.push(`item ${item} is carried, but nothing explains it`);
   for (const { name: label, item } of setup.fixed) if (!bank.carried.has(item)) problems.push(`${label} (${item}) should be carried, but isn't`);
 
   const swaps = only(result.best, current);
   const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";
-  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches, with ${result.slots} slots for teleports and ${setup.free} free${note}`}`);
-  for (const problem of problems) console.log(`    ${problem}`);
+  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches${undecided.length ? " apart from what's undecided" : ""}, with ${result.slots} slots for teleports and ${setup.free} free${note}`}`);
+  for (const problem of [...problems, ...undecided]) console.log(`    ${problem}`);
+  if (options.has("--setups")) console.log(`    Run energy: ${versus}${energy.ring ? `, but only after the Explorer's ring's ${energy.ring} refills` : ""}`);
   if (name === "maxed") worth[tier] = result;
   if (options.has("--setups")) {
     console.log(`    ${result.compared} steps compared. The next item would be ${result.nextBest[0]}, saving ${result.nextBest[1].toFixed(2)}`);
@@ -114,9 +132,17 @@ function checkSetup(name, version, folder, tier) {
 }
 
 const worth = {};
+const usedReasons = new Set(["about"]);
 if (!options.has("--write")) {
   for (const tier of Object.keys(setups.tiers)) different += checkSetup("maxed", { without: [], has: [] }, "", tier);
   for (const tier of Object.keys(setups.tiers)) different += checkSetup("unmaxed", data("unmaxed"), "variants/unmaxed/", tier);
+
+  for (const key of Object.keys(setups.undecided)) {
+    if (!usedReasons.has(key)) {
+      console.log(`"${key}" in setups.json isn't needed any more`);
+      different++;
+    }
+  }
 
   const page = "docs/methodology.md";
   const text = read(page).replaceAll("\r\n", "\n");
