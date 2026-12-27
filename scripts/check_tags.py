@@ -33,6 +33,8 @@ SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
 WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
 CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
 WORN_MAX_CAPE = 13342
+# You can leave the Wilderness with the cape you came with
+HUNTER_CAPE = 9949
 
 problems = []
 used_exceptions = set()
@@ -275,7 +277,7 @@ def check_highlights(where, variant, tags):
 
         if WORN_MAX_CAPE in t.items:
             report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use 13280")
-        if t.suicide and not CAPES[variant] & set(t.items):
+        if t.suicide and not (CAPES[variant] | {HUNTER_CAPE}) & set(t.items):
             report("cape", where, t.id, f"'{t.text}' is a suicide step, but doesn't highlight a cape")
 
         # Jewellery is highlighted whatever charge it has

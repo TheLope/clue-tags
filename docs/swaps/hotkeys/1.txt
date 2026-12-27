@@ -1,5 +1,7 @@
 Warrior*,Max cape
 Home,construct*
+Feldip*,Hunter cape*
+Red chin*,Hunter cape*
 Ardougne*,Achievement*
 Edgeville,Amulet of *glory*
 *Stronghold*,slayer ring*

@@ -92,6 +92,7 @@ Click a group to open it.
     | GSA       | Giantsoul amulet                                      |
     | HEAD      | Kandarin headgear                                     |
     | HILT      | Ghommal's hilt                                        |
+    | HUNT      | Hunter cape, in unmaxed tags                          |
     | LEGS      | Morytania legs                                        |
     | MAX       | Max cape                                              |
     | MAX K     | Max cape, then the boat named after it                |
