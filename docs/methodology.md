@@ -25,7 +25,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant, mounted Xeric's talisman and ornate rejuvenation pool
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
-- STASH units built and filled for every emote step
+- STASH units built and filled for every emote step, apart from the three where the tag banks for the items
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
 
@@ -38,7 +38,8 @@ The unmaxed version only changes what the Max cape does. It uses the Constructio
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
-- **Only the trip counts.** Time at the step, such as a puzzle, an emote or getting items from a STASH unit, is the same whichever way you got there.
+- **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
+- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Three steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry` and `+PHAR 1: +robes Yawn`.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
