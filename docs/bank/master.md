@@ -10,7 +10,9 @@ icon: clue/master
     - Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
     - **KBD lair, Death Altar and Soul Altar**: Degear, but don't suicide. These Double agent fights aren't in the Wilderness, so bring Zorya's tome, an Occult necklace and a Forgotten brew(1). Avoid the Webweaver bow, as the ether stays loaded if you don't die, which makes banking for the next suicide step inconsistent
         - **No tome**: Bring the Toxic blowpipe
-- For Hot Cold wildy steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
+- For Hot Cold steps, use the [Hot Cold Helper](https://runelite.net/plugin-hub/show/hot-cold-helper) plugin
+    - Follow its *Move* hints when they're green or amber, before trying another teleport
+    - Turn off its Standard, Ancient and Arceuus teleports, as those need a Spellbook Swap
     - **Ring of dueling and Icy basalt**: Only for narrowing down which wildy step it is. Check the Strange device at Ferox Enclave first, then at Weiss if it reads cold or very cold
 - **Lightbearer**: Wear it between fights, and swap to the Ultor ring just before your first attack. Taking it off resets progress towards your next 10% Special Attack
 - **Special Attack**: Your Special Attack energy determines how to prepare for each fight
