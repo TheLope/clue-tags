@@ -1924,12 +1924,18 @@
     },
     {
         "id": 651,
-        "text": "BANK: cow dig",
+        "text": "BOX G: cow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13069,
+            9790,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666245,
+                "childIndex": 7
+            }
         ]
     },
     {
