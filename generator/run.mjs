@@ -122,7 +122,7 @@ function checkSetup(name, version, folder, tier) {
 
   const swaps = only(result.best, current);
   const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";
-  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches${undecided.length ? " apart from what's undecided" : ""}, with ${result.slots} slots for teleports and ${empty ? `${empty} empty` : `${setup.free} free`}${note}`}`);
+  console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches${undecided.length ? " apart from what's undecided" : ""}, with ${result.slots} slots for teleports and ${empty ? `${empty} empty` : `${version.free?.[tier] ?? setup.free} free`}${note}`}`);
   for (const problem of [...problems, ...undecided]) console.log(`    ${problem}`);
   if (options.has("--setups")) console.log(`    Run energy: ${versus}${energy.ring ? `, but only after the Explorer's ring's ${energy.ring} refills` : ""}`);
   if (name === "maxed") worth[tier] = result;

@@ -18,7 +18,7 @@ node generator/test.mjs            takes away one teleport item at a time, and l
 | File | What it has |
 | ---- | ----------- |
 | `rules.json` | The rules every version shares, such as what a bank trip costs and which words describe the route |
-| `unmaxed.json` | What unmaxed doesn't have, what replaces it, and the exceptions |
+| `unmaxed.json` | What unmaxed doesn't have, in every tier or only some, what replaces it, and the exceptions |
 | `teleports.json` | Each teleport's time, and the items and buttons it highlights |
 | `routes.json` | For each step, how far the run is from each teleport |
 | `setups.json` | What goes in each setup: free slots, fixed items, combat gear, and how often each step comes up |

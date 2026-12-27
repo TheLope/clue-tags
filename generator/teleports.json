@@ -328,5 +328,8 @@
   "APE ATOLL": {"name": "Ape Atoll Teleport", "ticks": 4, "uses": "Spell", "book": 3},
   "XER 5": {"name": "Xeric's talisman: Xeric's Honour", "ticks": 4, "uses": "Xeric's talisman", "items": [[13393]]},
   "SAIL 4": {"name": "Sailors' amulet: Port Sarim", "ticks": 4, "uses": "Sailors' amulet", "items": [[32399]]},
-  "ROR": {"name": "Ring of returning", "ticks": 4, "uses": "Ring of returning", "items": [[21129]]}
+  "ROR": {"name": "Ring of returning", "ticks": 4, "uses": "Ring of returning", "items": [[21129]]},
+  "HUNT 1": {"name": "Hunter cape: Feldip Hills", "ticks": 4, "uses": "Hunter cape", "items": [[9949]]},
+  "HUNT 2": {"name": "Hunter cape: Black chinchompas", "ticks": 4, "uses": "Hunter cape", "items": [[9949]]},
+  "HUNT 3": {"name": "Hunter cape: Hunter Guild", "ticks": 4, "uses": "Hunter cape", "items": [[9949]]}
 }

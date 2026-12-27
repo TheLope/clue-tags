@@ -1,8 +1,17 @@
 {
-  "about": "The unmaxed version: no Max cape. It has the Construction, Fishing and Strength capes instead.",
+  "about": "The unmaxed version: no Max cape. It has the Construction, Fishing, Strength and Hunter capes instead.",
   "folder": "variants/unmaxed",
   "without": ["Max cape"],
-  "has": ["Construction cape", "Fishing cape", "Strength cape"],
+  "has": ["Construction cape", "Fishing cape", "Strength cape", "Hunter cape"],
+
+  "withoutInTier": {
+    "about": "Items this version leaves out of one tier's setup, to make room for something else.",
+    "hard": ["Carrallanger tablet"]
+  },
+  "free": {
+    "about": "Free slots, where they differ from setups.json.",
+    "hard": 4
+  },
 
   "swaps": {
     "about": "Teleports that go to the same place another way, so nothing else in the tag changes.",

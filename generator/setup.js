@@ -31,10 +31,11 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const setup = setups.tiers[tier];
   const { items: ITEMS } = rules;
   const uses = new Set(Object.values(teleports).map((teleport) => teleport.uses));
-  const skillCapes = ["Max cape", "Construction cape", "Fishing cape", "Strength cape"];
+  const skillCapes = ["Max cape", "Construction cape", "Fishing cape", "Strength cape", "Hunter cape"];
+  const without = [...version.without, ...(version.withoutInTier?.[tier] ?? [])];
   const homeCape = version.without.includes("Max cape") ? "Construction cape" : "Max cape";
   const candidates = [...uses].filter((name) =>
-    !["House", "Spell", "Revenant cave scroll", ...NO_ITEM].includes(name) && !version.without.includes(name) &&
+    !["House", "Spell", "Revenant cave scroll", ...NO_ITEM].includes(name) && !without.includes(name) &&
     (!skillCapes.includes(name) || name === homeCape || version.has.includes(name)));
 
   const teleportItems = new Set(Object.values(teleports).flatMap((teleport) => [...(teleport.items ?? []).flat(), ...(teleport.loose ?? [])]));
@@ -98,7 +99,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     }
   }
 
-  const slots = 28 - setup.free - (setup.empty ?? 0) - setup.fixed.length - stepItems.size;
+  const slots = 28 - (version.free?.[tier] ?? setup.free) - (setup.empty ?? 0) - setup.fixed.length - stepItems.size;
   const freeToWear = (name) => {
     const slot = setups.wornSlot[name];
     return slot && !setup.gear[slot] && !(slot === "shield" && setup.twoHanded) ? slot : undefined;

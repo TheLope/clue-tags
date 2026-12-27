@@ -4,6 +4,7 @@
 // rules.json has the rules, and each version has its own file, such as unmaxed.json.
 
 const STANDARD = 1;
+const isCape = (name) => /cape$/.test(name);
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
@@ -53,7 +54,8 @@ const button = (entry) =>
 export function generate({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items: ITEMS, buttons: BUTTONS, suicideKit: KIT, wilderness: WILD } = rules;
   const kitItems = new Set([...KIT.order.filter(Number), ITEMS.maxCape, ITEMS.diaryCape]);
-  const blocked = (teleport) => version.without.includes(teleport?.uses);
+  const without = [...version.without, ...(version.withoutInTier?.[tier] ?? [])];
+  const blocked = (teleport) => without.includes(teleport?.uses);
   const noMaxCape = version.without.includes("Max cape");
   const homeCape = noMaxCape ? ITEMS.constructionCape : ITEMS.maxCape;
   // The cape you leave the Wilderness with
@@ -158,13 +160,13 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
         const suicide = !entrana && Boolean(parts.degear || (risk && (risk === "suicide" || WILD.alwaysSuicide.includes(tier))));
         const teleport = inBook(teleports[key], suicide);
         const items = itemsFor(teleport);
-        const isCape = /cape$/.test(teleport.uses) && !["Quest point cape", "Music cape", "Achievement diary cape", "Mythical cape"].includes(teleport.uses);
+        const isSkillCape = isCape(teleport.uses) && !["Quest point cape", "Music cape", "Achievement diary cape", "Mythical cape"].includes(teleport.uses);
         const spell = teleport.uses === "Spell";
         const swapped = spell && teleport.book !== rules.spellbook[tier];
         const inBank = teleport.uses === "House" || spell || items.some((item) => bank.all.has(item));
         const carried = teleport.uses === "House" || spell || items.some((item) => bank.carried.has(item));
         const allowed =
-          !blocked(teleport) && inBank && !(swapped && rules.spellbook[tier] === STANDARD) && !(isCape && !version.has.includes(teleport.uses)) &&
+          !blocked(teleport) && inBank && !(swapped && rules.spellbook[tier] === STANDARD) && !(isSkillCape && !version.has.includes(teleport.uses)) &&
           // You keep four items on suicide steps, so the house, spells and the scroll book are out
           !(suicide && (spell || teleport.uses === "House" || teleport.uses === "Master scroll book"));
         const banks = !carried && !suicide;
@@ -218,7 +220,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const itemIds = inOrder(choice.items, others_);
     if (choice.suicide) {
       const maxedKit = parts.degear ? (tag.itemIds ?? []).filter((item) => kitItems.has(item)) : usualKit();
-      itemIds.push(...KIT.order.flatMap((item) => (item === "cape" ? [leaveCape] : maxedKit.includes(item) ? [item] : [])));
+      itemIds.push(...KIT.order.flatMap((item) => (item === "cape" ? (isCape(choice.teleport.uses) ? [] : [leaveCape]) : maxedKit.includes(item) ? [item] : [])));
     }
 
     const cast = choice.teleport.uses === "Spell"
