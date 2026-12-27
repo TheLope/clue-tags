@@ -459,7 +459,6 @@ It also builds the site, to catch broken pages and links.
 These aren't calculated, so they come down to what most people would rather have:
 
 - 3 minigame steps per tier
-- Banking at the Crafting Guild
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping items in the same spot across tiers, even if another layout is tidier
 - Counting an extra bank trip as worth it for any saving, however small
