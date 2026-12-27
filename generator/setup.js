@@ -95,6 +95,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     // Things a step needs that aren't teleports, such as the sled
     if (trip !== setups.grab && !saved && !(visits && tier === "master")) {
       for (const item of tag.itemIds ?? []) {
+        if (without.some((name) => setups.stepItems[name] === item)) continue;
         if (!teleportItems.has(item) && !fixedItems.has(item) && !setups.optional.includes(item) && item !== tag.id + 1) stepItems.add(item);
       }
     }

@@ -6,6 +6,7 @@
 
   "withoutInTier": {
     "about": "Items this version leaves out of one tier's setup, to make room for something else.",
+    "medium": ["Steel key ring"],
     "hard": ["Death rune"]
   },
   "free": {

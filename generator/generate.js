@@ -102,6 +102,16 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     return result;
   };
 
+  /** The maxed setup can carry something a step needs that this one has to bank for. */
+  function bankForStep(tag, parts) {
+    const teleportItems = (teleports[keyOf(tag, parts)]?.items ?? []).flat();
+    const banked = (tag.itemIds ?? []).some((item) => maxedBank.carried.has(item) && !bank.carried.has(item) && bank.all.has(item) &&
+      !kitItems.has(item) && !teleportItems.includes(item) && !ITEMS.startOfStep.includes(item));
+    if (!banked || parts.degear || parts.banks || !parts.hasDirections || parts.words.some((word) => word.startsWith("+"))) return parts;
+    const at = parts.words.findIndex((word) => !COMPASS.test(word));
+    return { ...parts, words: parts.words.map((word, i) => (i === at ? `+${word}` : word)) };
+  }
+
   /** The teleport still works, or an equal one does. Only the cape and the + can change. */
   function keep(tag, parts, isSwap) {
     const items = tag.itemIds ?? [];
@@ -118,6 +128,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     }
     if (isSwap) return finish(tag, parts, inOrder([ITEMS.constructionCape], rest), widgets);
 
+    parts = bankForStep(tag, parts);
     if (noMaxCape && items.includes(ITEMS.maxCape)) {
       const house = teleports[parts.teleport]?.uses === "House" || /^(OBEL|NEX|TREE|BOX) /.test(parts.teleport);
       if (house && parts.degear) {
