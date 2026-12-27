@@ -26,7 +26,8 @@ node generator/run.mjs --write     writes the generated tags over the current on
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
 
 Each route in `routes.json` is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `calm` or
-`suicide`, for whether hard would risk its normal gear there. Runs are measured on a map, apart from 746, which was timed in
+`suicide`, for whether hard would risk its normal gear there. Runs are measured on a map, and only to the
+entrance of dungeons, islands and locked rooms, apart from 746, which was timed in
 game. The [methodology page](../docs/methodology.md) explains how.
 
 ## How a tag is made

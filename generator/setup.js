@@ -3,6 +3,9 @@
 
 import { parse } from "./generate.js";
 
+/** Teleports that don't need an item in the inventory. */
+const NO_ITEM = ["Minigame", "Boat"];
+
 /** How likely a step is to come up in one clue. */
 function weigh(id, tier, clues) {
   const tierClues = clues[tier];
@@ -24,7 +27,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const skillCapes = ["Max cape", "Construction cape", "Fishing cape", "Strength cape"];
   const homeCape = version.without.includes("Max cape") ? "Construction cape" : "Max cape";
   const candidates = [...uses].filter((name) =>
-    !["House", "Spell", "Minigame", "Revenant cave scroll"].includes(name) && !version.without.includes(name) &&
+    !["House", "Spell", "Revenant cave scroll", ...NO_ITEM].includes(name) && !version.without.includes(name) &&
     (!skillCapes.includes(name) || name === homeCape || version.has.includes(name)));
 
   const teleportItems = new Set(Object.values(teleports).flatMap((teleport) => [...(teleport.items ?? []).flat(), ...(teleport.loose ?? [])]));
@@ -36,14 +39,17 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const atBank = (parts) => ["CRAFT", "BANK"].includes(parts.teleport);
 
   /** Adds a step with the time of every teleport to it. */
-  const compare = (id, weight, trip) => {
+  const compare = (id, weight, trip, own) => {
     let hub = Infinity;
     const byItem = {};
     for (const [key, [run, , , risk]] of Object.entries(routes[id])) {
       const teleport = teleports[key];
       if (risk === "suicide" || version.without.includes(teleport.uses)) continue;
       const ticks = run + teleport.ticks;
-      if (teleport.uses === "House") hub = Math.min(hub, ticks);
+      // Minigames and boats are limited, so they only count for the steps whose tags use them
+      if (NO_ITEM.includes(teleport.uses)) {
+        if (key === own) hub = Math.min(hub, ticks);
+      } else if (teleport.uses === "House") hub = Math.min(hub, ticks);
       else if (teleport.uses === "Spell") {
         const swap = teleport.book !== rules.spellbook[tier];
         // Easy is on the Standard spellbook, which has no Spellbook Swap
@@ -68,7 +74,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
       // The routes of Sherlock's own steps are for going back to him, not for where the task is
       const onlySherlock = visits && name === "HEAD";
       const falo = tier === "master" && within(tag.id, [setups.falo]);
-      if (!onlySherlock && !visits && !falo && routes[tag.id]?.[name]) compare(tag.id, weight, trip);
+      if (!onlySherlock && !visits && !falo && routes[tag.id]?.[name]) compare(tag.id, weight, trip, name);
       else if (!onlySherlock) {
         // It can't be compared, so the most its item can save is the trip to bank for it
         const teleport = teleports[name.startsWith("GLIDE") ? "POD" : name];

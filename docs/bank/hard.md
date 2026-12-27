@@ -21,6 +21,5 @@ icon: clue/hard
 - **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items in this order:
-    - **Camulet** or **Pendant of Ates**: Each saves about 0.54 ticks per clue
-    - **Skills necklace**: Saves about 0.6 ticks per clue. It saves more in unmaxed, so drop the Ring of dueling first there
+    - **Camulet**, **Pendant of Ates** or **Skills necklace**: Each saves about 0.54 ticks per clue. The necklace saves more in unmaxed, so drop the Ring of dueling before it there
     - **Ring of dueling**: Saves about 0.7 ticks per clue
