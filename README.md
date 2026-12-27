@@ -75,3 +75,6 @@ python scripts/check_tags.py
 
 The lookup tables and exceptions are in `scripts/tag_rules.yml`. If something it reports is deliberate, add an
 exception there with a reason. It will tell you when an exception isn't needed any more.
+
+`scripts/check_game_data.py` runs once a month, and compares the tags with RuneLite and the Clue Details plugin. It
+finds new clue steps, and buttons or items that changed in a game update. It needs an internet connection.

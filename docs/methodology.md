@@ -22,7 +22,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 
 - The items and gear on that tier's [Bank Tags](bank/index.md) page
 - The quests, skills and diaries needed to use them. The Achievement diary cape means every diary is done
-- A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant and ornate rejuvenation pool
+- A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant, mounted Xeric's talisman and ornate rejuvenation pool
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
 - STASH units built and filled for every emote step
@@ -30,6 +30,8 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
 
 The unmaxed version only changes what the Max cape does. It still assumes everything else on this list.
+
+`XER 3: sw dig` in hard, and `DIGS 2: zip` in medium and hard, use the teleports mounted in the house. Those setups don't carry the item, so the tags highlight a cape to go home with.
 
 ## How a teleport is chosen
 
@@ -62,6 +64,8 @@ Measured in game, including any menus:
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
+In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. It's counted as the same 10 ticks, going by the distance on a map. It hasn't been timed.
+
 ### Running
 
 Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
@@ -87,7 +91,7 @@ A step that comes up more often is worth more, so savings are given per clue or 
 | Easy   | 3 | All equal, 1 in 166 | 7,900 |
 | Medium | 4 | All equal, 1 in 167 | 2,100 |
 | Hard   | 5 | All equal, 1 in 185 | 5,500 |
-| Elite  | 6 | All equal, 1 in 139 | 8,100 |
+| Elite  | 6 | All equal, 1 in 138 | 8,100 |
 | Master | 7 | Each of the 7 step types is equal, then each step within it | 7,800 |
 
 - **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 136 Hot Cold digs.
@@ -163,7 +167,7 @@ Scrolls are treated as free when caskets give more than the tags use:
 
 ## Setups
 
-- **Free slots stay the same.** A new item has to replace one that saves less.
+- **Free slots stay the same:** 5 in hard, and 4 in easy, medium, elite and master. A new item has to replace one that saves less.
 - **What an item is worth** is how much it saves over the next best route, times how often its steps come up.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
@@ -209,6 +213,8 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - Missing or wrong highlights, spellbooks and suicide items
 - `+` tags that don't need a bank, and banked items without a `+`
 - Items missing from a bank tag, or in one that no tag highlights
+- Teleports that don't match the highlighted item or menu
+- A setup that gains or loses a free slot
 - More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Items that move between tiers
@@ -216,12 +222,21 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 
 Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.
 
+It also builds the site, to catch broken pages and links.
+
+**Once a month,** a [second script](https://github.com/TheLope/clue-tags/blob/master/scripts/check_game_data.py) compares everything with RuneLite and the Clue Details plugin, as game updates can change it:
+
+- New or removed clue steps
+- Items, and the buttons for spells and menus
+- The emote in each easy, hard and elite tag
+- Setup pages against their bank tags
+
 **By hand,** as these need other data or judgement:
 
-- Emotes, NPCs, digs and enemies against RuneLite's clue data
+- NPCs, digs and enemies against RuneLite's clue data
+- Whether the number after a teleport is the right one, like `GLORY 3`
 - Compass directions against map coordinates
 - Tag length in the inventory
-- Setup pages against their bank tags
 - Whether a route is the fastest, kill times and scroll supply
 
 ## What's least certain

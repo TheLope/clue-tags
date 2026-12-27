@@ -137,6 +137,7 @@ spellbook: {easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 
 # Items that go to the same place as a spell, so the spell isn't highlighted
 spell_items:
+  12780: Lassar teleport tablet
   9799: Fishing cape
   12775: Annakarl teleport tablet
   12779: Kharyrll teleport tablet
@@ -146,7 +147,10 @@ spell_items:
   24961: Catherby teleport tablet
 
 # Minigame teleports share a 20 minute cooldown, so each tier only uses a few
-minigames: [MTA, NMZ, RATS, SOUL, TB]
+# The number is the minigame's place in the grouping menu.
+minigames: {MTA: 13, NMZ: 15, RATS: 18, SOUL: 24, TB: 28}
+# What a minigame teleport highlights: the chat-channel tab, the grouping tab, then the menu
+grouping: [10747942, 46333957, 4980758]
 minigame_limit: 3
 
 # Steps that use the Max cape's Hunter teleports, which share 5 a day
@@ -309,3 +313,154 @@ never_highlighted:
     12926: Toxic blowpipe, for the KBD lair step (584)
     12954: Dragon defender, for Falo (607)
     30843: Aether rune, for spells
+
+# The item each teleport uses. Any one of them is enough, as "charged" covers the rest.
+teleport_items:
+  ATES: [29893]
+  BANN: [13144]
+  BOOT: [13132]
+  BOTD: [25818]
+  BURN: [21166]
+  CAMU: [6707]
+  CHRON: [13660]
+  CLOAK: [13124]
+  COMB: [11972]
+  D AMU: [13136]
+  DIA: [13069]
+  DIGS: [11194]
+  DORG: [10972]
+  DRAK: [22400]
+  DUEL: [2552]
+  DURA: [13103]
+  ECTO: [4251]
+  ETC: [23946]
+  EXPL: [13128]
+  GAME: [3853]
+  GEM: [13103]
+  GHOR: [12778]
+  GLORY: [19707, 11978]
+  GSA: [30638]
+  GVS: [11060]
+  HEAD: [13140]
+  HILT: [27553, 25936]
+  ICE: [24963]
+  LEGS: [13115]
+  LYRE: [23458]
+  MANOR: [19615]
+  MOTH: [29090]
+  MUSIC: [13222]
+  MYTH: [22114]
+  PADD: [12781]
+  PASS: [21146]
+  PHAR: [26948]
+  QPC: [13068]
+  QUET: [33120]
+  RADA: [22947]
+  REV: [21802]
+  ROR: [21129]
+  ROS: [28327]
+  ROTE: [26818]
+  ROW: [11980]
+  SAIL: [32399]
+  SKIL: [11968]
+  SKULL: [21276]
+  SLAY: [21268]
+  STR: [9751]
+  SWORD: [13111]
+  VM: [21541]
+  W CRAB: [24251]
+  XER: [13393]
+# These steps use the one mounted in the house, so they highlight a cape instead
+mounted_steps: [19842, 21527, 23137]
+
+# Colours used in each tier. Hard's second is for Uri, and elite's is for Sherlock.
+colours:
+  beginner: ["#FFC8C8C8"]
+  easy: ["#FF4CCA27"]
+  medium: ["#FF4BB7FF"]
+  hard: ["#FFC15FFF", "#FFFF00AF"]
+  elite: ["#FFB7FF00", "#FF00FF00"]
+  master: ["#FFFF5A00"]
+
+# Inventory slots each setup leaves free
+free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
+
+# The clue or item that is each bank tag's icon
+clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
+
+# RuneLite's name for every button the tags highlight. check_game_data.py uses it to
+# find buttons that moved in a game update.
+buttons:
+  4980758: Grouping.DROPDOWN_CONTENTS
+  9043975: Glidermap.WHITEWOLFMOUNTAIN_BUTTON
+  9043984: Glidermap.KARAMJA_BUTTON
+  9043989: Glidermap.OGREAREA_BUTTON
+  10747942: ToplevelPreEoc.STONE7
+  10747946: ToplevelPreEoc.STONE12
+  10747947: ToplevelPreEoc.STONE13
+  10747960: ToplevelPreEoc.STONE4
+  10747961: ToplevelPreEoc.STONE5
+  10747962: ToplevelPreEoc.STONE6
+  14286874: MagicSpellbook.VARROCK_TELEPORT
+  14286877: MagicSpellbook.LUMBRIDGE_TELEPORT
+  14286880: MagicSpellbook.FALADOR_TELEPORT
+  14286885: MagicSpellbook.CAMELOT_TELEPORT
+  14286892: MagicSpellbook.ARDOUGNE_TELEPORT
+  14286894: MagicSpellbook.FORTIS_TELEPORT
+  14286898: MagicSpellbook.WATCHTOWER_TELEPORT
+  14286905: MagicSpellbook.TROLLHEIM_TELEPORT
+  14286931: MagicSpellbook.TELEPORT_ME_TO_BOAT
+  14286949: MagicSpellbook.ZAROSTELEPORT2
+  14286950: MagicSpellbook.ZAROSTELEPORT3
+  14286951: MagicSpellbook.ZAROSTELEPORT4
+  14286953: MagicSpellbook.ZAROSTELEPORT6
+  14286954: MagicSpellbook.ZAROSTELEPORT7
+  14286964: MagicSpellbook.TELE_MOONCLAN
+  14286968: MagicSpellbook.TELE_WATERBIRTH
+  14286972: MagicSpellbook.TELE_BARB_OUT
+  14286976: MagicSpellbook.TELE_KHAZARD
+  14286984: MagicSpellbook.TELE_FISH
+  14286987: MagicSpellbook.TELE_CATHER
+  14286997: MagicSpellbook.SPELLBOOK_SWAP
+  14287000: MagicSpellbook.OURANIA_TELEPORT
+  14287001: MagicSpellbook.TELEPORT_HOME_ARCEUUS
+  14287003: MagicSpellbook.TELEPORT_ARCEUUS_LIBRARY
+  14287010: MagicSpellbook.TELEPORT_RESPAWN
+  14287011: MagicSpellbook.TELEPORT_SALVE_GRAVEYARD
+  14287012: MagicSpellbook.TELEPORT_FENKENSTRAIN_CASTLE
+  14287013: MagicSpellbook.TELEPORT_WEST_ARDOUGNE
+  14287015: MagicSpellbook.TELEPORT_CEMETERY
+  14287017: MagicSpellbook.TELEPORT_BARROWS
+  14287018: MagicSpellbook.TELEPORT_APE_ATOLL_DUNGEON
+  14287019: MagicSpellbook.TELEPORT_BATTLEFRONT
+  14352385: Chatmenu.OPTIONS
+  20447245: Smithing._2H
+  20447256: Smithing.MEDHELM
+  29229098: CraftingGold.DRAGON_AMULET
+  30736397: ZepBalloonMap.BTN_CAST
+  30736400: ZepBalloonMap.BTN_ENT
+  30736401: ZepBalloonMap.BTN_TAV
+  38666242: PohJewelleryBox.DUELING
+  38666243: PohJewelleryBox.GAMING
+  38666244: PohJewelleryBox.COMBAT
+  38666245: PohJewelleryBox.SKILLS
+  38666246: PohJewelleryBox.WEALTH
+  38666247: PohJewelleryBox.GLORY
+  39124997: Bookofscrolls.TELEPORTSCROLL_NARDAH
+  39125001: Bookofscrolls.TELEPORTSCROLL_DIGSITE
+  39125005: Bookofscrolls.TELEPORTSCROLL_FELDIP
+  39125009: Bookofscrolls.TELEPORTSCROLL_LUNARISLE
+  39125013: Bookofscrolls.TELEPORTSCROLL_MORTTON
+  39125017: Bookofscrolls.TELEPORTSCROLL_PESTCONTROL
+  39125021: Bookofscrolls.TELEPORTSCROLL_PISCATORIS
+  39125025: Bookofscrolls.TELEPORTSCROLL_TAIBWO
+  39125029: Bookofscrolls.TELEPORTSCROLL_ELF
+  39125033: Bookofscrolls.TELEPORTSCROLL_MOSLES
+  39125037: Bookofscrolls.TELEPORTSCROLL_LUMBERYARD
+  39125041: Bookofscrolls.TELEPORTSCROLL_ZULANDRA
+  39125048: Bookofscrolls.TELEPORTSCROLL_CERBERUS
+  39125049: Bookofscrolls.TELEPORTSCROLL_REVENANTS
+  39125050: Bookofscrolls.TELEPORTSCROLL_WATSON
+  39125055: Bookofscrolls.TELEPORTSCROLL_SPIDERCAVE
+  46333957: SideChannels.TAB_3
+  62193676: QuetzalwhistleMenu.ICONS

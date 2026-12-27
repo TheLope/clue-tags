@@ -17,7 +17,8 @@ sources=(docs tags overrides main.py mkdocs.yml)
 
 rm -rf "$site" "$work"
 
-mkdocs build --site-dir "$site"
+# Set MKDOCS_FLAGS=--strict to fail on warnings, such as broken links
+mkdocs build ${MKDOCS_FLAGS:-} --site-dir "$site"
 
 for overlay in variants/*/; do
     variant=$(basename "$overlay")
@@ -36,7 +37,7 @@ for overlay in variants/*/; do
     cp -a "${sources[@]}" "$build"
     cp -a "$overlay." "$build"
 
-    (cd "$build" && mkdocs build --site-dir "$root/$site/$variant")
+    (cd "$build" && mkdocs build ${MKDOCS_FLAGS:-} --site-dir "$root/$site/$variant")
 done
 
 rm -rf "$work"

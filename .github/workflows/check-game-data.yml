@@ -1,0 +1,29 @@
+name: check-game-data
+on:
+  schedule:
+    # 06:00 UTC on the 1st of each month
+    - cron: "0 6 1 * *"
+  pull_request:
+    paths:
+      - .github/workflows/check-game-data.yml
+      - scripts/check_game_data.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-game-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - run: pip install pyyaml
+
+      - name: Compare the tags with RuneLite and Clue Details
+        run: python scripts/check_game_data.py

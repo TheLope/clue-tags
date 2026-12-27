@@ -40,6 +40,8 @@ A number or letter after a teleport is its hotkey. See [Custom Swaps](./swaps/in
 
 Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 
+If `XER` or `DIGS` highlights a cape instead of the item, go home and use the one mounted in your house.
+
 ### General shorthand
 
 | Shorthand | Explanation                                                                                                |

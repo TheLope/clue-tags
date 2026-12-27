@@ -82,7 +82,10 @@ def load_tags(variant, tier):
 
 def load_bank(variant, tier):
     """Returns the bank tag as {slot: item id}."""
-    layout = read(variant, f"tags/{tier}/bank.txt").strip().split("layout,")[1].split(",")
+    header, layout = read(variant, f"tags/{tier}/bank.txt").strip().split(",layout,")
+    if not header.startswith(f"banktags,1,{tier},{RULES['clue_icons'][tier]}"):
+        report("bank-tag-format", f"{variant} {tier} bank tag", tier, f"should start with banktags,1,{tier},{RULES['clue_icons'][tier]}")
+    layout = layout.split(",")
     slots = [int(s) for s in layout[::2]]
     items = [abs(int(i)) for i in layout[1::2]]
     where = f"{variant} {tier} bank tag"
@@ -180,7 +183,6 @@ def check_style(where, tags):
 
 def check_highlights(where, variant, tags):
     spells, scrolls = RULES["spells"], RULES["scrolls"]
-    tier_has_spells = "beginner" not in where
     for t in tags:
         name = t.teleport
         swap = re.match(r"([123]) (.+)$", name)
@@ -195,7 +197,7 @@ def check_highlights(where, variant, tags):
             report("spell", where, t.id, f"'{t.text}' highlights a spell that isn't in tag_rules.yml")
         if highlighted and MAGIC_TAB not in t.components:
             report("spell", where, t.id, f"'{t.text}' doesn't highlight the magic tab")
-        if wanted and not swap and tier_has_spells and not highlighted and not set(t.items) & set(RULES["spell_items"]):
+        if wanted and not swap and not highlighted and not set(t.items) & set(RULES["spell_items"]):
             report("spell", where, t.id, f"'{t.text}' doesn't highlight its spell, or an item that does the same")
         if wanted and highlighted == {wanted}:
             book = spellbook(wanted)
@@ -273,6 +275,54 @@ def check_highlights(where, variant, tags):
             missing = set(versions) - set(t.items)
             if missing and len(missing) < len(versions):
                 report("charges", where, t.id, f"'{t.text}' is missing {family} versions {sorted(missing)}")
+
+
+def check_teleports(where, tags):
+    """The teleport in the text matches what is highlighted."""
+    worn = defaultdict(list)
+    for t in tags:
+        if ":" not in t.text:
+            continue
+        words = t.teleport.split(" ")
+        name = next((n for n in (" ".join(words[:2]), words[0]) if n in RULES["teleport_items"]), None)
+        if name and t.teleport not in RULES["scrolls"]:
+            wanted = set(RULES["teleport_items"][name])
+            if t.id in RULES["mounted_steps"]:
+                wanted |= {13280, 9790}
+            if not wanted & set(t.items):
+                report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
+        minigame = RULES["minigames"].get(words[0])
+        grouping = [w for w in t.widgets if w[0] in RULES["grouping"]]
+        expected = [(c, minigame if c == RULES["grouping"][-1] else None) for c in RULES["grouping"]] if minigame else []
+        if grouping != expected:
+            report("minigame-highlight", where, t.id, f"'{t.text}' should highlight {expected}, not {grouping}")
+        if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"]:
+            report("plus", where, t.id, f"'{t.text}' starts with +, but doesn't highlight anything to bank for")
+        if name and not t.suicide:
+            worn[name].append(t)
+    # A worn item is worn for every step in the tier
+    for name, group in worn.items():
+        tab = [t for t in group if EQUIPMENT_TAB in t.components]
+        if tab and len(tab) < len(group):
+            for t in group:
+                if t not in tab:
+                    report("equipment-tab", where, t.id, f"'{t.text}' doesn't highlight the equipment tab, but '{tab[0].text}' does")
+
+
+def check_colours(where, tier, tags):
+    for t in tags:
+        if t.data.get("color") not in RULES["colours"][tier] + [RULES["wilderness_colour"]]:
+            report("colour", where, t.id, f"'{t.text}' has the colour {t.data.get('color')}, which isn't one of {tier}'s")
+
+
+def check_methodology(all_tags):
+    """The minigame table on the methodology page lists the steps that use one."""
+    page = (ROOT / "docs/methodology.md").read_text(encoding="utf-8")
+    for tier in TIERS[1:]:
+        shown = {int(i) for i in re.findall(rf"^ *\| {tier.title()} +\| (\d{{3,5}}) +\|", page, re.M)}
+        used = {t.id for t in all_tags["maxed", tier] if t.teleport.split(" ")[0] in RULES["minigames"]}
+        for step in sorted(shown ^ used):
+            report("methodology", "docs/methodology.md", step, f"the minigame table and the {tier} tags don't agree on step {step}")
 
 
 def spellbook(component):
@@ -408,6 +458,9 @@ def check_setups(variant):
     spots = defaultdict(dict)
     for tier in TIERS[1:]:
         setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+        free = 28 - sum(bool(item) for items in setup["inventory"] for item in items)
+        if free != RULES["free_slots"][tier]:
+            report("free-slots", f"{variant} setups", tier, f"{tier} has {free} free slots, not {RULES['free_slots'][tier]}")
         for row, items in enumerate(setup["inventory"], 1):
             for column, item in enumerate(items, 1):
                 if item:
@@ -458,14 +511,18 @@ def main():
         check_style(where, tags)
         check_highlights(where, variant, tags)
         check_limits(where, tier, tags, faq)
+        check_teleports(where, tags)
+        check_colours(where, tier, tags)
+        bank = load_bank(variant, tier)
         if tier != "beginner":
-            bank = load_bank(variant, tier)
             check_banking(where, tier, tags, bank)
             check_layout(where, tier, bank)
     for tier in TIERS:
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier])
     for variant in VARIANTS:
         check_setups(variant)
+        load_bank(variant, "mimic")
+    check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)
 
