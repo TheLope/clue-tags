@@ -36,7 +36,7 @@
       "types": [
         ["Anagram", 500, 515],
         ["Coordinate", 516, 542],
-        ["Emote", 575, 599],
+        ["Emote", 576, 599],
         ["Falo", 600, 618],
         ["Sherlock", 619, 644],
         ["Hot Cold", 645, 780]
@@ -50,7 +50,7 @@
   "savedSherlock": [[400, 424]],
   "falo": [600, 618],
   "grab": 2,
-  "skippedCryptics": [543, 574],
+  "skippedCryptics": [543, 575],
   "optional": [4657, 558, 561, 1963, 22599, 8012, 19617, 19625, 8940, 8941, 12780, 23171],
   "wornSlot": {
     "Quest point cape": "cape",
