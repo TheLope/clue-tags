@@ -17,6 +17,7 @@ exceptions:
   setup-position:
     Combat bracelet: Master has the teleport crystal in this spot, to match elite
     Kandarin headgear 4: Master has the Strange device in this spot, to match beginner
+    Hunter cape(t): In medium it's in the Steel key ring's spot, and in hard it's in the 5th slot
 
 # ---------------------------------------------------------------------------
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.

@@ -474,7 +474,7 @@ def check_variants(tier, maxed, unmaxed):
             elif bool(set(m.items) & capes) != bool(set(u.items) & capes):
                 report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
         # An item can be carried in one version and banked in the other. check_banking checks which
-        elif m.text.lstrip("+") != u.text.lstrip("+") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
+        elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
 
 
