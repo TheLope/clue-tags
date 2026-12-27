@@ -6,6 +6,10 @@ icon: material/help-box
 
 If you have specific questions that are not answered here, have suggestions for improvements, or want to get involved in the community, please see the footer for a Discord invite
 
+This page covers how to read and use the tags. For why a teleport or item was chosen, see [Methodology](methodology.md)
+
+The tags expect you to have the items on the [Bank Tags](bank/index.md) page, and the unlocks for them. The full list is under [What you're assumed to have](methodology.md#what-youre-assumed-to-have)
+
 ## 2. Item Tag Hints
 
 If you're uncertain about a hint's meaning, click the clue to get additional info from the RuneLite Clue plugin

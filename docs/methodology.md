@@ -4,7 +4,7 @@ icon: material/calculator-variant
 
 # Methodology
 
-How the teleports, setups and tag text are chosen, and what is assumed along the way.
+Why the tags and setups are the way they are, and what is assumed along the way. For how to read and use them, see the [FAQ](faq.md).
 
 The aim is to finish clues as fast as possible, with enough free inventory slots for emote and item steps.
 
@@ -31,17 +31,19 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 
 The unmaxed version only changes what the Max cape does. It uses the Construction, Fishing and Strength capes instead, and still assumes everything else on this list.
 
-`XER 3: sw dig` in hard, and `DIGS 2: zip` in medium and hard, use the teleports mounted in the house. Those setups don't carry the item, so the tags highlight a cape to go home with.
+`XER 3: sw dig` in hard, and `DIGS 2: zip` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
 
 ## How a teleport is chosen
 
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
+- **Only the trip counts.** Time at the step, such as a puzzle, an emote or getting items from a STASH unit, is the same whichever way you got there.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
-- **Fights:** a route through the house can win a close call, as it passes the pool.
+- **House routes lose close calls** to a Spellbook Swap, as loading the house can take longer than measured. The exception is before a fight, as they pass the pool.
+- **Balloons, gliders, minecarts and mushtrees** are compared by hand, and only where they looked useful. Other routes are all compared automatically.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 
 ### Teleport times
@@ -60,7 +62,7 @@ Measured in game, including any menus:
 | 13    | House jewellery box, house spirit tree |
 | 14    | House obelisk (kept set to 6), house portal nexus |
 | 15    | House fairy ring, balloon from the Lumberyard |
-| 16    | House Digsite pendant |
+| 16    | House Digsite pendant. The mounted Xeric's talisman is assumed to be the same |
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
@@ -70,15 +72,33 @@ In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) 
 
 Most runs are measured on a map, not timed in game, so they can be a few ticks out. Close ones are timed where possible.
 
-- 2 tiles per tick, and energy never runs out
+- 2 tiles per tick, rounded up, and energy never runs out
+- A run starts from one landing tile, though some teleports land you a few tiles either way
+- It ends next to the dig, object or person, or where the emote is done
 - Doors are open, unless a closed one would make the chosen route slower
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Some routes can't be measured on the map, such as ones through webs or quest areas. Those tags haven't been compared as closely
+- The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details
+
+??? note "Tags kept, though another route looks faster"
+
+    These lose by 3 or more ticks on the map. They're the easiest ones to prove wrong.
+
+    | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
+    | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
+    | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
+    | Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
+    | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
+    | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that takes up a slot |
+    | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
+    | Elite  | 19801 | `DIA A: bloodveld` | 24 | Slayer ring, Stronghold | 19 | Not compared in game yet |
+    | Master | 528   | `PADD: -air dig` | 76 | Giantsoul amulet, Bryophyta | 73 | Not compared in game yet |
+    | Master, unmaxed | 746 | `REV 1: -ruins dig` | 53 | Carrallanger tablet | 41 | Not compared in game yet |
 
 ### Suicide steps
 
-`-` steps don't count a bank trip, as you degear at a bank first. You keep four items on death: the clue, the Enchanted symbol, a cape to teleport away with, and one weapon.
+`-` steps don't count a bank trip, as you degear at a bank first. Getting your gear back afterwards isn't counted either. With Protect Item on, you keep four items on death: the clue, the Enchanted symbol, a cape to teleport away with, and one weapon.
 
 The Master scroll book stays behind, so these steps use loose scrolls.
 
@@ -100,6 +120,8 @@ A step that comes up more often is worth more, so savings are given per clue or 
 | Master | 7 | Each of the 7 step types is equal, then each step within it | 7,800 |
 
 - **Master types differ a lot in size.** One of the 16 anagrams comes up about 8 times as often as one of the 136 Hot Cold digs.
+- **The master types** are anagrams, coordinates, cryptics, emotes, Falo, Hot Cold and Sherlock.
+- **Challenge scrolls, puzzle boxes and keys** are counted as part of the step that gives them.
 - **Master cryptic steps** are left out of most comparisons, as they're usually skipped with a saved triple step.
 - **Green logs** leave out 3rd age and gilded items. Elite and master are the OSRS Wiki's averages, and the rest are calculated from its drop rates.
 
@@ -172,11 +194,14 @@ Scrolls are treated as free when caskets give more than the tags use:
 
 ## Setups
 
+- **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
+- **Free slots** are for STASH items and anything you bank for. How many to leave is a preference, not something that was calculated.
 - **Free slots stay the same:** 5 in hard, and 4 in easy, medium, elite and master. A new item has to replace one that saves less.
 - **What an item is worth** is how much it saves over the next best route, times how often its steps come up.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
+- **The Combat bracelet in master** is a placeholder for whatever your saved triple step needs.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Items for the same step** go one above the other in the bank tag.
 
@@ -191,7 +216,9 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **A separate trip to the house pool** adds 9 ticks. This was timed as "at least 9". If you're already passing through the house, it adds 2–3.
 - **Pace** is tested at 45, 60 and 80 ticks per step, including travel and fights. That's about 2 to 4 minutes per hard clue, for someone who knows the tags well.
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
-- **Not included:** projectile travel time, walking to the target, thralls and damage taken.
+- **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
+- **Vengeance** is only counted where a page says so.
+- **Not included:** projectile travel time, the cost of supplies, walking to the target, thralls and damage taken.
 
 ## Tag text
 
@@ -203,8 +230,14 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
 
+- **Colours:** one for each tier, red for suicide steps, and separate ones for hard's Uri steps and elite's Sherlock steps.
+- **Medium's `stash`, and the exact wording of each tag,** are preferences. Better wording is welcome.
+
 ### What gets highlighted
 
+- **The teleport:** its item, spell or menu button, and the equipment tab if it's worn
+- **Scrolls:** the Master scroll book, its row, and the loose scroll
+- **Tablets:** only on steps that already bank
 - **Digs:** the spade, plus the Strange device on Hot Cold steps
 - **Hard steps with a puzzle box:** the box
 - **Emotes:** the emotes tab
@@ -224,6 +257,9 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Items that move between tiers
+- Numbered teleports without a matching line in [Custom Swaps](swaps/index.md)
+- Wrong colours, and tags, items or highlights listed in a different order. This doesn't change anything in game, but it makes tiers easier to compare
+- Tags quoted on the site that have changed
 - Differences between maxed and unmaxed that aren't because of the Max cape
 
 Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.
@@ -244,6 +280,16 @@ It also builds the site, to catch broken pages and links.
 - Compass directions against map coordinates
 - Tag length in the inventory
 - Whether a route is the fastest, kill times and scroll supply
+
+## What's a preference
+
+These aren't calculated, so they come down to what most people would rather have:
+
+- 3 minigame steps per tier, and how many slots to leave free
+- Keeping items in the same spot across tiers, even if another layout is tidier
+- Counting an extra bank trip as worth it for any saving, however small
+- Which places are well known enough not to need a direction
+- How much risk is acceptable in the Wilderness
 
 ## What's least certain
 
