@@ -7,10 +7,11 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format, generate, parse, readBank, serialise } from "./generate.js";
+import { typeOf } from "./setup.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
-const [rules, teleports, routes, unmaxed, settled] = ["rules", "teleports", "routes", "unmaxed", "settled"].map((name) => JSON.parse(read(`generator/${name}.json`)));
+const [rules, teleports, routes, unmaxed, settled, setups] = ["rules", "teleports", "routes", "unmaxed", "settled", "setups"].map((name) => JSON.parse(read(`generator/${name}.json`)));
 const TIERS = ["beginner", "easy", "medium", "hard", "elite", "master"];
 const MAX_CAPE = rules.items.maxCape;
 const maxed = { without: [], has: [], swaps: {}, exceptions: {} };
@@ -33,6 +34,16 @@ for (const tier of TIERS) {
 for (const [id, { teleport, reason }] of Object.entries(settled.steps)) {
   const tag = TIERS.flatMap((tier) => tags[tier]).find((entry) => entry.id === Number(id));
   if (!tag?.text.replace("+", "").startsWith(teleport)) report("already settled, but the tag says something else", `${id}: ${tag?.text}, not ${teleport} (${reason})`);
+}
+
+// Every step that can come up should be counted once, in the right type
+for (const [name, { steps, ids }] of Object.entries(setups.clues.master.types)) {
+  const found = tags.master.filter((tag) => ids.some(([first, last]) => tag.id >= first && tag.id <= last) && !parse(tag.text).unobtainable);
+  if (found.length !== steps) report("wrong number of steps", `master ${name}: ${found.length} tags, but setups.json says ${steps}`);
+}
+for (const tag of tags.master) {
+  const cryptic = tag.id >= setups.skippedCryptics[0] && tag.id <= setups.skippedCryptics[1];
+  if (!cryptic && !typeOf(tag.id, setups.clues.master.types)) report("step without a type", `master ${tag.id}: ${tag.text}`);
 }
 
 const isKnown = (name, version) => {

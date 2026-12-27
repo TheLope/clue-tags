@@ -2,6 +2,7 @@
 // setups.json has the assumptions. The random numbers are seeded, so the answer is always the same.
 
 import { parse } from "./generate.js";
+import { typeOf } from "./setup.js";
 
 const FULL = 10000;
 
@@ -25,7 +26,7 @@ export function potionValue({ tags, tier, setups, teleports, routes }) {
   for (const tag of tags) {
     const parts = parse(tag.text);
     if (!parts.hasDirections || parts.unobtainable) continue;
-    const type = clues[tier].types ? clues[tier].types.find(([, first, last]) => tag.id >= first && tag.id <= last)?.[0] : "All";
+    const type = clues[tier].types ? typeOf(tag.id, clues[tier].types) : "All";
     if (!type || setups.savedSherlock.some(([first, last]) => tag.id >= first && tag.id <= last)) continue;
     const name = parts.teleport.replace(/^[123] /, "");
     if (!groups.has(type)) groups.set(type, []);

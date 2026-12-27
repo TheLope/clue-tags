@@ -8,12 +8,17 @@ const NO_ITEM = ["Minigame", "Boat"];
 
 const STANDARD = 1;
 
+const within = (id, ranges) => ranges.some(([first, last]) => id >= first && id <= last);
+
+/** The type of a master step, such as Emote. Undefined for cryptics, which are skipped. */
+export const typeOf = (id, types) => Object.keys(types).find((name) => within(id, types[name].ids));
+
 /** How likely a step is to come up in one clue. */
 function weigh(id, tier, clues) {
   const tierClues = clues[tier];
   if (!tierClues.types) return tierClues.steps / tierClues.outOf;
-  const type = tierClues.types.find(([, first, last]) => id >= first && id <= last);
-  return type ? 1 / (type[2] - type[1] + 1) : 0;
+  const type = typeOf(id, tierClues.types);
+  return type ? 1 / tierClues.types[type].steps : 0;
 }
 
 /**
@@ -37,7 +42,6 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   const always = new Set([homeCape, "Achievement diary cape", ...Object.keys(setup.alwaysCarry ?? {})]);
   const stepItems = new Set();
   const steps = [];
-  const within = (id, ranges) => ranges.some(([first, last]) => id >= first && id <= last);
   const atBank = (parts) => ["CRAFT", "BANK"].includes(parts.teleport);
 
   /** Adds a step with the time of every teleport to it. */
@@ -75,7 +79,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
       if (visits) compare(tag.id, weight * visits, rules.bankTrip);
       // The routes of Sherlock's own steps are for going back to him, not for where the task is
       const onlySherlock = visits && name === "HEAD";
-      const falo = tier === "master" && within(tag.id, [setups.falo]);
+      const falo = tier === "master" && within(tag.id, setups.falo);
       if (!onlySherlock && !visits && !falo && routes[tag.id]?.[name]) compare(tag.id, weight, trip, name);
       else if (!onlySherlock) {
         // It can't be compared, so the most its item can save is the trip to bank for it

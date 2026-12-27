@@ -10,7 +10,7 @@
     "unmaxed master energy": "Adding a stamina potion is being looked at with the master gear changes"
   },
   "clues": {
-    "about": "How often each step comes up. Each step type is as likely as the others in master, then each step within it. Master cryptics are skipped, as they're done with a saved triple step.",
+    "about": "How often each step comes up. Each step type is as likely as the others in master, then each step within it. Steps that can't come up aren't counted. Master cryptics are skipped, as they're done with a saved triple step.",
     "beginner": {
       "steps": 2,
       "outOf": 39
@@ -21,7 +21,7 @@
     },
     "medium": {
       "steps": 4,
-      "outOf": 167
+      "outOf": 166
     },
     "hard": {
       "steps": 5,
@@ -33,14 +33,14 @@
     },
     "master": {
       "steps": 7,
-      "types": [
-        ["Anagram", 500, 515],
-        ["Coordinate", 516, 542],
-        ["Emote", 576, 599],
-        ["Falo", 600, 618],
-        ["Sherlock", 619, 644],
-        ["Hot Cold", 645, 780]
-      ]
+      "types": {
+        "Anagram": { "steps": 16, "ids": [[500, 515]] },
+        "Coordinate": { "steps": 27, "ids": [[516, 542]] },
+        "Emote": { "steps": 25, "ids": [[576, 599], [778, 778]] },
+        "Falo": { "steps": 20, "ids": [[600, 618], [779, 779]] },
+        "Sherlock": { "steps": 26, "ids": [[619, 644]] },
+        "Hot Cold": { "steps": 135, "ids": [[645, 777], [780, 783]] }
+      }
     }
   },
   "sherlockVisits": {
@@ -48,7 +48,7 @@
     "steps": [[12113, 12127, 2], [619, 644, 1]]
   },
   "savedSherlock": [[400, 424]],
-  "falo": [600, 618],
+  "falo": [[600, 618], [779, 779]],
   "grab": 2,
   "skippedCryptics": [543, 575],
   "optional": [4657, 558, 561, 1963, 22599, 8012, 19617, 19625, 8940, 8941, 12780, 23171],
