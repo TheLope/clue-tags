@@ -1221,7 +1221,7 @@
     },
     {
         "id": 10240,
-        "text": "ALQ: naked Panic",
+        "text": "ALQ: -naked Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             13280

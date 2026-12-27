@@ -72,8 +72,8 @@ class Tag:
         self.components = {component for component, _ in self.widgets}
         self.banks_first = self.text.startswith("+")
         self.degear = ": -" in self.text
-        # Entrana doesn't allow weapons either, but it isn't in the Wilderness
-        self.suicide = self.degear and "entrana" not in self.text.lower()
+        # Entrana doesn't allow weapons and naked emotes don't allow anything, but they aren't in the Wilderness
+        self.suicide = self.degear and not re.search("entrana|naked", self.text.lower())
         teleport, _, self.directions = self.text.partition(":")
         self.teleport = teleport.lstrip("+").strip()
 

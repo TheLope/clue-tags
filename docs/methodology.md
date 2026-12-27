@@ -335,7 +335,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Order:** the teleport first, then each thing in the order you do it.
 - **Directions:** the way to start running when you land, for places you might not recognise. They're left out where most players already know the way, such as a well-known NPC. Older tags don't all follow this.
 - **`dig`** is in every dig tag, unless it would make the line longer than 50 pixels.
-- **`-`** means you degear first. That's for the Wilderness, or for Entrana, where weapons aren't allowed.
+- **`-`** means you degear at a bank first. That's for the Wilderness, for Entrana, where weapons aren't allowed, or for a `naked` emote, as a setup has too few free slots to take everything off. These are best left until you've done the steps that need your gear.
 - **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
