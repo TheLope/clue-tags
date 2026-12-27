@@ -109,5 +109,10 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
 
   const currentCost = cost(current);
   const tied = current.size > 0 && fits(current) && currentCost - chosenCost <= setups.closeEnough;
-  return { chosen: tied ? current : chosen, best: chosen, tied, slots, always, stepItems, cost: chosenCost, currentCost, compared: steps.length };
+  // How many ticks per clue each item saves over banking for it, or using the next best route
+  const kept = tied ? current : chosen;
+  const worth = [...kept].map((name) => [name, cost(new Set([...kept].filter((other) => other !== name))) - cost(kept)]).sort((a, b) => b[1] - a[1]);
+  // The item left out that would save the most, if there was one more slot
+  const [nextBest] = candidates.filter((name) => !kept.has(name)).map((name) => [name, cost(kept) - cost(new Set(kept).add(name))]).sort((a, b) => b[1] - a[1]);
+  return { chosen: kept, nextBest, best: chosen, worth, tied, slots, always, stepItems, cost: chosenCost, currentCost, compared: steps.length };
 }

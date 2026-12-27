@@ -198,15 +198,103 @@ Scrolls are treated as free when caskets give more than the tags use:
 ## Setups
 
 - **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
-- **Free slots** are for STASH items and anything you bank for. How many to leave is a preference, not something that was calculated.
-- **Free slots stay the same:** 5 in hard, and 4 in easy, medium, elite and master. A new item has to replace one that saves less.
-- **What an item is worth** is how much it saves over the next best route, times how often its steps come up.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
 - **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
-- **The Combat bracelet in master** is a placeholder for whatever your saved triple step needs.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Items for the same step** go one above the other in the bank tag.
+
+### Filling the inventory
+
+The 28 slots are filled in this order:
+
+| Slots | Easy | Medium | Hard | Elite | Master |
+| ----- | ---- | ------ | ---- | ----- | ------ |
+| 1. Left free | 4 | 4 | 5 | 4 | 4 |
+| 2. Fixed items | 5 | 6 | 7 | 7 | 8 |
+| 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
+| 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
+
+1. **Free slots** are for STASH items and anything you bank for. How many to leave is a preference, not something that was calculated. The number stays the same, so a new item has to replace one that saves less.
+2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
+3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master.
+4. **Teleport items** get what's left, and are chosen by how much time they save.
+
+Combat gear is chosen separately, by its [kill times](#fights).
+
+### Choosing the teleport items
+
+An item is worth the time it saves per clue, so one that saves a little on common steps can beat one that saves a lot on a rare step.
+
+- **What it saves** is the difference between carrying it and the next best option. That's either another route, or a 10 tick bank trip to get it.
+- **How often** comes from the [chance of each step](#how-steps-are-weighted).
+- **Items are judged as a set.** Two items that go to nearly the same place are each worth less, as one covers for the other.
+- **Worn items don't use a slot.** One teleport item can be worn wherever there's no combat gear.
+- **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs, and the Kandarin headgear, which takes you back to Sherlock.
+- **Steps with no measured route** keep the item their tag uses. The same goes for elite and master Sherlock steps and master cryptics, which aren't counted here.
+- **Ties stay as they are.** The current items are kept unless another set saves more than 0.05 ticks per clue.
+- **Only teleports already used in the tags** were considered, so an item that isn't in any tier could have been missed.
+
+A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules, and it matches or ties with every setup from easy to master. These are the ties, which come down to preference:
+
+| Tier | Carried | Just as good |
+| ---- | ------- | ------------ |
+| Easy, unmaxed | Music cape | Sailors' amulet |
+| Elite | Western banner, Desert amulet, Quetzal whistle | Combat bracelet, Giantsoul amulet, Volcanic Mine tablet |
+| Elite, unmaxed | Western banner, Desert amulet, Quetzal whistle | Combat bracelet, Giantsoul amulet, Drakan's medallion |
+| Master | Ring of wealth, Quest point cape | Skills necklace, Dorgesh-kaan sphere |
+
+??? note "What each teleport item saves"
+
+    In ticks per clue, for the maxed setups. If you want more free slots, drop the inventory items with the lowest numbers first.
+
+    `*` is for items that are kept whatever they save, or are also used on steps that couldn't be compared. Those can be worth more than this.
+
+    | Item | Easy | Medium | Hard | Elite | Master |
+    | ---- | ---- | ---- | ---- | ---- | ---- |
+    | Achievement diary cape | 1.84\* | 3.81\* | 2.14\* | 0.83\* | 1.53\* |
+    | Amulet of glory | 1.72 | 1.13 | 0.89 |  |  |
+    | Ardougne cloak |  | 0.77 | 1.08 |  |  |
+    | Book of the Dead | 0.25 | 1.56 | 0.27 | 1.17 | 1.36\* |
+    | Burning amulet |  |  | 1.59 |  |  |
+    | Camulet |  |  | 0.54 |  |  |
+    | Catherby tablet | 0.36 |  |  |  |  |
+    | Combat bracelet | 0.89\* | 0.65 | 0.92\* |  | 0.15\* |
+    | Desert amulet |  |  |  | 0.43 |  |
+    | Digsite pendant |  |  |  | 0.87 |  |
+    | Drakan's medallion |  |  |  | 0.43 | 1.07 |
+    | Draynor Manor tablet | 0.54 |  |  |  |  |
+    | Enchanted lyre |  |  |  | 1.87 |  |
+    | Eternal teleport crystal |  |  |  | 1.30 | 1.11\* |
+    | Explorer's ring | 0.25 |  |  |  |  |
+    | Fremennik sea boots |  | 0.41 |  |  |  |
+    | Games necklace | 0.43 | 0.62 |  |  |  |
+    | Ghommal's hilt |  |  |  | 0.43\* | 0.07\* |
+    | Giantsoul amulet | 0.18 | 0.24\* |  |  |  |
+    | Kandarin headgear | 0.18 |  |  | 0.00\* | 0.00\* |
+    | Karamja gloves |  |  | 0.76 |  |  |
+    | Kharyrll tablet | 0.16 | 0.36 |  |  |  |
+    | Khazard tablet | 0.36 |  |  |  |  |
+    | Master scroll book | 0.20\* | 1.17\* | 1.43 | 1.65\* | 4.13\* |
+    | Max cape | 2.69\* | 1.58\* | 1.81\* | 3.57\* | 1.38\* |
+    | Morytania legs |  | 0.19 | 0.27 | 0.87 | 0.70 |
+    | Music cape | 0.16 | 0.41 |  |  | 0.00\* |
+    | Necklace of passage | 0.34 | 0.81 | 1.35 |  |  |
+    | Pendant of Ates |  | 0.53 | 0.54 | 0.43\* |  |
+    | Pharaoh's sceptre |  |  | 0.27\* | 0.96 |  |
+    | Quest point cape | 0.18 | 0.19\* |  | 0.87\* | 0.65 |
+    | Quetzal whistle | 0.47 | 0.48 |  | 0.43 | 0.92\* |
+    | Rada's blessing | 0.00\* | 0.24 |  |  |  |
+    | Ring of dueling | 0.52 | 0.65 | 0.70 |  |  |
+    | Ring of the elements | 0.90\* | 0.67 |  |  |  |
+    | Ring of wealth | 1.08 | 1.72 | 2.54 | 1.17 | 0.69 |
+    | Royal seed pod |  |  | 0.00\* |  |  |
+    | Senntisten tablet | 0.54 |  |  |  |  |
+    | Skills necklace | 1.21 | 0.29 | 0.24\* |  |  |
+    | Skull sceptre | 0.72 | 0.67 |  |  |  |
+    | Slayer ring |  | 1.17 |  | 1.04 |  |
+    | Western banner |  |  | 0.54 | 0.43 |  |
+    | Xeric's talisman | 0.40 | 0.53 |  |  | 0.92 |
 
 ## Fights
 
@@ -268,6 +356,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - Wrong colours, and tags, items or highlights listed in a different order. This doesn't change anything in game, but it makes tiers easier to compare
 - Tags quoted on the site that have changed
 - Differences between maxed and unmaxed that aren't because of the Max cape
+- Items in a setup with no reason to be there, or a set of teleport items that would save more
 
 Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.
 
@@ -293,6 +382,7 @@ It also builds the site, to catch broken pages and links.
 These aren't calculated, so they come down to what most people would rather have:
 
 - 3 minigame steps per tier, and how many slots to leave free
+- Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping items in the same spot across tiers, even if another layout is tidier
 - Counting an extra bank trip as worth it for any saving, however small
 - Which places are well known enough not to need a direction

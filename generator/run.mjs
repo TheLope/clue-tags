@@ -2,6 +2,8 @@
 //
 //   node generator/run.mjs            lists every difference, and exits with 1 if there are any
 //   node generator/run.mjs --write    writes the generated tags over the files in variants/
+//   node generator/run.mjs --setups   also shows what each teleport item saves, in ticks per clue
+//   node generator/run.mjs --page     updates the table of those in docs/methodology.md
 //   node generator/run.mjs --routes   also shows each new teleport, and the next best one
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -66,6 +68,19 @@ for (const name of ["unmaxed"]) {
   }
   if (!options.has("--write")) console.log(`${name}: ${same} tags are the same as ${version.folder}, and ${different} are different.`);
 }
+/** The methodology page's table of what each teleport item saves, indented to go in a note. */
+function worthTable() {
+  const tiers = Object.keys(worth);
+  const cell = (tier, item) => {
+    const saves = worth[tier].worth.find(([other]) => other === item)?.[1];
+    return saves === undefined ? "" : `${saves.toFixed(2)}${worth[tier].always.has(item) ? "\\*" : ""}`;
+  };
+  const items = [...new Set(tiers.flatMap((tier) => worth[tier].worth.map(([item]) => item)))].sort((a, b) => (a < b ? -1 : 1));
+  const rows = [["Item", ...tiers.map((tier) => tier[0].toUpperCase() + tier.slice(1))], ["----", ...tiers.map(() => "----")]];
+  for (const item of items) rows.push([item, ...tiers.map((tier) => cell(tier, item))]);
+  return rows.map((row) => `    | ${row.join(" | ")} |`).join("\n");
+}
+
 /** Works out each setup from the tags, and compares it with the carried items in the bank tag. */
 function checkSetup(name, version, folder, tier) {
   const bank = readBank(read(`${folder}tags/${tier}/bank.txt`), rules.carriedSlots[tier]);
@@ -89,11 +104,30 @@ function checkSetup(name, version, folder, tier) {
   const note = result.tied && swaps.length ? `, though ${swaps.join(", ")} would do just as well as ${only(current, result.best).join(", ")}` : "";
   console.log(`${name} ${tier} setup: ${problems.length ? "different" : `matches, with ${result.slots} slots for teleports and ${setup.free} free${note}`}`);
   for (const problem of problems) console.log(`    ${problem}`);
+  if (name === "maxed") worth[tier] = result;
+  if (options.has("--setups")) {
+    console.log(`    ${result.compared} steps compared. The next item would be ${result.nextBest[0]}, saving ${result.nextBest[1].toFixed(2)}`);
+    // Items on steps that can't be compared are kept whatever they save
+    for (const [item, saves] of result.worth) console.log(`    ${saves.toFixed(2).padStart(6)}  ${item}${result.always.has(item) ? " (kept)" : ""}`);
+  }
   return problems.length;
 }
 
+const worth = {};
 if (!options.has("--write")) {
   for (const tier of Object.keys(setups.tiers)) different += checkSetup("maxed", { without: [], has: [] }, "", tier);
   for (const tier of Object.keys(setups.tiers)) different += checkSetup("unmaxed", data("unmaxed"), "variants/unmaxed/", tier);
+
+  const page = "docs/methodology.md";
+  const text = read(page).replaceAll("\r\n", "\n");
+  if (!text.includes(`\n${worthTable()}\n\n`)) {
+    if (options.has("--page")) {
+      writeFileSync(join(root, page), text.replace(/    \| Item \| Easy \|.*\n(    \|.*\n)*/, () => `${worthTable()}\n`));
+      console.log(`Updated the table in ${page}`);
+    } else {
+      console.log(`The table of what each item saves in ${page} is out of date. Run this again with --page to update it.`);
+      different++;
+    }
+  }
 }
 process.exit(different ? 1 : 0);

@@ -7,6 +7,8 @@ agrees with what each setup carries.
 ```
 node generator/run.mjs             lists every difference from variants/unmaxed and the setups
 node generator/run.mjs --routes    also shows each new teleport, and the next best one
+node generator/run.mjs --setups    also shows what each teleport item saves, in ticks per clue
+node generator/run.mjs --page      updates the table of those on the methodology page
 node generator/run.mjs --write     writes the generated tags over the current ones
 ```
 
