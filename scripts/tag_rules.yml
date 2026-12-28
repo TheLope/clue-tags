@@ -647,6 +647,7 @@ step_needs:
 # Extra items for a step that only unmaxed needs
 unmaxed_step_needs:
   625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
+  19853: [1949]  # Chef's hat, to get into the Cooks' Guild. In maxed, the Max cape does that
 
 # Buttons to click during a step, in the balloon, smithing and crafting menus
 step_buttons:
@@ -669,6 +670,7 @@ bank_differences:
     9799: Fishing cape, for unmaxed
     9949: Hunter cape, for unmaxed
   hard:
+    1949: Chef's hat, for unmaxed 19853
     9799: Fishing cape, for unmaxed
     9949: Hunter cape, for unmaxed
   elite:

@@ -35,6 +35,11 @@
       "type": "needed for the step",
       "reason": "Falo wants the whole Graceful outfit. The Max cape counts as its cape, but the Construction cape doesn't",
       "replaceItem": { "9790": 11852 }
+    },
+    "19853": {
+      "type": "needed for the step",
+      "reason": "You need a chef's hat to get into the Cooks' Guild. The Max cape also lets you in",
+      "tag": { "text": "SKIL 4: +Chef", "itemIds": [11968, 11970, 11105, 11107, 11109, 11111, 1949] }
     }
   }
 }
