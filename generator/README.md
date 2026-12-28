@@ -25,6 +25,7 @@ node generator/test.mjs            takes away one teleport item at a time, and l
 | `setup.js` | Works out which teleport items to carry |
 | `energy.js` | Works out what a stamina potion saves |
 | `settled.json` | Close calls that are already decided, mostly by timing them in game |
+| `why.mjs` | Says which rule or timing decides each step |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
 
@@ -66,6 +67,19 @@ a teleport item would save more than `worthFilling`, which is about 10 seconds a
 
 Setups the rules disagree with are listed under `undecided` in `setups.json`, with a reason. They're reported, but don't fail the
 check. One that isn't needed any more does.
+
+## Why a step uses its teleport
+
+`why.mjs` works out which rule or timing decides each maxed step, so a criticism of one step can be applied to every step like it:
+
+```
+node generator/why.mjs          how many steps each rule decides
+node generator/why.mjs 7241     why this step, and every other step decided the same way
+node generator/why.mjs doors    every step decided by one rule
+```
+
+The test fails if no rule explains a step. Then either the tag is wrong, a rule is missing, or it needs timing in game.
+The answer goes in `settled.json` with the rule it falls under, not as an exception for that step alone.
 
 ## Exceptions
 

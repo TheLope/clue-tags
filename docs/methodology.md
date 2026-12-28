@@ -38,6 +38,7 @@ The unmaxed version only changes what the Max cape does. It uses the Constructio
 
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
+- **Every step follows the same rules.** If a step seems impractical, the rule behind it is what should change, along with every other step it decides.
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
@@ -101,7 +102,6 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
     | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
     | Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
     | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
-    | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that isn't in the hard bank tag |
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
     | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 

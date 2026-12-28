@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format, generate, parse, readBank, serialise } from "./generate.js";
 import { typeOf } from "./setup.js";
+import { why } from "./why.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -31,7 +32,11 @@ for (const tier of TIERS) {
   if (serialise(make(tier, maxedBanks[tier], maxed).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
 }
 
-for (const [id, { teleport, reason }] of Object.entries(settled.steps)) {
+for (const step of why()) {
+  if (!step.rule) report("no rule explains", `${step.tier} ${step.id}: ${step.text} takes ${step.ticks} ticks, and ${step.best.key} takes ${step.best.ticks}. See why.mjs`);
+}
+for (const [id, { teleport, rule, reason }] of Object.entries(settled.steps)) {
+  if (!(rule in settled.rules) && rule !== "minigames") report("settled by an unknown rule", `${id}: ${rule}`);
   const tag = TIERS.flatMap((tier) => tags[tier]).find((entry) => entry.id === Number(id));
   if (!tag?.text.replace("+", "").startsWith(teleport)) report("already settled, but the tag says something else", `${id}: ${tag?.text}, not ${teleport} (${reason})`);
 }

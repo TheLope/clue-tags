@@ -905,10 +905,10 @@
     },
     {
         "id": 7241,
-        "text": "BLR: sw dig",
+        "text": "+QPC: sw dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            13280,
+            13068,
             952
         ]
     },
