@@ -1,7 +1,7 @@
 {
   "about": "What goes in each setup. An inventory has 28 slots: some are left free, some always hold the same things, and the rest go to whichever teleport items save the most time. Combat gear is listed by hand.",
   "spare": "Items in the bank tag next to the setup that aren't carried, such as bone fragments to recharge the Skull sceptre.",
-  "closeEnough": 0.05,
+  "closeEnough": 0,
   "worthFilling": 0.28,
   "stepItems": {
     "about": "Names for things a step needs, so a version can leave one out and bank for it.",

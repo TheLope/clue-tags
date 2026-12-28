@@ -24,7 +24,7 @@ function weigh(id, tier, clues) {
 /**
  * tags      the maxed tags of the tier
  * version   a version's file, or { without: [], has: [] } for maxed
- * current   the teleport items carried now. They're kept if the best set is hardly any better
+ * current   the teleport items carried now. They're kept if the best set isn't any better
  * Returns the teleport items to carry, and how it got there.
  */
 export function chooseTeleports({ tags, tier, version, setups, rules, teleports, routes, current = new Set() }) {
@@ -74,7 +74,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
     const name = parts.teleport.replace(/^[123] /, "");
     const saved = within(tag.id, setups.savedSherlock) || (tier === "master" && within(tag.id, [setups.skippedCryptics]));
     const banksForItems = parts.words.some((word) => word.startsWith("+"));
-    const trip = banksForItems || parts.banks || atBank(parts) ? setups.grab : rules.bankTrip;
+    const trip = banksForItems || parts.banks || atBank(parts) ? setups.grab : rules.bankTrip + rules.putAway;
     const visits = setups.sherlockVisits.steps.find(([first, last]) => tag.id >= first && tag.id <= last)?.[2];
 
     if (weight && !saved) {
@@ -136,7 +136,7 @@ export function chooseTeleports({ tags, tier, version, setups, rules, teleports,
   }
 
   const currentCost = cost(current);
-  const tied = current.size > 0 && fits(current) && currentCost - chosenCost <= setups.closeEnough;
+  const tied = current.size > 0 && fits(current) && currentCost - chosenCost <= setups.closeEnough + 1e-9;
   // How many ticks per clue each item saves over banking for it, or using the next best route
   const kept = tied ? current : chosen;
   const worth = [...kept].map((name) => [name, cost(new Set([...kept].filter((other) => other !== name))) - cost(kept)]).sort((a, b) => b[1] - a[1]);
