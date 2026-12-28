@@ -12,9 +12,11 @@ const data = (name) => JSON.parse(read(`generator/${name}.json`));
 const [rules, teleports, routes, settled] = ["rules", "teleports", "routes", "settled"].map(data);
 
 const RULES = {
-  fastest: "Faster than everything else by more than a tie",
-  tie: `Within ${rules.tie} ticks of the best, so it's a tie. The inventory wins over a tab change, and house routes lose`,
-  bank: `Banking for another teleport doesn't win by more than ${rules.tie + rules.putAway} ticks, so it isn't worth it`,
+  fastest: "Faster than everything else",
+  tie: "Exactly as fast as another, so the inventory wins over a tab change",
+  bank: `Banking for another teleport doesn't win once you count ${rules.putAway} tick to put it back`,
+  house: `Another route is up to ${rules.houseLoses} ticks faster, but goes through the house, which loads slower than measured`,
+  cryptic: "A master cryptic, which is usually skipped with a saved triple step",
   minigames: "The tier already has its 3 minigame steps",
   only: "The only measured route",
   banking: "You bank at the Crafting Guild first, and carry on from there",
@@ -23,6 +25,7 @@ const RULES = {
   ...settled.rules,
 };
 const MINIGAME = 21;
+const EQUIPMENT_TAB = rules.buttons.equipmentTab;
 const notBlocked = (teleport) => !["Construction cape", "Hunter cape", "Fishing cape", "Strength cape", "Crafting cape"].includes(teleport.uses);
 
 function bankTag(tier) {
@@ -37,7 +40,7 @@ function bankTag(tier) {
   return { all, carried };
 }
 
-function explain(tag, tier, bank, minigames) {
+function explain(tag, tier, bank, minigames, worn) {
   const text = tag.text;
   const degear = / -/.test(text) || /: -/.test(text);
   const name = text.split(":")[0].replace(/^\+/, "").replace(/^[1-4] /, "");
@@ -45,6 +48,9 @@ function explain(tag, tier, bank, minigames) {
   const found = Object.entries(measured).flatMap(([key, [run, , , risk]]) => {
     const teleport = teleports[key];
     if (!teleport || !notBlocked(teleport)) return [];
+    // A tablet for a spell you can cast is only an option for mains
+    const isTagged = teleport.items?.flat().some((item) => tag.itemIds?.includes(item));
+    if (key.endsWith(" tablet") && !isTagged && !/ -/.test(text) && key.slice(0, -7) in teleports) return [];
     const items = (teleport.items ?? []).flat();
     const minigame = teleport.uses === "Minigame", spell = teleport.uses === "Spell", house = teleport.uses === "House";
     const current = key === name;
@@ -57,7 +63,7 @@ function explain(tag, tier, bank, minigames) {
     const carried = spell || house || minigame || items.some((item) => bank.carried.has(item));
     // The tag's own teleport only needs a trip if it says so. It can be in the scroll book, or carried for the saved triple step
     const extraTrip = current ? text.startsWith("+") : !carried && !degear;
-    const tab = spell || minigame;
+    const tab = spell || minigame || items.some((item) => worn.has(item));
     return [{ key, minigame, house, extraTrip, tab, ticks: run + (minigame ? MINIGAME : teleport.ticks) + (swapped ? rules.spellbookSwap : 0) + (extraTrip ? rules.bankTrip : 0) }];
   }).sort((a, b) => a.ticks - b.ticks);
   const now = found.find((option) => option.key === name || option.key === `${name} tablet`);
@@ -72,13 +78,19 @@ function explain(tag, tier, bank, minigames) {
   if (!best) return result("only");
   if (/\+/.test(text.split(":")[1])) for (const option of others) if (option.extraTrip) { option.ticks -= rules.bankTrip; option.extraTrip = false; }
   others.sort((a, b) => a.ticks - b.ticks);
-  const better = others.filter((option) => option.ticks < now.ticks - rules.tie);
-  if (!better.length) return result(others[0].ticks <= now.ticks + rules.tie ? "tie" : "fastest");
-  const real = better.filter((option) => !(option.extraTrip && option.ticks >= now.ticks - rules.tie - rules.putAway));
-  if (!real.length) return result("bank");
-  const free = real.filter((option) => !option.minigame);
-  if (!free.length && minigames >= 3) return result("minigames");
-  return { ...result(undefined), best: (free[0] ?? real[0]) };
+  // The faster one wins, even by a tick. Only an exact tie looks at what else it needs
+  const score = (option) => option.ticks + (option.extraTrip ? rules.putAway : 0) + (option.house && tier !== "master" ? rules.houseLoses : 0);
+  const needs = (option) => (option.extraTrip ? 2 : 0) + (option.tab ? 1 : 0);
+  const better = others.filter((option) => score(option) < score(now) || (score(option) === score(now) && needs(option) < needs(now)));
+  if (better.length) {
+    if (tier === "master" && tag.id >= 543 && tag.id <= 575) return result("cryptic");
+    const free = better.filter((option) => !option.minigame);
+    if (!free.length && minigames >= 3) return result("minigames");
+    return { ...result(undefined), best: free[0] ?? better[0] };
+  }
+  const raw = others.filter((option) => option.ticks < now.ticks);
+  if (raw.length) return result(raw.some((option) => option.house) ? "house" : "bank");
+  return result(others[0].ticks === now.ticks ? "tie" : "fastest");
 }
 
 export function why() {
@@ -87,7 +99,10 @@ export function why() {
     const bank = bankTag(tier);
     if (tier === "beginner") bank.carried = bank.all;
     const minigames = tags.filter((tag) => /^(MTA|NMZ|RATS|SOUL|TB)\b/.test(tag.text)).length;
-    return tags.map((tag) => explain(tag, tier, bank, minigames));
+    // Worn teleports highlight the equipment tab
+    const worn = new Set(tags.filter((tag) => (tag.widgetIds ?? []).some(({ componentId }) => componentId === EQUIPMENT_TAB))
+      .flatMap((tag) => tag.itemIds ?? []).filter((item) => ![rules.items.spade, rules.items.maxCape, ...rules.items.startOfStep].includes(item)));
+    return tags.map((tag) => explain(tag, tier, bank, minigames, worn));
   });
 }
 

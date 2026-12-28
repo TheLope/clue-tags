@@ -55,10 +55,17 @@
     },
     {
         "id": 2811,
-        "text": "MAX 5: +rope dig",
+        "text": "GAME 2: s +rope dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13280,
+            3853,
+            3855,
+            3857,
+            3859,
+            3861,
+            3863,
+            3865,
+            3867,
             954,
             952
         ]
@@ -852,10 +859,22 @@
     },
     {
         "id": 7284,
-        "text": "DIA D: King",
+        "text": "1 VARR: King",
         "color": "#FF4BB7FF",
-        "itemIds": [
-            13069
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286874
+            }
         ]
     },
     {
