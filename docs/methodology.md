@@ -321,7 +321,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Scrolls:** the Master scroll book, its row, and the loose scroll
 - **Tablets:** only on steps that already bank
 - **Digs:** the spade, plus the Strange device on Hot Cold steps
-- **Other steps:** everything the step can't be done without, such as a rope or a key. A few master cryptics need gear that adds up to a total, so those don't highlight any
+- **Other steps:** everything the step can't be done without, such as a rope or a key. Items that a diary or quest replaces aren't counted, like the rope for the Baxtorian Falls dig in medium. A few master cryptics need gear that adds up to a total, so those don't highlight any
 - **Hard steps with a puzzle box:** the box
 - **Emotes:** the emotes tab
 - **Jewellery:** every number of charges, so it works until it runs out
