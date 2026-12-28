@@ -523,7 +523,8 @@ def check_variants(tier, maxed, unmaxed, carried):
             if u.text != wanted:
                 report("variants", where, m.id, f"'{m.text}' should be '{wanted}' in unmaxed, not '{u.text}'")
         if m.text == u.text:
-            if set(m.items) - capes != set(u.items) - capes or set(m.widgets) != set(u.widgets):
+            extra = capes | set(RULES["unmaxed_step_needs"].get(m.id, []))
+            if set(m.items) - extra != set(u.items) - extra or set(m.widgets) != set(u.widgets):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
         # An item can be carried in one version and banked in the other. check_banking checks which
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
@@ -589,6 +590,10 @@ def check_setups(variant):
                 if item:
                     spots[re.sub(r" \((easy|medium|hard|elite|master)\)$", "", item)][tier] = (row, column)
     for item, by_tier in spots.items():
+        for tier in RULES["moved_items"].get(item, {}):
+            spot = by_tier.pop(tier, None)
+            if spot and spot in by_tier.values():
+                report("setup-position", f"{variant} setups", item, f"{item} is in its usual spot in {tier}, so remove it from moved_items")
         if len(set(by_tier.values())) > 1:
             detail = ", ".join(f"{t} row {r} column {c}" for t, (r, c) in by_tier.items())
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
