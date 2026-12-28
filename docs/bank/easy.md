@@ -12,4 +12,4 @@ icon: clue/easy
     - **Extended stamina potion**: Only needed for about 100 or more easies in a day, at 60 per hour
     - **Kharyrll teleport**: Saves about 0.16 ticks per clue. Unmaxed carries a **Sailors' amulet** instead, which saves about 0.2
     - **Music cape**: Saves about 0.2 ticks per clue
-    - **Disk of Returning**: Used for 1 step, so bank for it instead
+    - **Disk of Returning**: Only used for the Dwarven Mine chest step (`SKIL 2: disk chest`), so bank for it instead

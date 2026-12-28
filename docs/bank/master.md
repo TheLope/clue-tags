@@ -19,7 +19,7 @@ icon: clue/master
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items as needed:
-    - **Quest point cape**: Used for 2 steps, can be banked when withdrawing for falo, sherlock etc. Saves about 0.7 ticks per clue
+    - **Quest point cape**: Used for 2 steps (`QPC: Radimus` and `QPC: s dig`), can be banked when withdrawing for falo, sherlock etc. Saves about 0.7 ticks per clue
     - **Morytania legs 4**: Equip instead of Torva platelegs for -1 max hit, or bank. Saves about 0.8 ticks per clue
     - **Ring of wealth**: Saves about 0.8 ticks per clue
     - **Death runes**: Used for Vengeance for extra DPS
