@@ -40,7 +40,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 ### What's counted
 
-- **You could be anywhere** when a step starts, so travel from the last one isn't counted.
+- **You could be anywhere** when a step starts, so travel from the last one isn't counted. Medium keys are the exception: they're the second half of a step, so they're measured from where you got the key, and running there can be the fastest.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
 - **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
