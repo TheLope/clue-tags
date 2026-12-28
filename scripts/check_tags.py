@@ -21,6 +21,8 @@ import yaml
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 RULES = yaml.safe_load((Path(__file__).resolve().parent / "tag_rules.yml").read_text(encoding="utf-8"))
 
+RULES["exceptions"] = RULES["exceptions"] or {}  # The list can be empty
+
 TIERS = ("beginner", "easy", "medium", "hard", "elite", "master")
 VARIANTS = ("maxed", "unmaxed")
 
@@ -36,6 +38,8 @@ CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
 WORN_MAX_CAPE = 13342
 # You can leave the Wilderness with the cape you came with
 HUNTER_CAPE = 9949
+# Unmaxed wears this for 625, where maxed wears the Max cape
+GRACEFUL_CAPE = 11852
 
 problems = []
 used_exceptions = set()
@@ -530,7 +534,7 @@ def check_variants(tier, maxed, unmaxed, carried):
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
         same_teleport = m.teleport == u.teleport and not m.teleport.startswith("Unobtainable")
-        if same_teleport and bool(set(m.items) & capes) != bool(set(u.items) & capes):
+        if same_teleport and bool(set(m.items) & capes) != bool(set(u.items) & (capes | {GRACEFUL_CAPE})):
             report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
         # A different teleport still needs the same items for the step
         if m.text != u.text and not m.teleport.startswith("Unobtainable"):
