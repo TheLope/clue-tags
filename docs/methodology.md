@@ -407,11 +407,14 @@ These lose on the map, but were kept for a reason the map can't see. They're the
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
+| Beginner | 4   | `RATS 4: ne Brian` | 31 | House spirit tree, Port Sarim | 30 | House routes lose close calls |
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
-| Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
+| Medium | 7278  | `3 W ARDY: Jethick` | 31 | Achievement diary cape, Ardougne | 29 | The Ardougne wall door is slow |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
-| Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
+| Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
+| Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 592   | `1 VARR: +ZGS Angry` | 42 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
+| Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
 
 ### Preferences
 
