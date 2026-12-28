@@ -307,7 +307,7 @@ def check_teleports(where, tags, bank):
         expected = [(c, minigame if c == RULES["grouping"][-1] else None) for c in RULES["grouping"]] if minigame else []
         if grouping != expected:
             report("minigame-highlight", where, t.id, f"'{t.text}' should highlight {expected}, not {grouping}")
-        if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"]:
+        if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"] - set(RULES["optional_items"]):
             report("plus", where, t.id, f"'{t.text}' starts with +, but doesn't highlight anything to bank for")
         tools = {SPADE, STRANGE_DEVICE, *RULES["start_items"]} | CAPES["maxed"] | CAPES["unmaxed"]
         if t.teleport == "BANK" and not set(t.items) - tools:
@@ -413,13 +413,17 @@ def check_banking(where, tier, tags, bank):
     banked = set(bank.values()) - carried
     always = {SPADE, STRANGE_DEVICE} | CAPES["maxed"] | CAPES["unmaxed"]
 
+    loose_scrolls = {s["item"] for s in RULES["scrolls"].values()}
     for t in tags:
+        if t.banks_first and (t.degear or t.teleport in ("CRAFT", "BANK")):
+            report("plus", where, t.id, f"'{t.text}' doesn't need the +, as it already goes to a bank")
         if t.degear or ":" not in t.text or t.teleport in ("CRAFT", "BANK"):
             continue
         items = [i for i in t.items if i not in always and i not in RULES["optional_items"]]
         if not items:
             continue
-        if t.banks_first and all(i in carried for i in items):
+        # The loose scroll is only for people without the book, and puzzle boxes come from the step
+        if t.banks_first and all(i in carried or i in loose_scrolls or i - 1 in RULES["puzzle_steps"] for i in items):
             report("plus", where, t.id, f"'{t.text}' starts with +, but everything it highlights is carried")
         if "+" not in t.text and any(i in banked for i in items) and not any(i in carried for i in items):
             report("plus", where, t.id, f"'{t.text}' needs a banked item, but has no +")
@@ -436,15 +440,12 @@ def check_banking(where, tier, tags, bank):
             for t in groups[False]:
                 report("plus", where, t.id, f"'{t.text}' has no +, but '{groups[True][0].text}' does")
 
-    # Items a tag banks for have to be in the bank tag. Any version will do.
+    # Highlighted items have to be in the bank tag. Any version will do.
     families = [set(v) for v in list(RULES["charged"].values()) + list(RULES["versions"].values())]
-    loose_scrolls = {s["item"] for s in RULES["scrolls"].values()}
     in_bank = set(bank.values())
     optional = [step_range(key) for key in RULES["optional_steps"].get(tier, {})]
     for t in tags:
         if any(t.id in steps for steps in optional):
-            continue
-        if "+" not in t.text and not t.degear:
             continue
         for item in t.items:
             family = next((f for f in families if item in f), {item})
@@ -468,6 +469,11 @@ def check_variants(tier, maxed, unmaxed):
         report("variants", where, tier, f"{len(maxed)} steps, but tag_rules.yml expects {expected}")
     capes = CAPES["maxed"] | CAPES["unmaxed"]
     for m, u in zip(maxed, unmaxed):
+        # The Construction cape goes to the same places as MAX A to J, and Teleport to Boat replaces MAX K
+        if same := re.match(r"MAX ([A-K])\b", m.teleport):
+            wanted = m.text.replace(same[0], "BOAT" if same[1] == "K" else f"CON {'123456789A'['ABCDEFGHIJ'.index(same[1])]}")
+            if u.text != wanted:
+                report("variants", where, m.id, f"'{m.text}' should be '{wanted}' in unmaxed, not '{u.text}'")
         if m.text == u.text:
             if set(m.items) - capes != set(u.items) - capes or set(m.widgets) != set(u.widgets):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
@@ -494,6 +500,34 @@ def check_setups(variant):
         if len(set(by_tier.values())) > 1:
             detail = ", ".join(f"{t} row {r} column {c}" for t, (r, c) in by_tier.items())
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
+
+
+def check_setup_items(variant, tier):
+    """Everything on a setup page is in its bank tag, and the other way around."""
+    where = f"{variant} {tier} setup"
+    setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+    bank = load_bank(variant, tier)
+    carried = [*setup["equipment"].values(), *(item for row in setup["inventory"] for item in row)]
+    # The runes in the pouch are optional in a bank tag, but it has all of them or none
+    pouch = setup.get("rune_pouch") or []
+    if any(RULES["setup_items"].get(rune) in bank.values() for rune in pouch):
+        carried += pouch
+    known = set(RULES["next_to_setup"]) | set(RULES["never_highlighted"].get(tier, {}))
+    for name in carried:
+        # Blood rune/1025 is an amount. The Mimic is a casket
+        name = (name or "").split("/")[0]
+        if not name or name == "Mimic":
+            continue
+        item = RULES["setup_items"].get(name)
+        known.add(item)
+        if not item:
+            report("setup-items", where, name, f"add {name} and its item id to setup_items in tag_rules.yml")
+        elif item not in bank.values():
+            report("setup-items", where, name, f"{name} ({item}) isn't in the bank tag")
+    slots = RULES["carried_slots"].get(tier)
+    for slot, item in sorted(bank.items()) if slots else []:
+        if (slot < slots["below"] or slot in slots["also"]) and item not in known:
+            report("setup-items", where, item, f"item {item} (slot {slot}) is with the setup in the bank tag, but isn't on the setup page")
 
 
 def check_swaps(all_tags):
@@ -546,7 +580,8 @@ def main():
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier])
     for variant in VARIANTS:
         check_setups(variant)
-        load_bank(variant, "mimic")
+        for tier in (*TIERS, "mimic"):
+            check_setup_items(variant, tier)
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)

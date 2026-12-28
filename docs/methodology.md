@@ -424,6 +424,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - Missing or wrong highlights, spellbooks and suicide items
 - `+` tags that don't need a bank, banked items without a `+`, and a second `+` in the same tag
 - Items missing from a bank tag, or in one that no tag highlights
+- Setup pages that don't match their bank tag
 - Teleports that don't match the highlighted item or menu
 - A setup that gains or loses a free slot
 - More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports

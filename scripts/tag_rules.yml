@@ -268,6 +268,141 @@ versions:
   Zamorak godsword: [11808, 20374]
   Vampyre flail: [24699, 33718]
   Slayer helmet: [11865, 25177, 26674]
+  Shadow Dungeon ring: [4657, 28327]
+
+# The bank tag item for each name on a setup page. Charges don't matter, so there's one of each.
+setup_items:
+  Achievement diary cape (t): 13069
+  Aether rune: 30843
+  Amulet of eternal glory: 19707
+  Amulet of glory(6): 11978
+  Amulet of rancour: 29801
+  Ancestral hat: 21018
+  Ancestral robe bottom: 21024
+  Ancestral robe top: 21021
+  Anglerfish: 13441
+  Ardougne cloak 4: 13124
+  Astral rune: 9075
+  Avernic treads (max): 31097
+  Barrows gloves: 7462
+  Blood rune: 565
+  Book of the Dead: 25818
+  Bronze axe: 1351
+  Burning amulet: 21166
+  Camulet: 6707
+  Catherby teleport (tablet): 24961
+  Chef's hat: 1949
+  Chronicle: 13660
+  Clue scroll (beginner): 23182
+  Clue scroll (easy): 10218
+  Clue scroll (elite): 23146
+  Clue scroll (hard): 21527
+  Clue scroll (master): 19835
+  Clue scroll (medium): 10274
+  Combat bracelet: 11972
+  Confliction gauntlets: 31106
+  Construct. cape(t): 9790
+  Crafting cape(t): 9781
+  Crimson kisten: 33631
+  Death rune: 560
+  Desert amulet 4: 13136
+  Digsite pendant: 11194
+  Disk of Returning: 981
+  Divine rune pouch: 27509
+  Divine super combat potion(4): 23685
+  Dragon boots: 11840
+  Drakan's medallion: 22400
+  Draynor manor teleport (tablet): 19615
+  Dust rune: 4696
+  Enchanted lyre(i): 23458
+  Eternal teleport crystal: 23946
+  Explorer's ring 4: 13128
+  Extended stamina potion(4): 31638
+  Ferocious gloves: 22981
+  Fighter torso: 24175
+  Fremennik sea boots 4: 13132
+  Games necklace: 3853
+  Ghommal's avernic defender 6: 27553
+  Ghommal's hilt 6: 25936
+  Giantsoul amulet: 30638
+  Gold necklace: 1654
+  Gold ring: 1635
+  Graceful boots: 11860
+  Graceful gloves: 11858
+  Graceful legs: 11856
+  Graceful top: 11854
+  Holy blessing: 20220
+  Hunter cape(t): 9949
+  Imbued Saradomin cape: 21791
+  Infernal cape: 24224
+  Inquisitor's great helm: 24419
+  Inquisitor's hauberk: 24420
+  Inquisitor's mace: 24417
+  Inquisitor's plateskirt: 24421
+  Iron dagger: 1203
+  Iron ore: 440
+  Kandarin headgear 4: 13140
+  Karamja gloves 4: 13103
+  Kharyrll teleport (tablet): 12779
+  Khazard teleport (tablet): 24957
+  Lassar teleport (tablet): 12780
+  Law rune: 563
+  Leather body: 1129
+  Leather boots: 1061
+  Leather chaps: 1095
+  Magus ring: 28313
+  Master scroll book: 21389
+  Max cape: 13280
+  Morytania legs 4: 13115
+  Music cape(t): 13222
+  Necklace of passage: 21146
+  Occult necklace: 12002
+  Pendant of Ates: 29893
+  Perfected quetzal whistle(i): 33120
+  Pharaoh's sceptre: 26948
+  Pike: 351
+  Quest point cape (t): 13068
+  Rada's blessing 4: 22947
+  Raw herring: 345
+  Raw trout: 335
+  Red cape: 1007
+  Reward casket (beginner): 23245
+  Reward casket (easy): 20546
+  Reward casket (medium): 20545
+  Ring of dueling: 2552
+  Ring of endurance: 24736
+  Ring of shadows: 28327
+  Ring of the elements: 26818
+  Ring of wealth: 11980
+  Royal seed pod: 19564
+  Saturated heart: 27641
+  Senntisten teleport (tablet): 12782
+  Skills necklace: 11968
+  Skull sceptre (i): 21276
+  Slayer ring (eternal): 21268
+  Sled: 4084
+  Spade: 952
+  Steam rune: 4694
+  Steel key ring: 4446
+  Strange device: 19939
+  Strange device (beginner): 23183
+  Strength cape(t): 9751
+  Torva full helm: 26382
+  Torva platebody: 26384
+  Trout: 333
+  Tumeken's shadow: 27275
+  Ultor ring: 28307
+  Voidwaker: 27690
+  Watson teleport: 23387
+  Western banner 4: 13144
+  Xeric's talisman: 13393
+  Zorya's tome: 34725
+
+# Items next to the setup in a bank tag, that aren't carried
+next_to_setup:
+  11242: Gourmet impling jar, to loot between clues
+  11248: Eclectic impling jar, to loot between clues
+  25139: Bone fragments, to recharge the Skull sceptre
 
 # Hard steps that give a puzzle box. The box's item id is always one more than the step.
 puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
