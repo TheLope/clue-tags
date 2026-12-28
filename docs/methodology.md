@@ -217,7 +217,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 `MAX 6` and `MAX 7` share 5 teleports per day. No other teleport in the tags has a daily limit. Masters use one about every 13 clues, so there's about a 6% chance of needing a 6th at 35 masters a day.
 
-They're judged like minigame teleports, by what's left after counting the times you run out. `MAX 6` would also be 1 tick faster for medium's `AKS: ne Fycie`, but past about 50 mediums a day that would lose time, as the other two medium steps save 5 and 10 ticks.
+They're judged like minigame teleports, by what's left after counting the times you run out. `MAX 6` would also be 1 tick faster for medium's `AKS: e Fycie`, but past about 50 mediums a day that would lose time, as the other two medium steps save 5 and 10 ticks.
 
 ### Home teleport
 
@@ -508,7 +508,7 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
-| Medium | 3618  | `AKS: ne Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
+| Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
