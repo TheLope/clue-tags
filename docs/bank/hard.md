@@ -11,6 +11,7 @@ icon: clue/hard
     - Ensure Protect Item prayer is enabled
     - **Significant items lost in the event of a PK death**:
         - **Master scroll book**: Only keep a small amount of teleport scrolls inside you're comfortable risking (30-50 ea)
+        - **Runes in the Divine rune pouch**: Locking protects the pouch, but not the runes in it
 - For increased max hit of 89 and **additional risk**, substitute Ferocious gloves and Obsidian platelegs
 - **Crimson kisten** (with Zeal) > Dragon claws
 - Depends on Special Attack for fights

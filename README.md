@@ -46,7 +46,17 @@ Recommended gear setups with Bank Tags for all tiers
 
 [Mimic](tags/mimic/bank.txt)
 
+## [Custom Swaps](docs/swaps/index.md)
+
+Hotkeys for the teleport menus. The numbers in the tags rely on them
+
 ## [FAQ](docs/faq.md)
+
+How to read the tags
+
+## [Methodology](docs/methodology.md)
+
+Why each teleport, setup and tag was chosen
 
 ## Site Variants
 
@@ -60,6 +70,7 @@ not present in the overlay is shared, and edits to it apply everywhere at once.
 Build the whole site locally with:
 
 ```
+pip install mkdocs-material mkdocs-macros-plugin
 scripts/build.sh
 ```
 
@@ -71,7 +82,7 @@ scripts/build.sh
 ## Checks
 
 Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
-hotkey swaps, in both maxed and unmaxed. Run it locally with:
+hotkey swaps, in both maxed and unmaxed. It also builds both sites, to catch broken links. Run the script locally with:
 
 ```
 pip install pyyaml

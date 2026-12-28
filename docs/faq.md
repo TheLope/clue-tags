@@ -57,7 +57,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 | BOX       | POH jewellery box                                                                                          |
 | GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius and `Sind` is Sindarpos                                |
 | HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                    |
-| NEX       | POH portal nexus                                                                                           |
+| NEX       | POH portal nexus, then the place named after it. `HARM` is Harmony Island and `MARIM` is Ape Atoll         |
 | OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                           |
 | POD       | Royal seed pod                                                                                             |
 | TREE      | POH spirit tree                                                                                            |
@@ -70,7 +70,7 @@ Click a group to open it.
 
     | Shorthand | Item                                                  |
     | --------- | ----------------------------------------------------- |
-    | ATES      | Pendant of ates                                       |
+    | ATES      | Pendant of Ates                                       |
     | BANN      | Western banner                                        |
     | BOOT      | Fremennik sea boots                                   |
     | BURN      | Burning amulet                                        |
@@ -115,7 +115,7 @@ Click a group to open it.
 
     | Shorthand | Item                             |
     | --------- | -------------------------------- |
-    | BOTD      | Book of the dead                 |
+    | BOTD      | Book of the Dead                 |
     | CHRON     | Chronicle                        |
     | DORG      | Dorgesh-kaan sphere              |
     | ECTO      | Ectophial                        |
@@ -125,7 +125,7 @@ Click a group to open it.
     | MANOR     | Draynor manor teleport tablet    |
     | MOTH      | Calcified moth, to Cam Torum     |
     | PHAR      | Pharaoh's sceptre                |
-    | QUET      | Quetzal whistle                  |
+    | QUET      | Quetzal whistle, then the place named after it |
     | RADA      | Rada's blessing                  |
     | SKULL     | Skull sceptre                    |
     | VM        | Volcanic Mine teleport           |
