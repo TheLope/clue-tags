@@ -197,8 +197,11 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const found = options(tag, parts);
     const [fastest, ...others] = exception?.teleport ? found.filter((option) => option.key === exception.teleport) : found;
     if (!fastest) return null;
-    // On a close call, skip the bank trip. On a tie, use something in the inventory, as it needs no tab change
-    const choice = [fastest, ...others].filter((option) => option.ticks <= fastest.ticks + rules.tie)
+    // Banking only for a teleport item has to save at least the time it takes to put away. On a tie, use something in the
+    // inventory, as it needs no tab change
+    const worthIt = (option) => option.ticks <= fastest.ticks + rules.tie ||
+      (fastest.extraTrip && !option.extraTrip && option.ticks < fastest.ticks + rules.putAway);
+    const choice = [fastest, ...others].filter(worthIt)
       .sort((a, b) => a.extraTrip - b.extraTrip || a.ticks - b.ticks || a.needsTab - b.needsTab)[0];
 
     let words = parts.words.filter((word) => !rules.routeWords.words.includes(word.replace("+", "")));

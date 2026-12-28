@@ -2,6 +2,7 @@
   "about": "How a version of the tags is generated from the maxed ones. See README.md in this folder.",
 
   "bankTrip": 10,
+  "putAway": 6,
   "spellbookSwap": 4,
   "tie": 2,
   "spellbook": { "beginner": 1, "easy": 1, "medium": 4, "hard": 4, "elite": 4, "master": 4 },

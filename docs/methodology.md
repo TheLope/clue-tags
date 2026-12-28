@@ -25,7 +25,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant, mounted Xeric's talisman and ornate rejuvenation pool
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
-- STASH units built and filled for every emote step, apart from the three where the tag banks for the items
+- STASH units built and filled for every emote step, apart from the four where the tag brings the items
 - The Slepe teleport on Drakan's medallion (`DRAK 3`), unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. Only one hard step uses it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need
@@ -40,8 +40,9 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
-- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Three steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry` and `+PHAR 1: robes Yawn`.
+- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
+- **Banking only for a teleport item** has to win by at least those 6 ticks after counting the bank trip, as you have to put the item away again. If it's closer than that, the tag uses something you already carry.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
@@ -100,7 +101,6 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
     | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
     | Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
     | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
-    | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that takes up a slot |
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
     | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 
