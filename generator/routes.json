@@ -714,7 +714,7 @@
   "12107": {"DIA 7": [7, "e", 8], "GEM": [24, "n", null], "DURA": [27, "s", 15], "TREE 9": [44, "w", 218], "DIA E": [54, "nw", null], "CKR": [44, "e", 69], "MAX H": [55, "n", 213], "CON 8": [55, "n", 213]},
   "12108": {"FENK": [54, "ne", 65], "ECTO": [58, "nw", 71], "ALQ": [49, "n", 69], "KHAR tablet": [93, "n", 142], "KHAR": [93, "n", 142]},
   "12109": {"MAX 7": [48, "e", 95, "suicide"], "REV 1": [49, "ne", 87, "suicide"], "ANNA": [55, "sw", 90, "suicide"], "GAME 3": [81, null, null, "suicide"], "REV 2": [87, "ne", 176, "suicide"], "CARR tablet": [89, "nw", 178, "suicide"], "BOX 7": [81, null, null, "suicide"], "CARR": [89, "nw", 178, "suicide"], "W CRAB": [90, "w", 147, "suicide"], "HUNT 2": [48, "e", 95, "suicide"]},
-  "12110": {"TAI BWO": [13, null, null], "CON 8": [46, null, null], "MAX H": [46, null, null], "CKR": [39, null, null], "DIA 7": [53, null, null]},
+  "12110": {"TAI BWO": [20, null, null], "CON 8": [46, null, null], "MAX H": [46, null, null], "CKR": [39, null, null], "DIA 7": [53, null, null]},
   "12111": {"IORW": [19, "e", 28]},
   "12113": {"HEAD": [4, "se", 8], "DIA 5": [19, "w", 32], "CAMELOT": [35, "sw", 70], "QPC": [35, "n", 65], "CLOAK 2": [37, "ne", 78], "SEER": [37, "s", 74], "CATH": [37, "w", 77], "CATH tablet": [37, "w", 77], "BLR": [31, "n", 62], "COMB 4": [45, "ne", 84], "BOX D": [45, "ne", 84]},
   "12114": {"HEAD": [4, "se", 8], "DIA 5": [19, "w", 32], "CAMELOT": [35, "sw", 70], "QPC": [35, "n", 65], "CLOAK 2": [37, "ne", 78], "SEER": [37, "s", 74], "CATH": [37, "w", 77], "CATH tablet": [37, "w", 77], "BLR": [31, "n", 62], "COMB 4": [45, "ne", 84], "BOX D": [45, "ne", 84]},
