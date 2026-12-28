@@ -25,6 +25,9 @@ const RULES = {
   ...settled.rules,
 };
 const MINIGAME = 21;
+// Routes with a shortcut, door or transport the map has no time for. They can only be slower than measured
+const delays = data("delays");
+const CLOSE = 5;
 const EQUIPMENT_TAB = rules.buttons.equipmentTab;
 const notBlocked = (teleport) => !["Construction cape", "Hunter cape", "Fishing cape", "Strength cape", "Crafting cape"].includes(teleport.uses);
 
@@ -88,6 +91,10 @@ function explain(tag, tier, bank, minigames, worn) {
     if (!free.length && minigames >= 3) return result("minigames");
     return { ...result(undefined), best: free[0] ?? better[0] };
   }
+  // A close call can't be trusted if the faster side has a delay the map doesn't know
+  const unknown = delays[tag.id] ?? {};
+  const rival = unknown[now.key] && others.find((option) => !option.minigame && !unknown[option.key] && score(option) - score(now) < CLOSE);
+  if (rival) return { ...result(undefined), best: rival, suspect: unknown[now.key] };
   const raw = others.filter((option) => option.ticks < now.ticks);
   if (raw.length) return result(raw.some((option) => option.house) ? "house" : "bank");
   return result(others[0].ticks === now.ticks ? "tie" : "fastest");

@@ -46,7 +46,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
-- **Close calls** go to the faster time, even by 1 tick. The map can be a few ticks out, but it's still the best guess until both are timed.
+- **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to an item in the inventory over a spell or worn item, as it needs no tab change.
 - **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
 - **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.

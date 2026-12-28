@@ -25,6 +25,8 @@
     "654": { "teleport": "HILT", "rule": "timed", "reason": "faster in game" },
     "657": { "teleport": "PHAR 1", "rule": "settled tie", "reason": "about even with the Camulet, counting the pyramid exit timed for 12099" },
     "660": { "teleport": "PHAR 3", "rule": "pending", "reason": "changes to CAMU 2 with the master gear (#170)" },
+    "695": { "teleport": "1 YANIL", "rule": "timed", "reason": "the same shortcut under the castle wall as 7252, which was faster in game than the Watchtower and its ladders" },
+    "699": { "teleport": "3 W ARDY", "rule": "doors", "reason": "even on the map, but DIA 1 goes through the slow Ardougne wall door, like 7278" },
     "713": { "teleport": "BOX Q", "rule": "pool", "reason": "1 tick slower, but it passes the house pool" },
     "721": { "teleport": "BKR", "rule": "timed", "reason": "35 ticks from the fairy ring in game, against 37 for BIP, which also needs the Agility shortcut" },
     "2695": { "teleport": "RATS 4", "rule": "timed", "reason": "faster in game" },
