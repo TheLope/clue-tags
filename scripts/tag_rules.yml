@@ -48,6 +48,9 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
+# Elite Sherlock tasks, which highlight the Kandarin headgear to go back to him. First and last step.
+sherlock_tasks: [400, 424]
+
 # Style: items go in the order you use them. First these, then the teleport, then items for the
 # step with the spade last, then the suicide kit.
 start_items: [19939, 23183, 13140]  # Strange devices, Kandarin headgear 4

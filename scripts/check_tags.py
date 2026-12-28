@@ -31,6 +31,7 @@ SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
 
 SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
 WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
+KANDARIN_HEADGEAR = 13140
 CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
 WORN_MAX_CAPE = 13342
 # You can leave the Wilderness with the cape you came with
@@ -207,9 +208,6 @@ def check_highlights(where, variant, tags):
         if wanted and highlighted == {wanted}:
             book = spellbook(wanted)
             expected = int(swap[1]) if swap else RULES["spellbook"].get(where.split()[1], book)
-            # BOAT tags have no number, but still need the swap
-            if spell.startswith("BOAT ") and book != expected:
-                swap, expected = (None, book), book
             if book and book != expected:
                 report("spellbook", where, t.id, f"'{t.text}' uses spellbook {book}, not {expected}")
         if swap:
@@ -273,6 +271,9 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not says_dig and not name.startswith("Unobtainable") and width(f"{t.directions.strip()} dig") <= RULES["line_width"]:
             report("dig", where, t.id, f"'{t.text}' highlights the spade, and has room to say dig")
+        first, last = RULES["sherlock_tasks"]
+        if first <= t.id <= last and not t.degear and KANDARIN_HEADGEAR not in t.items:
+            report("sherlock", where, t.id, f"'{t.text}' is a Sherlock task, but doesn't highlight the Kandarin headgear to go back to him")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
             report("web", where, t.id, f"'{t.text}' goes through the Deserted Keep's web, but doesn't highlight the Wilderness sword")
         if WEBWEAVER_BOW in t.items:
@@ -388,7 +389,7 @@ def check_limits(where, tier, tags, faq):
     if len(boats) > 5:
         report("boats", "docs/faq.md", tier, f"lists {len(boats)} boats, but you can only have 5")
     for t in tags:
-        boat = re.match(r"(?:MAX K|BOAT) (\w+)", t.teleport)
+        boat = re.match(r"(?:MAX K|1 BOAT) (\w+)", t.teleport)
         if boat and boat[1] not in boats:
             report("boats", where, t.id, f"'{t.text}' uses a boat that isn't in the FAQ's list for this tier")
 
@@ -492,7 +493,7 @@ def check_variants(tier, maxed, unmaxed, carried):
     for m, u in zip(maxed, unmaxed):
         # The Construction cape goes to the same places as MAX A to J, and Teleport to Boat replaces MAX K
         if same := re.match(r"MAX ([A-K])\b", m.teleport):
-            wanted = m.text.replace(same[0], "BOAT" if same[1] == "K" else f"CON {'123456789A'['ABCDEFGHIJ'.index(same[1])]}")
+            wanted = m.text.replace(same[0], "1 BOAT" if same[1] == "K" else f"CON {'123456789A'['ABCDEFGHIJ'.index(same[1])]}")
             if u.text != wanted:
                 report("variants", where, m.id, f"'{m.text}' should be '{wanted}' in unmaxed, not '{u.text}'")
         if m.text == u.text:

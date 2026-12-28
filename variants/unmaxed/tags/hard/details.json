@@ -736,7 +736,7 @@
     },
     {
         "id": 3560,
-        "text": "BOAT Tyras: dig",
+        "text": "1 BOAT Tyras: dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -774,7 +774,7 @@
     },
     {
         "id": 3564,
-        "text": "BOAT Tyras: General",
+        "text": "1 BOAT Tyras: General",
         "color": "#FFC15FFF",
         "itemIds": [
             3565
@@ -2529,7 +2529,7 @@
     },
     {
         "id": 31272,
-        "text": "BOAT Tear: dig",
+        "text": "1 BOAT Tear: dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
