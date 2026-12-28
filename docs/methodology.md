@@ -282,8 +282,8 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.18 |  |  |  |  |
     | Lassar tablet | 0.51 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 1.90 | 1.73 | 2.39 | 4.36 |
-    | Max cape | 0.26\* | 2.69\* | 1.83\* | 1.81\* | 4.35\* | 1.81\* |
+    | Master scroll book |  | 0.36 | 1.90 | 1.73 | 2.39 | 4.36 |
+    | Max cape | 0.26\* | 2.77\* | 1.83\* | 1.81\* | 4.35\* | 1.81\* |
     | Morytania legs |  |  | 0.19 | 0.27 | 0.87 | 0.70 |
     | Music cape |  | 0.16 | 0.41 |  |  | 2.00 |
     | Necklace of passage | 0.51 | 0.34 | 0.82 | 1.35 |  |  |
