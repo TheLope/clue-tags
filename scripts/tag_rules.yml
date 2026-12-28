@@ -230,6 +230,8 @@ charged:
   Burning amulet: [21166, 21169, 21171, 21173, 21175]
   Digsite pendant: [11190, 11191, 11192, 11193, 11194]
   Pharaoh's sceptre: [9044, 26948, 26950]
+  Abyssal bracelet: [11095, 11097, 11099, 11101, 11103]
+  Ring of returning: [21129, 21132, 21134, 21136, 21138]
 
 # Numbered teleports, in the wiki's menu order. Each needs a hotkey swap.
 swaps:
@@ -487,7 +489,7 @@ step_needs:
   3493: [981]  # Disk of Returning
   # Medium
   7303: [4446]  # Steel key ring
-  19758: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  19758: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Hard
   2727: [13111]  # Wilderness sword 4
   2729: [13111]  # Wilderness sword 4
@@ -495,7 +497,7 @@ step_needs:
   3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
   12566: [1273]  # Mithril pickaxe
-  19888: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  19888: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Elite
   400: [4587]  # Dragon scimitar
   401: [555, 557, 564, 1645]  # Water rune, Earth rune, Cosmic rune, Dragonstone ring
@@ -514,7 +516,7 @@ step_needs:
   417: [10973]  # Light orb
   418: [590, 1515]  # Tinderbox, Yew logs
   419: [371]  # Raw swordfish
-  420: [11095, 1273, 7936]  # Abyssal bracelet(5), Mithril pickaxe, Pure essence
+  420: [11095, 11097, 11099, 11101, 11103, 1273, 7936]  # Abyssal bracelet, Mithril pickaxe, Pure essence
   421: [5321]  # Watermelon seed
   423: [2347, 13354]  # Hammer, Lovakite bar
   424: [23680]  # Crystal pickaxe
@@ -524,10 +526,10 @@ step_needs:
   12101: [13111]  # Wilderness sword 4
   12134: [13111]  # Wilderness sword 4
   12141: [4084]  # Sled
-  12150: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  12150: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   12153: [954]  # Rope
   19782: [32386]  # Medallion of the Deep
-  19784: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  19784: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   19787: [4084]  # Sled
   19800: [24266, 31113]  # V's shield, Eye of Ayak
   19802: [26674, 25177, 11865]  # Slayer helmet (i)
@@ -549,9 +551,9 @@ step_needs:
   580: [11232, 314]  # Dragon dart tip, Feather
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
-  586: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   592: [11808, 20374]  # Zamorak godsword, Zamorak godsword (or)
-  594: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
+  594: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   598: [6392, 6394, 6396]  # Menaphite purple hat, Menaphite purple top, Menaphite purple robe
   600: [4587]  # Dragon scimitar
   601: [3842]  # Unholy book

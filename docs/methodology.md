@@ -193,12 +193,12 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Tier   | ID    | Step                 | Saves (ticks) | Net gain per green log |
     | ------ | ----- | -------------------- | ------------- | ---------------------- |
     | Easy   | 19824 | The Face             | 9  | 4 min |
-    | Easy   | 2695  | Fish crate           | 7  | 3 min |
-    | Easy   | 3496  | Tobias               | 5  | 1 min |
+    | Easy   | 3496  | Tobias               | 9  | 4 min |
+    | Easy   | 2695  | Fish crate           | 7  | 2 min |
+    | Medium | 12061 | Tobias               | 9  | 3 min |
     | Medium | 19736 | Dominic              | 8  | 2 min |
-    | Medium | 12061 | Tobias               | 5  | 1 min |
-    | Hard   | 19890 | Drunken Dwarf        | 18 | 14 min |
-    | Hard   | 3568  | Hamid                | 14 | 10 min |
+    | Hard   | 19890 | Drunken Dwarf        | 21 | 17 min |
+    | Hard   | 3568  | Hamid                | 14 | 9 min |
     | Hard   | 2778  | Gerrant              | 7  | 2 min |
     | Elite  | 12157 | Dominic              | 8  | 18 min |
     | Elite  | 12086 | Island               | 4  | 6 min |
@@ -206,7 +206,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Master | 519   | Island               | 4  | 7 min |
     | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time, even if you're 25% faster. The closest are Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest are easy's fish crate, Dominic in medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 
@@ -367,7 +367,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | ------ | ------------ | ------------------ | ------- |
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
-| Medium | 0.6 | 0.29 | Yes |
+| Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.3 | 0.48 | No |
 | Master | 0.8 | 0.72 | Not yet. It's being looked at with the master gear |
