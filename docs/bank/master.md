@@ -21,7 +21,7 @@ icon: clue/master
 - To reduce inventory space, remove items as needed:
     - **Quest point cape**: Used for 2 steps (`QPC: Radimus` and `QPC: s dig`), can be banked when withdrawing for falo, sherlock etc. Saves about 0.7 ticks per clue
     - **Morytania legs 4**: Equip instead of Torva platelegs for -1 max hit, or bank. Saves about 0.8 ticks per clue
-    - **Ring of wealth**: Saves about 0.8 ticks per clue
+    - **Ring of wealth**: Saves about 0.7 ticks per clue
     - **Death runes**: Used for Vengeance for extra DPS
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
