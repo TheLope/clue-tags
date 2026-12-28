@@ -55,6 +55,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
+- **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
@@ -80,7 +81,7 @@ Measured in game, including any menus:
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
-**House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
+**House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The Quest point cape lands near a fairy ring too, but that's 16 ticks. The obelisk was timed in its usual spot, and could be slower if you move it.
 
 ### Running
 
@@ -91,7 +92,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
 - Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
-- Doors are open, unless a closed one would make the chosen route slower
+- Doors are open, unless a closed one would make the chosen route slower. Opening a normal one costs about 1 tick, which doesn't change any choice
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
@@ -153,6 +154,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 | Tier   | Steps | Chance of another during the cooldown | Clues between blocked steps |
 | ------ | ----- | ------------------------------------- | --------------------------- |
+| Beginner | 1 | 65% | 39 |
 | Easy   | 3 | 67% | 35 |
 | Medium | 2 | 40% | 62 |
 | Hard   | 3 | 45% | 33 |
@@ -165,6 +167,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
     | Tier   | ID    | Step                 | Saves (ticks) | Net gain per green log |
     | ------ | ----- | -------------------- | ------------- | ---------------------- |
+    | Beginner | 4   | Brian                | 1  | Under 1 min |
     | Easy   | 19824 | The Face             | 9  | 4 min |
     | Easy   | 2695  | Fish crate           | 7  | 3 min |
     | Easy   | 3496  | Tobias               | 5  | 1 min |
@@ -179,7 +182,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Master | 519   | Island               | 4  | 7 min |
     | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time, even if you're 25% faster. The closest are Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest are Brian, Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 
