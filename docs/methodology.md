@@ -250,7 +250,7 @@ You run out of room when items left over from a bank step take up slots at an em
 | Medium | 0    | 0.29 |
 | Hard   | 0.14 | 0.32, for the next item that would go there |
 | Elite  | 0.11 | 0.48 |
-| Master | 0.8  | 0.72, or 0.77 with the gear in review |
+| Master | 0.8  | 0.72, or 0.78 with the gear in review |
 
 - Putting an item back at a bank costs 1 tick, dropping a cheap one costs 1, and an extra bank trip costs 10
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
