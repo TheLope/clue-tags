@@ -43,10 +43,14 @@
     },
     {
         "id": 2727,
-        "text": "ROR: -web",
+        "text": "ROR: -web dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -58,10 +62,14 @@
     },
     {
         "id": 2729,
-        "text": "ROR: -hut",
+        "text": "ROR: -hut dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -87,7 +95,7 @@
     },
     {
         "id": 2733,
-        "text": "REV 1: -s hill",
+        "text": "REV 1: -s hill dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -101,7 +109,7 @@
     },
     {
         "id": 2735,
-        "text": "GHOR: -altar",
+        "text": "GHOR: -altar dig",
         "color": "#FFFF0000",
         "itemIds": [
             12778,
@@ -115,7 +123,7 @@
     },
     {
         "id": 2737,
-        "text": "BURN 3: -kbd",
+        "text": "BURN 3: -kbd dig",
         "color": "#FFFF0000",
         "itemIds": [
             21166,
@@ -133,7 +141,7 @@
     },
     {
         "id": 2739,
-        "text": "ICE: -hideout",
+        "text": "ICE: -hideout dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -147,7 +155,7 @@
     },
     {
         "id": 2741,
-        "text": "ANNA: -s dig",
+        "text": "ANNA: -sw dig",
         "color": "#FFFF0000",
         "itemIds": [
             12775,
@@ -256,7 +264,7 @@
     },
     {
         "id": 2776,
-        "text": "1 VARR: w bank",
+        "text": "1 VARR: w bank dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -330,7 +338,7 @@
     },
     {
         "id": 2783,
-        "text": "CLOAK 1: zoo",
+        "text": "CLOAK 1: zoo dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13124,
@@ -339,7 +347,7 @@
     },
     {
         "id": 2785,
-        "text": "COMB 2: sw mill",
+        "text": "COMB 2: s mill up",
         "color": "#FFC15FFF",
         "itemIds": [
             11972,
@@ -442,10 +450,22 @@
     },
     {
         "id": 2796,
-        "text": "DIA D: Prysin",
+        "text": "1 VARR: Prysin",
         "color": "#FFC15FFF",
-        "itemIds": [
-            13069
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286874
+            }
         ]
     },
     {
@@ -468,7 +488,7 @@
     },
     {
         "id": 3520,
-        "text": "1 YANIL: anvil",
+        "text": "1 YANIL: anvil dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -514,7 +534,7 @@
     },
     {
         "id": 3524,
-        "text": "OURAN: s crate",
+        "text": "OURAN: se crate",
         "color": "#FFC15FFF",
         "widgetIds": [
             {
@@ -571,7 +591,7 @@
     },
     {
         "id": 3530,
-        "text": "DIA 8: isle",
+        "text": "DIA 8: isle dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -580,7 +600,7 @@
     },
     {
         "id": 3532,
-        "text": "DIA 8: +jung sw",
+        "text": "DIA 8: +jung sw dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -591,7 +611,7 @@
     },
     {
         "id": 3534,
-        "text": "DIA 8: +jung mid",
+        "text": "DIA 8: +jung mid dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -635,7 +655,7 @@
     },
     {
         "id": 3542,
-        "text": "BIP: grotto",
+        "text": "BIP: grotto dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,
@@ -653,7 +673,7 @@
     },
     {
         "id": 3546,
-        "text": "MAX I: gu\u0027t",
+        "text": "MAX I: gu\u0027t dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,
@@ -662,15 +682,16 @@
     },
     {
         "id": 3548,
-        "text": "GLIDE L Undri: cave",
+        "text": "FELDIP: cave dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            19564,
+            21389,
+            12404,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 9043989
+                "componentId": 39125005
             }
         ]
     },
@@ -690,7 +711,7 @@
     },
     {
         "id": 3554,
-        "text": "DUEL 1: ne behind",
+        "text": "DUEL 1: ne behind dig",
         "color": "#FFC15FFF",
         "itemIds": [
             2552,
@@ -884,7 +905,7 @@
     },
     {
         "id": 3580,
-        "text": "DIA 9: eggs",
+        "text": "DIA 9: eggs dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -904,10 +925,10 @@
     },
     {
         "id": 7241,
-        "text": "BLR: sw dig",
+        "text": "+QPC: sw dig",
         "color": "#FFC15FFF",
         "itemIds": [
-            13280,
+            13068,
             952
         ]
     },
@@ -945,7 +966,7 @@
     },
     {
         "id": 7248,
-        "text": "CAMU 2: n crate",
+        "text": "CAMU 2: ne crate",
         "color": "#FFC15FFF",
         "itemIds": [
             6707
@@ -965,12 +986,8 @@
     },
     {
         "id": 7250,
-        "text": "1 SEER: +key",
+        "text": "1 SEER: sw bookcase",
         "color": "#FFC15FFF",
-        "itemIds": [
-            8010,
-            4446
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1055,7 +1072,7 @@
     },
     {
         "id": 7256,
-        "text": "PASS 2: gate",
+        "text": "PASS 2: gate dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21146,
@@ -1068,7 +1085,7 @@
     },
     {
         "id": 7258,
-        "text": "CAMU 2: nw dig",
+        "text": "CAMU 2: ne dig",
         "color": "#FFC15FFF",
         "itemIds": [
             6707,
@@ -1116,7 +1133,7 @@
     },
     {
         "id": 7264,
-        "text": "BURN 1: ne s",
+        "text": "BURN 1: ne s dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21166,
@@ -1207,7 +1224,7 @@
     },
     {
         "id": 10238,
-        "text": "ALP: Bow",
+        "text": "ALP: up Bow",
         "color": "#FFFF00AF",
         "itemIds": [
             13280
@@ -1220,7 +1237,7 @@
     },
     {
         "id": 10240,
-        "text": "ALQ: naked Panic",
+        "text": "ALQ: -naked Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             13280
@@ -1378,7 +1395,7 @@
     },
     {
         "id": 12548,
-        "text": "DUEL 2: s Jig",
+        "text": "DUEL 2: se Jig",
         "color": "#FFFF00AF",
         "itemIds": [
             2552,
@@ -1398,7 +1415,7 @@
     },
     {
         "id": 12550,
-        "text": "PHAR 2: Cheer",
+        "text": "PHAR 2: top Cheer",
         "color": "#FFFF00AF",
         "itemIds": [
             9044,
@@ -1457,7 +1474,7 @@
     },
     {
         "id": 12560,
-        "text": "DIA 9: crandor",
+        "text": "DIA 9: crandor dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -1466,7 +1483,7 @@
     },
     {
         "id": 12562,
-        "text": "3 BARRO: south n",
+        "text": "3 BARRO: south n dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -1489,7 +1506,7 @@
     },
     {
         "id": 12564,
-        "text": "BURN 1: ne n",
+        "text": "BURN 1: ne n dig",
         "color": "#FFC15FFF",
         "itemIds": [
             21166,
@@ -1633,7 +1650,7 @@
     },
     {
         "id": 12584,
-        "text": "DIA 3: Vyvin",
+        "text": "DIA 3: up Vyvin",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -1680,7 +1697,7 @@
     },
     {
         "id": 19844,
-        "text": "3 BARRO: south s",
+        "text": "3 BARRO: south s dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -1720,7 +1737,7 @@
     },
     {
         "id": 19848,
-        "text": "COMB 2: chicken",
+        "text": "COMB 2: chicken dig",
         "color": "#FFC15FFF",
         "itemIds": [
             11972,
@@ -1970,6 +1987,10 @@
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273
         ]
     },
@@ -2085,7 +2106,7 @@
     },
     {
         "id": 19906,
-        "text": "BJR: King",
+        "text": "BJR: up King",
         "color": "#FFC15FFF",
         "itemIds": [
             13280
@@ -2129,7 +2150,7 @@
     },
     {
         "id": 21527,
-        "text": "DIGS 2: zip",
+        "text": "DIGS 2: zip dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,
@@ -2138,7 +2159,7 @@
     },
     {
         "id": 23045,
-        "text": "MAX 4: sw far",
+        "text": "MAX 4: sw far dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,
@@ -2373,7 +2394,7 @@
     },
     {
         "id": 25791,
-        "text": "TREE A: dungeon",
+        "text": "TREE A: dungeon dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,
@@ -2443,7 +2464,7 @@
     },
     {
         "id": 29859,
-        "text": "ATES 2: e Panic",
+        "text": "ATES 2: ne Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             29893

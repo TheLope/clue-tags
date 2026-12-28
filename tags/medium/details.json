@@ -1,10 +1,11 @@
 [
     {
         "id": 2801,
-        "text": "GLORY 3: ham",
+        "text": "GLORY 3: ham dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            19707
+            19707,
+            952
         ],
         "widgetIds": [
             {
@@ -54,11 +55,17 @@
     },
     {
         "id": 2811,
-        "text": "MAX 5: +rope",
+        "text": "GAME 2: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13280,
-            954,
+            3853,
+            3855,
+            3857,
+            3859,
+            3861,
+            3863,
+            3865,
+            3867,
             952
         ]
     },
@@ -78,7 +85,7 @@
     },
     {
         "id": 2815,
-        "text": "DIA 9: crand n",
+        "text": "DIA 9: crand n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -87,7 +94,7 @@
     },
     {
         "id": 2817,
-        "text": "DIA 7: altar nw",
+        "text": "DIA 7: altar nw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -123,7 +130,7 @@
     },
     {
         "id": 2823,
-        "text": "ROTE 2: ne dig",
+        "text": "ROTE 2: e dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             26818,
@@ -222,8 +229,11 @@
     },
     {
         "id": 2836,
-        "text": "pigeon",
-        "color": "#FF4BB7FF"
+        "text": "DIA 1: ne up pigeon",
+        "color": "#FF4BB7FF",
+        "itemIds": [
+            13069
+        ]
     },
     {
         "id": 2837,
@@ -430,7 +440,7 @@
     },
     {
         "id": 2855,
-        "text": "MUSIC: Donovan",
+        "text": "MUSIC: up Donovan",
         "color": "#FF4BB7FF",
         "itemIds": [
             13222
@@ -520,7 +530,7 @@
     },
     {
         "id": 3590,
-        "text": "MAX H: sw dig",
+        "text": "MAX H: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -552,7 +562,7 @@
     },
     {
         "id": 3596,
-        "text": "SKIL 3: w dig",
+        "text": "SKIL 3: e dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             11968,
@@ -622,7 +632,7 @@
     },
     {
         "id": 3606,
-        "text": "se house",
+        "text": "se house up",
         "color": "#FF4BB7FF"
     },
     {
@@ -747,7 +757,7 @@
     },
     {
         "id": 3617,
-        "text": "DIA 6: w Kangai",
+        "text": "DIA 6: sw Kangai",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
@@ -755,7 +765,7 @@
     },
     {
         "id": 3618,
-        "text": "AKS: ne Fycie",
+        "text": "AKS: e Fycie",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280
@@ -851,10 +861,22 @@
     },
     {
         "id": 7284,
-        "text": "DIA D: King",
+        "text": "1 VARR: King",
         "color": "#FF4BB7FF",
-        "itemIds": [
-            13069
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286874
+            }
         ]
     },
     {
@@ -877,7 +899,7 @@
     },
     {
         "id": 7288,
-        "text": "LEGS: w dig",
+        "text": "LEGS: sw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13115,
@@ -1098,7 +1120,7 @@
     },
     {
         "id": 7317,
-        "text": "DIA 7: altar n",
+        "text": "DIA 7: altar n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -1209,7 +1231,7 @@
     },
     {
         "id": 10266,
-        "text": "DIA F: agi stash",
+        "text": "DIA F: agi up stash",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
@@ -1466,7 +1488,7 @@
     },
     {
         "id": 12039,
-        "text": "MAX G: potato",
+        "text": "MAX G: potato dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -1493,7 +1515,7 @@
     },
     {
         "id": 12045,
-        "text": "PISC: row s",
+        "text": "PISC: row s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
@@ -1508,7 +1530,7 @@
     },
     {
         "id": 12047,
-        "text": "PISC: row n",
+        "text": "PISC: row n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21389,
@@ -1523,7 +1545,7 @@
     },
     {
         "id": 12049,
-        "text": "COMB 4: nw far",
+        "text": "COMB 4: nw far dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             11972,
@@ -1557,7 +1579,7 @@
     },
     {
         "id": 12053,
-        "text": "SLAY 2: s dig",
+        "text": "SLAY 2: se dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21268,
@@ -1841,7 +1863,7 @@
     },
     {
         "id": 19744,
-        "text": "BOTD 2: se Dock",
+        "text": "BOTD 2: e Dock",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
@@ -1948,7 +1970,12 @@
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
-            11095
+            11095,
+            11097,
+            11099,
+            11101,
+            11103,
+            1273
         ]
     },
     {
@@ -1966,7 +1993,7 @@
     },
     {
         "id": 19761,
-        "text": "BOTD 3: ne",
+        "text": "BOTD 3: ne up",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
@@ -2004,7 +2031,7 @@
     },
     {
         "id": 19764,
-        "text": "PASS 1: Traiborn",
+        "text": "PASS 1: up Traiborn",
         "color": "#FF4BB7FF",
         "itemIds": [
             21146,
@@ -2163,7 +2190,7 @@
     },
     {
         "id": 23131,
-        "text": "BOTD 2: ne Nich",
+        "text": "BOTD 2: n Nich",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
@@ -2203,7 +2230,7 @@
     },
     {
         "id": 23136,
-        "text": "DIA 9: crand s",
+        "text": "DIA 9: crand s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -2212,7 +2239,7 @@
     },
     {
         "id": 23137,
-        "text": "DIGS 2: zip",
+        "text": "DIGS 2: zip dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -2446,7 +2473,7 @@
     },
     {
         "id": 30935,
-        "text": "ATES 6: s crate",
+        "text": "ATES 6: se crate",
         "color": "#FF4BB7FF",
         "itemIds": [
             29893

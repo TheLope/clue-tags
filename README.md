@@ -46,7 +46,17 @@ Recommended gear setups with Bank Tags for all tiers
 
 [Mimic](tags/mimic/bank.txt)
 
+## [Custom Swaps](docs/swaps/index.md)
+
+Hotkeys for the teleport menus. The numbers in the tags rely on them
+
 ## [FAQ](docs/faq.md)
+
+How to read the tags
+
+## [Methodology](docs/methodology.md)
+
+Why each teleport, setup and tag was chosen
 
 ## Site Variants
 
@@ -60,5 +70,25 @@ not present in the overlay is shared, and edits to it apply everywhere at once.
 Build the whole site locally with:
 
 ```
+pip install mkdocs-material mkdocs-macros-plugin
 scripts/build.sh
 ```
+
+## Checks
+
+Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
+hotkey swaps, in both maxed and unmaxed. It also builds both sites, to catch broken links. Run the script locally with:
+
+```
+pip install pyyaml
+python scripts/check_tags.py
+```
+
+The lookup tables and exceptions are in `scripts/tag_rules.yml`. If something it reports is deliberate, add an
+exception there with a reason. It will tell you when an exception isn't needed any more.
+
+`scripts/changelog.py` writes the site's changelog, including which tiers each change needs importing again. The site
+build runs it.
+
+`scripts/check_game_data.py` runs once a month, and compares the tags with RuneLite and the Clue Details plugin. It
+finds new clue steps, and buttons or items that changed in a game update. It needs an internet connection.

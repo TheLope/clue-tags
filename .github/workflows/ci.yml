@@ -35,25 +35,7 @@ jobs:
 
       # 3. Generate Changelog
       - name: Generate Changelog
-        run: |
-          REPO_URL="https://github.com/${{ github.repository }}/commit"
-
-          # Initialize file
-          echo "---" > docs/changelog.md
-          echo "icon: material/clock" >> docs/changelog.md
-          echo "---" >> docs/changelog.md
-          echo "" >> docs/changelog.md
-          echo "# Changelog" >> docs/changelog.md
-          echo "" >> docs/changelog.md
-
-          # Generate the commits
-          git log --pretty=format:"%H|%h|%ad|%s" --date=short | while IFS="|" read -r full_hash short_hash date subject; do
-            echo "### $subject" >> docs/changelog.md
-            echo "> **Committed on** $date  " >> docs/changelog.md
-            echo "> [\`$short_hash\`]($REPO_URL/$full_hash)" >> docs/changelog.md
-            echo "" >> docs/changelog.md
-            echo "---" >> docs/changelog.md
-          done
+        run: python scripts/changelog.py
 
       # 4. Build the maxed site plus every variant in variants/
       - name: Build All Sites
