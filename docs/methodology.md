@@ -301,7 +301,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
     | Slayer ring |  |  | 1.18 |  | 1.22 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
-    | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.00 |
+    | Xeric's talisman |  | 0.36 | 0.53 |  |  | 1.00 |
 
 ### What a 5th free slot saves
 

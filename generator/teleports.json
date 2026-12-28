@@ -218,6 +218,7 @@
   "NEX WEISS": {"name": "House portal nexus: Weiss", "ticks": 14, "uses": "House"},
   "VARR": {"name": "Varrock Teleport", "ticks": 4, "uses": "Spell", "buttons": [14286874], "book": 1},
   "GE": {"name": "Varrock Teleport: Grand Exchange", "ticks": 4, "uses": "Spell", "buttons": [14286874], "book": 1},
+  "KOUR": {"name": "Kourend Castle Teleport", "ticks": 4, "uses": "Spell", "buttons": [14286887], "book": 1},
   "LUMB": {"name": "Lumbridge Teleport", "ticks": 4, "uses": "Spell", "buttons": [14286877], "book": 1},
   "FALLY": {"name": "Falador Teleport", "ticks": 4, "uses": "Spell", "buttons": [14286880], "book": 1},
   "CAMELOT": {"name": "Camelot Teleport", "ticks": 4, "uses": "Spell", "buttons": [14286885], "book": 1},

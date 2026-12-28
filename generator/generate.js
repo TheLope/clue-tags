@@ -142,7 +142,7 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     }
 
     // The item can be carried in the maxed setup, but banked in this one
-    const teleport = teleports[parts.teleport];
+    const teleport = teleports[keyOf(tag, parts)];
     if (teleport?.items && !parts.degear && !parts.banks && parts.hasDirections) {
       const needed = teleport.items.flat();
       const carriedIn = (setup) => needed.some((item) => setup.carried.has(item));
@@ -150,9 +150,9 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
         // It isn't in this version's bank tag at all
         if (!needed.some((item) => bank.all.has(item))) return reroute(tag, parts);
         // With the bank trip, something you carry can be faster now
-        const [now, ...others] = [...options(tag, parts)].sort((a, b) => (b.key === parts.teleport) - (a.key === parts.teleport));
+        const [now, ...others] = [...options(tag, parts)].sort((a, b) => (b.key === keyOf(tag, parts)) - (a.key === keyOf(tag, parts)));
         const cost = now?.ticks + (stepBanks(tag, parts) ? 0 : rules.putAway);
-        if (now?.key === parts.teleport && others.some((option) => !option.extraTrip && option.ticks < cost)) return reroute(tag, parts);
+        if (now?.key === keyOf(tag, parts) && others.some((option) => !option.extraTrip && option.ticks < cost)) return reroute(tag, parts);
         return finish(tag, { ...parts, banks: true }, items, widgets);
       }
     }
