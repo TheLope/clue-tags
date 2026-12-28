@@ -19,7 +19,7 @@ from collections import defaultdict
 
 import yaml
 
-from check_tags import RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
+from check_tags import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
@@ -108,6 +108,10 @@ def check_steps(all_tags):
                 report(f"{variant} {tier}, {t.id}", f"'{t.text}' is a dig, but doesn't highlight the spade")
             elif SPADE in t.items and not digs:
                 report(f"{variant} {tier}, {t.id}", f"'{t.text}' highlights the spade, but Clue Details calls it '{steps.get(t.id)}'")
+            # The emotes and music tabs are only for emote and song steps
+            for tab, name, word in ((EMOTE_TAB, "emotes", ": Emote"), (MUSIC_TAB, "music", "Song: ")):
+                if (tab in t.components) != (word in steps.get(t.id, "")):
+                    report(f"{variant} {tier}, {t.id}", f"'{t.text}' {'highlights' if tab in t.components else 'should highlight'} the {name} tab, but Clue Details calls it '{steps.get(t.id)}'")
     return len(steps)
 
 
