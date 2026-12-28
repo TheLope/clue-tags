@@ -539,7 +539,7 @@
     },
     {
         "id": 542,
-        "text": "ICE: -e dig",
+        "text": "ICE: -se dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -2704,7 +2704,7 @@
     },
     {
         "id": 708,
-        "text": "DIA 7: se dig",
+        "text": "DIA 7: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
