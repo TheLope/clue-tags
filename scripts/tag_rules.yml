@@ -315,6 +315,7 @@ setup_items:
   Ancestral robe bottom: 21024
   Ancestral robe top: 21021
   Anglerfish: 13441
+  Aranea boots: 29806
   Ardougne cloak 4: 13124
   Astral rune: 9075
   Avernic treads (max): 31097
@@ -419,8 +420,8 @@ setup_items:
   Spade: 952
   Steam rune: 4694
   Steel key ring: 4446
-  Strange device: 19939
   Strange device (beginner): 23183
+  Strange device: 19939
   Strength cape(t): 9751
   Torva full helm: 26382
   Torva platebody: 26384
@@ -697,13 +698,15 @@ colours:
 moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
+  Death rune:
+    hard: The Pendant of Ates is in this spot, to match medium
   Hunter cape(t):
     hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
 
 # Inventory slots each setup leaves free
-free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
+free_slots: {easy: 4, medium: 4, hard: 4, elite: 4, master: 4}
 
 # The clue or item that is each bank tag's icon
 clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
@@ -791,8 +794,6 @@ buttons:
 # ---------------------------------------------------------------------------
 versions_change:
   unmaxed:
-    # Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
-    free_slots: {hard: 4}
     # Extra items for a step that maxed doesn't need
     step_needs:
       625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
@@ -807,6 +808,7 @@ versions_change:
         9799: Fishing cape
         9949: Hunter cape
       hard:
+        560: Death rune, only in maxed
         1949: Chef's hat, for 19853
         9799: Fishing cape
         9949: Hunter cape
