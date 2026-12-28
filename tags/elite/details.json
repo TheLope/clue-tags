@@ -1258,19 +1258,12 @@
     },
     {
         "id": 19800,
-        "text": "W BIRTH: +basilisk",
+        "text": "SLAY 3: +basilisk",
         "color": "#FFB7FF00",
         "itemIds": [
+            21268,
             24266,
             31113
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286968
-            }
         ]
     },
     {
