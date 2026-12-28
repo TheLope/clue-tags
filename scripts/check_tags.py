@@ -344,6 +344,28 @@ def check_teleports(where, tags, bank, worn):
             report("bank-step", where, t.id, f"'{t.text}' goes to any bank, but doesn't highlight anything to bank for")
 
 
+def check_step_needs(where, variant, tags):
+    """Tags highlight everything in step_needs, and anything else they highlight has another reason."""
+    needs, extra = RULES["step_needs"], RULES["unmaxed_step_needs"] if variant == "unmaxed" else {}
+    kit = {item for group in RULES["suicide_kit"] for item in group}
+    explained = teleport_items() | set(RULES["optional_items"]) | set(RULES["swap_tablets"]) | set(RULES["start_items"])
+    for t in tags:
+        if t.text.startswith("Unobtainable"):
+            continue
+        needed = set(needs.get(t.id, [])) | set(extra.get(t.id, []))
+        for item in sorted(needed - set(t.items)):
+            report("step-needs", where, t.id, f"'{t.text}' needs item {item}, but doesn't highlight it")
+        other = set(t.items) - needed - explained
+        if t.suicide:
+            other -= kit
+        if t.id in RULES["puzzle_steps"]:
+            other.discard(t.id + 1)
+        if re.search(r"\bdig\b", t.directions):
+            other.discard(SPADE)
+        for item in sorted(other):
+            report("step-needs", where, t.id, f"'{t.text}' highlights item {item}. Add it to step_needs if the step can't be done without it, or to optional_items if it can")
+
+
 def check_colours(where, tier, tags):
     for t in tags:
         if t.data.get("color") not in RULES["colours"][tier] + [RULES["wilderness_colour"]]:
@@ -638,6 +660,7 @@ def main():
         check_highlights(where, variant, tags)
         check_limits(where, tier, tags, faq)
         check_colours(where, tier, tags)
+        check_step_needs(where, variant, tags)
         bank = load_bank(variant, tier)
         check_teleports(where, tags, bank, worn_items(variant, tier))
         if tier != "beginner":

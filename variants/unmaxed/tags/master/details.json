@@ -641,7 +641,11 @@
     {
         "id": 550,
         "text": "VIGGORA: +ring",
-        "color": "#FFFF5A00"
+        "color": "#FFFF5A00",
+        "itemIds": [
+            4657,
+            28327
+        ]
     },
     {
         "id": 551,
@@ -768,7 +772,9 @@
         "text": "DIA 3: +Vyvin",
         "color": "#FFFF5A00",
         "itemIds": [
-            13069
+            13069,
+            6617,
+            6625
         ]
     },
     {
