@@ -534,6 +534,7 @@ def check_variants(tier, maxed, unmaxed, carried):
         # Another teleport is fine if maxed uses the Max cape, or an item that only maxed carries
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             uses = set(RULES["teleport_items"].get(m.teleport.split(" ")[0], []))
+            uses |= {item for item, names in RULES["spell_items"].items() if m.teleport in names and item in m.items}
             if not uses & carried["maxed"] or uses & carried["unmaxed"]:
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but unmaxed has everything maxed uses for it")
         same_teleport = m.teleport == u.teleport and not m.teleport.startswith("Unobtainable")

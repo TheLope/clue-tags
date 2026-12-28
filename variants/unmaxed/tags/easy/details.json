@@ -725,10 +725,10 @@
     },
     {
         "id": 3513,
-        "text": "MUSIC: ne Louisa",
+        "text": "CJR: se Louisa",
         "color": "#FF4CCA27",
         "itemIds": [
-            13222
+            9790
         ]
     },
     {
@@ -805,10 +805,10 @@
     },
     {
         "id": 7238,
-        "text": "KHAR: ne crate",
+        "text": "DIA C: e crate",
         "color": "#FF4CCA27",
         "itemIds": [
-            12779
+            13069
         ]
     },
     {
@@ -1160,12 +1160,15 @@
     },
     {
         "id": 10226,
-        "text": "MUSIC: e Laugh",
+        "text": "SEER: ne Laugh",
         "color": "#FF4CCA27",
-        "itemIds": [
-            13222
-        ],
         "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286885
+            },
             {
                 "componentId": 10747946
             }
@@ -2009,7 +2012,7 @@
     },
     {
         "id": 28913,
-        "text": "+HUNT 3: up pot",
+        "text": "HUNT 3: up pot",
         "color": "#FF4CCA27",
         "itemIds": [
             9949
@@ -2078,7 +2081,7 @@
     },
     {
         "id": 31268,
-        "text": "+SAIL 1: Jig",
+        "text": "SAIL 1: Jig",
         "color": "#FF4CCA27",
         "itemIds": [
             32399
