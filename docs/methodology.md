@@ -285,7 +285,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.23\* | 1.84\* | 4.60\* | 2.30\* | 1.26\* | 1.19\* |
+    | Achievement diary cape | 1.23\* | 1.84\* | 4.41\* | 2.30\* | 0.83\* | 1.19\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.77 | 1.08 |  |  |
     | Book of the Dead |  | 0.25 | 1.49 | 0.27 | 1.17 | 1.52 |
@@ -310,7 +310,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.18 |  |  |  |  |
     | Lassar tablet | 0.51 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 1.90 | 1.73 | 1.96 | 4.36 |
+    | Master scroll book |  | 0.38 | 1.90 | 1.73 | 2.39 | 4.36 |
     | Max cape | 0.26\* | 2.69\* | 1.83\* | 1.81\* | 4.35\* | 1.81\* |
     | Morytania legs |  |  | 0.19 | 0.27 | 0.87 | 0.70 |
     | Music cape |  | 0.16 | 0.41 |  |  | 2.00 |
@@ -327,7 +327,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Senntisten tablet | 0.51 | 0.54 |  |  |  |  |
     | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
-    | Slayer ring |  |  | 1.18 |  | 1.22 |  |
+    | Slayer ring |  |  | 1.18 |  | 1.35 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
     | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.00 |
 
@@ -360,9 +360,9 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | ------ | ------------ | ------------------ | ------- |
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
-| Medium | 0.7 | 0.29 | Yes |
+| Medium | 0.6 | 0.29 | Yes |
 | Hard   | 0.2 | 0.51 | No |
-| Elite  | 0.5 | 0.43 | No, as it's a tie |
+| Elite  | 0.4 | 0.43 | No, as it's a tie |
 | Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
 
 It assumes:
