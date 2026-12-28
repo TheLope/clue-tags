@@ -10,12 +10,6 @@ exceptions:
   suicide-kit:
     586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
-  variants:
-    625: Unmaxed needs the Graceful cape, as there's no Max cape
-  setup-position:
-    Combat bracelet: Master has the teleport crystal in this spot, to match elite
-    Kandarin headgear 4: Master has the Strange device in this spot, to match beginner
-    Hunter cape(t): In medium it's in the Steel key ring's spot, and in hard it's in the 5th slot
 
 # ---------------------------------------------------------------------------
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
@@ -753,6 +747,15 @@ colours:
   hard: ["#FFC15FFF", "#FFFF00AF"]
   elite: ["#FFB7FF00", "#FF00FF00"]
   master: ["#FFFF5A00"]
+
+# Items that can't be in their usual inventory spot, and the tiers where they aren't
+moved_items:
+  Combat bracelet:
+    master: The teleport crystal is in this spot, to match elite
+  Hunter cape(t):
+    hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
+  Kandarin headgear 4:
+    master: The Strange device is in this spot, to match beginner
 
 # Inventory slots each setup leaves free
 free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
