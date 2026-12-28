@@ -356,9 +356,9 @@ def check_limits(where, tier, tags, faq):
     if len(minigames) > RULES["minigame_limit"]:
         report("minigames", where, tier, f"{len(minigames)} steps use a minigame teleport, but the limit is {RULES['minigame_limit']}: {[t.id for t in minigames]}")
 
-    # The Max cape's Hunter teleports share 5 a day, so adding steps means checking the limit again
+    # The Max cape and Hunter cape's Hunter teleports share 5 a day, so adding steps means checking the limit again
     for t in tags:
-        if t.teleport in ("MAX 6", "MAX 7") and t.id not in RULES["hunter_steps"]:
+        if t.teleport in ("MAX 6", "MAX 7", "HUNT 1", "HUNT 2") and t.id not in RULES["hunter_steps"]:
             report("hunter-teleports", where, t.id, f"'{t.text}' shares 5 teleports a day. Check the limit still holds, then add it to hunter_steps")
 
     section = "### Master boats" if tier == "master" else "### Non-master boats"

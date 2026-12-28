@@ -11,5 +11,5 @@ icon: clue/elite
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items in this order:
     - **Desert amulet**, **Quetzal whistle** or **Drakan's medallion**: Each saves about 0.43 ticks per clue. Unmaxed doesn't carry the medallion
-    - **Digsite pendant** or **Sled**: Each saves about 0.87 ticks per clue
+    - **Digsite pendant**, **Pharaoh's sceptre** or **Sled**: Each saves about 0.87 ticks per clue
     - **Ring of wealth**: Saves about 1.2 ticks per clue
