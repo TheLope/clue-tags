@@ -1841,11 +1841,14 @@
     },
     {
         "id": 410,
-        "text": "DIA A: dust devil",
+        "text": "DIA A: +dust devil",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13069
+            13069,
+            26674,
+            25177,
+            11865
         ]
     },
     {
