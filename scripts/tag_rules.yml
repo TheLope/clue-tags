@@ -384,6 +384,7 @@ setup_items:
   Ring of the elements: 26818
   Ring of wealth: 11980
   Royal seed pod: 19564
+  Sailors' amulet: 32399
   Saturated heart: 27641
   Senntisten teleport (tablet): 12782
   Skills necklace: 11968
@@ -674,6 +675,7 @@ moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
   Hunter cape(t):
+    easy: It's in the Music cape's spot
     hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
@@ -777,6 +779,8 @@ versions_change:
     bank_differences:
       easy:
         9949: Hunter cape
+        12779: Kharyrll teleport tablet, only in maxed
+        13222: Music cape, only in maxed
         32399: Sailors' amulet
       medium:
         9799: Fishing cape

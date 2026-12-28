@@ -228,14 +228,14 @@ Combat gear is chosen separately, by its kill times. See [Fights](#fights).
 
 An item is worth the time it saves per clue, so one that saves a little on common steps can beat one that saves a lot on a rare step.
 
-- **What it saves** is the difference between carrying it and the next best option. That's either another route, or a 10 tick bank trip to get it.
+- **What it saves** is the difference between carrying it and the next best option. That's either another route, or a trip to the bank to get it: 10 ticks, plus 1 to put it back.
 - **How often** comes from the [chance of each step](#how-steps-are-weighted).
 - **Items are judged as a set.** Two items that go to nearly the same place are each worth less, as one covers for the other.
 - **Worn items don't use a slot.** One teleport item can be worn wherever there's no combat gear.
 - **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs.
 - **The Kandarin headgear** is carried in elite and master for the trips to Sherlock. It saves about 10 ticks each time, which makes it one of the most valuable items.
 - **Steps with no measured route** count as saving a bank trip, which is the most an item can save.
-- **Ties stay as they are.** An item is only swapped if another one is clearly better.
+- **Exact ties stay as they are.** Otherwise the better set wins, even by a little.
 - **Only teleports already used in the tags** were compared, so an item that isn't in any tier could have been missed.
 
 Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
@@ -312,8 +312,8 @@ You run out of room when items left over from a bank step take up slots at an em
 | Easy   | 0    | 0.16 |
 | Medium | 0    | 0.29 |
 | Hard   | 0.14 | 0.32, for the next item that would go there |
-| Elite  | 0.11 | 0.43 |
-| Master | 0.8  | 0.65, or 0.77 with the gear in review |
+| Elite  | 0.11 | 0.48 |
+| Master | 0.8  | 0.72, or 0.77 with the gear in review |
 
 - Putting an item back at a bank costs 1 tick, dropping a cheap one costs 1, and an extra bank trip costs 10
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
@@ -333,9 +333,9 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.6 | 0.29 | Yes |
-| Hard   | 0.2 | 0.51 | No |
-| Elite  | 0.4 | 0.43 | No, as it's a tie |
-| Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
+| Hard   | 0.2 | 0.54 | No |
+| Elite  | 0.4 | 0.48 | No |
+| Master | 0.9 | 0.72 | Not yet. It's being looked at with the master gear |
 
 It assumes:
 
@@ -419,6 +419,7 @@ The Construction cape takes the Max cape's spot in every tier. These also change
 
 | Tier   | Maxed carries | Unmaxed carries | Why |
 | ------ | ------------- | --------------- | --- |
+| Easy   | Music cape and Kharyrll teleport | Hunter cape and Sailors' amulet | They replace `MAX 8` and `MAX 9`, which saves 4 ticks more over the 5 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
 | Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
