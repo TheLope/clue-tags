@@ -101,7 +101,7 @@ function checkSetup(name, version, folder, tier) {
   if (!result.tied) {
     disagree("teleports", `carrying ${only(result.best, current).join(", ")} instead of ${only(current, result.best).join(", ") || "nothing"} saves ${(result.currentCost - result.cost).toFixed(2)} ticks per clue`);
   }
-  // A stamina potion should save more than the weakest teleport item, or it isn't worth its slot
+  // A stamina potion should save more than the item that would take its slot. If it isn't carried, it should save less than the weakest item
   const energy = potionValue({ tags, tier, setups, teleports, routes });
   const carriesPotion = setups.energy.potions.some((item) => bank.carried.has(item));
   const [weakestName, weakestSaves] = result.weakest;
@@ -110,7 +110,8 @@ function checkSetup(name, version, folder, tier) {
   const { empty = 0 } = setups.tiers[tier];
   if (empty && result.nextBest[1] > setups.worthFilling) disagree("empty slots", `there are ${empty} empty slots, and ${result.nextBest[0]} would save ${result.nextBest[1].toFixed(2)} ticks per clue in one`);
   // With the Explorer's ring it depends on how many you do in a day, so there's no single answer
-  if (!energy.ring && !(empty && carriesPotion) && Math.abs(energy.saves - weakestSaves) > setups.closeEnough && energy.saves > weakestSaves !== carriesPotion) disagree("energy", versus);
+  const wrong = carriesPotion ? energy.saves < result.nextBest[1] - 1e-9 : energy.saves > weakestSaves + 1e-9;
+  if (!energy.ring && !(empty && carriesPotion) && wrong) disagree("energy", versus);
 
   // Everything carried should have a reason
   const setup = setups.tiers[tier];
