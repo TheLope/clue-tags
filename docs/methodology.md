@@ -26,6 +26,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
 - STASH units built and filled for every emote step, apart from the four where the tag brings the items
 - The Slepe teleport on Drakan's medallion (`DRAK 3`), unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. Only one hard step uses it
+- Free boat rides to Dragontooth Island, unlocked by paying the ghost captain 500 ecto-tokens once. One elite and two master steps use it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need
 

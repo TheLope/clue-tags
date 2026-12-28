@@ -473,7 +473,7 @@ step_needs:
   3493: [981]  # Disk of Returning
   # Medium
   7303: [4446]  # Steel key ring
-  19758: [11095]  # Abyssal bracelet(5)
+  19758: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
   # Hard
   2727: [13111]  # Wilderness sword 4
   2729: [13111]  # Wilderness sword 4
