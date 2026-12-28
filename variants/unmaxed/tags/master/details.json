@@ -45,6 +45,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             21800,
             13069
@@ -105,7 +109,7 @@
     },
     {
         "id": 511,
-        "text": "+MYTH: Primula",
+        "text": "+MYTH: up Primula",
         "color": "#FFFF5A00",
         "itemIds": [
             22114
@@ -226,7 +230,7 @@
     },
     {
         "id": 521,
-        "text": "BOAT Witch: s dig",
+        "text": "1 BOAT Witch: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -285,7 +289,7 @@
     },
     {
         "id": 526,
-        "text": "KEY: water obel",
+        "text": "KEY: water obel dig",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -361,7 +365,7 @@
     },
     {
         "id": 530,
-        "text": "DJR: nw dig",
+        "text": "DJR: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             9790,
@@ -420,7 +424,7 @@
     },
     {
         "id": 535,
-        "text": "BOAT Bucc: row",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -511,6 +515,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -539,7 +547,7 @@
     },
     {
         "id": 542,
-        "text": "ICE: -e dig",
+        "text": "ICE: -se dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -554,7 +562,7 @@
     },
     {
         "id": 543,
-        "text": "DKS: +penguin",
+        "text": "DKS: +penguin dig",
         "color": "#FFFF5A00",
         "itemIds": [
             9790,
@@ -592,7 +600,7 @@
     },
     {
         "id": 546,
-        "text": "HILT: ne climb",
+        "text": "HILT: ne climb dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -641,7 +649,11 @@
     {
         "id": 550,
         "text": "VIGGORA: +ring",
-        "color": "#FFFF5A00"
+        "color": "#FFFF5A00",
+        "itemIds": [
+            4657,
+            28327
+        ]
     },
     {
         "id": 551,
@@ -665,7 +677,7 @@
     },
     {
         "id": 552,
-        "text": "HILT: kamil",
+        "text": "HILT: kamil dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -674,7 +686,7 @@
     },
     {
         "id": 553,
-        "text": "ICE: -dwd",
+        "text": "ICE: -dwd dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -693,7 +705,7 @@
     },
     {
         "id": 555,
-        "text": "ETC 2: onion",
+        "text": "ETC 2: onion dig",
         "color": "#FFFF5A00",
         "itemIds": [
             23946,
@@ -702,7 +714,7 @@
     },
     {
         "id": 556,
-        "text": "COMB 1: rogue\u0027s den",
+        "text": "COMB 1: rogue\u0027s den dig",
         "color": "#FFFF5A00",
         "itemIds": [
             11972,
@@ -729,7 +741,7 @@
     },
     {
         "id": 558,
-        "text": "REV 1: -maze",
+        "text": "REV 1: -maze dig",
         "color": "#FFFF0000",
         "itemIds": [
             21802,
@@ -740,7 +752,7 @@
     },
     {
         "id": 559,
-        "text": "ICE: -lake",
+        "text": "ICE: -lake dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -765,24 +777,28 @@
     },
     {
         "id": 561,
-        "text": "DIA 3: +Vyvin",
+        "text": "DIA 3: up +Vyvin",
         "color": "#FFFF5A00",
         "itemIds": [
-            13069
+            13069,
+            6617,
+            6625
         ]
     },
     {
         "id": 562,
-        "text": "DIA 8: +viyeldi",
+        "text": "DIA 8: +viyeldi dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
+            1351,
+            6313,
             952
         ]
     },
     {
         "id": 563,
-        "text": "HILT: sara encamp",
+        "text": "HILT: sara encamp dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -809,6 +825,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             21800,
             13069
@@ -816,7 +836,7 @@
     },
     {
         "id": 566,
-        "text": "ANNA: -bloodrune",
+        "text": "ANNA: -bloodrune dig",
         "color": "#FFFF0000",
         "itemIds": [
             12775,
@@ -874,7 +894,7 @@
     },
     {
         "id": 571,
-        "text": "DURA: furnace",
+        "text": "DURA: furnace dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13103,
@@ -883,7 +903,7 @@
     },
     {
         "id": 572,
-        "text": "FISH: +shadow",
+        "text": "FISH: +shadow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
@@ -915,7 +935,7 @@
     },
     {
         "id": 574,
-        "text": "DIA D: museum",
+        "text": "DIA D: museum dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
@@ -932,7 +952,7 @@
     },
     {
         "id": 576,
-        "text": "BOAT Ynys: row w Beckon",
+        "text": "1 BOAT Ynys: row w Beckon",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -1004,7 +1024,7 @@
     {
         "id": 580,
         "text": "ENTRANA: -Cheer",
-        "color": "#FFFF0000",
+        "color": "#FFFF5A00",
         "itemIds": [
             11232,
             314
@@ -1024,6 +1044,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             1523,
             21800,
@@ -1071,6 +1095,9 @@
         "color": "#FFFF0000",
         "itemIds": [
             12778,
+            12524,
+            2503,
+            2491,
             21800,
             27652,
             21820,
@@ -1114,6 +1141,10 @@
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273,
             27652,
             21820,
@@ -1175,12 +1206,11 @@
     },
     {
         "id": 590,
-        "text": "REV 1: -Panic",
+        "text": "HUNT 2: -Panic",
         "color": "#FFFF0000",
         "itemIds": [
-            21802,
-            21800,
-            13069
+            9949,
+            21800
         ],
         "widgetIds": [
             {
@@ -1253,6 +1283,10 @@
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273,
             27652,
             21820,
@@ -1320,7 +1354,7 @@
     },
     {
         "id": 598,
-        "text": "+PHAR 1: +robes Yawn",
+        "text": "+PHAR 1: robes Yawn",
         "color": "#FFFF5A00",
         "itemIds": [
             9044,
@@ -1422,7 +1456,7 @@
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
-            22322
+            12954
         ]
     },
     {
@@ -1541,10 +1575,16 @@
     },
     {
         "id": 620,
-        "text": "DLS: +blood rune",
-        "color": "#FFFF5A00",
+        "text": "DIA E: -blood rune",
+        "color": "#FFFF0000",
         "itemIds": [
-            9790,
+            13069,
+            11095,
+            11097,
+            11099,
+            11101,
+            11103,
+            1273,
             7936
         ]
     },
@@ -1635,10 +1675,10 @@
     },
     {
         "id": 628,
-        "text": "+LYRE 3: +amulet",
+        "text": "+BANN: amulet",
         "color": "#FFFF5A00",
         "itemIds": [
-            23458,
+            13144,
             2357,
             1615,
             1595
@@ -1678,7 +1718,7 @@
     },
     {
         "id": 631,
-        "text": "+SLAY 2: +whip",
+        "text": "+SLAY 2: whip",
         "color": "#FFFF5A00",
         "itemIds": [
             21268,
@@ -1752,10 +1792,10 @@
     },
     {
         "id": 637,
-        "text": "+SLAY 5: +rune",
+        "text": "+MYTH: rune",
         "color": "#FFFF5A00",
         "itemIds": [
-            21268,
+            22114,
             25549,
             25551,
             25553,
@@ -2082,7 +2122,7 @@
     },
     {
         "id": 664,
-        "text": "BKP: e dig",
+        "text": "BKP: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2176,20 +2216,17 @@
     },
     {
         "id": 671,
-        "text": "LUMBER: balloon dig",
+        "text": "BOX 2: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            21389,
-            12642,
+            9790,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 39125037
-            },
-            {
-                "componentId": 30736397
+                "componentId": 38666242,
+                "childIndex": 6
             }
         ]
     },
@@ -2289,7 +2326,7 @@
     },
     {
         "id": 681,
-        "text": "+LYRE 4: nw dig",
+        "text": "+LYRE 4: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2299,7 +2336,7 @@
     },
     {
         "id": 682,
-        "text": "BOAT Bucc: row",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2526,7 +2563,7 @@
     },
     {
         "id": 696,
-        "text": "TREE 1: w dig",
+        "text": "TREE 1: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2645,7 +2682,7 @@
     },
     {
         "id": 704,
-        "text": "BOX P: s dig",
+        "text": "BOX P: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2671,7 +2708,7 @@
     },
     {
         "id": 706,
-        "text": "CON 8: sw dig",
+        "text": "CON 8: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2696,7 +2733,7 @@
     },
     {
         "id": 708,
-        "text": "DIA 7: se dig",
+        "text": "DIA 7: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2706,7 +2743,7 @@
     },
     {
         "id": 709,
-        "text": "DIA 8: +jung sw",
+        "text": "DIA 8: +jung sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2718,7 +2755,7 @@
     },
     {
         "id": 710,
-        "text": "3 APE ATOLL: Lumdo e",
+        "text": "3 APE ATOLL: Lumdo e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2879,7 +2916,7 @@
     },
     {
         "id": 721,
-        "text": "BIP: n dig",
+        "text": "BKR: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2889,7 +2926,7 @@
     },
     {
         "id": 722,
-        "text": "LEGS: w dig",
+        "text": "LEGS: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2945,7 +2982,7 @@
     },
     {
         "id": 725,
-        "text": "MOS LE: sw dig",
+        "text": "MOS LE: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2961,7 +2998,7 @@
     },
     {
         "id": 726,
-        "text": "+SAIL 4: gp 6 dtooth n",
+        "text": "+SAIL 4: gp 6 dtooth n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2972,7 +3009,7 @@
     },
     {
         "id": 727,
-        "text": "+SAIL 4: gp 6 dtooth s",
+        "text": "+SAIL 4: gp 6 dtooth s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3198,7 +3235,7 @@
     },
     {
         "id": 744,
-        "text": "BURN 2: -s dig",
+        "text": "BURN 2: -se dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
@@ -3243,30 +3280,22 @@
     },
     {
         "id": 746,
-        "text": "GAME 3: -ruins dig",
+        "text": "HUNT 2: -ruins dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            3853,
-            3855,
-            3857,
-            3859,
-            3861,
-            3863,
-            3865,
-            3867,
+            9949,
             952,
             21800,
             27652,
             21820,
-            13069,
             24644,
             24621
         ]
     },
     {
         "id": 747,
-        "text": "W CRAB: -se dig",
+        "text": "W CRAB: -s dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
@@ -3299,16 +3328,15 @@
     },
     {
         "id": 749,
-        "text": "REV 1: -se dig",
+        "text": "HUNT 2: -ne dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
-            21802,
+            9949,
             952,
             21800,
             27652,
             21820,
-            13069,
             24644,
             24621,
             10016
@@ -3358,6 +3386,10 @@
         "itemIds": [
             19939,
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -3466,7 +3498,7 @@
     },
     {
         "id": 762,
-        "text": "XER 5: cart B w",
+        "text": "XER 5: cart B w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3578,7 +3610,7 @@
     },
     {
         "id": 770,
-        "text": "XER 5: cart A se",
+        "text": "XER 5: cart A se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3588,7 +3620,7 @@
     },
     {
         "id": 771,
-        "text": "BOTD 1: n dig",
+        "text": "BOTD 1: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3614,7 +3646,7 @@
     },
     {
         "id": 773,
-        "text": "WATSON: e dig",
+        "text": "WATSON: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3696,7 +3728,7 @@
     },
     {
         "id": 778,
-        "text": "BOAT Brit: Bow",
+        "text": "1 BOAT Brit: Bow",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -3738,7 +3770,7 @@
     },
     {
         "id": 781,
-        "text": "Unobtainable: BOAT Serpents",
+        "text": "Unobtainable: 1 BOAT Serpents",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -3761,7 +3793,7 @@
     },
     {
         "id": 782,
-        "text": "BOAT Drum: dig",
+        "text": "1 BOAT Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3785,7 +3817,7 @@
     },
     {
         "id": 783,
-        "text": "BOAT Bucc: dig",
+        "text": "1 BOAT Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

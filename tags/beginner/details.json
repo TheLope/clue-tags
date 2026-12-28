@@ -42,10 +42,10 @@
     },
     {
         "id": 4,
-        "text": "ROTE 1: se Brian",
+        "text": "TREE 7: w Brian",
         "color": "#FFC8C8C8",
         "itemIds": [
-            26818
+            13280
         ]
     },
     {
@@ -358,7 +358,7 @@
     },
     {
         "id": 34,
-        "text": "MANOR: nw dig",
+        "text": "MANOR: e dig",
         "color": "#FFC8C8C8",
         "itemIds": [
             23183,

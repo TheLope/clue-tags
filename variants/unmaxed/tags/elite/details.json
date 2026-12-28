@@ -180,7 +180,7 @@
     },
     {
         "id": 12085,
-        "text": "+SAIL 4: gp 6 dtooth",
+        "text": "+SAIL 4: gp 6 dtooth dig",
         "color": "#FFB7FF00",
         "itemIds": [
             32399,
@@ -190,7 +190,7 @@
     },
     {
         "id": 12086,
-        "text": "TB: island",
+        "text": "TB: island dig",
         "color": "#FFB7FF00",
         "itemIds": [
             8941,
@@ -249,7 +249,7 @@
     },
     {
         "id": 12091,
-        "text": "+DRAK 1: w wall",
+        "text": "+DRAK 1: w wall dig",
         "color": "#FFB7FF00",
         "itemIds": [
             22400,
@@ -258,7 +258,7 @@
     },
     {
         "id": 12092,
-        "text": "MOON: w around",
+        "text": "MOON: w around dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -274,7 +274,7 @@
     },
     {
         "id": 12093,
-        "text": "OBEL 6: -volcano",
+        "text": "OBEL 6: -volcano dig",
         "color": "#FFFF0000",
         "itemIds": [
             9790,
@@ -298,10 +298,14 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resourc s",
+        "text": "ROR: -resourc s dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -314,7 +318,7 @@
     },
     {
         "id": 12096,
-        "text": "3 APE ATOLL: w",
+        "text": "3 APE ATOLL: w dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -337,7 +341,7 @@
     },
     {
         "id": 12097,
-        "text": "ICE: -pirate",
+        "text": "ICE: -pirate dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -420,7 +424,7 @@
     },
     {
         "id": 12104,
-        "text": "SLAY 3: camp",
+        "text": "SLAY 3: camp dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21268,
@@ -429,7 +433,7 @@
     },
     {
         "id": 12105,
-        "text": "BOAT Bucc: row",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -452,7 +456,7 @@
     },
     {
         "id": 12106,
-        "text": "3 APE ATOLL: Lumdo e",
+        "text": "3 APE ATOLL: Lumdo e dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -484,7 +488,7 @@
     },
     {
         "id": 12108,
-        "text": "3 FENK: ship",
+        "text": "3 FENK: ship dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -522,7 +526,7 @@
     },
     {
         "id": 12110,
-        "text": "TAI BWO: ne",
+        "text": "TAI BWO: ne dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
@@ -537,7 +541,7 @@
     },
     {
         "id": 12111,
-        "text": "IORW: nw",
+        "text": "IORW: n dig",
         "color": "#FFB7FF00",
         "itemIds": [
             21389,
@@ -694,7 +698,7 @@
     },
     {
         "id": 12133,
-        "text": "+DORG: Ambass",
+        "text": "+DORG: up Ambass",
         "color": "#FFB7FF00",
         "itemIds": [
             10972
@@ -706,6 +710,10 @@
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             21800,
             13069
@@ -750,6 +758,11 @@
         ]
     },
     {
+        "id": 12139,
+        "text": "Challenge",
+        "color": "#FF00FF00"
+    },
+    {
         "id": 12140,
         "text": "ETC 1: Mawrth",
         "color": "#FFB7FF00",
@@ -785,7 +798,7 @@
     },
     {
         "id": 12143,
-        "text": "BANN: furnace",
+        "text": "BANN: furnace dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13144,
@@ -807,7 +820,7 @@
     },
     {
         "id": 12145,
-        "text": "1 SEER: agi crate",
+        "text": "1 SEER: agi up crate",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -873,11 +886,15 @@
     },
     {
         "id": 12150,
-        "text": "DIA E: -law",
+        "text": "DIA E: -law dig",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273,
             952
         ]
@@ -985,7 +1002,7 @@
     },
     {
         "id": 12158,
-        "text": "D AMU Cave: in",
+        "text": "D AMU Cave: in dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13136,
@@ -1006,7 +1023,7 @@
     },
     {
         "id": 19782,
-        "text": "KHAZ: +dive",
+        "text": "KHAZ: +dive dig",
         "color": "#FFB7FF00",
         "itemIds": [
             32386,
@@ -1038,11 +1055,15 @@
     },
     {
         "id": 19784,
-        "text": "DIA E: -soul",
+        "text": "DIA E: -soul dig",
         "color": "#FFFF0000",
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273,
             952
         ]
@@ -1097,7 +1118,7 @@
     },
     {
         "id": 19788,
-        "text": "BOTD 3: n Shrug",
+        "text": "BOTD 3: ne Shrug",
         "color": "#FFB7FF00",
         "itemIds": [
             25818
@@ -1163,7 +1184,7 @@
     },
     {
         "id": 19792,
-        "text": "SLAY 1: bank Guard",
+        "text": "SLAY 1: bank up Guard",
         "color": "#FFB7FF00",
         "itemIds": [
             21268
@@ -1337,7 +1358,15 @@
             21175,
             19812,
             22218,
-            13069
+            27235,
+            27238,
+            27241,
+            33639,
+            7462,
+            28906,
+            20997,
+            13069,
+            10016
         ]
     },
     {
@@ -1351,7 +1380,7 @@
     },
     {
         "id": 19809,
-        "text": "W BIRTH: dks",
+        "text": "W BIRTH: dks dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1367,7 +1396,7 @@
     },
     {
         "id": 19810,
-        "text": "LEGS: batta",
+        "text": "LEGS: batta dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13115,
@@ -1425,7 +1454,7 @@
     },
     {
         "id": 22000,
-        "text": "DIGS 3: up",
+        "text": "DIGS 3: up dig",
         "color": "#FFB7FF00",
         "itemIds": [
             11194,
@@ -1438,10 +1467,14 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resourc n",
+        "text": "ROR: -resourc n dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
+            21132,
+            21134,
+            21136,
+            21138,
             13111,
             952,
             21800,
@@ -1506,7 +1539,7 @@
     },
     {
         "id": 24253,
-        "text": "W BIRTH: stone",
+        "text": "W BIRTH: stone dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1539,24 +1572,21 @@
     },
     {
         "id": 25498,
-        "text": "3 RESP: portal w dig",
+        "text": "SOUL: s dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
         ],
         "widgetIds": [
             {
-                "componentId": 10747962
+                "componentId": 10747942
             },
             {
-                "componentId": 14286997
+                "componentId": 46333957
             },
             {
-                "componentId": 14352385,
-                "childIndex": 3
-            },
-            {
-                "componentId": 14287010
+                "componentId": 4980758,
+                "childIndex": 24
             }
         ]
     },
@@ -1653,7 +1683,7 @@
     },
     {
         "id": 28911,
-        "text": "+MOTH: n Funbo",
+        "text": "+MOTH: n up Funbo",
         "color": "#FFB7FF00",
         "itemIds": [
             29090
@@ -1701,7 +1731,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wint: Crab",
+        "text": "1 BOAT Wint: Crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1734,7 +1764,7 @@
     },
     {
         "id": 31271,
-        "text": "BOAT Lled: dig",
+        "text": "1 BOAT Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1801,21 +1831,12 @@
     },
     {
         "id": 404,
-        "text": "DLS: +skullball",
+        "text": "3 FENK: +skullball",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            9790,
+            19621,
             6465
-        ]
-    },
-    {
-        "id": 405,
-        "text": "+3 APE ATOLL: agility",
-        "color": "#FF00FF00",
-        "itemIds": [
-            13140,
-            19525
         ],
         "widgetIds": [
             {
@@ -1829,8 +1850,19 @@
                 "childIndex": 3
             },
             {
-                "componentId": 14287018
+                "componentId": 14287012
             }
+        ]
+    },
+    {
+        "id": 405,
+        "text": "NEX MARIM: +agility",
+        "color": "#FF00FF00",
+        "itemIds": [
+            13140,
+            9790,
+            1963,
+            19525
         ]
     },
     {
@@ -1846,11 +1878,11 @@
     },
     {
         "id": 407,
-        "text": "TREE 3: castle chest",
+        "text": "DIA 1: castle chest",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            9790
+            13069
         ]
     },
     {
@@ -1877,26 +1909,23 @@
     },
     {
         "id": 410,
-        "text": "DIA A: dust devil",
+        "text": "DIA A: +dust devil",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13069
+            13069,
+            26674,
+            25177,
+            11865
         ]
     },
     {
         "id": 411,
-        "text": "FELDIP: warlock",
+        "text": "ATES 5: warlock",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            21389,
-            12404
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
+            29893
         ]
     },
     {
@@ -1917,32 +1946,34 @@
     },
     {
         "id": 413,
-        "text": "KHAZ: +mithril ore",
+        "text": "+SKIL 2: mithril ore",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             23680
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286976
-            }
         ]
     },
     {
         "id": 414,
-        "text": "+SAIL 4: +mith 2h",
+        "text": "PEST: +mith 2h",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            32399,
+            21389,
+            12407,
             2347,
             2359
         ],
         "widgetIds": [
+            {
+                "componentId": 39125017
+            },
             {
                 "componentId": 20447245
             }
@@ -1966,11 +1997,11 @@
     },
     {
         "id": 416,
-        "text": "CON 2: +yew log",
+        "text": "SLAY 1: +yew log",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            9790,
+            21268,
             28220
         ]
     },
@@ -1997,7 +2028,7 @@
     },
     {
         "id": 419,
-        "text": "DIA G: +swordfish",
+        "text": "DIA 9: +swordfish",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
@@ -2012,6 +2043,10 @@
         "itemIds": [
             13069,
             11095,
+            11097,
+            11099,
+            11101,
+            11103,
             1273,
             7936
         ]
@@ -2047,28 +2082,29 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: +shayz plate",
+        "text": "PEST: +shayz plate",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            32399,
+            21389,
+            12407,
             2347,
             13354
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125017
+            }
         ]
     },
     {
         "id": 424,
-        "text": "+SAIL 4: +nickel",
+        "text": "+SAIL 4: nickel",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
             32399,
             23680
         ]
-    },
-    {
-        "id": 12139,
-        "text": "Challenge",
-        "color": "#FF00FF00"
     }
 ]

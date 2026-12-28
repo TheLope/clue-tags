@@ -23,6 +23,7 @@ theme:
 nav:
   - Home: index.md
   - FAQ: faq.md
+  - Methodology: methodology.md
   - Changelog: changelog.md
   - Clue Details:
     - Clue Details: details/index.md
@@ -80,6 +81,10 @@ extra:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/bank-view.css
+validation:
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
 plugins:
   - search
   - macros:

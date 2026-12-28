@@ -6,6 +6,10 @@ icon: material/help-box
 
 If you have specific questions that are not answered here, have suggestions for improvements, or want to get involved in the community, please see the footer for a Discord invite
 
+This page covers how to read and use the tags. For why a teleport or item was chosen, see [Methodology](methodology.md)
+
+The tags expect you to have the items on the [Bank Tags](bank/index.md) page, and the unlocks for them. The full list is under [What you're assumed to have](methodology.md#what-youre-assumed-to-have)
+
 ## 2. Item Tag Hints
 
 If you're uncertain about a hint's meaning, click the clue to get additional info from the RuneLite Clue plugin
@@ -19,7 +23,7 @@ The teleport comes first, then what to do in the order you do it.
 
 Tags are kept short so they're readable on the clue scroll in your inventory. Words are only shortened when the text would run too far over the next item, or cover a letter you need.
 
-- e.g. `XER 5: cart B w` instead of `minecart`, so the `w` stays readable.
+- e.g. `XER 5: cart B w dig` instead of `minecart`, so the `w` stays readable.
 
 ### Spellbook Swap
 A teleport name preceded by a number indicates the spellbook associated with the teleport.
@@ -40,18 +44,20 @@ A number or letter after a teleport is its hotkey. See [Custom Swaps](./swaps/in
 
 Three-letter codes that aren't listed below, such as `AKS`, are fairy rings.
 
+If `XER` or `DIGS` highlights a cape instead of the item, go home and use the one mounted in your house.
+
 ### General shorthand
 
 | Shorthand | Explanation                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------- |
-| +         | Bank first                                                                                                 |
-| -         | Degear for wildy                                                                                           |
+| +         | Bank first. At the start, it's for the teleport's item and anything else the step needs. After the teleport, it's only for the step's item |
+| -         | Degear at a bank first, for the Wilderness, Entrana or a `naked` emote                                     |
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |
 | BOX       | POH jewellery box                                                                                          |
-| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius, `Sind` is Sindarpos and `L Undri` is Lemantolly Undri |
+| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius and `Sind` is Sindarpos                                |
 | HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                    |
-| NEX       | POH portal nexus                                                                                           |
+| NEX       | POH portal nexus, then the place named after it. `HARM` is Harmony Island and `MARIM` is Ape Atoll         |
 | OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                           |
 | POD       | Royal seed pod                                                                                             |
 | TREE      | POH spirit tree                                                                                            |
@@ -64,7 +70,7 @@ Click a group to open it.
 
     | Shorthand | Item                                                  |
     | --------- | ----------------------------------------------------- |
-    | ATES      | Pendant of ates                                       |
+    | ATES      | Pendant of Ates                                       |
     | BANN      | Western banner                                        |
     | BOOT      | Fremennik sea boots                                   |
     | BURN      | Burning amulet                                        |
@@ -86,6 +92,7 @@ Click a group to open it.
     | GSA       | Giantsoul amulet                                      |
     | HEAD      | Kandarin headgear                                     |
     | HILT      | Ghommal's hilt                                        |
+    | HUNT      | Hunter cape, in unmaxed tags                          |
     | LEGS      | Morytania legs                                        |
     | MAX       | Max cape                                              |
     | MAX K     | Max cape, then the boat named after it                |
@@ -108,7 +115,7 @@ Click a group to open it.
 
     | Shorthand | Item                             |
     | --------- | -------------------------------- |
-    | BOTD      | Book of the dead                 |
+    | BOTD      | Book of the Dead                 |
     | CHRON     | Chronicle                        |
     | DORG      | Dorgesh-kaan sphere              |
     | ECTO      | Ectophial                        |
@@ -118,7 +125,7 @@ Click a group to open it.
     | MANOR     | Draynor manor teleport tablet    |
     | MOTH      | Calcified moth, to Cam Torum     |
     | PHAR      | Pharaoh's sceptre                |
-    | QUET      | Quetzal whistle                  |
+    | QUET      | Quetzal whistle, then the place named after it |
     | RADA      | Rada's blessing                  |
     | SKULL     | Skull sceptre                    |
     | VM        | Volcanic Mine teleport           |
@@ -160,6 +167,7 @@ Click a group to open it.
     | Shorthand | Teleport                                |
     | --------- | --------------------------------------- |
     | CIV       | Civitas illa Fortis                     |
+    | KOUR      | Kourend Castle                          |
     | SEER      | Camelot teleport, set to Seers' Village |
     | TROL      | Trollheim                               |
     | WATCH     | Watchtower                              |
@@ -195,7 +203,7 @@ Click a group to open it.
     | Shorthand | Teleport                  |
     | --------- | ------------------------- |
     | A LIB     | Arceuus Library           |
-    | ARC HT    | Arceuus Home Teleport     |
+    | ARC HT    | Arceuus Home Teleport. If it's on cooldown, use `CIS` |
     | BATTL     | Battlefront               |
     | SALVE     | Salve Graveyard           |
     | FENK      | Fenkenstrain's Castle     |
@@ -211,15 +219,17 @@ Click a group to open it.
 
     | Shorthand       | Explanation                                                   |
     | --------------- | ------------------------------------------------------------- |
-    | n, e, s, w      | Compass direction from where you land                         |
+    | n, e, s, w      | The compass direction to click first when you land            |
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
     | balloon         | Take the hot air balloon                                      |
     | cart            | Take the minecart. The letter after it is the hotkey          |
     | gp              | Take the charter ship. The number after it is the hotkey      |
+    | l, r            | The left or right one of two things next to each other        |
     | naked           | Do the emote with nothing equipped                            |
     | pp              | Pickpocket                                                    |
     | row             | Take the rowboat or small boat                                |
+    | song            | Play the song on the clue for Cecilia                         |
     | stash           | Do the two emotes with the items from the STASH unit (medium) |
     | zip             | Take the zip line                                             |
 
@@ -256,7 +266,7 @@ Click a group to open it.
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
 
 ## 4. Boats
-Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row`.
+Recommended prioritization of boats with greater teleport focus. Related tier tags assume use of all boats listed here. The name after each one is how it's shown in tags, like `MAX K Bucc: row dig`.
 
 ### Non-master boats
 1. Tear of the Soul (Hard): `Tear`

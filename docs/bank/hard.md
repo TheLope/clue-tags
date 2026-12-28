@@ -11,6 +11,7 @@ icon: clue/hard
     - Ensure Protect Item prayer is enabled
     - **Significant items lost in the event of a PK death**:
         - **Master scroll book**: Only keep a small amount of teleport scrolls inside you're comfortable risking (30-50 ea)
+        - **Runes in the Divine rune pouch**: Locking protects the pouch, but not the runes in it
         - **Pharaoh's sceptre**
         - **Aranea boots**: To reduce risk, wear Dragon boots instead. They have the same Strength bonus, but you'll need to cut the web in `1 YANIL: dungeon`
     - **Lower risk option**: Wear an Amulet of strength and Ferocious gloves instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, and has the same max hit
@@ -27,4 +28,10 @@ icon: clue/hard
 - **Need a 5th free slot?** Drop the Ring of dueling. It's cheap, and easy to replace the next time you bank
 - Book of the Dead is only used for 1 step, so drop it as needed if you don't use thralls
 - **Daer Krand** (`+DRAK 3: Daer`): Needs the Slepe teleport on Drakan's medallion, unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. It lands inside the Sisterhood Sanctuary. Without it, use the Spider cave scroll and run southeast
-- **Mains**: For the Elemental Workshop step (`1 SEER: +key`), grab a Camelot teleport tablet along with the key to skip the Spellbook Swap
+- **Naked emote** (`ALQ: -naked Panic`): Bank what you're wearing first, but bring your fight gear in your inventory, as a Double agent attacks after the emote
+- **Elemental Workshop** (`1 SEER: sw bookcase`): Search the bookcase in the house for a Battered key, then use it on the workshop's wall. It also gives you a Slashed book if you don't have one, so keep 2 slots free
+- **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
+- To reduce inventory space, remove items in this order:
+    - **Ring of dueling** or **Skills necklace**: Each saves about 0.54 ticks per clue. The necklace saves more in unmaxed, so drop the Hunter cape instead there
+    - **Death runes**: Used for Vengeance, which saves about 0.6 ticks per clue. Unmaxed has a Hunter cape instead
+    - **Camulet**, **Pendant of Ates** or **Western banner**: Each saves about 0.6 ticks per clue
