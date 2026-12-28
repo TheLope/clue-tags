@@ -1,5 +1,6 @@
 Crafting*,Max cape
 Taverley,construct*
+*Hunter guild*,Hunter cape*
 Falador*,Achievement*
 Draynor village,Amulet of *glory*
 Fremennik dungeon,slayer ring*

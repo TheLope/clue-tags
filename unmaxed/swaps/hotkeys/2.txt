@@ -1,5 +1,6 @@
 Fishing*,Max cape
 Rimmington,construct*
+Black*,Hunter cape*
 Desert*,Achievement*
 Karamja,Amulet of *glory*
 Slayer tower,slayer ring*

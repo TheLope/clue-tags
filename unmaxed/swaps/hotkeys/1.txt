@@ -1,5 +1,6 @@
 Warrior*,Max cape
 Home,construct*
+Carnivorous*,Hunter cape*
 Ardougne*,Achievement*
 Edgeville,Amulet of *glory*
 *Stronghold*,slayer ring*
