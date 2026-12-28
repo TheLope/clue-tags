@@ -1961,15 +1961,19 @@
     },
     {
         "id": 414,
-        "text": "+SAIL 4: mith 2h",
+        "text": "PEST: +mith 2h",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            32399,
+            21389,
+            12407,
             2347,
             2359
         ],
         "widgetIds": [
+            {
+                "componentId": 39125017
+            },
             {
                 "componentId": 20447245
             }
@@ -2078,13 +2082,19 @@
     },
     {
         "id": 423,
-        "text": "+SAIL 4: shayz plate",
+        "text": "PEST: +shayz plate",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            32399,
+            21389,
+            12407,
             2347,
             13354
+        ],
+        "widgetIds": [
+            {
+                "componentId": 39125017
+            }
         ]
     },
     {
