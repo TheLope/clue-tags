@@ -229,8 +229,11 @@
     },
     {
         "id": 2836,
-        "text": "pigeon",
-        "color": "#FF4BB7FF"
+        "text": "DIA 1: ne pigeon",
+        "color": "#FF4BB7FF",
+        "itemIds": [
+            13069
+        ]
     },
     {
         "id": 2837,
