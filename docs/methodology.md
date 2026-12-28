@@ -292,7 +292,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.33\* | 1.95\* | 4.75\* | 2.57\* | 1.17\* | 1.29\* |
+    | Achievement diary cape | 1.33\* | 1.95\* | 4.89\* | 2.57\* | 1.17\* | 1.29\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.89 | 1.19 |  |  |
     | Book of the Dead |  | 0.27 | 1.69 | 0.30 | 1.48 | 1.66 |
@@ -332,7 +332,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Ring of wealth |  | 1.12 | 1.73 | 2.62 | 1.17 | 0.78 |
     | Royal seed pod |  |  |  | 0.89 |  |  |
     | Senntisten tablet | 0.56 | 0.60 |  |  |  |  |
-    | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
+    | Skills necklace | 0.46 | 1.19 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.13 | 0.80 | 0.72 |  |  |  |
     | Slayer ring |  |  | 1.28 |  | 1.43 |  |
     | Western banner |  |  |  | 0.59 | 0.48 |  |

@@ -37,6 +37,7 @@
     "2778": { "teleport": "RATS 4", "rule": "timed", "reason": "7 ticks faster in game than MAX B" },
     "2785": { "teleport": "COMB 2", "rule": "timed", "reason": "faster in game than GLORY 3" },
     "2797": { "teleport": "DIA D", "rule": "settled tie", "reason": "about even, and it avoids a Spellbook Swap" },
+    "2836": { "teleport": "DIA 1", "rule": "timed", "reason": "41 ticks with the log balance at 6 in game, against 42 to run from the guard" },
     "3495": { "teleport": "MAX B", "rule": "timed", "reason": "38 ticks, against 42 for the Pest control scroll, as its boat takes 16 ticks in game" },
     "3497": { "teleport": "ROW 3", "rule": "doors", "reason": "the doors to the other route are nearly always closed" },
     "3498": { "teleport": "ROW 3", "rule": "doors", "reason": "the doors to the other route are nearly always closed" },
