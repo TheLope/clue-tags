@@ -286,10 +286,10 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.33\* | 1.95\* | 4.72\* | 2.54\* | 1.17\* | 1.29\* |
+    | Achievement diary cape | 1.33\* | 1.95\* | 4.75\* | 2.57\* | 1.17\* | 1.29\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
-    | Ardougne cloak |  |  | 0.87 | 1.19 |  |  |
-    | Book of the Dead |  | 0.27 | 1.66 | 0.30 | 1.43 | 1.66 |
+    | Ardougne cloak |  |  | 0.89 | 1.19 |  |  |
+    | Book of the Dead |  | 0.27 | 1.69 | 0.30 | 1.48 | 1.66 |
     | Burning amulet |  |  |  | 1.43 |  |  |
     | Camulet |  |  |  | 0.57 |  |  |
     | Catherby tablet |  | 0.60 |  |  |  |  |
@@ -312,25 +312,25 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Khazard tablet |  | 0.20 |  |  |  |  |
     | Lassar tablet | 0.56 |  |  |  |  |  |
     | Master scroll book |  | 0.38 | 2.10 | 1.84 | 2.57 | 4.81 |
-    | Max cape | 0.26\* | 3.00\* | 2.02\* | 1.95\* | 4.65\* | 1.91\* |
+    | Max cape | 0.26\* | 3.00\* | 2.07\* | 1.95\* | 4.65\* | 1.92\* |
     | Morytania legs |  |  | 0.24 | 0.30 | 0.96 | 0.77 |
-    | Music cape |  | 0.20 | 0.48 |  |  | 2.00 |
-    | Necklace of passage | 0.56 | 0.36 | 0.94 | 1.49 |  |  |
+    | Music cape |  | 0.22 | 0.53 |  |  | 2.00 |
+    | Necklace of passage | 0.56 | 0.36 | 0.96 | 1.49 |  |  |
     | Pendant of Ates |  |  | 0.58 | 0.59 | 1.43 |  |
     | Pharaoh's sceptre |  |  |  | 0.89 | 1.00 |  |
     | Quest point cape |  | 0.20 | 0.43 |  | 1.39 | 0.72 |
-    | Quetzal whistle |  | 0.51 | 0.53 |  | 0.48 | 1.10 |
+    | Quetzal whistle |  | 0.51 | 0.53 |  | 0.48 | 1.11 |
     | Rada's blessing |  | 0.20 | 0.27 |  |  |  |
     | Ring of dueling |  | 0.52 | 0.65 | 0.54 |  |  |
     | Ring of the elements | 1.13 | 1.19 | 0.72 |  |  |  |
-    | Ring of wealth |  | 1.12 | 1.73 | 2.59 | 1.17 | 0.78 |
+    | Ring of wealth |  | 1.12 | 1.73 | 2.62 | 1.17 | 0.78 |
     | Royal seed pod |  |  |  | 0.89 |  |  |
     | Senntisten tablet | 0.56 | 0.60 |  |  |  |  |
     | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.13 | 0.80 | 0.72 |  |  |  |
-    | Slayer ring |  |  | 1.28 |  | 1.39 |  |
+    | Slayer ring |  |  | 1.28 |  | 1.43 |  |
     | Western banner |  |  |  | 0.59 | 0.48 |  |
-    | Xeric's talisman |  | 0.40 | 0.60 |  |  | 1.06 |
+    | Xeric's talisman |  | 0.40 | 0.63 |  |  | 1.06 |
 
 ### What a 5th free slot saves
 
