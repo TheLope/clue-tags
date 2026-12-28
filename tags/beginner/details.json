@@ -42,19 +42,10 @@
     },
     {
         "id": 4,
-        "text": "RATS 4: ne Brian",
+        "text": "TREE 7: w Brian",
         "color": "#FFC8C8C8",
-        "widgetIds": [
-            {
-                "componentId": 10747942
-            },
-            {
-                "componentId": 46333957
-            },
-            {
-                "componentId": 4980758,
-                "childIndex": 18
-            }
+        "itemIds": [
+            13280
         ]
     },
     {
