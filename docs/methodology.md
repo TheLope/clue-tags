@@ -183,7 +183,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 | Easy   | 3 | 67% | 35 |
 | Medium | 2 | 40% | 62 |
 | Hard   | 3 | 45% | 33 |
-| Elite  | 2 | 35% | 38 |
+| Elite  | 3 | 48% | 19 |
 | Master | 3 | 16% | 131 |
 
 ??? note "What each step is worth"
@@ -200,13 +200,14 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Hard   | 19890 | Drunken Dwarf        | 21 | 17 min |
     | Hard   | 3568  | Hamid                | 14 | 9 min |
     | Hard   | 2778  | Gerrant              | 7  | 2 min |
-    | Elite  | 12157 | Dominic              | 8  | 18 min |
-    | Elite  | 12086 | Island               | 4  | 6 min |
-    | Master | 686   | Isle of Souls mine   | About 50 | 24 min |
-    | Master | 519   | Island               | 4  | 7 min |
-    | Master | 724   | Lakes                | 4  | 1 min |
+    | Elite  | 12157 | Dominic              | 8  | 14 min |
+    | Elite  | 12086 | Island               | 4  | 5 min |
+    | Elite  | 25498 | Isle of Souls        | 4  | 5 min |
+    | Master | 519   | Island               | 4  | 9 min |
+    | Master | 686   | Isle of Souls mine   | 4  | 2 min |
+    | Master | 724   | Lakes                | 4  | 2 min |
 
-    None of them lose time, even if you're 25% faster. The closest are easy's fish crate, Dominic in medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest are easy's fish crate, Dominic in medium, Gerrant, and master's Isle of Souls mine and Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 

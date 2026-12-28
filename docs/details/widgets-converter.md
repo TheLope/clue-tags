@@ -12,7 +12,7 @@ This tool provides conversion for widget highlights, typically when game updates
 1. Click the Export button the top of the sidebar panel
     - ![Export](converters/images/export.png)
 2. Paste your Clue Details into the first box below
-3. Copy a mapping from the approptiate tab below, and paste into the second box
+3. Copy a mapping from the appropriate tab below, and paste into the second box
 
     _Copy button is provided on the right_
 
