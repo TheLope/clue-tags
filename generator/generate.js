@@ -147,6 +147,10 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
       const needed = teleport.items.flat();
       const carriedIn = (setup) => needed.some((item) => setup.carried.has(item));
       if (carriedIn(maxedBank) && !carriedIn(bank)) {
+        // With the bank trip, something you carry can be faster now
+        const [now, ...others] = [...options(tag, parts)].sort((a, b) => (b.key === parts.teleport) - (a.key === parts.teleport));
+        const cost = now?.ticks + (stepBanks(tag, parts) ? 0 : rules.putAway);
+        if (now?.key === parts.teleport && others.some((option) => !option.extraTrip && option.ticks < cost)) return reroute(tag, parts);
         return finish(tag, { ...parts, banks: true }, items, widgets);
       }
     }
