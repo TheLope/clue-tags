@@ -44,7 +44,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **Banking only for a teleport item** has to win by more than 3 ticks after counting the bank trip. That's 1 to put the item back, and 2 as closer than that is a tie. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
-- **Items in the setup are free to use.** Anything else adds a bank trip.
+- **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
 - **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
@@ -285,7 +285,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.23\* | 1.84\* | 4.41\* | 2.30\* | 0.83\* | 1.19\* |
+    | Achievement diary cape | 1.23\* | 1.84\* | 4.41\* | 2.30\* | 1.13\* | 1.19\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
     | Ardougne cloak |  |  | 0.77 | 1.08 |  |  |
     | Book of the Dead |  | 0.25 | 1.49 | 0.27 | 1.17 | 1.52 |
@@ -327,7 +327,7 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Senntisten tablet | 0.51 | 0.54 |  |  |  |  |
     | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.03 | 0.72 | 0.67 |  |  |  |
-    | Slayer ring |  |  | 1.18 |  | 1.35 |  |
+    | Slayer ring |  |  | 1.18 |  | 1.22 |  |
     | Western banner |  |  |  | 0.54 | 0.43 |  |
     | Xeric's talisman |  | 0.40 | 0.53 |  |  | 1.00 |
 

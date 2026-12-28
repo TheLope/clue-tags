@@ -7,6 +7,7 @@
     "obelisk": "The house obelisk stays on 6",
     "off the map": "Part of the route isn't on the map, such as a climb, stairs or landing inside",
     "coins": "No coins are carried for a fare",
+    "protection": "The other route passes monsters that need gear from the bank",
     "to time": "Another route looks faster on the map, and it needs timing in game"
   },
   "steps": {
@@ -64,7 +65,7 @@
     "19791": { "teleport": "MAX I", "rule": "off the map", "reason": "faster in game than the Watchtower, by climbing the wall" },
     "19798": { "teleport": "MAX J", "rule": "off the map", "reason": "the whirlpool route is slow" },
     "19799": { "teleport": "REV 1", "rule": "timed", "reason": "12 ticks in game, against 22 for a Carrallanger tablet" },
-    "19801": { "teleport": "DIA A", "rule": "to time", "reason": "the Slayer ring to the Slayer Tower looks 3 ticks faster" },
+    "19801": { "teleport": "DIA A", "rule": "protection", "reason": "30 ticks in game. The Slayer Tower's bloodvelds are past the aberrant spectres, so they need a Slayer helmet from the bank" },
     "19804": { "teleport": "PHAR 1", "rule": "timed", "reason": "22 ticks in game" },
     "19810": { "teleport": "LEGS", "rule": "timed", "reason": "faster in game than the Slayer ring to Tarn's Lair" },
     "19844": { "teleport": "3 BARRO", "rule": "timed", "reason": "faster in game than LEGS" },
