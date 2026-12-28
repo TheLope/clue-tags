@@ -271,6 +271,11 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     }
     const exception = version.exceptions[tag.id];
     if (exception?.replaceItem) made.itemIds = made.itemIds.map((item) => exception.replaceItem[item] ?? item);
+    if (exception?.bankForItem) {
+      made.itemIds = [...(made.itemIds ?? []), exception.bankForItem];
+      // One + covers everything
+      if (!made.text.includes("+")) made.text = made.text.replace(": ", ": +");
+    }
     if (exception?.tag) Object.assign(made, exception.tag);
     return made;
   });
