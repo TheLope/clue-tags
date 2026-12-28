@@ -34,7 +34,7 @@ node generator/test.mjs            takes away one teleport item at a time, and l
 Each route in `routes.json` is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `calm` or
 `suicide`, for whether hard would risk its normal gear there. Runs are measured on a map, and only to the
 entrance of dungeons, islands and locked rooms. The exceptions are 746, which was timed in game, and some that the map gets
-wrong: 13, 592, 2837, 3497, 3498, 12100, 19776, 19791, 19798 and 21524. Those are estimates that agree with the order found in game, apart from
+wrong: 13, 2837, 3497, 3498, 12100, 19776, 19791, 19798 and 21524. Those are estimates that agree with the order found in game, apart from
 19776, which hasn't been timed. The [methodology page](../docs/methodology.md) explains how.
 
 ## How a tag is made
