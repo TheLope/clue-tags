@@ -61,14 +61,16 @@
     },
     {
         "id": 506,
-        "text": "ROW 1: Runolf",
+        "text": "BOX K: Runolf",
         "color": "#FFFF5A00",
         "itemIds": [
-            11980,
-            11982,
-            11984,
-            11986,
-            11988
+            9790
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666246,
+                "childIndex": 5
+            }
         ]
     },
     {
@@ -1909,32 +1911,32 @@
     },
     {
         "id": 650,
-        "text": "ROW 3: party dig",
+        "text": "SKIL 2: party dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            11980,
-            11982,
-            11984,
-            11986,
-            11988,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             952
         ]
     },
     {
         "id": 651,
-        "text": "BOX G: cow dig",
+        "text": "SKIL 3: cow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            9790,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 7
-            }
         ]
     },
     {
@@ -2252,16 +2254,18 @@
     },
     {
         "id": 678,
-        "text": "ROW 1: nw dig",
+        "text": "BOX K: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            11980,
-            11982,
-            11984,
-            11986,
-            11988,
+            9790,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666246,
+                "childIndex": 5
+            }
         ]
     },
     {
@@ -3661,18 +3665,17 @@
     },
     {
         "id": 775,
-        "text": "BOX J: w dig",
+        "text": "SKIL 6: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            9790,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 10
-            }
         ]
     },
     {
@@ -3701,18 +3704,17 @@
     },
     {
         "id": 777,
-        "text": "BOX J: swamp dig",
+        "text": "SKIL 6: swamp dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            9790,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 38666245,
-                "childIndex": 10
-            }
         ]
     },
     {
