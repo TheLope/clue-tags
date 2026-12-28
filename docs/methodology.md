@@ -214,6 +214,12 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 They're judged like minigame teleports, by what's left after counting the times you run out. `MAX 6` would also be 1 tick faster for medium's `AKS: ne Fycie`, but past about 50 mediums a day that would lose time, as the other two medium steps save 5 and 10 ticks.
 
+### Home teleport
+
+The Arceuus Home Teleport (`ARC HT`) has a 30 minute cooldown. One medium and three master steps use it, and nothing else does, so there's nothing to save it for. If it isn't ready, take the fairy ring `CIS` instead, which is about 8–22 ticks slower. In master, that happens about once every 95 clues.
+
+It's counted as 28 ticks: 24 from the OSRS Wiki, plus 4 for the Spellbook Swap.
+
 ### Boats
 
 You can have 5 boats, so the 5 that save the most are used. A boat for a single tier is only worth moving if the trip takes less time than it saves.
