@@ -178,6 +178,14 @@ minigame_limit: 3
 # Steps that use the Max cape's Hunter teleports, which share 5 a day
 hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
 
+# Steps where you go up a floor after landing, so the tag says up, top or climb
+upstairs: [
+  12, 2677, 2678, 2680, 2687, 2691, 2694, 2703, 2708, 2710, 2711, 3495, 3497, 3502, 3507, 3508,
+  3514, 10206, 12169, 12182, 12191, 19828, 23163, 28913, 2819, 2834, 2836, 2840, 2855, 3606, 7299,
+  10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12584, 19857, 19860,
+  19906, 12078, 12080, 12100, 12144, 12145, 19791, 19792, 22000, 23147, 28911, 511, 531, 546, 561
+]
+
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
 
@@ -607,7 +615,6 @@ step_buttons:
   580: 30736400  # BTN_ENT
   628: 29229098  # DRAGON_AMULET
   642: 20447256  # MEDHELM
-  671: 30736397  # BTN_CAST
   2821: 30736401  # BTN_TAV
   3579: 30736400  # BTN_ENT
   10270: 30736397  # BTN_CAST

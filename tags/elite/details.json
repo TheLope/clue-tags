@@ -801,7 +801,7 @@
     },
     {
         "id": 12145,
-        "text": "1 SEER: agi crate",
+        "text": "1 SEER: agi up crate",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1167,7 +1167,7 @@
     },
     {
         "id": 19792,
-        "text": "SLAY 1: bank Guard",
+        "text": "SLAY 1: bank up Guard",
         "color": "#FFB7FF00",
         "itemIds": [
             21268
@@ -1258,12 +1258,19 @@
     },
     {
         "id": 19800,
-        "text": "SLAY 3: +basilisk",
+        "text": "W BIRTH: +basilisk",
         "color": "#FFB7FF00",
         "itemIds": [
-            21268,
             24266,
             31113
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286968
+            }
         ]
     },
     {
@@ -1666,7 +1673,7 @@
     },
     {
         "id": 28911,
-        "text": "+MOTH: n Funbo",
+        "text": "+MOTH: n up Funbo",
         "color": "#FFB7FF00",
         "itemIds": [
             29090

@@ -229,7 +229,7 @@
     },
     {
         "id": 2836,
-        "text": "DIA 1: ne pigeon",
+        "text": "DIA 1: ne up pigeon",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
@@ -440,7 +440,7 @@
     },
     {
         "id": 2855,
-        "text": "MUSIC: Donovan",
+        "text": "MUSIC: up Donovan",
         "color": "#FF4BB7FF",
         "itemIds": [
             13222
@@ -632,7 +632,7 @@
     },
     {
         "id": 3606,
-        "text": "se house",
+        "text": "se house up",
         "color": "#FF4BB7FF"
     },
     {
@@ -1231,7 +1231,7 @@
     },
     {
         "id": 10266,
-        "text": "DIA F: agi stash",
+        "text": "DIA F: agi up stash",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
@@ -1993,7 +1993,7 @@
     },
     {
         "id": 19761,
-        "text": "BOTD 3: ne",
+        "text": "BOTD 3: ne up",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
@@ -2031,7 +2031,7 @@
     },
     {
         "id": 19764,
-        "text": "PASS 1: Traiborn",
+        "text": "PASS 1: up Traiborn",
         "color": "#FF4BB7FF",
         "itemIds": [
             21146,

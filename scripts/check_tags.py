@@ -414,6 +414,10 @@ def check_limits(where, tier, tags, faq):
         if t.teleport in ("MAX 6", "MAX 7", "HUNT 1", "HUNT 2") and t.id not in RULES["hunter_steps"]:
             report("hunter-teleports", where, t.id, f"'{t.text}' shares 5 teleports a day. Check the limit still holds, then add it to hunter_steps")
 
+    for t in tags:
+        if t.id in RULES["upstairs"] and not {"up", "top", "climb"} & set(t.text.replace("+", " ").split()):
+            report("upstairs", where, t.id, f"'{t.text}' goes up a floor, so it should say up, top or climb")
+
     section = "### Master boats" if tier == "master" else "### Non-master boats"
     boats = set(re.findall(r"`(\w+)`", faq.split(section)[1].split("###")[0]))
     if len(boats) > 5:
