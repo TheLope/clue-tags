@@ -55,7 +55,7 @@
     },
     {
         "id": 2811,
-        "text": "GAME 2: s +rope dig",
+        "text": "GAME 2: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             3853,
@@ -66,7 +66,6 @@
             3863,
             3865,
             3867,
-            954,
             952
         ]
     },
