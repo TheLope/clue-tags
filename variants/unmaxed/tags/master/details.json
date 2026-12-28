@@ -361,7 +361,7 @@
     },
     {
         "id": 530,
-        "text": "DJR: nw dig",
+        "text": "DJR: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             9790,
@@ -2679,7 +2679,7 @@
     },
     {
         "id": 706,
-        "text": "CON 8: sw dig",
+        "text": "CON 8: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3266,7 +3266,7 @@
     },
     {
         "id": 747,
-        "text": "W CRAB: -se dig",
+        "text": "W CRAB: -s dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,

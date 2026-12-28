@@ -218,7 +218,7 @@ Click a group to open it.
 
     | Shorthand       | Explanation                                                   |
     | --------------- | ------------------------------------------------------------- |
-    | n, e, s, w      | Compass direction from where you land                         |
+    | n, e, s, w      | The compass direction to click first when you land            |
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
     | balloon         | Take the hot air balloon                                      |

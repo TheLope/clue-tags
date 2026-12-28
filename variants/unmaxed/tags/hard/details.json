@@ -1120,7 +1120,7 @@
     },
     {
         "id": 7258,
-        "text": "CAMU 2: nw dig",
+        "text": "CAMU 2: ne dig",
         "color": "#FFC15FFF",
         "itemIds": [
             6707,
@@ -1436,7 +1436,7 @@
     },
     {
         "id": 12548,
-        "text": "DUEL 2: s Jig",
+        "text": "DUEL 2: se Jig",
         "color": "#FFFF00AF",
         "itemIds": [
             2552,
@@ -2507,7 +2507,7 @@
     },
     {
         "id": 29859,
-        "text": "ATES 2: e Panic",
+        "text": "ATES 2: ne Panic",
         "color": "#FFFF00AF",
         "itemIds": [
             29893

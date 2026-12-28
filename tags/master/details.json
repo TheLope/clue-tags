@@ -347,7 +347,7 @@
     },
     {
         "id": 530,
-        "text": "DJR: nw dig",
+        "text": "DJR: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -2597,7 +2597,7 @@
     },
     {
         "id": 706,
-        "text": "MAX H: sw dig",
+        "text": "MAX H: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3185,7 +3185,7 @@
     },
     {
         "id": 747,
-        "text": "W CRAB: -se dig",
+        "text": "W CRAB: -s dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,

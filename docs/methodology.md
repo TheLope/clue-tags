@@ -304,7 +304,7 @@ Combat gear is chosen by how fast it kills. It's compared by the average ticks t
 The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules for writing one:
 
 - **Order:** the teleport first, then each thing in the order you do it.
-- **Directions:** the way to start running when you land, for places you might not recognise. They're left out where most players already know the way, such as a well-known NPC. Older tags don't all follow this.
+- **Directions:** where to click first when you land, for places you might not recognise. You can click across a wall, fence or river, and your character finds the way around. They're left out where most players already know the way, such as a well-known NPC.
 - **`dig`** ends every dig tag. If the line is too long, it's the word that gets covered, and nothing useful is lost.
 - **`-`** means you degear at a bank first. That's for the Wilderness, for Entrana, where weapons aren't allowed, or for a `naked` emote, as a setup has too few free slots to take everything off. These are best left until you've done the steps that need your gear.
 - **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
@@ -346,7 +346,7 @@ For players without a Max cape. About 1 in 10 tags change. It assumes you have t
 | Everything else | The next fastest teleport, which can be the Fishing, Strength or Hunter cape |
 
 - **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries.
-- **The rest of the tag stays the same**, apart from the direction to run in.
+- **The rest of the tag stays the same**, apart from the direction.
 - **`HUNT 1` and `HUNT 2`** share 5 teleports per day, like `MAX 6` and `MAX 7`.
 - **Feldip hills scrolls** are used more: 0.05 per medium clue and 0.03 per master. Caskets still give more than that.
 

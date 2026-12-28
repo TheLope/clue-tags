@@ -560,7 +560,7 @@
     },
     {
         "id": 3596,
-        "text": "SKIL 3: w dig",
+        "text": "SKIL 3: e dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             11968,
@@ -755,7 +755,7 @@
     },
     {
         "id": 3617,
-        "text": "DIA 6: w Kangai",
+        "text": "DIA 6: sw Kangai",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069
