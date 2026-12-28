@@ -352,13 +352,13 @@ You run out of room when items left over from a bank step take up slots at an em
 | ------ | ------------------- | --------------------------- |
 | Easy   | 0    | 0.16 |
 | Medium | 0    | 0.29 |
-| Hard   | 0.14 | 0.38, for the next item that would go there |
-| Elite  | 0.11 | 0.48 |
-| Master | 0.8  | 0.72, or 0.78 with the gear in review |
+| Hard   | 0.11 | 0.38, for the next item that would go there |
+| Elite  | 0.10 | 0.48 |
+| Master | 0.8  | 0.70 |
 
-- Putting an item back at a bank costs 1 tick, dropping a cheap one costs 1, and an extra bank trip costs 10
+- Putting an item back at a bank costs 1 tick, and an extra bank trip costs 10. Dropping one is free, as you can do it between steps
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
-- **Caskets:** easy and medium keep theirs in its own slot, as you don't bank between clues. From hard up, it's banked when you pick up the next clue. If you skip that more than about 1 in 5 times in hard, or 2 in 5 in elite, a 5th slot starts to pay off
+- **Caskets:** easy and medium keep theirs in its own slot, as you don't bank between clues. From hard up, it's banked when you pick up the next clue. If you skip that more than about 3 in 10 times in hard, or half the time in elite, a 5th slot starts to pay off
 - Which items are left over, and which are used up on the step, is judged by their names
 - Master is close enough to go either way. Mains can get the slot for free with a Chugging barrel, as it holds several potions but only works next to a bank
 - Teleport tablets are carried as a stack, so they aren't a good thing to drop. Irons have to make them, so a setup for irons could choose differently
@@ -376,7 +376,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.3 | 0.48 | No |
-| Master | 0.8 | 0.72 | Not yet. It's being looked at with the master gear |
+| Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
 
 It assumes:
 
