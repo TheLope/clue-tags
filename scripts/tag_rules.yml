@@ -444,7 +444,7 @@ puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 1258
 optional_items:
   558: {steps: [648], reason: "Mind rune, for Mind Altar Teleport"}
   561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
-  1963: {steps: [505, 19808, 19884], reason: "Banana, for Ape Atoll Teleport"}
+  1963: {steps: [405, 505, 19808, 19884], reason: "Banana, for Ape Atoll Teleport"}
   22599: {steps: [500, 549], reason: "Icy basalt, for Weiss"}
   8012: {steps: [19791], reason: "Watchtower teleport tablet"}
   19617: {steps: [648], reason: "Mind Altar teleport tablet"}

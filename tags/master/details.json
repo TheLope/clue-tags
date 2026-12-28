@@ -1741,10 +1741,10 @@
     },
     {
         "id": 637,
-        "text": "+SLAY 5: rune",
+        "text": "ETC 2: +rune",
         "color": "#FFFF5A00",
         "itemIds": [
-            21268,
+            23946,
             25549,
             25551,
             25553,
