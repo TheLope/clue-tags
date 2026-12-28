@@ -14,6 +14,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - **Teleports:** the fastest route wins, counting any bank trip it needs. See [Choosing a teleport](#choosing-a-teleport).
 - **Setups:** each slot goes to whatever saves the most time per clue. See [Choosing a setup](#choosing-a-setup).
 - **Tags:** the teleport comes first, then each thing in the order you do it. See [Writing a tag](#writing-a-tag).
+- **Unmaxed:** starts from maxed, and only changes what it has to. See [Other versions](#other-versions).
 - **Think something is wrong?** The weakest points are listed under [What could be wrong](#what-could-be-wrong).
 
 ## What you're assumed to have
@@ -28,7 +29,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need
 
-The unmaxed version only changes what the Max cape does. It uses the Construction, Fishing, Strength and Hunter capes instead, with the Hunter Guild teleport unlocked, and still assumes everything else on this list.
+This is for maxed, which is the baseline for the whole page. What changes in unmaxed is under [Other versions](#other-versions).
 
 `XER 3: sw dig` in hard, and `DIGS 2: zip dig` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
 
@@ -53,7 +54,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
-- **The Crafting Guild** is used for banking. In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. That takes 10 ticks too.
+- **The Crafting Guild** is used for banking.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
@@ -181,31 +182,11 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 ### Max cape Hunter teleports
 
-`MAX 6` and `MAX 7` share 5 teleports per day, and so do `HUNT 1` and `HUNT 2` in unmaxed. No other teleport in the tags has a daily limit. Masters use one about every 13 clues, so there's about a 5% chance of needing a 6th at 35 masters a day.
+`MAX 6` and `MAX 7` share 5 teleports per day. No other teleport in the tags has a daily limit. Masters use one about every 13 clues, so there's about a 5% chance of needing a 6th at 35 masters a day.
 
 ### Boats
 
 You can have 5 boats, so the 5 that save the most are used. A boat for a single tier is only worth moving if the trip takes less time than it saves.
-
-### Scrolls and charges for irons
-
-Scrolls are treated as free when caskets give more than the tags use:
-
-| Scroll       | Tier   | Used per clue | Received per casket |
-| ------------ | ------ | ------------- | ------------------- |
-| Lumberyard   | Easy   | 0.05  | 0.07 |
-| Lumberyard   | Medium | 0.05  | 0.09 |
-| Lumberyard   | Hard   | 0.03  | 0.15 |
-| Feldip hills | Medium, unmaxed | 0.05 | 0.09 |
-| Feldip hills | Hard   | 0.03  | 0.15 |
-| Feldip hills | Elite  | 0.04  | 0.25 |
-| Feldip hills | Master | 0.01 (0.03 unmaxed) | 0.31 |
-| Lunar isle   | Master | 0.01  | 0.31 |
-
-- **Key master** scrolls don't come from caskets, so they're costly for irons.
-- **Jewellery charges** are treated as free, as you swap them during a normal bank visit.
-- **Rings of wealth** have to be recharged at the Fountain of Rune. One trip with 27 rings lasts about 450 hard clues or 1,750 masters.
-- **Tablets** take irons longer to make than they save, so tags use Spellbook Swap. Pages mention a tablet for mains where a step already banks.
 
 ## Choosing a setup
 
@@ -230,7 +211,7 @@ The 28 slots are filled in this order:
 
 1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
-3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead. That's why unmaxed medium carries a Hunter cape and not the key ring.
+3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
 Combat gear is chosen separately, by its kill times. See [Fights](#fights).
@@ -409,6 +390,66 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Jewellery:** every number of charges, so it works until it runs out
 - **Suicide steps:** everything you take, and the tag is red
 - **Emote steps** name the emote, except in medium, where two are needed so the tag says `stash`
+
+## Other versions
+
+Maxed is the baseline, and everything above describes it. Each version here starts from the maxed tags and setups, and only lists what it changes. Every other rule and assumption stays the same.
+
+### Unmaxed
+
+For players without a Max cape. About 1 in 10 tags change. It assumes you have the Construction, Fishing, Strength and Hunter capes instead, with the Hunter Guild teleport unlocked.
+
+**Teleports**
+
+| Max cape | Unmaxed uses |
+| -------- | ------------ |
+| Crafting Guild, for bank trips | Achievement diary cape to Shantay Pass (`DIA 2`), which is 10 ticks too. A step done at a bank says `BANK`, as any will do |
+| House portals, `MAX A` to `MAX J` | Construction cape, `CON 1` to `CON A` |
+| Boats, `MAX K` | Teleport to Boat with a Spellbook Swap, `1 BOAT` |
+| Everything else | The next fastest teleport, which can be the Fishing, Strength or Hunter cape |
+
+- **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries.
+- **The rest of the tag stays the same**, apart from the direction to run in.
+- **`HUNT 1` and `HUNT 2`** share 5 teleports per day, like `MAX 6` and `MAX 7`.
+- **Feldip hills scrolls** are used more: 0.05 per medium clue and 0.03 per master. Caskets still give more than that.
+
+**Setups**
+
+The Construction cape takes the Max cape's spot in every tier. These also change:
+
+| Tier   | Maxed carries | Unmaxed carries | Why |
+| ------ | ------------- | --------------- | --- |
+| Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
+| Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
+| Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
+
+**Items for a step**
+
+The Max cape also counts as these, so only unmaxed banks for them:
+
+- **Graceful cape**, for Falo's Graceful step in master
+- **Chef's hat**, to get into the Cooks' Guild in hard
+
+### Ironman
+
+There isn't a separate version yet. The maxed tags already avoid using more scrolls than irons get.
+
+Scrolls are treated as free when caskets give more than the tags use:
+
+| Scroll       | Tier   | Used per clue | Received per casket |
+| ------------ | ------ | ------------- | ------------------- |
+| Lumberyard   | Easy   | 0.05  | 0.07 |
+| Lumberyard   | Medium | 0.05  | 0.09 |
+| Lumberyard   | Hard   | 0.03  | 0.15 |
+| Feldip hills | Hard   | 0.03  | 0.15 |
+| Feldip hills | Elite  | 0.04  | 0.25 |
+| Feldip hills | Master | 0.01  | 0.31 |
+| Lunar isle   | Master | 0.01  | 0.31 |
+
+- **Key master** scrolls don't come from caskets, so they're costly for irons.
+- **Jewellery charges** are treated as free, as you swap them during a normal bank visit.
+- **Rings of wealth** have to be recharged at the Fountain of Rune. One trip with 27 rings lasts about 450 hard clues or 1,750 masters.
+- **Tablets** take irons longer to make than they save, so tags use Spellbook Swap. Pages mention a tablet for mains where a step already banks.
 
 ## What could be wrong
 

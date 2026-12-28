@@ -54,6 +54,11 @@ def report(rule, where, step, message):
         problems.append((rule, where, step, message))
 
 
+def changes(variant, table):
+    """What a version changes from maxed. Maxed is the baseline, so it changes nothing."""
+    return RULES["versions_change"].get(variant, {}).get(table) or {}
+
+
 def path_for(variant, relative):
     """The unmaxed site only holds the files that differ from maxed."""
     if variant != "maxed":
@@ -351,7 +356,7 @@ def check_teleports(where, tags, bank, worn):
 
 def check_step_needs(where, variant, tags):
     """Tags highlight everything in step_needs, and anything else they highlight has another reason."""
-    needs, extra = RULES["step_needs"], RULES["unmaxed_step_needs"] if variant == "unmaxed" else {}
+    needs, extra = RULES["step_needs"], changes(variant, "step_needs")
     kit = {item for group in RULES["suicide_kit"] for item in group}
     for t in tags:
         if t.text.startswith("Unobtainable"):
@@ -522,7 +527,7 @@ def check_variants(tier, maxed, unmaxed, carried):
             if u.text != wanted:
                 report("variants", where, m.id, f"'{m.text}' should be '{wanted}' in unmaxed, not '{u.text}'")
         if m.text == u.text:
-            extra = capes | set(RULES["unmaxed_step_needs"].get(m.id, []))
+            extra = capes | set(changes("unmaxed", "step_needs").get(m.id, []))
             if set(m.items) - extra != set(u.items) - extra or set(m.widgets) != set(u.widgets):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
         # An item can be carried in one version and banked in the other. check_banking checks which
@@ -536,11 +541,11 @@ def check_variants(tier, maxed, unmaxed, carried):
             report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
         # A different teleport still needs the same items for the step
         if m.text != u.text and not m.teleport.startswith("Unobtainable"):
-            different = (set(m.items) ^ set(u.items)) - (teleport_items() - set(RULES["start_items"])) - set(RULES["unmaxed_step_needs"].get(m.id, []))
+            different = (set(m.items) ^ set(u.items)) - (teleport_items() - set(RULES["start_items"])) - set(changes("unmaxed", "step_needs").get(m.id, []))
             if different:
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' don't both highlight {sorted(different)}")
         only_plus = m.text != u.text and m.text.replace("+", "") == u.text.replace("+", "")
-        if only_plus and m.id not in RULES["unmaxed_step_needs"]:
+        if only_plus and m.id not in changes("unmaxed", "step_needs"):
             if not any((item in carried["maxed"]) != (item in carried["unmaxed"]) for item in m.items):
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' only differ by the +, but both setups carry the same items for it")
 
@@ -583,7 +588,7 @@ def check_bank_variants(tier, maxed, unmaxed):
     where = f"{tier} bank tags"
     capes = CAPES["maxed"] | CAPES["unmaxed"]
     m, u = (Counter("cape" if item in capes else item for item in bank.values()) for bank in (maxed, unmaxed))
-    allowed = RULES["bank_differences"].get(tier, {})
+    allowed = changes("unmaxed", "bank_differences").get(tier, {})
     different = {item for item in m | u if m[item] != u[item]}
     for item in sorted(different - set(allowed), key=str):
         report("bank-variants", where, item, f"maxed has {m[item]} of item {item} and unmaxed has {u[item]}. If that's right, add it to bank_differences")
@@ -601,9 +606,7 @@ def check_setups(variant):
     for tier in TIERS[1:]:
         setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
         free = 28 - sum(bool(item) for items in setup["inventory"] for item in items)
-        expected = RULES["free_slots"][tier]
-        if variant == "unmaxed":
-            expected = RULES["unmaxed_free_slots"].get(tier, expected)
+        expected = changes(variant, "free_slots").get(tier, RULES["free_slots"][tier])
         if free != expected:
             report("free-slots", f"{variant} setups", tier, f"{tier} has {free} free slots, not {expected}")
         for row, items in enumerate(setup["inventory"], 1):

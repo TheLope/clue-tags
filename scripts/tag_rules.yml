@@ -584,10 +584,6 @@ step_needs:
   741: [995]  # Coins
   752: [13111]  # Wilderness sword 4
   779: [32017]  # Dragon keel parts
-# Extra items for a step that only unmaxed needs
-unmaxed_step_needs:
-  625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
-  19853: [1949]  # Chef's hat, to get into the Cooks' Guild. In maxed, the Max cape does that
 
 # Buttons to click during a step, in the balloon, smithing and crafting menus
 step_buttons:
@@ -600,26 +596,6 @@ step_buttons:
   3579: 30736400  # BTN_ENT
   10270: 30736397  # BTN_CAST
   12190: 30736401  # BTN_TAV
-
-# Items that only one version of a bank tag has, or has more of. Capes are left out
-bank_differences:
-  easy:
-    9949: Hunter cape, for unmaxed
-    32399: Sailors' amulet, for unmaxed
-  medium:
-    9799: Fishing cape, for unmaxed
-    9949: Hunter cape, for unmaxed
-  hard:
-    1949: Chef's hat, for unmaxed 19853
-    9799: Fishing cape, for unmaxed
-    9949: Hunter cape, for unmaxed
-  elite:
-    9751: Strength cape, for unmaxed
-    9799: Fishing cape, for unmaxed
-  master:
-    9949: Hunter cape, for unmaxed
-    11852: Graceful cape, for unmaxed 625
-    21802: Revenant cave teleport, for unmaxed
 
 # The item each teleport uses. Any one of them is enough, as "charged" covers the rest.
 teleport_items:
@@ -703,8 +679,6 @@ moved_items:
 
 # Inventory slots each setup leaves free
 free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
-# Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
-unmaxed_free_slots: {hard: 4}
 
 # The clue or item that is each bank tag's icon
 clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
@@ -784,3 +758,35 @@ buttons:
   39125055: Bookofscrolls.TELEPORTSCROLL_SPIDERCAVE
   46333957: SideChannels.TAB_3
   62193676: QuetzalwhistleMenu.ICONS
+
+# ---------------------------------------------------------------------------
+# Versions. Everything above is for maxed, which is the baseline. Each version here only
+# lists what it changes, so a new one, such as ironman, gets its own block.
+# ---------------------------------------------------------------------------
+versions_change:
+  unmaxed:
+    # Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
+    free_slots: {hard: 4}
+    # Extra items for a step that maxed doesn't need
+    step_needs:
+      625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
+      19853: [1949]  # Chef's hat, to get into the Cooks' Guild. In maxed, the Max cape does that
+    # Items that only this bank tag or the maxed one has, or has more of. Capes are left out
+    bank_differences:
+      easy:
+        9949: Hunter cape
+        32399: Sailors' amulet
+      medium:
+        9799: Fishing cape
+        9949: Hunter cape
+      hard:
+        1949: Chef's hat, for 19853
+        9799: Fishing cape
+        9949: Hunter cape
+      elite:
+        9751: Strength cape
+        9799: Fishing cape
+      master:
+        9949: Hunter cape
+        11852: Graceful cape, for 625
+        21802: Revenant cave teleport
