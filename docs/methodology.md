@@ -360,7 +360,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
-| Hard   | 0.2 | 0.54 | No |
+| Hard   | 0.2 | 0.51 | No |
 | Elite  | 0.5 | 0.43 | No, as it's a tie |
 | Master | 0.9 | 0.65 | Not yet. It's being looked at with the master gear |
 
@@ -402,7 +402,6 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
 - **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
-
 - **Red** is a warning that you might teleport into the Wilderness with something to lose. Other tags use their tier's colour, with separate ones for hard's Uri steps and elite's Sherlock steps.
 - **Medium's `stash`, and the exact wording of each tag,** are preferences. Better wording is welcome.
 

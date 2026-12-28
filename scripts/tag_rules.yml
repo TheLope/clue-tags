@@ -54,7 +54,7 @@ start_items: [19939, 23183, 13140]  # Strange devices, Kandarin headgear 4
 suicide_kit:
   - [21800]  # Enchanted symbol
   - [27652]  # Webweaver bow (u)
-  - [21820]  # Revenant cave shard
+  - [21820]  # Revenant ether
   - [13280, 13069]  # Max cape, Achievement diary cape
   - [23742, 24644]  # Divine ranging and bastion potion(1)
   - [24621]  # Blighted vengeance sack
@@ -165,7 +165,7 @@ last_section: {elite: 23146, master: 19835}
 # What the Webweaver bow always goes with on suicide steps: a name, then any of these items
 bow_kit:
   symbol: [Enchanted symbol, 21800]
-  shard: [Revenant cave shard, 21820]
+  ether: [Revenant ether, 21820]
   potion: [Divine ranging or bastion potion, 23742, 24644]
 
 # House jewellery box: each section's component, and the keys it lists
