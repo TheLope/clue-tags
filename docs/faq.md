@@ -55,7 +55,7 @@ If `XER` or `DIGS` highlights a cape instead of the item, go home and use the on
 | BANK      | Any bank, for steps done with banked items                                                                 |
 | BOAT      | Teleport to Boat, then the boat named after it                                                             |
 | BOX       | POH jewellery box                                                                                          |
-| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius, `Sind` is Sindarpos and `L Undri` is Lemantolly Undri |
+| GLIDE     | Seed pod&rarr;climb up to glider. `Gand` is Gandius and `Sind` is Sindarpos                                |
 | HIDEOUT   | Fairy ring to the Fairy Queen's hideout                                                                    |
 | NEX       | POH portal nexus                                                                                           |
 | OBEL      | POH obelisk, kept set to 6 (Level 50 Wilderness)                                                           |
