@@ -32,6 +32,23 @@ for (const tier of TIERS) {
   if (serialise(make(tier, maxedBanks[tier], maxed).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
 }
 
+// A direction says where to click first, so it's within one compass step of the furthest spot you can click on the route
+const COMPASS_ORDER = ["n", "ne", "e", "se", "s", "sw", "w", "nw"];
+const LANDMARKS = ["wall", "gate", "around", "bank", "stair", "exit"];
+const clicks = JSON.parse(read("generator/clicks.json"));
+for (const folder of ["tags", `${unmaxed.folder}/tags`]) {
+  for (const tier of TIERS) {
+    for (const { id, text } of JSON.parse(read(`${folder}/${tier}/details.json`))) {
+      const [name, words = ""] = text.split(": ");
+      const [word, next] = words.replace(/[-+]/g, "").split(" ");
+      const wanted = clicks[id]?.[name.replace(/^\+/, "").replace(/^[1-4] /, "")];
+      if (!wanted || !COMPASS_ORDER.includes(word) || LANDMARKS.includes(next)) continue;
+      const apart = Math.abs(COMPASS_ORDER.indexOf(word) - COMPASS_ORDER.indexOf(wanted));
+      if (Math.min(apart, 8 - apart) > 1) report("direction isn't where you click first", `${folder} ${id}: ${text}, but the route goes ${wanted}`);
+    }
+  }
+}
+
 for (const step of why()) {
   if (!step.rule) report("no rule explains", `${step.tier} ${step.id}: ${step.text} takes ${step.ticks} ticks, and ${step.best.key} takes ${step.best.ticks}. See why.mjs`);
 }

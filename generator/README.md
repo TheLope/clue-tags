@@ -26,6 +26,7 @@ node generator/test.mjs            takes away one teleport item at a time, and l
 | `energy.js` | Works out what a stamina potion saves |
 | `settled.json` | Close calls that are already decided, mostly by timing them in game |
 | `delays.json` | Routes that use a shortcut, door or transport with no listed time |
+| `clicks.json` | Where you click first on each route, to check the directions |
 | `why.mjs` | Says which rule or timing decides each step |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 | `generate.js` | The generator. It only works on the data it's given, so a browser can run it too |
