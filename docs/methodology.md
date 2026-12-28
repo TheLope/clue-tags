@@ -49,14 +49,13 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to an item in the inventory over a spell or worn item, as it needs no tab change.
-- **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
+- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool, as Special Attack and Hitpoints run down more there.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 
 ### When the faster one isn't used
 
 A route that wins by only 1 tick is still used, including a minigame teleport. These are the only reasons not to:
 
-- **It goes through the house** and wins by 2 ticks or less, as [explained above](#picking-a-winner).
 - **The tier already has 3 [minigame steps](#minigame-teleports)** that save more.
 - **The slower one passes the house pool**, in master.
 - **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
@@ -89,12 +88,13 @@ Measured in game, including any menus:
 | 10    | Bank trip (`+` steps), before the next teleport: 9 to the Crafting Guild chest, 1 to grab the item |
 | 13    | House jewellery box, house spirit tree |
 | 14    | House obelisk (kept set to 6), house portal nexus |
-| 15    | House fairy ring, balloon from the Lumberyard |
+| 15    | Balloon from the Lumberyard |
 | 16    | House Digsite pendant, house Xeric's talisman |
+| 17    | House fairy ring: 15 if the code is its last destination, plus 2 to open the menu and pick another |
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
-**House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The Quest point cape lands near a fairy ring too, but that's 16 ticks. The obelisk was timed in its usual spot, and could be slower if you move it.
+**House times depend on your setup.** The Quest point cape lands near a fairy ring too, but that's 1 tick slower. The obelisk was timed in its usual spot, and could be slower if you move it.
 
 ### Running
 
@@ -105,7 +105,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
 - Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
-- Doors are open, unless a closed one would make the chosen route slower. Opening a normal one costs about 1 tick, which doesn't change any choice
+- Doors are open, unless a closed one would make the chosen route slower. Opening a normal one costs about 1 tick, which doesn't change any choice. The Ardougne wall door takes 5, and that's counted
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
@@ -167,7 +167,6 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 | Tier   | Steps | Chance of another during the cooldown | Clues between blocked steps |
 | ------ | ----- | ------------------------------------- | --------------------------- |
-| Beginner | 1 | 65% | 39 |
 | Easy   | 3 | 67% | 35 |
 | Medium | 2 | 40% | 62 |
 | Hard   | 3 | 45% | 33 |
@@ -180,7 +179,6 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
     | Tier   | ID    | Step                 | Saves (ticks) | Net gain per green log |
     | ------ | ----- | -------------------- | ------------- | ---------------------- |
-    | Beginner | 4   | Brian                | 1  | Under 1 min |
     | Easy   | 19824 | The Face             | 9  | 4 min |
     | Easy   | 2695  | Fish crate           | 7  | 3 min |
     | Easy   | 3496  | Tobias               | 5  | 1 min |
@@ -195,7 +193,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Master | 519   | Island               | 4  | 7 min |
     | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time, even if you're 25% faster. The closest are Brian, Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    None of them lose time, even if you're 25% faster. The closest are Tobias in easy and medium, Gerrant and the Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
 
 ### Max cape Hunter teleports
 
@@ -326,7 +324,7 @@ You run out of room when items left over from a bank step take up slots at an em
 | ------ | ------------------- | --------------------------- |
 | Easy   | 0    | 0.16 |
 | Medium | 0    | 0.29 |
-| Hard   | 0.14 | 0.32, for the next item that would go there |
+| Hard   | 0.14 | 0.38, for the next item that would go there |
 | Elite  | 0.11 | 0.48 |
 | Master | 0.8  | 0.72, or 0.78 with the gear in review |
 
@@ -349,7 +347,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
 | Medium | 0.6 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
-| Elite  | 0.4 | 0.48 | No |
+| Elite  | 0.3 | 0.48 | No |
 | Master | 0.8 | 0.72 | Not yet. It's being looked at with the master gear |
 
 It assumes:
@@ -434,7 +432,7 @@ The Construction cape takes the Max cape's spot in every tier. These also change
 
 | Tier   | Maxed carries | Unmaxed carries | Why |
 | ------ | ------------- | --------------- | --- |
-| Easy   | Music cape and Kharyrll teleport | Hunter cape and Sailors' amulet | They replace `MAX 8` and `MAX 9`, which saves 4 ticks more over the 5 steps that change |
+| Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
 | Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
@@ -481,10 +479,8 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-| Beginner | 4   | `RATS 4: ne Brian` | 31 | House spirit tree, Port Sarim | 30 | House routes lose close calls |
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
-| Medium | 7278  | `3 W ARDY: Jethick` | 31 | Achievement diary cape, Ardougne | 29 | The Ardougne wall door is slow |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |

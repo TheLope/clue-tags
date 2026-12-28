@@ -725,10 +725,10 @@
     },
     {
         "id": 3513,
-        "text": "CJR: se Louisa",
+        "text": "MUSIC: ne Louisa",
         "color": "#FF4CCA27",
         "itemIds": [
-            9790
+            13222
         ]
     },
     {
@@ -1160,15 +1160,12 @@
     },
     {
         "id": 10226,
-        "text": "SEER: ne Laugh",
+        "text": "MUSIC: e Laugh",
         "color": "#FF4CCA27",
+        "itemIds": [
+            13222
+        ],
         "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286885
-            },
             {
                 "componentId": 10747946
             }
@@ -2012,7 +2009,7 @@
     },
     {
         "id": 28913,
-        "text": "HUNT 3: up pot",
+        "text": "+HUNT 3: up pot",
         "color": "#FF4CCA27",
         "itemIds": [
             9949

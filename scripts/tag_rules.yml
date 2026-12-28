@@ -673,7 +673,6 @@ moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
   Hunter cape(t):
-    easy: It's in the Music cape's spot
     hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
@@ -778,7 +777,6 @@ versions_change:
       easy:
         9949: Hunter cape
         12779: Kharyrll teleport tablet, only in maxed
-        13222: Music cape, only in maxed
         32399: Sailors' amulet
       medium:
         9799: Fishing cape

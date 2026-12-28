@@ -10,5 +10,6 @@ icon: clue/easy
 - **Run energy**: Use the Explorer's ring when you're low. It fully restores your energy 3 times a day
 - To reduce inventory space, remove items in this order:
     - **Extended stamina potion**: Only needed for about 100 or more easies in a day, at 60 per hour
-    - **Kharyrll teleport** or **Music cape**: Each saves about 0.16 ticks per clue. In unmaxed, drop the **Sailors' amulet** or **Hunter cape** instead, which save about 0.2 each
+    - **Kharyrll teleport**: Saves about 0.16 ticks per clue. Unmaxed carries a **Sailors' amulet** instead, which saves about 0.2
+    - **Music cape**: Saves about 0.2 ticks per clue
     - **Disk of Returning**: Used for 1 step, so bank for it instead
