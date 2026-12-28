@@ -355,6 +355,10 @@ def check_step_needs(where, variant, tags):
         needed = set(needs.get(t.id, [])) | set(extra.get(t.id, []))
         for item in sorted(needed - set(t.items)):
             report("step-needs", where, t.id, f"'{t.text}' needs item {item}, but doesn't highlight it")
+        button = RULES["step_buttons"].get(t.id)
+        found = t.components & set(RULES["step_buttons"].values())
+        if found != ({button} if button else set()):
+            report("step-needs", where, t.id, f"'{t.text}' should highlight button {button}, not {sorted(found)}. The list is step_buttons")
         other = set(t.items) - needed - explained
         if t.suicide:
             other -= kit

@@ -648,6 +648,18 @@ step_needs:
 unmaxed_step_needs:
   625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
 
+# Buttons to click during a step, in the balloon, smithing and crafting menus
+step_buttons:
+  414: 20447245  # _2H
+  580: 30736400  # BTN_ENT
+  628: 29229098  # DRAGON_AMULET
+  642: 20447256  # MEDHELM
+  671: 30736397  # BTN_CAST
+  2821: 30736401  # BTN_TAV
+  3579: 30736400  # BTN_ENT
+  10270: 30736397  # BTN_CAST
+  12190: 30736401  # BTN_TAV
+
 # Items that only one version of a bank tag has, or has more of. Capes are left out
 bank_differences:
   easy:
