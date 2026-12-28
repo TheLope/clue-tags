@@ -42,10 +42,19 @@
     },
     {
         "id": 4,
-        "text": "ROTE 1: se Brian",
+        "text": "RATS 4: ne Brian",
         "color": "#FFC8C8C8",
-        "itemIds": [
-            26818
+        "widgetIds": [
+            {
+                "componentId": 10747942
+            },
+            {
+                "componentId": 46333957
+            },
+            {
+                "componentId": 4980758,
+                "childIndex": 18
+            }
         ]
     },
     {

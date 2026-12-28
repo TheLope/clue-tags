@@ -978,12 +978,8 @@
     },
     {
         "id": 7250,
-        "text": "1 SEER: +key",
+        "text": "1 SEER: sw bookcase",
         "color": "#FFC15FFF",
-        "itemIds": [
-            8010,
-            4446
-        ],
         "widgetIds": [
             {
                 "componentId": 10747962
