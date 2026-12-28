@@ -2297,7 +2297,7 @@
     },
     {
         "id": 681,
-        "text": "+LYRE 4: nw dig",
+        "text": "+LYRE 4: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2897,7 +2897,7 @@
     },
     {
         "id": 722,
-        "text": "LEGS: w dig",
+        "text": "LEGS: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2953,7 +2953,7 @@
     },
     {
         "id": 725,
-        "text": "MOS LE: sw dig",
+        "text": "MOS LE: w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3206,7 +3206,7 @@
     },
     {
         "id": 744,
-        "text": "BURN 2: -s dig",
+        "text": "BURN 2: -se dig",
         "color": "#FFFF0000",
         "itemIds": [
             19939,
@@ -3587,7 +3587,7 @@
     },
     {
         "id": 771,
-        "text": "BOTD 1: n dig",
+        "text": "BOTD 1: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3613,7 +3613,7 @@
     },
     {
         "id": 773,
-        "text": "WATSON: e dig",
+        "text": "WATSON: se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
