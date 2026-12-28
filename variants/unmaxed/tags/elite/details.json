@@ -1572,24 +1572,21 @@
     },
     {
         "id": 25498,
-        "text": "3 RESP: portal w dig",
+        "text": "SOUL: w dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
         ],
         "widgetIds": [
             {
-                "componentId": 10747962
+                "componentId": 10747942
             },
             {
-                "componentId": 14286997
+                "componentId": 46333957
             },
             {
-                "componentId": 14352385,
-                "childIndex": 3
-            },
-            {
-                "componentId": 14287010
+                "componentId": 4980758,
+                "childIndex": 24
             }
         ]
     },
