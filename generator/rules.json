@@ -4,7 +4,6 @@
   "bankTrip": 10,
   "putAway": 1,
   "spellbookSwap": 4,
-  "houseLoses": 2,
   "spellbook": { "beginner": 1, "easy": 1, "medium": 4, "hard": 4, "elite": 4, "master": 4 },
 
   "routeWords": {

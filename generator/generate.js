@@ -203,9 +203,9 @@ export function generate({ tags, tier, bank, maxedBank, version, rules, teleport
     const found = options(tag, parts);
     const [fastest, ...others] = exception?.teleport ? found.filter((option) => option.key === exception.teleport) : found;
     if (!fastest) return null;
-    // The faster one wins, even by a tick. Banking only for a teleport item costs a tick to put it back later, and houses load
-    // slower than measured, though the pool makes up for that in master. On an exact tie, use something in the inventory, as it needs no tab change
-    const score = (option) => option.ticks + (option.extraTrip ? rules.putAway : 0) + (option.teleport.uses === "House" && tier !== "master" ? rules.houseLoses : 0);
+    // The faster one wins, even by a tick. Banking only for a teleport item costs a tick to put it back
+    // later. On an exact tie, use something in the inventory, as it needs no tab change
+    const score = (option) => option.ticks + (option.extraTrip ? rules.putAway : 0);
     const choice = [fastest, ...others].sort((a, b) => score(a) - score(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab)[0];
 
     let words = parts.words.filter((word) => !rules.routeWords.words.includes(word.replace("+", "")));

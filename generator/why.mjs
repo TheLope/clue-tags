@@ -15,7 +15,6 @@ const RULES = {
   fastest: "Faster than everything else",
   tie: "Exactly as fast as another, so the inventory wins over a tab change",
   bank: `Banking for another teleport doesn't win once you count ${rules.putAway} tick to put it back`,
-  house: `Another route is up to ${rules.houseLoses} ticks faster, but goes through the house, which loads slower than measured`,
   cryptic: "A master cryptic, which is usually skipped with a saved triple step",
   minigames: "The tier already has its 3 minigame steps",
   only: "The only measured route",
@@ -82,7 +81,7 @@ function explain(tag, tier, bank, minigames, worn) {
   if (/\+/.test(text.split(":")[1])) for (const option of others) if (option.extraTrip) { option.ticks -= rules.bankTrip; option.extraTrip = false; }
   others.sort((a, b) => a.ticks - b.ticks);
   // The faster one wins, even by a tick. Only an exact tie looks at what else it needs
-  const score = (option) => option.ticks + (option.extraTrip ? rules.putAway : 0) + (option.house && tier !== "master" ? rules.houseLoses : 0);
+  const score = (option) => option.ticks + (option.extraTrip ? rules.putAway : 0);
   const needs = (option) => (option.extraTrip ? 2 : 0) + (option.tab ? 1 : 0);
   const better = others.filter((option) => score(option) < score(now) || (score(option) === score(now) && needs(option) < needs(now)));
   if (better.length) {
@@ -96,7 +95,7 @@ function explain(tag, tier, bank, minigames, worn) {
   const rival = unknown[now.key] && others.find((option) => !option.minigame && !unknown[option.key] && score(option) - score(now) < CLOSE);
   if (rival) return { ...result(undefined), best: rival, suspect: unknown[now.key] };
   const raw = others.filter((option) => option.ticks < now.ticks);
-  if (raw.length) return result(raw.some((option) => option.house) ? "house" : "bank");
+  if (raw.length) return result("bank");
   return result(others[0].ticks === now.ticks ? "tie" : "fastest");
 }
 

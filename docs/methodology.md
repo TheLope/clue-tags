@@ -255,10 +255,11 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 
 Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
 
-A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules. It matches every setup, apart from an exact tie in unmaxed elite and one item in unmaxed master.
+A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the best set using these rules. It matches every setup, apart from two exact ties and one item in unmaxed master.
 
 | Tier | Carried | Just as good, or better |
 | ---- | ------- | ----------------------- |
+| Easy, unmaxed | Music cape | Hunter cape, an exact tie |
 | Elite, unmaxed | Quetzal whistle | Drakan's medallion, an exact tie |
 | Master, unmaxed | Quest point cape | Skills necklace, which saves 0.07 ticks per clue more. Not changed yet, as the slot might go to a stamina potion |
 
@@ -270,10 +271,10 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
 
     | Item | Beginner | Easy | Medium | Hard | Elite | Master |
     | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-    | Achievement diary cape | 1.33\* | 1.95\* | 4.72\* | 2.43\* | 1.17\* | 1.29\* |
+    | Achievement diary cape | 1.33\* | 1.95\* | 4.72\* | 2.54\* | 1.17\* | 1.29\* |
     | Amulet of glory | 1.03 | 1.72 | 1.13 | 0.89 |  |  |
-    | Ardougne cloak |  |  | 0.82 | 1.19 |  |  |
-    | Book of the Dead |  | 0.27 | 1.61 | 0.30 | 1.26 | 1.65 |
+    | Ardougne cloak |  |  | 0.87 | 1.19 |  |  |
+    | Book of the Dead |  | 0.27 | 1.66 | 0.30 | 1.43 | 1.66 |
     | Burning amulet |  |  |  | 1.43 |  |  |
     | Camulet |  |  |  | 0.57 |  |  |
     | Catherby tablet |  | 0.60 |  |  |  |  |
@@ -295,26 +296,26 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.20 |  |  |  |  |
     | Lassar tablet | 0.56 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 2.10 | 1.84 | 2.57 | 4.74 |
-    | Max cape | 0.26\* | 3.00\* | 1.98\* | 1.95\* | 4.65\* | 1.88\* |
-    | Morytania legs |  |  | 0.19 | 0.30 | 0.96 | 0.77 |
-    | Music cape |  | 0.16 | 0.43 |  |  | 2.00 |
-    | Necklace of passage | 0.56 | 0.36 | 0.89 | 1.49 |  |  |
+    | Master scroll book |  | 0.38 | 2.10 | 1.84 | 2.57 | 4.81 |
+    | Max cape | 0.26\* | 3.00\* | 2.02\* | 1.95\* | 4.65\* | 1.91\* |
+    | Morytania legs |  |  | 0.24 | 0.30 | 0.96 | 0.77 |
+    | Music cape |  | 0.20 | 0.48 |  |  | 2.00 |
+    | Necklace of passage | 0.56 | 0.36 | 0.94 | 1.49 |  |  |
     | Pendant of Ates |  |  | 0.58 | 0.59 | 1.43 |  |
     | Pharaoh's sceptre |  |  |  | 0.89 | 1.00 |  |
     | Quest point cape |  | 0.20 | 0.43 |  | 1.39 | 0.72 |
-    | Quetzal whistle |  | 0.51 | 0.53 |  | 0.48 | 1.08 |
+    | Quetzal whistle |  | 0.51 | 0.53 |  | 0.48 | 1.10 |
     | Rada's blessing |  | 0.20 | 0.27 |  |  |  |
     | Ring of dueling |  | 0.52 | 0.65 | 0.54 |  |  |
     | Ring of the elements | 1.13 | 1.19 | 0.72 |  |  |  |
-    | Ring of wealth |  | 1.12 | 1.73 | 2.54 | 1.17 | 0.78 |
+    | Ring of wealth |  | 1.12 | 1.73 | 2.59 | 1.17 | 0.78 |
     | Royal seed pod |  |  |  | 0.89 |  |  |
     | Senntisten tablet | 0.56 | 0.60 |  |  |  |  |
     | Skills necklace | 0.46 | 1.12 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.13 | 0.80 | 0.72 |  |  |  |
-    | Slayer ring |  |  | 1.28 |  | 1.30 |  |
+    | Slayer ring |  |  | 1.28 |  | 1.39 |  |
     | Western banner |  |  |  | 0.59 | 0.48 |  |
-    | Xeric's talisman |  | 0.40 | 0.55 |  |  | 1.06 |
+    | Xeric's talisman |  | 0.40 | 0.60 |  |  | 1.06 |
 
 ### What a 5th free slot saves
 
