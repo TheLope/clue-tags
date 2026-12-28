@@ -526,8 +526,11 @@ def check_variants(tier, maxed, unmaxed, carried):
             if set(m.items) - extra != set(u.items) - extra or set(m.widgets) != set(u.widgets):
                 report("variants", where, m.id, f"'{m.text}' has different highlights in each version")
         # An item can be carried in one version and banked in the other. check_banking checks which
+        # Another teleport is fine if maxed uses the Max cape, or an item that only maxed carries
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
-            report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but maxed doesn't use the Max cape")
+            uses = set(RULES["teleport_items"].get(m.teleport.split(" ")[0], []))
+            if not uses & carried["maxed"] or uses & carried["unmaxed"]:
+                report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but unmaxed has everything maxed uses for it")
         same_teleport = m.teleport == u.teleport and not m.teleport.startswith("Unobtainable")
         if same_teleport and bool(set(m.items) & capes) != bool(set(u.items) & (capes | {GRACEFUL_CAPE})):
             report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
