@@ -579,8 +579,11 @@ def check_setups(variant):
     for tier in TIERS[1:]:
         setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
         free = 28 - sum(bool(item) for items in setup["inventory"] for item in items)
-        if free != RULES["free_slots"][tier]:
-            report("free-slots", f"{variant} setups", tier, f"{tier} has {free} free slots, not {RULES['free_slots'][tier]}")
+        expected = RULES["free_slots"][tier]
+        if variant == "unmaxed":
+            expected = RULES["unmaxed_free_slots"].get(tier, expected)
+        if free != expected:
+            report("free-slots", f"{variant} setups", tier, f"{tier} has {free} free slots, not {expected}")
         for row, items in enumerate(setup["inventory"], 1):
             for column, item in enumerate(items, 1):
                 if item:
