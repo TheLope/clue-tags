@@ -348,7 +348,7 @@ For players without a Max cape. About 1 in 10 tags change. It assumes you have t
 - **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries.
 - **The rest of the tag stays the same**, apart from the direction.
 - **`HUNT 1` and `HUNT 2`** share 5 teleports per day, like `MAX 6` and `MAX 7`.
-- **Feldip hills scrolls** are used more: 0.05 per medium clue and 0.03 per master. Caskets still give more than that.
+- **Feldip hills scrolls** are used twice as often in master, 0.03 per clue. Caskets still give more than that.
 
 **Setups**
 
@@ -371,19 +371,17 @@ The Max cape also counts as these, so only unmaxed banks for them:
 
 There isn't a separate version yet. The maxed tags already avoid using more scrolls than irons get.
 
-Scrolls are treated as free when caskets give more than the tags use:
+Scrolls from caskets are treated as free, as each tier's caskets give more of every one than its tags use. These are the most used in each tier:
 
-| Scroll       | Tier   | Used per clue | Received per casket |
-| ------------ | ------ | ------------- | ------------------- |
-| Lumberyard   | Easy   | 0.05  | 0.07 |
-| Lumberyard   | Medium | 0.05  | 0.09 |
-| Lumberyard   | Hard   | 0.03  | 0.15 |
-| Feldip hills | Hard   | 0.03  | 0.15 |
-| Feldip hills | Elite  | 0.04  | 0.25 |
-| Feldip hills | Master | 0.01  | 0.31 |
-| Lunar isle   | Master | 0.01  | 0.31 |
+| Tier   | Most used scroll | Used per clue | Received per casket |
+| ------ | ---------------- | ------------- | ------------------- |
+| Easy   | Lumberyard | 0.05 | 0.07 |
+| Medium | Tai bwo wannai | 0.07 | 0.09 |
+| Hard   | Several, for 1 step each | 0.03 | 0.15 |
+| Elite  | Several, for 1 step each | 0.04 | 0.25 |
+| Master | Iorwerth camp | 0.08 | 0.31 |
 
-- **Key master** scrolls don't come from caskets, so they're costly for irons.
+- **Four scrolls don't come from caskets,** so irons have to get them another way: Zul-andra from Zulrah, Key master from Cerberus, Spider cave from Araxxor, and Watson by trading in spare Master scroll books. Zul-andra is used the most, about once every 7 masters.
 - **Jewellery charges** are treated as free, as you swap them during a normal bank visit.
 - **Rings of wealth** have to be recharged at the Fountain of Rune. One trip with 27 rings lasts about 450 hard clues or 1,750 masters.
 - **Tablets** take irons longer to make than they save, so tags use Spellbook Swap. Pages mention a tablet for mains where a step already banks.
