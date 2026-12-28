@@ -77,6 +77,7 @@
     "19844": { "teleport": "3 BARRO", "rule": "timed", "reason": "faster in game than LEGS" },
     "19890": { "teleport": "RATS 3", "rule": "timed", "reason": "faster in game than the fairy ring" },
     "21524": { "teleport": "DIGS 2", "rule": "timed", "reason": "faster in game than DIGS 3" },
+    "23147": { "teleport": "ROS 2", "rule": "timed", "reason": "2 ticks faster in game than the nexus to Weiss" },
     "24493": { "teleport": "DRAK 3", "rule": "off the map", "reason": "lands inside the Sisterhood Sanctuary, but the map only measures to the entrance" },
     "28914": { "teleport": "QUET", "rule": "timed", "reason": "faster in game" }
   }
