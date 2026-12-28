@@ -8,15 +8,13 @@ Why the tags and setups are the way they are, and what is assumed along the way.
 
 The aim is to finish clues as fast as possible, with enough free inventory slots for emote and item steps.
 
-## Giving feedback
+## The short version
 
-The most useful feedback is a number or assumption on this page that doesn't match what you see in game:
-
-- **Your own timing**, with the clue's name or ID, where you started and which teleport you used
-- **A faster route**, and whether its item is already in the setup
-- **An assumption that isn't true**, such as a missed limit or requirement
-
-See the footer for a Discord invite, or open an issue or pull request on [GitHub](https://github.com/TheLope/clue-tags).
+- **Every step follows the same rules.** If a step seems impractical, the rule behind it is what should change, along with every other step it decides.
+- **Teleports:** the fastest route wins, counting any bank trip it needs. See [Choosing a teleport](#choosing-a-teleport).
+- **Setups:** each slot goes to whatever saves the most time per clue. See [Choosing a setup](#choosing-a-setup).
+- **Tags:** the teleport comes first, then each thing in the order you do it. See [Writing a tag](#writing-a-tag).
+- **Think something is wrong?** The weakest points are listed under [What could be wrong](#what-could-be-wrong).
 
 ## What you're assumed to have
 
@@ -34,23 +32,31 @@ The unmaxed version only changes what the Max cape does. It uses the Constructio
 
 `XER 3: sw dig` in hard, and `DIGS 2: zip dig` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
 
-## How a teleport is chosen
+## Choosing a teleport
 
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
-- **Every step follows the same rules.** If a step seems impractical, the rule behind it is what should change, along with every other step it decides.
+### What's counted
+
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
-- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
-- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
-- **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
-- **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
-- **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
+- **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
+- **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
+
+### Picking a winner
+
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to an item in the inventory over a spell or worn item, as it needs no tab change.
 - **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
-- **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
-- **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
+- **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
+
+### Bank trips
+
+- **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
+- **The Crafting Guild** is used for banking. In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. That takes 10 ticks too.
+- **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
+- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
+- **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 
 ### Teleport times
 
@@ -72,11 +78,7 @@ Measured in game, including any menus:
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
-**The Crafting Guild** is used for banking.
-
 **House times depend on your setup.** The fairy ring was timed with the code as its last destination, so other codes can take 1–2 ticks longer. The obelisk was timed in its usual spot, and could be slower if you move it.
-
-In unmaxed, bank trips use the Achievement diary cape to Shantay Pass (`DIA 2`) instead of the Crafting Guild. That takes 10 ticks too.
 
 ### Running
 
@@ -93,18 +95,6 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
 - A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport
-
-??? note "Tags kept, though another route looks faster"
-
-    These lose by 3 or more ticks on the map. They're the easiest ones to prove wrong.
-
-    | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
-    | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-    | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
-    | Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
-    | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
-    | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
-    | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 
 ### Suicide steps
 
@@ -151,7 +141,7 @@ Cooldowns and run energy depend on how fast you go. These are the clues solved p
 | Elite  | 15 | 67 |
 | Master | 10 | 86 |
 
-## Limits and upkeep
+## Limited teleports
 
 ### Minigame teleports
 
@@ -217,15 +207,15 @@ Scrolls are treated as free when caskets give more than the tags use:
 - **Rings of wealth** have to be recharged at the Fountain of Rune. One trip with 27 rings lasts about 450 hard clues or 1,750 masters.
 - **Tablets** take irons longer to make than they save, so tags use Spellbook Swap. Pages mention a tablet for mains where a step already banks.
 
-## Setups
+## Choosing a setup
 
-- **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
-- **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 - **Same spot in every tier** where possible, so you don't have to relearn where things are.
-- **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Items for the same step** go one above the other in the bank tag.
+- **Worn teleports** are the ones with unlimited charges that are used the least.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
+- **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
+- **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 
 ### Filling the inventory
 
@@ -243,7 +233,7 @@ The 28 slots are filled in this order:
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead. That's why unmaxed medium carries a Hunter cape and not the key ring.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
-Combat gear is chosen separately, by its [kill times](#fights).
+Combat gear is chosen separately, by its kill times. See [Fights](#fights).
 
 **Scroll boxes** don't get a slot in any tier. Clues are assumed to be opened before you start and left on the floor, ready to pick up.
 
@@ -313,9 +303,9 @@ It assumes:
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
 - Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 1.2 per master, from the [fight](#fights) simulations
 
-## Fights
+### Fights
 
-Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DPS calculator's code](https://github.com/weirdgloop/osrs-dps-calc).
+Combat gear is chosen by how fast it kills. It's compared by the average ticks to finish a fight, using the [OSRS Wiki DPS calculator's code](https://github.com/weirdgloop/osrs-dps-calc).
 
 - **Stats** are 99, with the best prayer for the style, and the potion or heart from the setup.
 - **Enemies** come from RuneLite's clue data, and their stats from the OSRS Wiki.
@@ -328,7 +318,7 @@ Gear is compared by the average ticks to finish a fight, using the [OSRS Wiki DP
 - **Vengeance and thralls** are only counted where a page says so.
 - **Not included:** projectile travel time, the cost of supplies, walking to the target and damage taken.
 
-## Tag text
+## Writing a tag
 
 The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules for writing one:
 
@@ -356,6 +346,49 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Jewellery:** every number of charges, so it works until it runs out
 - **Suicide steps:** everything you take, and the tag is red
 - **Emote steps** name the emote, except in medium, where two are needed so the tag says `stash`
+
+## What could be wrong
+
+### Least certain
+
+- **Run times**, as most are measured on a map and not timed
+- **How long a step takes**, as only the travel part comes from the tags' routes. The [pace](#pace) comes from EHC
+- **Run energy**, as it's calculated from the wiki's formulas and not tested in game
+- **Whether steps are equally likely**
+- **Close calls.** Anything within 2 ticks could go either way, and changing it would barely affect your time
+
+### Tags that look slower
+
+These lose on the map, but were kept for a reason the map can't see. They're the easiest ones to prove wrong.
+
+| Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
+| ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
+| Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
+| Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
+| Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
+| Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
+| Master | 592   | `1 VARR: +ZGS Angry` | 42 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
+
+### Preferences
+
+These aren't calculated, so they come down to what most people would rather have:
+
+- 3 minigame steps per tier
+- Carrying a reward casket in easy and medium, instead of a teleport item or free slot
+- Keeping items in the same spot across tiers, even if another layout is tidier
+- Which places are well known enough not to need a direction
+- How much risk is acceptable in the Wilderness
+- How much detail digs need, now that the Clue Scroll plugin's *Identify* option highlights the tile. That tile isn't always the closest one you can dig from
+
+### Giving feedback
+
+The most useful feedback is a number or assumption on this page that doesn't match what you see in game:
+
+- **Your own timing**, with the clue's name or ID, where you started and which teleport you used
+- **A faster route**, and whether its item is already in the setup
+- **An assumption that isn't true**, such as a missed limit or requirement
+
+See the footer for a Discord invite, or open an issue or pull request on [GitHub](https://github.com/TheLope/clue-tags).
 
 ## How the tags are checked
 
@@ -393,23 +426,3 @@ It also builds the site, to catch broken pages and links.
 - Compass directions against map coordinates
 - Tag length in the inventory
 - Whether a route is the fastest, kill times and scroll supply
-
-## What's a preference
-
-These aren't calculated, so they come down to what most people would rather have:
-
-- 3 minigame steps per tier
-- Carrying a reward casket in easy and medium, instead of a teleport item or free slot
-- Keeping items in the same spot across tiers, even if another layout is tidier
-- Counting an extra bank trip as worth it for any saving, however small
-- Which places are well known enough not to need a direction
-- How much risk is acceptable in the Wilderness
-- How much detail digs need, now that the Clue Scroll plugin's *Identify* option highlights the tile. That tile isn't always the closest one you can dig from
-
-## What's least certain
-
-- **Run times**, as most are measured on a map and not timed
-- **How long a step takes**, as only the travel part comes from the tags' routes. The [pace](#pace) comes from EHC
-- **Run energy**, as it's calculated from the wiki's formulas and not tested in game
-- **Whether steps are equally likely**
-- **Close calls.** Anything within 2 ticks could go either way, and changing it would barely affect your time
