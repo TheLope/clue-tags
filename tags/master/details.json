@@ -1987,11 +1987,11 @@
     },
     {
         "id": 660,
-        "text": "MAX D: smoke dig",
+        "text": "+CAMU 2: smoke dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13280,
+            6707,
             952
         ]
     },
