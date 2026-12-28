@@ -1889,18 +1889,12 @@
     },
     {
         "id": 412,
-        "text": "FELDIP: +chin",
+        "text": "MAX 6: +chin",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            21389,
-            12404,
+            13280,
             10008
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
         ]
     },
     {
@@ -1976,7 +1970,7 @@
     },
     {
         "id": 419,
-        "text": "DIA G: +swordfish",
+        "text": "DIA 9: +swordfish",
         "color": "#FF00FF00",
         "itemIds": [
             13140,

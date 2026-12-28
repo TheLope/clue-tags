@@ -176,7 +176,7 @@ grouping: [10747942, 46333957, 4980758]
 minigame_limit: 3
 
 # Steps that use the Max cape's Hunter teleports, which share 5 a day
-hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749]
+hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
@@ -575,7 +575,7 @@ step_needs:
   617: [1127]  # Rune platebody
   618: [24699, 33718]  # Blisterwood flail, Hallowed flail
   619: [25592, 25594, 25596, 25598, 307, 30773]  # Spirit angler headband, Spirit angler top, Spirit angler waders, Spirit angler boots, Fishing rod, Diabolic worms
-  620: [7936]  # Pure essence
+  620: [11095, 11097, 11099, 11101, 11103, 1273, 7936]  # Abyssal bracelet, Mithril pickaxe, Pure essence
   621: [590, 1513]  # Tinderbox, Magic logs
   622: [590, 19669]  # Tinderbox, Redwood logs
   623: [29309]  # Huntsman's kit

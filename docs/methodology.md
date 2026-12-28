@@ -28,6 +28,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - The Slepe teleport on Drakan's medallion (`DRAK 3`), unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. Only one hard step uses it
 - The Ghorrock Dungeon teleport on the Ring of shadows (`ROS 2`), unlocked with a [frozen tablet](https://oldschool.runescape.wiki/w/Frozen_tablet) from Duke Sucellus. Only one elite step uses it
 - Spirit trees grown at Port Sarim, Etceteria, Brimhaven, Hosidius and the Farming Guild. Keeping them all needs 99 Farming
+- A redwood grown in the Farming Guild, for one of Sherlock's tasks in master. Without it, use `RADA 1` to the Woodcutting Guild
 - Every quetzal landing site built, and every Pendant of Ates teleport activated
 - The balloon routes to Taverley, Castle Wars and Entrana, with the logs for them in storage
 - Free boat rides to Dragontooth Island, unlocked by paying the ghost captain 500 ecto-tokens once. One elite and two master steps use it
