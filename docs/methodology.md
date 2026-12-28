@@ -21,7 +21,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 
 - The items and gear on that tier's [Bank Tags](bank/index.md) page
 - The quests, skills and diaries needed to use them. The Achievement diary cape means every diary is done
-- A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant, mounted Xeric's talisman and ornate rejuvenation pool
+- A house with an ornate jewellery box, fairy ring, spirit tree, portal nexus, obelisk, mounted Digsite pendant, mounted Xeric's talisman and ornate rejuvenation pool. The times assume [this layout](#teleport-times)
 - The boats listed in the [FAQ](faq.md#4-boats). Using all 5 needs 91 Sailing
 - [Custom Swaps](swaps/index.md) hotkeys, and speedy minigame teleports
 - STASH units built and filled for every emote step, apart from the four where the tag brings the items
@@ -94,7 +94,19 @@ Measured in game, including any menus:
 | 19    | Royal seed pod, then a glider |
 | 21    | Minigame teleport: 19 with speedy teleports, plus 2 for the menu |
 
-**House times depend on your setup.** The Quest point cape lands near a fairy ring too, but that's 1 tick slower. The obelisk was timed in its usual spot, and could be slower if you move it.
+**House times** were all timed in one house, with everything in the portal room or right next to it:
+
+| Where | What's there |
+| ----- | ------------ |
+| Portal room, north-west corner | Rejuvenation pool |
+| North | Combined spirit tree and fairy ring |
+| East  | Obelisk |
+| South | Portal nexus, and the mounted Digsite pendant |
+| West  | Jewellery box |
+
+- **Another layout** can be a few ticks slower, if something is further from the portal.
+- **The combined spirit tree and fairy ring** has no favourites menu. With a separate fairy ring, a favourite with a hotkey should take 15 ticks, the same as the last destination.
+- **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
 
 ### Running
 
