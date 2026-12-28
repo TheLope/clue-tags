@@ -422,6 +422,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 **On every pull request,** a [script](https://github.com/TheLope/clue-tags/blob/master/scripts/check_tags.py) looks for:
 
 - Missing or wrong highlights, spellbooks and suicide items
+- Tags that don't highlight everything the step needs
 - `+` tags that don't need a bank, banked items without a `+`, and a second `+` in the same tag
 - Items missing from a bank tag, or in one that no tag highlights
 - Setup pages that don't match their bank tag
