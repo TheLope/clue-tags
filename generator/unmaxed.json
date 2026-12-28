@@ -9,10 +9,6 @@
     "medium": ["Steel key ring"],
     "hard": ["Death rune"]
   },
-  "free": {
-    "about": "Free slots, where they differ from setups.json.",
-    "hard": 4
-  },
 
   "swaps": {
     "about": "Teleports that go to the same place another way, so nothing else in the tag changes.",

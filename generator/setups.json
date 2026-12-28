@@ -107,7 +107,7 @@
       "beginner": { "pace": 50, "weight": 0 },
       "easy": { "pace": 33.3, "weight": 0, "ring": 3 },
       "medium": { "pace": 46.9, "weight": 32.9, "prayer": 1 },
-      "hard": { "pace": 54.5, "weight": 31.9, "prayer": 0.5, "poolTrips": 0.8 },
+      "hard": { "pace": 54.5, "weight": 31.9, "prayer": 0.5, "poolTrips": 0.59 },
       "elite": { "pace": 66.7, "weight": 31.7, "prayer": 0.5 },
       "master": { "pace": 85.7, "weight": 46.4, "prayer": 0.5, "poolTrips": 1.2 }
     }
@@ -173,12 +173,13 @@
       }
     },
     "hard": {
-      "free": 5,
+      "free": 4,
       "fixed": [
         { "name": "Clue scroll", "item": 21527 },
         { "name": "Spade", "item": 952 },
         { "name": "Rune pouch", "item": 27509 },
         { "name": "Crimson kisten", "item": 33631 },
+        { "name": "Death rune", "item": 560 },
         { "name": "Super combat potion", "item": 23685 },
         { "name": "Blood rune", "item": 565 },
         { "name": "Aether rune", "item": 30843 }
@@ -189,7 +190,7 @@
         "neck": 29801,
         "torso": 24175,
         "gloves": 7462,
-        "boots": 11840,
+        "boots": 29806,
         "ring": 28307
       }
     },

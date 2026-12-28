@@ -319,12 +319,12 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Games necklace |  | 0.27 | 0.67 |  |  |  |
     | Ghommal's hilt |  |  |  |  | 1.91 | 0.94 |
     | Giantsoul amulet |  | 0.20 | 0.53 |  |  |  |
-    | Kandarin headgear |  | 0.20 |  |  | 13.04 | 10.00 |
+    | Kandarin headgear |  | 0.20 |  |  | 13.04 | 9.62 |
     | Karamja gloves |  |  |  | 0.78 |  |  |
     | Kharyrll tablet |  | 0.16 | 0.36 |  |  |  |
     | Khazard tablet |  | 0.20 |  |  |  |  |
     | Lassar tablet | 0.56 |  |  |  |  |  |
-    | Master scroll book |  | 0.38 | 2.10 | 1.84 | 2.57 | 4.81 |
+    | Master scroll book |  | 0.38 | 2.10 | 1.84 | 2.57 | 4.73 |
     | Max cape | 0.26\* | 3.00\* | 2.07\* | 1.95\* | 4.65\* | 1.92\* |
     | Morytania legs |  |  | 0.24 | 0.30 | 0.96 | 0.77 |
     | Music cape |  | 0.22 | 0.53 |  |  | 2.00 |
@@ -336,12 +336,12 @@ A [script](https://github.com/TheLope/clue-tags/tree/master/generator) picks the
     | Rada's blessing |  | 0.20 | 0.27 |  |  |  |
     | Ring of dueling |  | 0.52 | 0.65 | 0.54 |  |  |
     | Ring of the elements | 1.13 | 1.19 | 0.72 |  |  |  |
-    | Ring of wealth |  | 1.12 | 1.73 | 2.62 | 1.17 | 0.78 |
+    | Ring of wealth |  | 1.12 | 1.73 | 2.62 | 1.17 | 0.70 |
     | Royal seed pod |  |  |  | 0.89 |  |  |
     | Senntisten tablet | 0.56 | 0.60 |  |  |  |  |
     | Skills necklace | 0.46 | 1.19 | 0.29 | 0.54 |  |  |
     | Skull sceptre | 1.13 | 0.80 | 0.72 |  |  |  |
-    | Slayer ring |  |  | 1.28 |  | 1.43 |  |
+    | Slayer ring |  |  | 1.28 |  | 1.35 |  |
     | Western banner |  |  |  | 0.59 | 0.48 |  |
     | Xeric's talisman |  | 0.40 | 0.63 |  |  | 1.06 |
 
