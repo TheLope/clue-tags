@@ -130,7 +130,7 @@
     },
     {
         "id": 2823,
-        "text": "ROTE 2: ne dig",
+        "text": "ROTE 2: e dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             26818,
@@ -527,7 +527,7 @@
     },
     {
         "id": 3590,
-        "text": "CON 8: sw dig",
+        "text": "CON 8: s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             9790,
@@ -1576,7 +1576,7 @@
     },
     {
         "id": 12053,
-        "text": "SLAY 2: s dig",
+        "text": "SLAY 2: se dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             21268,
@@ -1860,7 +1860,7 @@
     },
     {
         "id": 19744,
-        "text": "BOTD 2: se Dock",
+        "text": "BOTD 2: e Dock",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
@@ -2183,7 +2183,7 @@
     },
     {
         "id": 23131,
-        "text": "BOTD 2: ne Nich",
+        "text": "BOTD 2: n Nich",
         "color": "#FF4BB7FF",
         "itemIds": [
             25818
