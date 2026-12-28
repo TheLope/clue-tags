@@ -203,7 +203,7 @@ Click a group to open it.
     | Shorthand | Teleport                  |
     | --------- | ------------------------- |
     | A LIB     | Arceuus Library           |
-    | ARC HT    | Arceuus Home Teleport     |
+    | ARC HT    | Arceuus Home Teleport. If it's on cooldown, use `CIS` |
     | BATTL     | Battlefront               |
     | SALVE     | Salve Graveyard           |
     | FENK      | Fenkenstrain's Castle     |
