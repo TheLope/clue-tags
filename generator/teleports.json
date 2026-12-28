@@ -327,7 +327,7 @@
   "GLIDE Sind": {"name": "Royal seed pod, then a glider: Sindarpos", "ticks": 19, "uses": "Royal seed pod", "items": [[19564]]},
   "APE ATOLL": {"name": "Ape Atoll Teleport", "ticks": 4, "uses": "Spell", "book": 3},
   "XER 5": {"name": "Xeric's talisman: Xeric's Honour", "ticks": 4, "uses": "Xeric's talisman", "items": [[13393]]},
-  "SAIL 4": {"name": "Sailors' amulet: Port Sarim", "ticks": 4, "uses": "Sailors' amulet", "items": [[32399]]},
+  "SAIL 4": {"name": "Sailors' amulet: Deepfin Point", "ticks": 4, "uses": "Sailors' amulet", "items": [[32399]]},
   "ROR": {"name": "Ring of returning", "ticks": 4, "uses": "Ring of returning", "items": [[21129]]},
   "HUNT 1": {"name": "Hunter cape: Feldip Hills", "ticks": 4, "uses": "Hunter cape", "items": [[9949]]},
   "HUNT 2": {"name": "Hunter cape: Black chinchompas", "ticks": 4, "uses": "Hunter cape", "items": [[9949]]},
