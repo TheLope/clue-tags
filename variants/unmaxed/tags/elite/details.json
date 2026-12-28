@@ -429,7 +429,7 @@
     },
     {
         "id": 12105,
-        "text": "BOAT Bucc: row dig",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -1706,7 +1706,7 @@
     },
     {
         "id": 31269,
-        "text": "BOAT Wint: Crab",
+        "text": "1 BOAT Wint: Crab",
         "color": "#FFB7FF00",
         "widgetIds": [
             {
@@ -1739,7 +1739,7 @@
     },
     {
         "id": 31271,
-        "text": "BOAT Lled: dig",
+        "text": "1 BOAT Lled: dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952

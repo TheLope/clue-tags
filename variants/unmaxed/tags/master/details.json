@@ -226,7 +226,7 @@
     },
     {
         "id": 521,
-        "text": "BOAT Witch: s dig",
+        "text": "1 BOAT Witch: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -420,7 +420,7 @@
     },
     {
         "id": 535,
-        "text": "BOAT Bucc: row dig",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -932,7 +932,7 @@
     },
     {
         "id": 576,
-        "text": "BOAT Ynys: row w Beckon",
+        "text": "1 BOAT Ynys: row w Beckon",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -2293,7 +2293,7 @@
     },
     {
         "id": 682,
-        "text": "BOAT Bucc: row dig",
+        "text": "1 BOAT Bucc: row dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3681,7 +3681,7 @@
     },
     {
         "id": 778,
-        "text": "BOAT Brit: Bow",
+        "text": "1 BOAT Brit: Bow",
         "color": "#FFFF5A00",
         "widgetIds": [
             {
@@ -3723,7 +3723,7 @@
     },
     {
         "id": 781,
-        "text": "Unobtainable: BOAT Serpents",
+        "text": "Unobtainable: 1 BOAT Serpents",
         "color": "#FFFF5A00",
         "itemIds": [
             952
@@ -3746,7 +3746,7 @@
     },
     {
         "id": 782,
-        "text": "BOAT Drum: dig",
+        "text": "1 BOAT Drum: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3770,7 +3770,7 @@
     },
     {
         "id": 783,
-        "text": "BOAT Bucc: dig",
+        "text": "1 BOAT Bucc: dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
