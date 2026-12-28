@@ -2041,7 +2041,7 @@
     },
     {
         "id": 664,
-        "text": "BKP: e dig",
+        "text": "BKP: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2236,7 +2236,7 @@
     },
     {
         "id": 681,
-        "text": "+LYRE 4: w dig",
+        "text": "+LYRE 4: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2459,7 +2459,7 @@
     },
     {
         "id": 696,
-        "text": "TREE 1: w dig",
+        "text": "TREE 1: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2571,7 +2571,7 @@
     },
     {
         "id": 704,
-        "text": "BOX P: s dig",
+        "text": "BOX P: sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3532,7 +3532,7 @@
     },
     {
         "id": 773,
-        "text": "WATSON: se dig",
+        "text": "WATSON: s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

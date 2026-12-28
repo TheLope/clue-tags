@@ -89,7 +89,7 @@
     },
     {
         "id": 2684,
-        "text": "GLORY 4: nw Ellis",
+        "text": "GLORY 4: n Ellis",
         "color": "#FF4CCA27",
         "itemIds": [
             19707
@@ -905,7 +905,7 @@
     },
     {
         "id": 10192,
-        "text": "TREE 7: s Cheer",
+        "text": "TREE 7: sw Cheer",
         "color": "#FF4CCA27",
         "itemIds": [
             13280
@@ -1629,7 +1629,7 @@
     },
     {
         "id": 19821,
-        "text": "BOTD 2: ne Tynan",
+        "text": "BOTD 2: n Tynan",
         "color": "#FF4CCA27",
         "itemIds": [
             25818
@@ -1799,7 +1799,7 @@
     },
     {
         "id": 23153,
-        "text": "MAX B: sw crate",
+        "text": "MAX B: s crate",
         "color": "#FF4CCA27",
         "itemIds": [
             13280
