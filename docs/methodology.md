@@ -423,7 +423,7 @@ Maxed is the baseline, and everything above describes it. Each version here star
 
 ### Unmaxed
 
-For players without a Max cape. About 1 in 10 tags change. It assumes you have the Construction, Fishing, Strength and Hunter capes instead, with the Hunter Guild teleport unlocked.
+For players without a Max cape. About 1 in 10 tags say something different. It assumes you have the Construction, Fishing, Strength and Hunter capes instead, with the Hunter Guild teleport unlocked.
 
 **Teleports**
 
