@@ -209,7 +209,7 @@ This is how often the cooldown gets in the way when doing one tier back to back,
 
 ### Max cape Hunter teleports
 
-`MAX 6` and `MAX 7` share 5 teleports per day. No other teleport in the tags has a daily limit. Masters use one about every 13 clues, so there's about a 5% chance of needing a 6th at 35 masters a day.
+`MAX 6` and `MAX 7` share 5 teleports per day. No other teleport in the tags has a daily limit. Masters use one about every 13 clues, so there's about a 6% chance of needing a 6th at 35 masters a day.
 
 ### Boats
 
