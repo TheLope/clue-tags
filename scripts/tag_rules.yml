@@ -457,19 +457,8 @@ optional_steps:
 # Banked items that no tag highlights, by tier
 never_highlighted:
   elite:
-    7462: Barrows gloves, for the King Black Dragon step (19807)
-    10016: Snowy knight, for the King Black Dragon step (19807)
-    20997: Twisted bow, for the King Black Dragon step (19807)
-    27235: Masori mask, for the King Black Dragon step (19807)
-    27238: Masori body, for the King Black Dragon step (19807)
-    27241: Masori chaps, for the King Black Dragon step (19807)
-    28906: Dizana's max cape, for the King Black Dragon step (19807)
     30843: Aether rune, for spells
-    33639: Necklace of rupture, for the King Black Dragon step (19807)
   master:
-    2491: Black d'hide vambraces, for the KBD lair step (584)
-    2503: Black d'hide body, for the KBD lair step (584)
-    12524: Black dragon mask, for the KBD lair step (584)
     12926: Toxic blowpipe, for the KBD lair step (584)
     12954: Dragon defender, for Falo (607)
     30843: Aether rune, for spells
@@ -560,7 +549,7 @@ step_needs:
   19800: [24266, 31113]  # V's shield, Eye of Ayak
   19802: [26674, 25177, 11865]  # Slayer helmet (i)
   19806: [11337, 1515, 1353, 590]  # Mangled bones, Yew logs, Steel axe, Tinderbox
-  19807: [19812, 22218]  # Key (elite), Extended super antifire(1)
+  19807: [19812, 22218, 27235, 27238, 27241, 33639, 7462, 28906, 20997, 10016]  # Key (elite), Extended super antifire(1), and the gear for the fight
   23144: [13111, 952]  # Wilderness sword 4, Spade
   23147: [28327]  # Ring of shadows
   28910: [28933]  # Sunfire fanatic helm
@@ -584,6 +573,7 @@ step_needs:
   574: [952]  # Spade
   580: [11232, 314]  # Dragon dart tip, Feather
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
+  584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
   592: [11808, 20374]  # Zamorak godsword, Zamorak godsword (or)
   594: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
