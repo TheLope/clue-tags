@@ -133,7 +133,7 @@
     },
     {
         "id": 2739,
-        "text": "ICE: -hideout",
+        "text": "ICE: -hideout dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -256,7 +256,7 @@
     },
     {
         "id": 2776,
-        "text": "1 VARR: w bank",
+        "text": "1 VARR: w bank dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -592,7 +592,7 @@
     },
     {
         "id": 3532,
-        "text": "DIA 8: +jung sw",
+        "text": "DIA 8: +jung sw dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -603,7 +603,7 @@
     },
     {
         "id": 3534,
-        "text": "DIA 8: +jung mid",
+        "text": "DIA 8: +jung mid dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -703,7 +703,7 @@
     },
     {
         "id": 3554,
-        "text": "DUEL 1: ne behind",
+        "text": "DUEL 1: ne behind dig",
         "color": "#FFC15FFF",
         "itemIds": [
             2552,
@@ -1470,7 +1470,7 @@
     },
     {
         "id": 12560,
-        "text": "DIA 9: crandor",
+        "text": "DIA 9: crandor dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -1479,7 +1479,7 @@
     },
     {
         "id": 12562,
-        "text": "3 BARRO: south n",
+        "text": "3 BARRO: south n dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -1693,7 +1693,7 @@
     },
     {
         "id": 19844,
-        "text": "3 BARRO: south s",
+        "text": "3 BARRO: south s dig",
         "color": "#FFC15FFF",
         "itemIds": [
             952
@@ -1733,7 +1733,7 @@
     },
     {
         "id": 19848,
-        "text": "COMB 2: chicken",
+        "text": "COMB 2: chicken dig",
         "color": "#FFC15FFF",
         "itemIds": [
             11972,
@@ -2386,7 +2386,7 @@
     },
     {
         "id": 25791,
-        "text": "TREE A: dungeon",
+        "text": "TREE A: dungeon dig",
         "color": "#FFC15FFF",
         "itemIds": [
             13280,

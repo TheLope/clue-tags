@@ -86,7 +86,7 @@
     },
     {
         "id": 2815,
-        "text": "DIA 9: crand n",
+        "text": "DIA 9: crand n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -95,7 +95,7 @@
     },
     {
         "id": 2817,
-        "text": "DIA 7: altar nw",
+        "text": "DIA 7: altar nw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -1118,7 +1118,7 @@
     },
     {
         "id": 7317,
-        "text": "DIA 7: altar n",
+        "text": "DIA 7: altar n dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,
@@ -2228,7 +2228,7 @@
     },
     {
         "id": 23136,
-        "text": "DIA 9: crand s",
+        "text": "DIA 9: crand s dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13069,

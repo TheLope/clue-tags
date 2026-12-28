@@ -177,7 +177,7 @@
     },
     {
         "id": 12085,
-        "text": "+SAIL 4: gp 6 dtooth",
+        "text": "+SAIL 4: gp 6 dtooth dig",
         "color": "#FFB7FF00",
         "itemIds": [
             32399,
@@ -255,7 +255,7 @@
     },
     {
         "id": 12092,
-        "text": "MOON: w around",
+        "text": "MOON: w around dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -271,7 +271,7 @@
     },
     {
         "id": 12093,
-        "text": "OBEL 6: -volcano",
+        "text": "OBEL 6: -volcano dig",
         "color": "#FFFF0000",
         "itemIds": [
             13280,
@@ -294,7 +294,7 @@
     },
     {
         "id": 12095,
-        "text": "ROR: -resourc s",
+        "text": "ROR: -resourc s dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,
@@ -333,7 +333,7 @@
     },
     {
         "id": 12097,
-        "text": "ICE: -pirate",
+        "text": "ICE: -pirate dig",
         "color": "#FFFF0000",
         "itemIds": [
             24963,
@@ -434,7 +434,7 @@
     },
     {
         "id": 12106,
-        "text": "3 APE ATOLL: Lumdo e",
+        "text": "3 APE ATOLL: Lumdo e dig",
         "color": "#FFB7FF00",
         "itemIds": [
             952
@@ -771,7 +771,7 @@
     },
     {
         "id": 12143,
-        "text": "BANN: furnace",
+        "text": "BANN: furnace dig",
         "color": "#FFB7FF00",
         "itemIds": [
             13144,
@@ -1434,7 +1434,7 @@
     },
     {
         "id": 23144,
-        "text": "ROR: -resourc n",
+        "text": "ROR: -resourc n dig",
         "color": "#FFFF0000",
         "itemIds": [
             21129,

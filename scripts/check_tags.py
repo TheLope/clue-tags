@@ -267,14 +267,15 @@ def check_highlights(where, variant, tags):
             on_map = [w for w in t.widgets if w in {tuple(p) for p in places.values()}]
             if on_map != wanted or (name != place and not wanted):
                 report("map", where, t.id, f"'{t.text}' should highlight {wanted or 'a place from maps in tag_rules.yml'}, not {on_map}")
-        # Digs say so, unless it makes the tag too long to read. check_game_data.py finds
-        # digs that have neither the word nor the spade.
-        says_dig = re.search(r"\bdig\b", t.directions)
+        # Every dig ends with the word. check_game_data.py finds digs that have neither it nor the spade
+        says_dig = re.search(r"\bdig$", t.directions)
         digs = says_dig or SPADE in t.items
+        if re.search(r"\bdig\b", t.directions) and not says_dig:
+            report("dig", where, t.id, f"'{t.text}' should end with dig, as it's the word that matters least if it's covered")
         if says_dig and SPADE not in t.items:
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
-        if SPADE in t.items and not says_dig and not name.startswith("Unobtainable") and width(f"{t.directions.strip()} dig") <= RULES["line_width"]:
-            report("dig", where, t.id, f"'{t.text}' highlights the spade, and has room to say dig")
+        if SPADE in t.items and not says_dig and not name.startswith("Unobtainable"):
+            report("dig", where, t.id, f"'{t.text}' highlights the spade, but doesn't say dig")
         first, last = RULES["sherlock_tasks"]
         if first <= t.id <= last and not t.degear and KANDARIN_HEADGEAR not in t.items:
             report("sherlock", where, t.id, f"'{t.text}' is a Sherlock task, but doesn't highlight the Kandarin headgear to go back to him")
@@ -389,11 +390,6 @@ def check_methodology(all_tags):
         used = {t.id for t in all_tags["maxed", tier] if t.teleport.split(" ")[0] in RULES["minigames"]}
         for step in sorted(shown ^ used):
             report("methodology", "docs/methodology.md", step, f"the minigame table and the {tier} tags don't agree on step {step}")
-
-
-def width(text):
-    """How many pixels wide some text is on a clue, in RuneLite's small font."""
-    return sum(next((size for size, letters in RULES["letter_widths"].items() if letter in letters), 6) for letter in text)
 
 
 def spellbook(component):
