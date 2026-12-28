@@ -101,7 +101,7 @@ Measured in game, including any menus:
 | Portal room, north-west corner | Rejuvenation pool |
 | North | Combined spirit tree and fairy ring |
 | East  | Obelisk |
-| South | Portal nexus, and the mounted Digsite pendant |
+| South | Portal nexus, with the mounted Digsite pendant on the right and Xeric's talisman on the left |
 | West  | Jewellery box |
 
 - **Another layout** can be a few ticks slower, if something is further from the portal.
@@ -554,9 +554,16 @@ It also builds the site, to catch broken pages and links.
 - The emote in each easy, hard and elite tag
 - Setup pages against their bank tags
 
-**By hand,** as these need other data or judgement:
+**When tags or rules change,** these are checked with map data and other sources that aren't in this repository, so they don't run by themselves:
 
-- NPCs, digs and enemies against RuneLite's clue data
-- Compass directions against map coordinates
-- Tag length in the inventory
-- Whether a route is the fastest, kill times and scroll supply
+- Whether each route is the fastest, against every teleport on the map, including closed doors and networks such as fairy rings
+- Directions, against where you click first on the measured route
+- NPCs, digs and enemies, against RuneLite's clue data
+- Whether a diary, quest or game update has replaced an item, against the wiki's change history
+- Kill times, run energy and scroll supply
+
+**By judgement,** as no data covers them:
+
+- Steps the map can't measure, such as Sherlock tasks and some boats
+- Tag length and wording, and which places are well known
+- How much risk is acceptable in the Wilderness
