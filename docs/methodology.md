@@ -65,10 +65,11 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
 - **The slower one passes the house pool**, in master.
 - **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
+- **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
 - **It would mean moving the house obelisk** off 6.
 - **It lost when timed in game**, or has a door or climb the map doesn't count.
 
-The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear aren't in it.
+The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear, or won't take you, aren't in it.
 
 ### Bank trips
 
@@ -449,6 +450,7 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
+| Medium | 7303  | `BIQ: camp` | 59 | Max cape, Pollnivneach portal | 58 | It was faster when timed in game |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
