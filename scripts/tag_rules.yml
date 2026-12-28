@@ -1,7 +1,21 @@
 # Lookup tables and exceptions for check_tags.py.
+#
+# Where to find what's different on purpose:
+#   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
+#   optional_steps      Steps whose items aren't in the bank tag: Sherlock tasks and master cryptics
+#   never_highlighted   Items in a bank tag that no tag uses
+#   moved_items         Items in a different inventory spot in some tiers
+#   free_slots          Free slots in each tier
+#   minigame_limit      The most minigame teleport steps in a tier
+#   versions_change     What unmaxed does differently
+#
+# This script doesn't compare routes, so these are on the methodology page instead:
+#   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
+#   house pool in master, and the house obelisk staying on 6
+#   "Choosing the teleport items": items that are always carried, such as master's Combat bracelet
 
 # ---------------------------------------------------------------------------
-# Exceptions: mistakes that are deliberate, by rule and then by step.
+# Exceptions: tags that break a rule on purpose, by rule and then by step.
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
