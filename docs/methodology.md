@@ -42,7 +42,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
-- **Banking only for a teleport item** has to win by at least those 6 ticks after counting the bank trip, as you have to put the item away again. If it's closer than that, the tag uses something you already carry.
+- **Banking only for a teleport item** has to win by more than 3 ticks after counting the bank trip. That's 1 to put the item back, and 2 as closer than that is a tie. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **Items in the setup are free to use.** Anything else adds a bank trip.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 - **Ties** go to an item in the inventory over a Spellbook Swap or worn item, as it needs no tab change. Otherwise the current tag stays.
@@ -101,6 +101,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
     | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
     | Easy   | 3497  | `ROW 3: house n up` | 31 | Skills necklace, Mining Guild | 28 | Only faster if the doors are open, and they're usually closed |
     | Hard   | 3554  | `DUEL 1: ne behind` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
+    | Hard   | 7241  | `BLR: sw dig` | 25 | Quest point cape, after banking | 20 | Avoids banking for a cape that isn't in the hard bank tag |
     | Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower | 33 | You climb the wall, which the map doesn't know about |
     | Master | 592   | `1 VARR: +ZGS Angry` | 45 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 
