@@ -334,7 +334,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Medium | 0.6 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.4 | 0.48 | No |
-| Master | 0.9 | 0.72 | Not yet. It's being looked at with the master gear |
+| Master | 0.8 | 0.72 | Not yet. It's being looked at with the master gear |
 
 It assumes:
 
