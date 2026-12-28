@@ -109,7 +109,7 @@
     },
     {
         "id": 511,
-        "text": "+MYTH: Primula",
+        "text": "+MYTH: up Primula",
         "color": "#FFFF5A00",
         "itemIds": [
             22114
@@ -747,7 +747,7 @@
     },
     {
         "id": 561,
-        "text": "DIA 3: +Vyvin",
+        "text": "DIA 3: up +Vyvin",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
@@ -2154,20 +2154,17 @@
     },
     {
         "id": 671,
-        "text": "LUMBER: balloon dig",
+        "text": "BOX 2: ne dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            21389,
-            12642,
+            13280,
             952
         ],
         "widgetIds": [
             {
-                "componentId": 39125037
-            },
-            {
-                "componentId": 30736397
+                "componentId": 38666242,
+                "childIndex": 6
             }
         ]
     },

@@ -347,7 +347,7 @@
     },
     {
         "id": 2785,
-        "text": "COMB 2: s mill",
+        "text": "COMB 2: s mill up",
         "color": "#FFC15FFF",
         "itemIds": [
             11972,
@@ -1268,7 +1268,7 @@
     },
     {
         "id": 10238,
-        "text": "ALP: Bow",
+        "text": "ALP: up Bow",
         "color": "#FFFF00AF",
         "itemIds": [
             9790
@@ -1695,7 +1695,7 @@
     },
     {
         "id": 12584,
-        "text": "DIA 3: Vyvin",
+        "text": "DIA 3: up Vyvin",
         "color": "#FFC15FFF",
         "itemIds": [
             13069,
@@ -2152,7 +2152,7 @@
     },
     {
         "id": 19906,
-        "text": "BJR: King",
+        "text": "BJR: up King",
         "color": "#FFC15FFF",
         "itemIds": [
             9790

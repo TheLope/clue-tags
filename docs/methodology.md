@@ -349,6 +349,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Directions:** where to click first when you land, for places you might not recognise. You can click across a wall, fence or river, and your character finds the way around. They're left out where most players already know the way, such as a well-known NPC.
 - **`dig`** ends every dig tag. If the line is too long, it's the word that gets covered, and nothing useful is lost.
 - **`-`** means you degear at a bank first. That's for the Wilderness, for Entrana, where weapons aren't allowed, or for a `naked` emote, as a setup has too few free slots to take everything off. These are best left until you've done the steps that need your gear.
+- **`up`, `top` or `climb`** is always there if you go up a floor after landing.
 - **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
@@ -453,7 +454,6 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
-| Master | 592   | `1 VARR: +ZGS Angry` | 42 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
 | Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
 
 ### Preferences
@@ -490,6 +490,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - A setup that gains or loses a free slot
 - More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
+- Upstairs steps that don't say `up`, `top` or `climb`
 - Items that move between tiers
 - Numbered teleports without a matching line in [Custom Swaps](swaps/index.md)
 - Wrong colours, and tags, items or highlights listed in a different order. This doesn't change anything in game, but it makes tiers easier to compare

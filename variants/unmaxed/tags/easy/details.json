@@ -14,7 +14,7 @@
     },
     {
         "id": 2678,
-        "text": "LUMB: se tower crate",
+        "text": "LUMB: se tower up crate",
         "color": "#FF4CCA27",
         "widgetIds": [
             {
@@ -733,7 +733,7 @@
     },
     {
         "id": 3514,
-        "text": "DUEL 1: e Jeed",
+        "text": "DUEL 1: e up Jeed",
         "color": "#FF4CCA27",
         "itemIds": [
             2552,
@@ -1005,7 +1005,7 @@
     },
     {
         "id": 10206,
-        "text": "SKIL 1: mill Clap",
+        "text": "SKIL 1: mill up Clap",
         "color": "#FF4CCA27",
         "itemIds": [
             11968,
@@ -1288,7 +1288,7 @@
     },
     {
         "id": 12169,
-        "text": "SKIL 2: party Lucy",
+        "text": "SKIL 2: party up Lucy",
         "color": "#FF4CCA27",
         "itemIds": [
             11968,
