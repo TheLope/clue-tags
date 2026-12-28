@@ -271,7 +271,7 @@
     },
     {
         "id": 526,
-        "text": "KEY: water obel",
+        "text": "KEY: water obel dig",
         "color": "#FFFF5A00",
         "itemIds": [
             21389,
@@ -524,7 +524,7 @@
     },
     {
         "id": 543,
-        "text": "DKS: +penguin",
+        "text": "DKS: +penguin dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13280,
@@ -562,7 +562,7 @@
     },
     {
         "id": 546,
-        "text": "HILT: ne climb",
+        "text": "HILT: ne climb dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -676,7 +676,7 @@
     },
     {
         "id": 556,
-        "text": "COMB 1: rogue\u0027s den",
+        "text": "COMB 1: rogue\u0027s den dig",
         "color": "#FFFF5A00",
         "itemIds": [
             11972,
@@ -749,7 +749,7 @@
     },
     {
         "id": 562,
-        "text": "DIA 8: +viyeldi",
+        "text": "DIA 8: +viyeldi dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
@@ -758,7 +758,7 @@
     },
     {
         "id": 563,
-        "text": "HILT: sara encamp",
+        "text": "HILT: sara encamp dig",
         "color": "#FFFF5A00",
         "itemIds": [
             27553,
@@ -792,7 +792,7 @@
     },
     {
         "id": 566,
-        "text": "ANNA: -bloodrune",
+        "text": "ANNA: -bloodrune dig",
         "color": "#FFFF0000",
         "itemIds": [
             12775,
@@ -850,7 +850,7 @@
     },
     {
         "id": 571,
-        "text": "DURA: furnace",
+        "text": "DURA: furnace dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13103,
@@ -859,7 +859,7 @@
     },
     {
         "id": 572,
-        "text": "FISH: +shadow",
+        "text": "FISH: +shadow dig",
         "color": "#FFFF5A00",
         "itemIds": [
             4657,
@@ -891,7 +891,7 @@
     },
     {
         "id": 574,
-        "text": "DIA D: museum",
+        "text": "DIA D: museum dig",
         "color": "#FFFF5A00",
         "itemIds": [
             13069,
@@ -2632,7 +2632,7 @@
     },
     {
         "id": 709,
-        "text": "DIA 8: +jung sw",
+        "text": "DIA 8: +jung sw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2644,7 +2644,7 @@
     },
     {
         "id": 710,
-        "text": "3 APE ATOLL: Lumdo e",
+        "text": "3 APE ATOLL: Lumdo e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2887,7 +2887,7 @@
     },
     {
         "id": 726,
-        "text": "+SAIL 4: gp 6 dtooth n",
+        "text": "+SAIL 4: gp 6 dtooth n dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -2898,7 +2898,7 @@
     },
     {
         "id": 727,
-        "text": "+SAIL 4: gp 6 dtooth s",
+        "text": "+SAIL 4: gp 6 dtooth s dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3384,7 +3384,7 @@
     },
     {
         "id": 762,
-        "text": "XER 5: cart B w",
+        "text": "XER 5: cart B w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3496,7 +3496,7 @@
     },
     {
         "id": 770,
-        "text": "XER 5: cart A se",
+        "text": "XER 5: cart A se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,

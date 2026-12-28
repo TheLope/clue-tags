@@ -20,18 +20,6 @@ steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283
 
 wilderness_colour: "#FFFF0000"
 
-# How many pixels fit on a line before the text covers the next item, and the letters that are
-# each width in RuneLite's small font. Digs leave out the word if it doesn't fit.
-line_width: 50
-letter_widths:
-  3: "ilI :."
-  4: "t1'"
-  5: "cfjkrEFLTY4-"
-  6: "abdeghnopqsuyzJK357"
-  7: "mvwxABCDGHNOPQRSUVXZ02689+"
-  8: "M"
-  9: "W"
-
 # Digs that Clue Details calls something else. The Clue Scroll plugin agrees with the tags
 also_digs:
   7236: Clue Details calls it a search
@@ -464,8 +452,8 @@ never_highlighted:
     30843: Aether rune, for spells
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
-# and nothing else. Different versions of an item are all listed. Digs are only here if the tag doesn't
-# say dig. Checked against RuneLite and the wiki.
+# and nothing else. Different versions of an item are all listed. The spade isn't
+# listed, as every dig says so. Checked against RuneLite and the wiki.
 # These need gear that only has to meet a requirement, so there's no item to list:
 #   544: +100 magic attack, 557: +100 melee strength, 560: three Guthix items, 567: +180 ranged attack,
 #   575: three Zamorak items
@@ -482,32 +470,19 @@ step_needs:
   33: [1095]  # Leather chaps
   # Easy
   3493: [981]  # Disk of Returning
-  25788: [952]  # Spade
   # Medium
   2811: [954]  # Rope
-  2815: [952]  # Spade
-  2817: [952]  # Spade
   7303: [4446]  # Steel key ring
-  7317: [952]  # Spade
   19758: [11095]  # Abyssal bracelet(5)
-  23136: [952]  # Spade
   # Hard
   2727: [13111]  # Wilderness sword 4
   2729: [13111]  # Wilderness sword 4
-  2739: [952]  # Spade
-  2776: [952]  # Spade
-  3532: [1351, 6313, 952]  # Bronze axe, Opal machete, Spade
-  3534: [1351, 6313, 952]  # Bronze axe, Opal machete, Spade
+  3532: [1351, 6313]  # Bronze axe, Opal machete
+  3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
-  3554: [952]  # Spade
   7250: [4446]  # Steel key ring
-  12560: [952]  # Spade
-  12562: [952]  # Spade
   12566: [1273]  # Mithril pickaxe
-  19844: [952]  # Spade
-  19848: [952]  # Spade
   19888: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
-  25791: [952]  # Spade
   # Elite
   400: [4587]  # Dragon scimitar
   401: [555, 557, 564, 1645]  # Water rune, Earth rune, Cosmic rune, Dragonstone ring
@@ -531,16 +506,11 @@ step_needs:
   423: [2347, 13354]  # Hammer, Lovakite bar
   424: [23680]  # Crystal pickaxe
   12076: [4657, 28327]  # Ring of visibility, Ring of shadows
-  12085: [995, 952]  # Coins, Spade
-  12092: [952]  # Spade
-  12093: [952]  # Spade
-  12095: [13111, 952]  # Wilderness sword 4, Spade
-  12097: [952]  # Spade
+  12085: [995]  # Coins
+  12095: [13111]  # Wilderness sword 4
   12101: [13111]  # Wilderness sword 4
-  12106: [952]  # Spade
   12134: [13111]  # Wilderness sword 4
   12141: [4084]  # Sled
-  12143: [952]  # Spade
   12150: [11095, 1273]  # Abyssal bracelet(5), Mithril pickaxe
   12153: [954]  # Rope
   19782: [32386]  # Medallion of the Deep
@@ -550,27 +520,19 @@ step_needs:
   19802: [26674, 25177, 11865]  # Slayer helmet (i)
   19806: [11337, 1515, 1353, 590]  # Mangled bones, Yew logs, Steel axe, Tinderbox
   19807: [19812, 22218, 27235, 27238, 27241, 33639, 7462, 28906, 20997, 10016]  # Key (elite), Extended super antifire(1), and the gear for the fight
-  23144: [13111, 952]  # Wilderness sword 4, Spade
+  23144: [13111]  # Wilderness sword 4
   23147: [28327]  # Ring of shadows
   28910: [28933]  # Sunfire fanatic helm
   31270: [31398, 27275]  # Tortugan shield, Tumeken's shadow
   # Master
   504: [13111]  # Wilderness sword 4
-  526: [952]  # Spade
   540: [13111]  # Wilderness sword 4
-  543: [10595, 952]  # Clockwork suit, Spade
-  546: [952]  # Spade
+  543: [10595]  # Clockwork suit
   547: [4675]  # Ancient staff
   550: [4657, 28327]  # Ring of visibility, Ring of shadows
-  556: [952]  # Spade
   561: [6617, 6625]  # White platebody, White platelegs
-  562: [952]  # Spade
-  563: [952]  # Spade
   565: [13111]  # Wilderness sword 4
-  566: [952]  # Spade
-  571: [952]  # Spade
-  572: [4657, 28327, 952]  # Ring of visibility, Ring of shadows, Spade
-  574: [952]  # Spade
+  572: [4657, 28327]  # Ring of visibility, Ring of shadows
   580: [11232, 314]  # Dragon dart tip, Feather
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
@@ -617,14 +579,11 @@ step_needs:
   638: [171, 11326]  # Ranging potion(2), Caviar
   639: [5952, 12934]  # Antidote++(4), Zulrah's scales
   642: [2363, 25644]  # Runite bar, Imcando hammer
-  709: [1351, 6313, 952]  # Bronze axe, Opal machete, Spade
-  710: [952]  # Spade
-  726: [995, 952]  # Coins, Spade
-  727: [995, 952]  # Coins, Spade
+  709: [1351, 6313]  # Bronze axe, Opal machete
+  726: [995]  # Coins
+  727: [995]  # Coins
   741: [995]  # Coins
   752: [13111]  # Wilderness sword 4
-  762: [952]  # Spade
-  770: [952]  # Spade
   779: [32017]  # Dragon keel parts
 # Extra items for a step that only unmaxed needs
 unmaxed_step_needs:

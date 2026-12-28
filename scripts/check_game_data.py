@@ -98,7 +98,7 @@ def check_steps(all_tags):
     for step in sorted(set(tagged) - set(steps)):
         report(f"step {step}", f"'{tagged[step][1]}' isn't in Clue Details")
 
-    # Long tags leave out the word dig, but every dig still highlights the spade
+    # Every dig highlights the spade, and nothing else does
     for (variant, tier), tags in all_tags.items():
         for t in tags:
             digs = steps.get(t.id, "").endswith(": Dig") or t.id in RULES["also_digs"]
