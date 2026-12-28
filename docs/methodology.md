@@ -128,7 +128,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
 - A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
-- The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport
+- The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport. Clue Details only has where Sherlock stands, so the spots for his tasks come from the OSRS Wiki and [lists of the game's objects and NPCs](https://github.com/mejrs/data_osrs)
 
 ### Suicide steps
 
@@ -517,6 +517,6 @@ It also builds the site, to catch broken pages and links.
 
 **By judgement,** as no data covers them:
 
-- Steps the map can't measure, such as Sherlock tasks and some boats
+- Steps the map can't measure, such as some boats
 - Tag length and wording, and which places are well known
 - How much risk is acceptable in the Wilderness
