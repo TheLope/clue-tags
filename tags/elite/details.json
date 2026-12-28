@@ -1790,22 +1790,12 @@
     },
     {
         "id": 404,
-        "text": "DLS: +skullball",
+        "text": "3 FENK: +skullball",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13280,
+            19621,
             6465
-        ]
-    },
-    {
-        "id": 405,
-        "text": "+3 APE ATOLL: agility",
-        "color": "#FF00FF00",
-        "itemIds": [
-            13140,
-            19631,
-            19525
         ],
         "widgetIds": [
             {
@@ -1819,8 +1809,19 @@
                 "childIndex": 3
             },
             {
-                "componentId": 14287018
+                "componentId": 14287012
             }
+        ]
+    },
+    {
+        "id": 405,
+        "text": "NEX MARIM: +agility",
+        "color": "#FF00FF00",
+        "itemIds": [
+            13140,
+            13280,
+            1963,
+            19525
         ]
     },
     {
@@ -1836,11 +1837,11 @@
     },
     {
         "id": 407,
-        "text": "TREE 3: castle chest",
+        "text": "DIA 1: castle chest",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13280
+            13069
         ]
     },
     {
@@ -1879,17 +1880,11 @@
     },
     {
         "id": 411,
-        "text": "FELDIP: warlock",
+        "text": "ATES 5: warlock",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            21389,
-            12404
-        ],
-        "widgetIds": [
-            {
-                "componentId": 39125005
-            }
+            29893
         ]
     },
     {
@@ -1910,19 +1905,17 @@
     },
     {
         "id": 413,
-        "text": "KHAZ: +mithril ore",
+        "text": "+SKIL 2: mithril ore",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111,
             23680
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286976
-            }
         ]
     },
     {
@@ -1952,11 +1945,11 @@
     },
     {
         "id": 416,
-        "text": "MAX B: +yew log",
+        "text": "SLAY 1: +yew log",
         "color": "#FF00FF00",
         "itemIds": [
             13140,
-            13280,
+            21268,
             28220
         ]
     },
