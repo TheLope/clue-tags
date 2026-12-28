@@ -3477,7 +3477,7 @@
     },
     {
         "id": 762,
-        "text": "RADA 1: cart B w",
+        "text": "RADA 1: cart B w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3487,9 +3487,6 @@
         "widgetIds": [
             {
                 "componentId": 10747960
-            },
-            {
-                "componentId": 10747946
             }
         ]
     },
@@ -3597,7 +3594,7 @@
     },
     {
         "id": 770,
-        "text": "RADA 1: cart A se",
+        "text": "RADA 1: cart A se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
@@ -3607,9 +3604,6 @@
         "widgetIds": [
             {
                 "componentId": 10747960
-            },
-            {
-                "componentId": 10747946
             }
         ]
     },
