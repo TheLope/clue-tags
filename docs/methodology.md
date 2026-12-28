@@ -28,7 +28,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - STASH units built and filled for every emote step, apart from the three where the tag banks for the items
 - The Slepe teleport on Drakan's medallion (`DRAK 3`), unlocked with a [Slepey tablet](https://oldschool.runescape.wiki/w/Slepey_tablet) from Phosani's Nightmare. Only one hard step uses it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
-- One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include the other elite Sherlock items
+- One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need
 
 The unmaxed version only changes what the Max cape does. It uses the Construction, Fishing, Strength and Hunter capes instead, with the Hunter Guild teleport unlocked, and still assumes everything else on this list.
 
@@ -401,7 +401,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
-- **Highlights:** only the exact items in the setup, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
+- **Highlights:** only the exact items you use, and the buttons you click in order. Menus with their own hotkeys, such as fairy rings, aren't highlighted.
 - **Red** is a warning that you might teleport into the Wilderness with something to lose. Other tags use their tier's colour, with separate ones for hard's Uri steps and elite's Sherlock steps.
 - **Medium's `stash`, and the exact wording of each tag,** are preferences. Better wording is welcome.
 
@@ -411,6 +411,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **Scrolls:** the Master scroll book, its row, and the loose scroll
 - **Tablets:** only on steps that already bank
 - **Digs:** the spade, plus the Strange device on Hot Cold steps
+- **Other steps:** everything the step can't be done without, such as a rope or a key. A few master cryptics need gear that adds up to a total, so those don't highlight any
 - **Hard steps with a puzzle box:** the box
 - **Emotes:** the emotes tab
 - **Jewellery:** every number of charges, so it works until it runs out
