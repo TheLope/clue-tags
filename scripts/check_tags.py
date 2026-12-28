@@ -315,7 +315,7 @@ def check_teleports(where, tags, bank, worn):
     for name, items in RULES["teleport_items"].items():
         for item in items:
             owners[item].add(name)
-    not_teleports = CAPES["maxed"] | CAPES["unmaxed"] | set(RULES["start_items"]) | set(RULES["step_items"])
+    not_teleports = CAPES["maxed"] | CAPES["unmaxed"] | set(RULES["start_items"])
     for t in tags:
         if ":" not in t.text:
             continue
@@ -331,7 +331,7 @@ def check_teleports(where, tags, bank, worn):
             if not wanted & set(t.items):
                 report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
         for item in t.items:
-            if item in owners and item not in not_teleports and name not in owners[item] and not t.teleport.startswith("Unobtainable"):
+            if item in owners and item not in not_teleports and item not in RULES["step_needs"].get(t.id, []) and name not in owners[item] and not t.teleport.startswith("Unobtainable"):
                 report("teleport-item", where, t.id, f"'{t.text}' highlights item {item}, which is for {' or '.join(sorted(owners[item]))}")
         # You only open the equipment tab for a teleport you wear
         wears = bool(name and not t.degear and worn & set(RULES["teleport_items"][name]) & set(t.items))
@@ -342,7 +342,7 @@ def check_teleports(where, tags, bank, worn):
         expected = [(c, minigame if c == RULES["grouping"][-1] else None) for c in RULES["grouping"]] if minigame else []
         if grouping != expected:
             report("minigame-highlight", where, t.id, f"'{t.text}' should highlight {expected}, not {grouping}")
-        if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"] - set(RULES["optional_items"]):
+        if t.banks_first and not set(t.items) - {SPADE, STRANGE_DEVICE} - CAPES["maxed"] - CAPES["unmaxed"] - optional_items(t):
             report("plus", where, t.id, f"'{t.text}' starts with +, but doesn't highlight anything to bank for")
         tools = {SPADE, STRANGE_DEVICE, *RULES["start_items"]} | CAPES["maxed"] | CAPES["unmaxed"]
         if t.teleport == "BANK" and not set(t.items) - tools:
@@ -353,7 +353,6 @@ def check_step_needs(where, variant, tags):
     """Tags highlight everything in step_needs, and anything else they highlight has another reason."""
     needs, extra = RULES["step_needs"], RULES["unmaxed_step_needs"] if variant == "unmaxed" else {}
     kit = {item for group in RULES["suicide_kit"] for item in group}
-    explained = teleport_items() | set(RULES["optional_items"]) | set(RULES["swap_tablets"]) | set(RULES["start_items"])
     for t in tags:
         if t.text.startswith("Unobtainable"):
             continue
@@ -364,7 +363,7 @@ def check_step_needs(where, variant, tags):
         found = t.components & set(RULES["step_buttons"].values())
         if found != ({button} if button else set()):
             report("step-needs", where, t.id, f"'{t.text}' should highlight button {button}, not {sorted(found)}. The list is step_buttons")
-        other = set(t.items) - needed - explained
+        other = set(t.items) - needed - own_items(t)
         if t.suicide:
             other -= kit
         if t.id in RULES["puzzle_steps"]:
@@ -467,7 +466,7 @@ def check_banking(where, tier, tags, bank):
             report("plus", where, t.id, f"'{t.text}' doesn't need the +, as it already goes to a bank")
         if t.degear or ":" not in t.text or t.teleport in ("CRAFT", "BANK"):
             continue
-        items = [i for i in t.items if i not in always and i not in RULES["optional_items"]]
+        items = [i for i in t.items if i not in always and i not in optional_items(t)]
         if not items:
             continue
         # The loose scroll is only for people without the book, and puzzle boxes come from the step
@@ -549,6 +548,25 @@ def teleport_items():
     items |= {s["item"] for s in RULES["scrolls"].values()}
     for table in ("teleport_items", "charged"):
         items |= {item for group in RULES[table].values() for item in group}
+    return items
+
+
+def optional_items(t):
+    return {item for item, optional in RULES["optional_items"].items() if t.id in optional["steps"]}
+
+
+def own_items(t):
+    """The items a tag can highlight for its own teleport, or for an optional one."""
+    name = re.sub(r"^[123] ", "", t.teleport)
+    def goes_to(names):
+        return any(name == n or name.startswith(f"{n} ") for n in names)
+    items = CAPES["maxed"] | CAPES["unmaxed"] | set(RULES["start_items"])
+    items |= {item for n, group in RULES["teleport_items"].items() if goes_to([n]) for item in group}
+    items |= {item for table in ("spell_items", "swap_tablets") for item, names in RULES[table].items() if goes_to(names)}
+    items |= optional_items(t)
+    if scroll := next((s for n, s in RULES["scrolls"].items() if goes_to([n])), None):
+        items |= {SCROLL_BOOK_ITEM, scroll["item"]}
+    items |= {item for family in RULES["charged"].values() if set(family) & items for item in family}
     return items
 
 

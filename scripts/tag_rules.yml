@@ -5,8 +5,6 @@
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
-  missing-from-bank-tag:
-    607: Any defender works. Changed in the gear PR (#170), so remove this then
   suicide-kit:
     586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
@@ -145,15 +143,15 @@ spellbook: {easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 
 # Items that go to the same place as a spell, so the spell isn't highlighted
 spell_items:
-  12780: Lassar teleport tablet
-  9799: Fishing cape
-  12775: Annakarl teleport tablet
-  12776: Carrallanger teleport tablet
-  12779: Kharyrll teleport tablet
-  12782: Senntisten teleport tablet
-  19627: Cemetery teleport tablet
-  24957: Khazard teleport tablet
-  24961: Catherby teleport tablet
+  12780: [LASS]  # Lassar teleport tablet
+  9799: [FISH]  # Fishing cape
+  12775: [ANNA]  # Annakarl teleport tablet
+  12776: [CARR]  # Carrallanger teleport tablet
+  12779: [KHAR]  # Kharyrll teleport tablet
+  12782: [SENN]  # Senntisten teleport tablet
+  19627: [CEME]  # Cemetery teleport tablet
+  24957: [KHAZ]  # Khazard teleport tablet
+  24961: [CATH]  # Catherby teleport tablet
 
 # Minigame teleports share a 20 minute cooldown, so each tier only uses a few
 # The number is the minigame's place in the grouping menu.
@@ -251,26 +249,27 @@ swaps:
 
 # Tablets for spells that need Spellbook Swap. They're only suggested on steps
 # that bank anyway, as grabbing one is free there and irons can ignore it.
+# Each lists the names of the teleports to the same place.
 swap_tablets:
-  8007: Varrock
-  8008: Lumbridge
-  8009: Falador
-  8010: Camelot
-  8011: Ardougne
-  8012: Watchtower
-  28824: Civitas illa fortis
-  12776: Carrallanger
-  12779: Kharyrll
-  12780: Lassar
-  12782: Senntisten
-  19613: Arceuus library
-  19619: Salve graveyard
-  19621: Fenkenstrain's castle
-  19623: West ardougne
-  19627: Cemetery
-  19629: Barrows
-  22949: Battlefront
-  19631: Ape atoll
+  8007: [VARR]
+  8008: [LUMB]
+  8009: [FALLY]
+  8010: [SEER, CAMELOT]
+  8011: [ARDY]
+  8012: [WATCH, YANIL]
+  28824: [CIV]
+  12776: [CARR]
+  12779: [KHAR]
+  12780: [LASS]
+  12782: [SENN]
+  19613: [A LIB]
+  19619: [SALVE]
+  19621: [FENK]
+  19623: [W ARDY]
+  19627: [CEME]
+  19629: [BARRO]
+  22949: [BATTL]
+  19631: [APE ATOLL]
 
 # Different versions of the same item. One of them in the bank tag is enough.
 versions:
@@ -425,15 +424,16 @@ puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 1258
 # faster if you're already at a bank, so they don't make a tag need a +. Only use
 # items that are used up or dropped, as anything else holds a slot until you bank.
 optional_items:
-  558: Mind rune, for Mind Altar Teleport
-  561: Nature rune, for Harmony Island Teleport
-  1963: Banana, for Ape Atoll Teleport
-  22599: Icy basalt, for Weiss
-  8012: Watchtower teleport tablet
-  19617: Mind Altar teleport tablet
-  19625: Harmony Island teleport tablet
-  8940: Red rum, for Trouble Brewing
-  8941: Blue rum, for Trouble Brewing
+  558: {steps: [648], reason: "Mind rune, for Mind Altar Teleport"}
+  561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
+  1963: {steps: [505, 19808, 19884], reason: "Banana, for Ape Atoll Teleport"}
+  22599: {steps: [500, 549], reason: "Icy basalt, for Weiss"}
+  8012: {steps: [19791], reason: "Watchtower teleport tablet"}
+  19617: {steps: [648], reason: "Mind Altar teleport tablet"}
+  19625: {steps: [12088], reason: "Harmony Island teleport tablet"}
+  2552: {steps: [549], reason: "Ring of dueling, to check the Strange device at Ferox Enclave"}
+  8940: {steps: [519, 724], reason: "Red rum, for Trouble Brewing"}
+  8941: {steps: [12086], reason: "Blue rum, for Trouble Brewing"}
 
 # Steps whose items don't have to be in the bank tag. Ranges are allowed.
 optional_steps:
@@ -448,7 +448,6 @@ never_highlighted:
     30843: Aether rune, for spells
   master:
     12926: Toxic blowpipe, for the KBD lair step (584)
-    12954: Dragon defender, for Falo (607)
     30843: Aether rune, for spells
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
@@ -547,7 +546,7 @@ step_needs:
   604: [11849]  # Mark of Grace
   605: [11943]  # Lava dragon bones
   606: [11826]  # Armadyl helmet
-  607: [22322]  # Avernic defender
+  607: [12954]  # Dragon defender
   608: [8851]  # Warrior guild token
   609: [5743]  # Greenman's ale(m)
   610: [10887]  # Barrelchest anchor
@@ -574,7 +573,7 @@ step_needs:
   631: [4151]  # Abyssal whip
   632: [314, 824]  # Feather, Rune dart tip
   633: [25424]  # Gold key red
-  635: [13508]  # Ensouled abyssal head
+  635: [13508, 561]  # Ensouled abyssal head, Nature rune
   637: [25549, 25551, 25553, 25555, 23680]  # Golden prospector helmet, Golden prospector jacket, Golden prospector legs, Golden prospector boots, Crystal pickaxe
   638: [171, 11326]  # Ranging potion(2), Caviar
   639: [5952, 12934]  # Antidote++(4), Zulrah's scales
@@ -681,10 +680,6 @@ teleport_items:
   VM: [21541]
   W CRAB: [24251]
   XER: [13393]
-# Items above that are sometimes for the step instead of the teleport
-step_items:
-  13111: Wilderness sword, for the webs at the Deserted Keep
-  28327: Ring of shadows, for the Shadow Dungeon
 # Teleports you can mount in your house. If the setup doesn't have the item, the tag means that one
 mounted: [DIGS, XER]
 
