@@ -52,6 +52,19 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **House routes lose close calls**, as loading the house can take longer than measured. That's about 2 ticks or less. They're still used if the pool is useful, which is before a fight, or in master, where Special Attack and Hitpoints run down more. They're also used if they won when timed in game, such as medium's `BIQ: camp`.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 
+### When the faster one isn't used
+
+A route that wins by only 1 tick is still used, including a minigame teleport. These are the only reasons not to:
+
+- **It goes through the house** and wins by 2 ticks or less, as [explained above](#picking-a-winner).
+- **The tier already has 3 [minigame steps](#minigame-teleports)** that save more.
+- **The slower one passes the house pool**, in master.
+- **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
+- **It would mean moving the house obelisk** off 6.
+- **It lost when timed in game**, or has a door or climb the map doesn't count.
+
+The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear aren't in it.
+
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
@@ -148,7 +161,7 @@ Cooldowns and run energy depend on how fast you go. These are the clues solved p
 
 ### Minigame teleports
 
-Minigame teleports share a 20 minute cooldown, so using one can block a better one. One is used when it beats the best alternative, even one you'd bank for, with at most 3 steps per tier.
+Minigame teleports share a 20 minute cooldown, so using one can block a better one. One is used when it beats the best alternative, even by 1 tick and even one you'd bank for, with at most 3 steps per tier. If more than 3 qualify, the ones that save the most are used.
 
 This is how often the cooldown gets in the way when doing one tier back to back, at the [pace](#pace) above:
 
@@ -464,14 +477,17 @@ Scrolls from caskets are treated as free, as each tier's caskets give more of ev
 
 ### Tags that look slower
 
-These lose on the map, but were kept for a reason the map can't see. They're the easiest ones to prove wrong.
+These lose on the map, but were kept for one of the reasons [above](#when-the-faster-one-isnt-used). They're the easiest ones to prove wrong.
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
 | Beginner | 4   | `RATS 4: ne Brian` | 31 | House spirit tree, Port Sarim | 30 | House routes lose close calls |
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
+| Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 7278  | `3 W ARDY: Jethick` | 31 | Achievement diary cape, Ardougne | 29 | The Ardougne wall door is slow |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
+| Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
+| Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 592   | `1 VARR: +ZGS Angry` | 42 | Ring of wealth, Grand Exchange | 40 | A shortcut makes the Varrock route faster |
