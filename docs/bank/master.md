@@ -40,7 +40,7 @@ icon: clue/master
     | Mage of Zamorak        | 32    | 0     | Diary cape. Full Inquisitor's                                            | 575             |
     | Entrana                | 33    | 0     | Spirit tree                                                              | 548             |
     | Rogues Den             | 31    | 1     | Games necklace                                                           | 556             |
-| Rogues Den             | ~34   | 0     | Travel from Ghommal                                                      | 556             |
+    | Rogues Den             | ~34   | 0     | Travel from Ghommal                                                      | 556             |
     | Prifddinas             | 34    | 0     | Eternal teleport crystal                                                 | 555             |
     | Biblia                 | 33    | 0     | Arceuus library teleport (tablet)                                        | 551             |
     | Viggora                | 33    | 2     | Slayer ring. Only if slayer tower. Morytania legs 4 and Ring of Shadows  | 550             |
