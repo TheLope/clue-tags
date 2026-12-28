@@ -1683,11 +1683,18 @@
     },
     {
         "id": 19826,
-        "text": "XER 4: dig",
+        "text": "KOUR: dig",
         "color": "#FF4CCA27",
         "itemIds": [
-            13393,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286887
+            }
         ]
     },
     {

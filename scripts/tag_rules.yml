@@ -103,6 +103,7 @@ spells:
   FALLY: 14286880      # Falador Teleport
   CAMELOT: 14286885    # Camelot Teleport
   SEER: 14286885
+  KOUR: 14286887       # Kourend Castle Teleport
   ARDY: 14286892       # Ardougne Teleport
   CIV: 14286894        # Civitas illa Fortis Teleport
   WATCH: 14286898      # Watchtower Teleport
@@ -699,6 +700,7 @@ buttons:
   14286877: MagicSpellbook.LUMBRIDGE_TELEPORT
   14286880: MagicSpellbook.FALADOR_TELEPORT
   14286885: MagicSpellbook.CAMELOT_TELEPORT
+  14286887: MagicSpellbook.KOUREND_TELEPORT
   14286892: MagicSpellbook.ARDOUGNE_TELEPORT
   14286894: MagicSpellbook.FORTIS_TELEPORT
   14286898: MagicSpellbook.WATCHTOWER_TELEPORT
