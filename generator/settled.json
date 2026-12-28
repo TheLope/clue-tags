@@ -72,7 +72,7 @@
     "19791": { "teleport": "MAX I", "rule": "off the map", "reason": "faster in game than the Watchtower, by climbing the wall" },
     "19798": { "teleport": "MAX J", "rule": "off the map", "reason": "the whirlpool route is slow" },
     "19799": { "teleport": "REV 1", "rule": "timed", "reason": "12 ticks in game, against 22 for a Carrallanger tablet" },
-    "19800": { "teleport": "W BIRTH", "rule": "timed", "reason": "44 ticks, against 59 for SLAY 3, as each of its two strange floors takes 13 in game" },
+    "19800": { "teleport": "SLAY 3", "rule": "settled tie", "reason": "44 ticks, even with W BIRTH, and needs no tab change. Crossing both strange floors takes 13 ticks in game" },
     "19801": { "teleport": "DIA A", "rule": "protection", "reason": "30 ticks in game. The Slayer Tower's bloodvelds are past the aberrant spectres, so they need a Slayer helmet from the bank" },
     "19804": { "teleport": "PHAR 1", "rule": "timed", "reason": "22 ticks in game" },
     "19810": { "teleport": "LEGS", "rule": "timed", "reason": "faster in game than the Slayer ring to Tarn's Lair" },
