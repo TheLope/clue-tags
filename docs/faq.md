@@ -167,6 +167,7 @@ Click a group to open it.
     | Shorthand | Teleport                                |
     | --------- | --------------------------------------- |
     | CIV       | Civitas illa Fortis                     |
+    | KOUR      | Kourend Castle                          |
     | SEER      | Camelot teleport, set to Seers' Village |
     | TROL      | Trollheim                               |
     | WATCH     | Watchtower                              |
