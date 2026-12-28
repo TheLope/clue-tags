@@ -38,6 +38,7 @@ The unmaxed version only changes what the Max cape does. It uses the Constructio
 
 The fastest route wins, counted in ticks (0.6 seconds) from the first click to arriving at the step.
 
+- **Every step follows the same rules.** If a step seems impractical, the rule behind it is what should change, along with every other step it decides.
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
