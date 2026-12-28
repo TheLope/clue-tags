@@ -433,7 +433,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - Numbered teleports without a matching line in [Custom Swaps](swaps/index.md)
 - Wrong colours, and tags, items or highlights listed in a different order. This doesn't change anything in game, but it makes tiers easier to compare
 - Tags quoted on the site that have changed
-- Differences between maxed and unmaxed that aren't because of the Max cape
+- Differences between the maxed and unmaxed tags or bank tags that aren't because of the Max cape
 - Items in a setup with no reason to be there, or a set of teleport items that would save more
 
 Anything that breaks a rule on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), so that's a good place to look for decisions to question.
