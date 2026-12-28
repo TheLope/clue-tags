@@ -533,10 +533,11 @@ def check_variants(tier, maxed, unmaxed, carried):
             report("variants", where, m.id, f"'{m.text}' only highlights a cape in one version")
         # A different teleport still needs the same items for the step
         if m.text != u.text and not m.teleport.startswith("Unobtainable"):
-            different = (set(m.items) ^ set(u.items)) - (teleport_items() - set(RULES["start_items"]))
+            different = (set(m.items) ^ set(u.items)) - (teleport_items() - set(RULES["start_items"])) - set(RULES["unmaxed_step_needs"].get(m.id, []))
             if different:
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' don't both highlight {sorted(different)}")
-        if m.text != u.text and m.text.replace("+", "") == u.text.replace("+", ""):
+        only_plus = m.text != u.text and m.text.replace("+", "") == u.text.replace("+", "")
+        if only_plus and m.id not in RULES["unmaxed_step_needs"]:
             if not any((item in carried["maxed"]) != (item in carried["unmaxed"]) for item in m.items):
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' only differ by the +, but both setups carry the same items for it")
 
