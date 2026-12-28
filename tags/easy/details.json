@@ -725,7 +725,7 @@
     },
     {
         "id": 3513,
-        "text": "MUSIC: ne Louisa",
+        "text": "MUSIC: e Louisa",
         "color": "#FF4CCA27",
         "itemIds": [
             13222
@@ -859,7 +859,7 @@
     },
     {
         "id": 10186,
-        "text": "LUMBER: e Panic",
+        "text": "LUMBER: se Panic",
         "color": "#FF4CCA27",
         "itemIds": [
             21389,

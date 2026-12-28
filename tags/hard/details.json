@@ -147,7 +147,7 @@
     },
     {
         "id": 2741,
-        "text": "ANNA: -s dig",
+        "text": "ANNA: -sw dig",
         "color": "#FFFF0000",
         "itemIds": [
             12775,
@@ -526,7 +526,7 @@
     },
     {
         "id": 3524,
-        "text": "OURAN: s crate",
+        "text": "OURAN: se crate",
         "color": "#FFC15FFF",
         "widgetIds": [
             {
@@ -958,7 +958,7 @@
     },
     {
         "id": 7248,
-        "text": "CAMU 2: n crate",
+        "text": "CAMU 2: ne crate",
         "color": "#FFC15FFF",
         "itemIds": [
             6707

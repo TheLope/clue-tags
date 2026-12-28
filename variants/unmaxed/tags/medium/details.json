@@ -896,7 +896,7 @@
     },
     {
         "id": 7288,
-        "text": "LEGS: w dig",
+        "text": "LEGS: sw dig",
         "color": "#FF4BB7FF",
         "itemIds": [
             13115,
@@ -2471,7 +2471,7 @@
     },
     {
         "id": 30935,
-        "text": "ATES 6: s crate",
+        "text": "ATES 6: se crate",
         "color": "#FF4BB7FF",
         "itemIds": [
             29893
