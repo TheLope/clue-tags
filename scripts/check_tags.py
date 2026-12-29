@@ -625,6 +625,35 @@ def check_setups(variant):
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
 
 
+def check_gaps(tier, banks):
+    """The extra items have no gaps, and there's one empty row between each part."""
+    carried = RULES["carried_slots"][tier]
+    first = max(carried["below"] - 1, *carried["also"], 0) // 8 + 1
+    on_purpose = RULES["gap_before"].get(tier, {})
+    used = set()
+    for variant, bank in banks.items():
+        where = f"{variant} {tier} bank tag"
+        rows = sorted({slot // 8 for slot in bank})
+        jumps = [(before, after) for before, after in zip(rows, rows[1:]) if after > before + 1]
+        parts = RULES["bank_tag_parts"][tier]
+        if len(jumps) + 1 != parts:
+            report("bank-tag-parts", where, tier, f"has {len(jumps) + 1} parts with an empty row between them, not {parts}")
+        for before, after in jumps:
+            if after > before + 2:
+                report("bank-tag-parts", where, after + 1, f"rows {before + 2} to {after} are all empty, but one empty row is enough")
+        slots = sorted(slot for slot in bank if slot // 8 >= first)
+        starts = [first * 8 - 1, *slots]
+        for before, slot in zip(starts, slots):
+            # A new part starts at the left of its row
+            before = max(before, slot // 8 * 8 - 1) if slot // 8 > before // 8 + 1 else before
+            if slot > before + 1:
+                used.add(bank[slot])
+                if bank[slot] not in on_purpose:
+                    report("bank-tag-gaps", where, before + 1, f"slot {before + 1} is empty, but item {bank[slot]} comes after it in slot {slot}")
+    for item in set(on_purpose) - used:
+        report("bank-tag-gaps", f"{tier} bank tags", item, f"item {item} is in gap_before, but there's no gap before it")
+
+
 def check_withdraw_order(variant, tier):
     """Withdrawing the bank tag in order fills the inventory like the setup page, apart from two items you drag to the bottom row."""
     names = [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
@@ -724,6 +753,8 @@ def main():
         carried = {variant: carried_items(tier, bank) for variant, bank in banks.items()}
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier], carried)
         check_item_lists(tier, banks["maxed"])
+        if tier in RULES["bank_tag_parts"]:
+            check_gaps(tier, banks)
     for variant in VARIANTS:
         check_setups(variant)
         for tier in (*TIERS, "mimic"):

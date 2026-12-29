@@ -169,6 +169,16 @@ withdraw_order:
   elite: [5, 13, 6, 14, 7, 15, 39, 47]
   master: [5, 13, 6, 14, 7, 15, 39, 47]
 
+# How many parts each bank tag has, with one empty row between them: the setup and Wilderness items, the extra items,
+# then a last section in elite and master. Easy and medium don't need the empty row, as none of the maxed items touch
+bank_tag_parts: {easy: 1, medium: 1, hard: 2, elite: 3, master: 3}
+
+# Items with a gap before them on purpose. No other extra item can have one
+gap_before:
+  master:
+    12524: Black dragon mask, below the rest of the Black d'hide for 584
+    29309: Huntsman's kit, after the spot for the Graceful cape in unmaxed
+
 spells:
   VARR: 14286874       # Varrock Teleport
   GE: 14286874
