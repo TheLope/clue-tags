@@ -502,7 +502,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Tags quoted on the site that have changed
 - Differences between the maxed and unmaxed tags or bank tags that aren't because of the Max cape
 
-Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
+Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Sherlock's steps are left out, as those routes go to him and not to the task. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
 
 It also builds the site, to catch broken pages and links.
 

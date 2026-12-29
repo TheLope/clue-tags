@@ -305,7 +305,10 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     notes.push({ id: tag.id, tier, from: tag.text, to: null });
     return { ...tag, text: `No route: ${tag.text}` };
   });
-  /** The teleport that should replace the tag's own one, if there is one. Sherlock's steps are done together, so they aren't compared. */
+  /**
+   * The teleport that should replace the tag's own one, if there is one. Sherlock's steps aren't compared, as their
+   * routes go to him and not to the task.
+   */
   function betterTeleport(tag) {
     const parts = parse(tag.text);
     if (!parts.hasDirections || parts.unobtainable || isForSherlock(tag.id, rules)) return undefined;

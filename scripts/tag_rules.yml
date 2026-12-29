@@ -123,7 +123,8 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task is
+# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task
+# is, so the check for faster teleports leaves these steps out
 sherlock:
   # What he asks for in elite. These highlight the Kandarin headgear to go back to him
   tasks: [400, 424]

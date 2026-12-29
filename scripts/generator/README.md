@@ -106,6 +106,7 @@ Beginner only gets the Construction cape, as it has slots to spare.
   highlights it. That finds problems before a setup changes.
 - **Another teleport looks faster** than the one a maxed tag uses, or just as fast without a tab change. If the tag is right, add the
   step to `slower_on_purpose` in `tag_rules.yml` with the reason. Minigames and boats are limited, so it doesn't suggest them, and a
-  step with no measured route can't be compared.
+  step with no measured route can't be compared. **Sherlock's steps are left out,** as the Clue Details plugin only has where he stands
+  and not where the task is, so their routes go to him.
 - **A setup could be better,** maxed or unmaxed, because another item would save more.
 - **A skill cape would give a faster route,** but isn't in the bank tag.
