@@ -305,6 +305,7 @@
   "QUET Civ": {"name": "Quetzal whistle: Civitas illa Fortis", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1697, 3140, 0]]},
   "QUET Gorge": {"name": "Quetzal whistle: Quetzacalli Gorge", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1510, 3222, 0]]},
   "QUET Guild": {"name": "Quetzal whistle: Hunter Guild", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1585, 3053, 0]]},
+  "QUET Kast": {"name": "Quetzal whistle: Kastori", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1344, 3022, 0]]},
   "QUET Out": {"name": "Quetzal whistle: Outer Fortis", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1700, 3037, 0]]},
   "QUET Over": {"name": "Quetzal whistle: Salvager Overlook", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1613, 3300, 0]]},
   "QUET Sunset": {"name": "Quetzal whistle: Sunset Coast", "ticks": 10, "uses": "Quetzal whistle", "lands": [[1548, 2995, 0]]},
