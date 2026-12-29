@@ -250,12 +250,12 @@ The 28 slots are filled in this order:
 | ----- | ---- | ------ | ---- | ----- | ------ |
 | 1. Left free | 4 | 4 | 4 | 4 | 4 |
 | 2. Fixed items | 5 | 6 | 8 | 7 | 8 |
-| 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
-| 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
+| 3. Items a step needs | 1 | 1 | 0 | 2 | 1 |
+| 4. Teleport items | 18 | 17 | 16 | 15 | 15 |
 
 1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
-3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
+3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled and Ring of shadows in elite, and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
 Combat gear is chosen separately, by its kill times. See [Fights](#fights).
@@ -279,7 +279,7 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 - **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs.
 - **The Kandarin headgear** is carried in elite and master for the trips to Sherlock. It saves about 10 ticks each time, which makes it one of the most valuable items.
 - **Steps with no measured route** count as saving a bank trip, which is the most an item can save.
-- **Exact ties stay as they are.** Otherwise the better set wins, even by a little.
+- **Exact ties stay as they are.** Otherwise the better set wins, even by a little. If one of several tied items has to go, the ones with another use stay. In elite, the Desert amulet is also how you restore Special Attack.
 - **Only teleports already used in the tags** were compared, so an item that isn't in any tier could have been missed.
 
 Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
@@ -404,7 +404,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | Death runes | Hunter cape | It saves more than Vengeance |
-| Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
+| Elite  | Quetzal whistle | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
 
 **Items for a step**
 

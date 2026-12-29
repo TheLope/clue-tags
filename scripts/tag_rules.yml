@@ -437,6 +437,7 @@ setup_items:
   Leather body: 1129
   Leather boots: 1061
   Leather chaps: 1095
+  Lightbearer: 25975
   Magus ring: 28313
   Master scroll book: 21389
   Max cape: 13280
@@ -602,7 +603,7 @@ step_needs:
   23144: [13111]  # Wilderness sword 4
   23147: [28327]  # Ring of shadows
   28910: [28933]  # Sunfire fanatic helm
-  31270: [31398, 27275]  # Tortugan shield, Tumeken's shadow
+  31270: [31398, 27275, 21024]  # Tortugan shield, Tumeken's shadow, Ancestral robe bottom
   # Master
   504: [13111]  # Wilderness sword 4
   540: [13111]  # Wilderness sword 4
@@ -863,13 +864,13 @@ versions_change:
       easy: [Kharyrll teleport (tablet), Sailors' amulet]
       medium: [Steel key ring, Hunter cape(t)]
       hard: [Death rune, Hunter cape(t)]
-      elite: [Drakan's medallion, Desert amulet 4, Strength cape(t)]
+      elite: [Perfected quetzal whistle(i), Ring of shadows, Desert amulet 4, Strength cape(t)]
     # Items only this version banks for. They go in the first empty slots of the bank tag's extras
     also_banks:
       easy: [Hunter cape(t)]
       medium: [Fishing cape(t), Steel key ring]
       hard: [Fishing cape(t), Chef's hat]
-      elite: [Drakan's medallion, Fishing cape(t)]
+      elite: [Hunter cape(t), Fishing cape(t), Perfected quetzal whistle(i)]
       master: [Graceful cape]
     # The same, but for suicide steps, so they go with the Wilderness items
     also_banks_wilderness:
