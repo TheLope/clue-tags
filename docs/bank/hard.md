@@ -8,13 +8,13 @@ icon: clue/hard
 ## Notes
 - Wilderness friendly: **READ BELOW**
     - Ensure the following items are [locked](https://oldschool.runescape.wiki/w/Trouver_parchment): Infernal cape, Divine rune pouch and Fighter torso
-    - Ensure Protect Item prayer is enabled
+    - Ensure the **Protect Item** prayer is enabled. It saves the **Crimson kisten**, your 4th most valuable item. You always keep the top three, as long as you aren't skulled: the Torva full helm, Ultor ring and Amulet of rancour
     - **Significant items lost in the event of a PK death**:
         - **Master scroll book**: Only keep a small amount of teleport scrolls inside you're comfortable risking (30-50 ea)
         - **Runes in the Divine rune pouch**: Locking protects the pouch, but not the runes in it
         - **Pharaoh's sceptre**
         - **Aranea boots**: To reduce risk, wear Dragon boots instead. They have the same Strength bonus, but you'll need to cut the web in `1 YANIL: dungeon`
-    - **Lower risk option**: Wear an Amulet of strength and Ferocious gloves instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, and has the same max hit
+    - **Lower risk option**: Wear an Amulet of strength and Ferocious gloves instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, which saves the Ferocious gloves instead. The kisten's max hit is the same
 - **Crimson kisten** (with Zeal) > Dragon claws
 - Depends on Special Attack for fights
     - Always use the pool when a route goes through your house
