@@ -189,6 +189,7 @@ maps:
     Civ: [62193676, 0]
     Gorge: [62193676, 9]
     Guild: [62193676, 3]
+    Kast: [62193676, 13]
     Out: [62193676, 6]
     Over: [62193676, 10]
     Sunset: [62193676, 2]
@@ -327,6 +328,7 @@ slower_on_purpose:
   3618: MAX 6 shares 5 teleports a day with steps that save more
   7303: Faster when timed in game
   12581: Faster when timed in game
+  30932: "Until #185, which uses QUET Kast"
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
