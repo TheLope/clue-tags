@@ -13,15 +13,21 @@ import generate_unmaxed
 from shared import ROOT, RULES, read_bank
 
 
+def tags_by_step(files):
+    """Every tag by its tier and step."""
+    return {(path.split("/")[1], tag["id"]): tag for path, text in files.items() if path.endswith("details.json") for tag in json.loads(text)}
+
+
 def compare_tags(before, after):
     """A row for each tag that's different."""
-    old_tags, new_tags = ({tag["id"]: (path.split("/")[1], tag) for path, text in files.items() if path.endswith("details.json") for tag in json.loads(text)} for files in (before, after))
-    for step in sorted(old_tags.keys() | new_tags.keys()):
-        (tier, old), (_, new) = old_tags.get(step, new_tags.get(step)), new_tags.get(step, old_tags.get(step))
-        if step in old_tags and step in new_tags and old == new:
+    old_tags, new_tags = tags_by_step(before), tags_by_step(after)
+    for tier, step in sorted(old_tags.keys() | new_tags.keys(), key=lambda place: place[1]):
+        old, new = (tags.get((tier, step)) for tags in (old_tags, new_tags))
+        if old == new:
             continue
-        texts = [f"`{tags[step][1]['text']}`" if step in tags else "" for tags in (old_tags, new_tags)]
-        other = [name for name, fields in (("Highlights", ("itemIds", "widgetIds")), ("Colour", ("color",))) if any(old.get(f) != new.get(f) for f in fields)]
+        texts = [f"`{tag['text']}`" if tag else "" for tag in (old, new)]
+        changed = {field for field in ("itemIds", "widgetIds", "color") if old and new and old.get(field) != new.get(field)}
+        other = [name for name, fields in (("Highlights", {"itemIds", "widgetIds"}), ("Colour", {"color"})) if changed & fields]
         yield f"| {tier.title()} | {step} | {' | '.join(texts)} | {', '.join(other)} |"
 
 

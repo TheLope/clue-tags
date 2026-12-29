@@ -9,7 +9,6 @@ tags highlight. This runs once a month, or from anywhere with:
 Exits with 1 if anything needs fixing. Needs PyYAML and an internet connection.
 """
 
-import json
 import re
 import sys
 import time

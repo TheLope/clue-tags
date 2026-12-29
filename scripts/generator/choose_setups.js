@@ -15,11 +15,11 @@ const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 
 // ---- What to swap ----------------------------------------------------------------------------------------------------
 
-/** How likely a step is to come up in one clue. In master, each type of step is as likely as the others. */
-function chanceOf(id, { steps, out_of, types }) {
-  if (!types) return steps / out_of;
+/** How likely a step is to come up in one clue, and whether you can do it anywhere. In master, each type of step is as likely as the others. */
+function howCommon(id, { steps, out_of, types }) {
+  if (!types) return { chance: steps / out_of };
   const type = types.find(({ ids }) => within(id, ids));
-  return type ? 1 / type.steps : 0;
+  return type ? { chance: 1 / type.steps, anywhere: type.anywhere } : { chance: 0 };
 }
 
 /** The names of each teleport item on the setup pages. It can have several, such as either kind of glory. */
@@ -49,19 +49,19 @@ function timesTo(tag, own, tier, version, { rules, teleports, routes }) {
 /** Every step that counts, with its chance, the time of each teleport, and what a trip to the bank costs there. */
 function stepsOf(tags, tier, version, data) {
   const { rules, teleports, routes } = data;
-  const { ranking, costs } = rules;
+  const { ranking, costs, sherlock } = rules;
   return tags.flatMap((tag) => {
     const parts = parse(tag.text);
-    const chance = chanceOf(tag.id, ranking.clues[tier]);
-    if (!parts.hasDirections || parts.degear || parts.unobtainable || !chance || within(tag.id, ranking.saved_steps)) return [];
+    const { chance, anywhere } = howCommon(tag.id, ranking.clues[tier]);
+    if (!parts.hasDirections || parts.degear || parts.unobtainable || !chance || within(tag.id, [sherlock.tasks])) return [];
     const own = parts.teleport.replace(/^[1-4] /, "");
     const atBank = parts.banks || parts.words.some((word) => word.startsWith("+")) || ["CRAFT", "BANK"].includes(parts.teleport);
     const trip = atBank ? ranking.grab : costs.bank_trip + costs.put_away;
-    const visits = ranking.sherlock_visits.find(({ ids }) => within(tag.id, [ids]))?.times;
+    const visits = sherlock.trips.find(({ ids }) => within(tag.id, [ids]))?.times;
 
     const steps = [];
     if (visits) steps.push({ chance: chance * visits, trip: costs.bank_trip, ...timesTo(tag, own, tier, version, data) });
-    if (!visits && !within(tag.id, ranking.any_teleport) && routes[tag.id]?.[own]) steps.push({ chance, trip, ...timesTo(tag, own, tier, version, data) });
+    if (!visits && !anywhere && routes[tag.id]?.[own]) steps.push({ chance, trip, ...timesTo(tag, own, tier, version, data) });
     else if (!visits || own !== "HEAD") {
       // With no other measured route, the most an item can save is the trip to bank for it
       const teleport = teleports[keyOf(tag, own, teleports)];

@@ -30,8 +30,6 @@ rewriting:
   # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
   close_by: 10
   far_away: 20
-  # Steps whose routes in routes.json go back to Sherlock, not to where his task is
-  sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
   # These tiers always suicide in the Wilderness, as their setups cost more to lose
   always_suicide: [elite, master]
   # Capes that aren't for a skill, so every version has them
@@ -44,8 +42,8 @@ rewriting:
 # most ticks per clue. scripts/generator/choose_setups.js does this, and groups decides where the new item goes.
 # ---------------------------------------------------------------------------
 ranking:
-  # How often each step comes up. In master, each type of step is as likely as the others. Cryptics aren't counted, as you
-  # do them with a saved triple step
+  # How often each step comes up. In master, each type of step is as likely as the others. Its cryptics aren't
+  # listed, as you do them with a saved triple step
   clues:
     easy: {steps: 3, out_of: 166}
     medium: {steps: 4, out_of: 166}
@@ -56,17 +54,9 @@ ranking:
         - {steps: 16, ids: [[500, 515]]}  # Anagram
         - {steps: 27, ids: [[516, 542]]}  # Coordinate
         - {steps: 25, ids: [[576, 599], [778, 778]]}  # Emote
-        - {steps: 20, ids: [[600, 618], [779, 779]]}  # Falo
+        - {steps: 20, ids: [[600, 618], [779, 779]], anywhere: true}  # Falo
         - {steps: 26, ids: [[619, 644]]}  # Sherlock
         - {steps: 135, ids: [[645, 777], [780, 783]]}  # Hot Cold
-  # Steps that aren't counted: elite's Sherlock tasks, and master's cryptics
-  saved_steps: [[400, 424], [543, 575]]
-  # Trips to Sherlock. Elite goes to him for the task and again afterwards, and master only goes back
-  sherlock_visits:
-    - {ids: [12113, 12127], times: 2}
-    - {ids: [619, 644], times: 1}
-  # Falo steps, which can be done anywhere
-  any_teleport: [[600, 618], [779, 779]]
   # Ticks to grab one more item when you're already at a bank
   grab: 2
   # Items that stay whatever they save
@@ -128,8 +118,14 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Elite Sherlock tasks, which highlight the Kandarin headgear to go back to him. First and last step.
-sherlock_tasks: [400, 424]
+# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task is
+sherlock:
+  # What he asks for in elite. These highlight the Kandarin headgear to go back to him
+  tasks: [400, 424]
+  # The steps that take you to him. Elite goes for the task and again afterwards, and master only goes back
+  trips:
+    - {ids: [12113, 12127], times: 2}
+    - {ids: [619, 644], times: 1}
 
 # Style: items go in the order you use them. First these, then the teleport, then items for the
 # step with the spade last, then the suicide kit.
@@ -304,9 +300,6 @@ upstairs: [
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
-
-# Tiers whose bank tag ends with a section that starts with the clue again
-last_section: [elite, master]
 
 # What the Webweaver bow always goes with on suicide steps: a name, then any of these items
 bow_kit:

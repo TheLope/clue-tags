@@ -8,7 +8,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
-import { canHave, hasMaxCape, homeCape as homeCapeOf, isSkillCape, within } from "./rules.js";
+import { canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
 import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
@@ -168,7 +168,7 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
 
   /** Every teleport this version could use for a step, fastest first. */
   function options(tag, parts) {
-    if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && within(tag.id, rewriting.sherlock_routes)) return [];
+    if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && isForSherlock(tag.id, rules)) return [];
     const notWilderness = rewriting.not_wilderness.some((word) => tag.text.toLowerCase().includes(word));
     const alwaysSuicide = rewriting.always_suicide.includes(tier);
     const forStep = stepBanks(tag, parts);

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from shared import ROOT, RULES, git
@@ -54,7 +55,8 @@ def generated(trees):
         for path, tree in zip(SOURCES, trees):
             if not tree:
                 continue
-            with tarfile.open(fileobj=io.BytesIO(git("archive", f"--prefix={path}/", tree))) as archive:
+            # Without the item icons, which would take longer than the rest together
+            with tarfile.open(fileobj=io.BytesIO(git("archive", f"--prefix={path}/", tree, ":!*.png"))) as archive:
                 archive.extractall(folder, filter="data")
         # Each commit uses its own rules and generator
         if Path(folder, "scripts/generate_unmaxed.py").exists():
@@ -65,6 +67,12 @@ def generated(trees):
 def at(commit):
     """The unmaxed files at a commit, whether they were in the repository or generated."""
     return generated(tuple(git("ls-tree", "-d", "--format=%(objectname)", commit, path).decode().strip() for path in SOURCES))
+
+
+def prepare(commits):
+    """Generates several commits at the same time, so at() has them ready."""
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(at, commits))
 
 
 def main():

@@ -291,7 +291,7 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not says_dig and not name.startswith("Unobtainable"):
             report("dig", where, t.id, f"'{t.text}' highlights the spade, but doesn't say dig")
-        first, last = RULES["sherlock_tasks"]
+        first, last = RULES["sherlock"]["tasks"]
         if first <= t.id <= last and not t.degear and KANDARIN_HEADGEAR not in t.items:
             report("sherlock", where, t.id, f"'{t.text}' is a Sherlock task, but doesn't highlight the Kandarin headgear to go back to him")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
@@ -448,17 +448,6 @@ def check_limits(where, tier, tags, faq):
             report("faq", where, t.id, f"'{t.text}': the FAQ doesn't explain {name}")
 
 
-def check_layout(where, tier, bank):
-    """The last section of a long bank tag starts with the clue again, after an empty row."""
-    if tier not in RULES["last_section"]:
-        return
-    last = RULES["setup_items"][f"Clue scroll ({tier})"]
-    rows = [slot // 8 for slot, item in bank.items() if slot % 8 == 0 and item == last]
-    row = max(rows, default=0)
-    if any(slot // 8 == row - 1 for slot in bank):
-        report("bank-tag-layout", where, tier, f"the last section starts on row {row + 1}, so row {row} should be empty")
-
-
 def step_range(key):
     """Turns 401 or '400-424' into the steps it covers."""
     first, _, last = str(key).partition("-")
@@ -507,15 +496,13 @@ def check_banking(where, tier, tags, bank):
                 report("plus", where, t.id, f"'{t.text}' has no +, but '{groups[True][0].text}' does")
 
     # Highlighted items have to be in the bank tag. Any version will do.
-    families = [set(v) for v in list(RULES["charged"].values()) + list(RULES["versions"].values())]
     in_bank = set(bank.values())
     optional = [step_range(key) for key in RULES["optional_steps"].get(tier, {})]
     for t in tags:
         if any(t.id in steps for steps in optional):
             continue
         for item in t.items:
-            family = next((f for f in families if item in f), {item})
-            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
+            if not any_version(item) & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
                 report("missing-from-bank-tag", where, t.id, f"'{t.text}' highlights item {item}, which isn't in the bank tag")
 
     # The bank filter only shows highlighted items
@@ -595,6 +582,11 @@ def own_items(t):
     return items
 
 
+def any_version(item):
+    """An item with its other charges and versions, as one of them in the bank tag is enough."""
+    return next((set(items) for items in [*RULES["charged"].values(), *RULES["versions"].values()] if item in items), {item})
+
+
 def carried_items(tier, bank):
     slots = RULES["carried_slots"].get(tier, {"below": 0, "also": []})
     return {item for slot, item in bank.items() if slot < slots["below"] or slot in slots["also"]}
@@ -661,13 +653,11 @@ def check_wilderness_items(variant, tier, tags, bank):
     """The rows from the second clue scroll to the first empty row are for suicide steps."""
     slots = RULES["carried_slots"][tier]
     allowed = {RULES["setup_items"][f"Clue scroll ({tier})"], *RULES["also_wilderness"].get(tier, {}), *RULES["never_highlighted"].get(tier, {})}
-    families = [set(items) for items in [*RULES["charged"].values(), *RULES["versions"].values()]]
     used = {item for t in tags if t.suicide for item in t.items}
     row = slots["below"] // 8
     while places := [slot for slot in sorted(bank) if slot // 8 == row]:
         for slot in places:
-            family = next((items for items in families if bank[slot] in items), {bank[slot]})
-            if slot not in slots["also"] and bank[slot] not in allowed and not family & used:
+            if slot not in slots["also"] and bank[slot] not in allowed and not any_version(bank[slot]) & used:
                 report("wilderness-items", f"{variant} {tier} bank tag", bank[slot], f"item {bank[slot]} (slot {slot}) is with the Wilderness items, but no suicide step uses it")
         row += 1
 
@@ -794,7 +784,6 @@ def main():
         check_teleports(where, tags, bank, worn_items(variant, tier))
         if tier != "beginner":
             check_banking(where, tier, tags, bank)
-            check_layout(where, tier, bank)
             if RULES["carried_slots"][tier]["below"] < 48:
                 check_wilderness_items(variant, tier, tags, bank)
     for tier in TIERS:

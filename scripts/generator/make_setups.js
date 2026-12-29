@@ -31,6 +31,16 @@ class RulesError extends Error {
 /** What each item in a chain is replaced with, by name. */
 const swapsIn = (chain) => chain.slice(1).map((name, i) => [chain[i], name]);
 
+/** Puts an item in the first empty slot from a row. The parts below it move down if that fills the empty row above them. */
+function addItem(slots, item, fromRow) {
+  let slot = fromRow * ROW;
+  while (slots.has(slot)) slot += 1;
+  const next = sectionsOf(slots).find(({ first }) => first > rowOf(slot));
+  const startsNewRow = ![...slots.keys()].some((other) => rowOf(other) === rowOf(slot));
+  if (!next || !startsNewRow || rowOf(slot) !== next.first - 1) return new Map(slots).set(slot, item);
+  return new Map([...slots].map(([other, id]) => [other < next.first * ROW ? other : other + ROW, id])).set(slot, item);
+}
+
 /** Makes one tier's bank tag. */
 export function makeBank(text, tier, version, chain, extras, rules) {
   const { header, slots } = readLayout(text);
@@ -57,22 +67,9 @@ export function makeBank(text, tier, version, chain, extras, rules) {
   const clue = idOf(`Clue scroll (${tier})`);
   const extrasPart = sections.filter(({ first }, i) => i === 0 || slots.get(first * ROW) !== clue).at(-1);
   const afterSetup = rowOf(Math.max(carried.below - 1, ...carried.also)) + 1;
-  const add = (names, section) => {
-    const later = sections.slice(sections.indexOf(section) + 1);
-    for (const name of names ?? []) {
-      let slot = Math.max(section.first, afterSetup) * ROW;
-      while (made.has(slot)) slot += 1;
-      // The parts below it move down a row if that fills the empty row above them
-      if (later.length && rowOf(slot) === later[0].first - 1) {
-        const from = later[0].first * ROW;
-        made = new Map([...made].map(([s, item]) => [s < from ? s : s + ROW, item]));
-        for (const part of later) part.first += 1;
-      }
-      made.set(slot, idOf(name));
-    }
-  };
-  add(extras, extrasPart);
-  add(version.also_banks_wilderness?.[tier], sections[0]);
+  for (const name of extras) made = addItem(made, idOf(name), Math.max(extrasPart.first, afterSetup));
+  // The Wilderness items are above the extras, so these come last
+  for (const name of version.also_banks_wilderness?.[tier] ?? []) made = addItem(made, idOf(name), afterSetup);
 
   const unused = hasMaxCape(version) ? null : String(-items.max_cape);
   return writeLayout({ header: header.filter((entry) => entry !== unused), slots: made });
