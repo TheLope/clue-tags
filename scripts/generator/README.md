@@ -41,6 +41,8 @@ The `.js` files only work on the data they're given, so a browser can run them t
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.
 
+`null` means there's no direction or distance, such as when you land next to the step, or need a boat. The time is always there.
+
 Runs are measured on a map, and only to the entrance of dungeons, islands and locked rooms. A few are estimates that agree with
 the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100, 19776, 19791, 19798 and 21524. The
 [methodology page](../../docs/methodology.md) explains how.
@@ -76,6 +78,8 @@ Beginner only gets the Construction cape, as it has slots to spare.
 
 - **A step with no measured route** can't get a new teleport, so the build fails and says which one. The same goes for Sherlock's
   tasks, as their routes are for going back to him. Add the route to `routes.json`.
+- **A step that says a direction,** such as `ne dig`, stops the build too if its new route has `null` for it. Add the direction to
+  `routes.json`.
 - **A name that isn't in `setup_items`** stops the build too.
 
 `--test` also fails in these cases, so the checks on a pull request do:
