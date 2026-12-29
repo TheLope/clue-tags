@@ -17,7 +17,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | What | Where |
 | ---- | ----- |
 | Every rule, id and cost, and what unmaxed does without | [`tag_rules.yml`](../tag_rules.yml), which the checks use too |
-| Each teleport's time | `teleports.json` |
+| Each teleport's time, and where it lands | `teleports.json` |
 | How far each step is from each teleport | `routes.json` |
 
 | Code | What it does |
