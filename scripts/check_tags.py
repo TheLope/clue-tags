@@ -61,7 +61,7 @@ def changes(variant, table):
 
 
 def path_for(variant, relative):
-    """The unmaxed site only holds the files that differ from maxed. Its tags are generated first."""
+    """The unmaxed site only holds the files that differ from maxed. Its Clue Details are generated first."""
     if variant != "maxed":
         overlay = ROOT / "variants" / variant / relative
         if overlay.exists():

@@ -45,7 +45,7 @@ def generate():
 
 
 def read_tags(folder):
-    """The text of each tier's tags."""
+    """The text of each tier's Clue Details."""
     return {path.parent.name: path.read_text(encoding="utf-8") for path in sorted(Path(folder, FOLDER).glob("*/details.json"))}
 
 

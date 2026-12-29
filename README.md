@@ -67,7 +67,7 @@ An overlay holds full copies of only the files that differ, at their normal repo
 `variants/unmaxed/tags/hard/bank.txt` replaces `tags/hard/bank.txt` for that build. Anything
 not present in the overlay is shared, and edits to it apply everywhere at once.
 
-The unmaxed Clue Details tags aren't in the repository. They're generated from the maxed ones when the site is built, see
+The unmaxed Clue Details aren't in the repository. They're generated from the maxed ones when the site is built, see
 [the generator's README](scripts/generator/README.md). Each pull request's `check-tags` summary lists the ones it changes.
 
 Build the whole site locally with [Node.js](https://nodejs.org) installed, and:
