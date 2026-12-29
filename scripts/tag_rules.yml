@@ -315,7 +315,7 @@ upstairs: [
 # Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
 # test compares every other step
 slower_on_purpose:
-  13: Faster when timed in game
+  13: "Until #185, which uses COMB 2"
   583: ETC 2 looks 6 ticks faster on the map, by another way with a log balance. Not timed in game yet
   591: It passes the house pool
   592: Faster when timed in game, through the shortcut
@@ -326,7 +326,7 @@ slower_on_purpose:
   3575: Heckel Funch is upstairs, which the map doesn't count
   3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
   3618: MAX 6 shares 5 teleports a day with steps that save more
-  7303: Faster when timed in game
+  7303: "Until #185, which uses MAX D"
   12581: Faster when timed in game
   30932: "Until #185, which uses QUET Kast"
 
