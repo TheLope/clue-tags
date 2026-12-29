@@ -65,14 +65,16 @@
     },
     {
         "id": 506,
-        "text": "ROW 1: Runolf",
+        "text": "BOX K: Runolf",
         "color": "#FFFF5A00",
         "itemIds": [
-            11980,
-            11982,
-            11984,
-            11986,
-            11988
+            13280
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666246,
+                "childIndex": 5
+            }
         ]
     },
     {
@@ -101,7 +103,7 @@
     },
     {
         "id": 510,
-        "text": "QPC: Radimus",
+        "text": "+QPC: Radimus",
         "color": "#FFFF5A00",
         "itemIds": [
             13068
@@ -266,11 +268,16 @@
     },
     {
         "id": 525,
-        "text": "MAX E: cc isle dig",
+        "text": "RADA 1: cart 3 cc isle dig",
         "color": "#FFFF5A00",
         "itemIds": [
-            13280,
+            22947,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -1053,12 +1060,10 @@
             12524,
             2503,
             2491,
-            21800,
-            27652,
-            21820,
-            13280,
-            24644,
-            24621
+            34725,
+            12002,
+            27638,
+            13280
         ],
         "widgetIds": [
             {
@@ -1101,11 +1106,10 @@
             11101,
             11103,
             1273,
-            27652,
-            21820,
-            13280,
-            24644,
-            24621
+            34725,
+            12002,
+            27638,
+            13280
         ],
         "widgetIds": [
             {
@@ -1244,11 +1248,10 @@
             11101,
             11103,
             1273,
-            27652,
-            21820,
-            13280,
-            24644,
-            24621
+            34725,
+            12002,
+            27638,
+            13280
         ],
         "widgetIds": [
             {
@@ -1409,11 +1412,11 @@
     },
     {
         "id": 607,
-        "text": "MUSIC: +defender",
+        "text": "MUSIC: defender",
         "color": "#FFFF5A00",
         "itemIds": [
             13222,
-            12954
+            27553
         ]
     },
     {
@@ -1908,16 +1911,18 @@
     },
     {
         "id": 650,
-        "text": "ROW 3: party dig",
+        "text": "BOX M: party dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            11980,
-            11982,
-            11984,
-            11986,
-            11988,
+            13280,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666246,
+                "childIndex": 7
+            }
         ]
     },
     {
@@ -2030,13 +2035,11 @@
     },
     {
         "id": 660,
-        "text": "+PHAR 3: smoke dig",
+        "text": "+CAMU 2: smoke dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            9044,
-            26948,
-            26950,
+            6707,
             952
         ]
     },
@@ -2232,16 +2235,18 @@
     },
     {
         "id": 678,
-        "text": "ROW 1: nw dig",
+        "text": "BOX K: nw dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            11980,
-            11982,
-            11984,
-            11986,
-            11988,
+            13280,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 38666246,
+                "childIndex": 5
+            }
         ]
     },
     {
@@ -2445,12 +2450,26 @@
     },
     {
         "id": 693,
-        "text": "QPC: s dig",
+        "text": "1 ARDY: e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13068,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747962
+            },
+            {
+                "componentId": 14286997
+            },
+            {
+                "componentId": 14352385,
+                "childIndex": 1
+            },
+            {
+                "componentId": 14286892
+            }
         ]
     },
     {
@@ -3418,12 +3437,17 @@
     },
     {
         "id": 762,
-        "text": "XER 5: cart B w dig",
+        "text": "RADA 1: cart B w dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13393,
+            22947,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {
@@ -3530,12 +3554,17 @@
     },
     {
         "id": 770,
-        "text": "XER 5: cart A se dig",
+        "text": "RADA 1: cart A se dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
-            13393,
+            22947,
             952
+        ],
+        "widgetIds": [
+            {
+                "componentId": 10747960
+            }
         ]
     },
     {

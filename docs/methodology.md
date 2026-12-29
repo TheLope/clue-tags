@@ -65,7 +65,7 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
 - **The slower one passes the house pool**, in master.
 - **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
-- **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
+- **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs just over 40 kg.
 - **It would mean moving the house obelisk** off 6.
 - **It lost when timed in game**, or has a door or climb the map doesn't count.
 
@@ -249,12 +249,12 @@ The 28 slots are filled in this order:
 | Slots | Easy | Medium | Hard | Elite | Master |
 | ----- | ---- | ------ | ---- | ----- | ------ |
 | 1. Left free | 4 | 4 | 4 | 4 | 4 |
-| 2. Fixed items | 5 | 6 | 8 | 7 | 8 |
+| 2. Fixed items | 5 | 6 | 8 | 7 | 10 |
 | 3. Items a step needs | 1 | 1 | 0 | 2 | 1 |
-| 4. Teleport items | 18 | 17 | 16 | 15 | 15 |
+| 4. Teleport items | 18 | 17 | 16 | 15 | 13 |
 
 1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
-2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
+2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Master also has the Ultor ring and an Extended stamina potion. Easy and medium also carry a reward casket, as they rarely need to bank.
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled and Ring of shadows in elite, and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
@@ -294,7 +294,7 @@ You run out of room when items left over from a bank step take up slots at an em
 | Medium | 0    | 0.29 |
 | Hard   | 0.11 | 0.54 |
 | Elite  | 0.10 | 0.48 |
-| Master | 0.8  | 0.70 |
+| Master | 0.8  | 0.77 |
 
 - Putting an item back at a bank costs 1 tick, and an extra bank trip costs 10. Dropping one is free, as you can do it between steps
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
@@ -316,7 +316,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.3 | 0.54 | No |
 | Elite  | 0.3 | 0.48 | No |
-| Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
+| Master | 1.0 | 0.77 | Yes |
 
 It assumes:
 
@@ -326,7 +326,7 @@ It assumes:
 - Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
 - Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
-- Separate pool trips for Special Attack refill your energy too. That's about 0.6 per hard clue and 1.2 per master, from the [fight](#fights) simulations
+- Separate pool trips for Special Attack refill your energy too. That's about 0.6 per hard clue and 0.6 per master, from the [fight](#fights) simulations
 
 ### Fights
 
@@ -390,7 +390,7 @@ For players without a Max cape. About 1 in 10 tags say something different. They
 | Boats, `MAX K` | Teleport to Boat with a Spellbook Swap, `1 BOAT` |
 | Everything else | The next fastest teleport, which can be the Fishing, Strength or Hunter cape |
 
-- **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries.
+- **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries. An item that only unmaxed carries can also replace a slower teleport.
 - **The rest of the tag stays the same**, apart from the direction.
 - **`HUNT 1` and `HUNT 2`** share 5 teleports per day, like `MAX 6` and `MAX 7`.
 - **Feldip hills scrolls** are used twice as often in master, 0.03 per clue. Caskets still give more than that.
@@ -405,6 +405,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | Death runes | Hunter cape | It saves more than Vengeance |
 | Elite  | Quetzal whistle | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
+| Master | Morytania legs | Skills necklace | It replaces `MAX 4` and bank trips to the Crafting Guild |
 
 **Items for a step**
 

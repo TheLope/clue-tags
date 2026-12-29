@@ -120,12 +120,24 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
     const itemIds = tag.itemIds ?? [];
     const buttons = tag.widgetIds ?? [];
     parts = bankForStep(tag, parts);
+    if (newItemIsFaster(tag, parts)) return reroute(tag, parts);
     if (noMaxCape && itemIds.includes(items.max_cape)) return write(tag, parts, replaceMaxCape(parts, itemIds), buttons);
 
     const teleport = teleports[keyOf(tag, parts)];
     const nowBanked = teleport?.items && !parts.degear && !parts.banks && parts.hasDirections && carriedOnlyInMaxed(teleport.items.flat());
     if (!nowBanked) return write(tag, parts, itemIds, buttons);
     return worthBankingFor(tag, parts, teleport) ? write(tag, { ...parts, banks: true }, itemIds, buttons) : reroute(tag, parts);
+  }
+
+  /** This version can carry something maxed doesn't, such as the Skills necklace in master. Maxed has the capes' teleports too. */
+  function newItemIsFaster(tag, parts) {
+    if (parts.degear || !parts.hasDirections) return false;
+    const found = options(tag, parts);
+    const now = found.find((option) => option.key === keyOf(tag, parts));
+    const isNew = ({ teleport, itemIds }) => teleport.uses !== "House" && !isSkillCape(teleport) &&
+      itemIds.some((item) => bank.carried.has(item)) && !itemIds.some((item) => maxedBank.carried.has(item));
+    const best = found.find((option) => !option.suicide && isNew(option));
+    return Boolean(now && best) && best === fastest(found) && best.ticks < now.ticks;
   }
 
   const carriedOnlyInMaxed = (wanted) => wanted.some((item) => maxedBank.carried.has(item)) && !wanted.some((item) => bank.carried.has(item));

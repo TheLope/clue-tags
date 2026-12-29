@@ -43,7 +43,7 @@ the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100
 ## How a tag is made
 
 1. **Another teleport goes to the same place:** it's swapped, such as `CON 3` for `MAX C`.
-2. **The teleport still works:** the tag stays as it is. Only the cape changes, and it gets a `+` if the item is now banked.
+2. **The teleport still works:** the tag stays as it is, unless an item that only unmaxed carries is faster. Only the cape changes, and it gets a `+` if the item is now banked.
 3. **The teleport is gone:** the fastest one left takes over, from the items in unmaxed's bank tag. Words about the step stay,
    words about the way there go, and the direction is worked out again.
 

@@ -3,7 +3,7 @@ master:
     head: Inquisitor's great helm
     cape: Infernal cape
     neck: Amulet of rancour
-    ammo: Holy blessing
+    ammo: Rada's blessing 4
     ammo2: ~
     weapon: Crimson kisten
     torso: Inquisitor's hauberk
@@ -11,14 +11,14 @@ master:
     shield: ~
     gloves: Ferocious gloves
     boots: Avernic treads (max)
-    ring: Ultor ring
+    ring: Lightbearer
   inventory:
-  - [Clue scroll (master), Achievement diary cape (t), Quest point cape (t), Book of the Dead]
+  - [Clue scroll (master), Achievement diary cape (t), Ghommal's avernic defender 6, Book of the Dead]
   - [Spade, Max cape, Music cape(t), Master scroll book]
-  - [Strange device, Morytania legs 4, Combat bracelet, Xeric's talisman]
-  - [Kandarin headgear 4, Ring of wealth, Eternal teleport crystal, Drakan's medallion]
-  - [Inquisitor's mace, Divine super combat potion(4), Divine rune pouch, Blood rune]
-  - [Ghommal's avernic defender 6, ~, Perfected quetzal whistle(i), Aether rune]
+  - [Strange device, Combat bracelet, Morytania legs 4, Xeric's talisman]
+  - [Kandarin headgear 4, Extended stamina potion(4), Eternal teleport crystal, Drakan's medallion]
+  - [Obligator, Divine super combat potion(4), Divine rune pouch, Blood rune]
+  - [Ultor ring, ~, Perfected quetzal whistle(i), Aether rune]
   - [~, ~, ~, Death rune]
   spellbook:
   - Lunar spellbook

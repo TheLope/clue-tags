@@ -20,9 +20,6 @@
 # Give a reason for each. The check fails if one isn't needed any more.
 # ---------------------------------------------------------------------------
 exceptions:
-  suicide-kit:
-    586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
-    594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
 
 # ---------------------------------------------------------------------------
 # Generated tags: how a tag is rewritten when its teleport isn't available. See scripts/generator/README.md.
@@ -438,12 +435,14 @@ setup_items:
   Leather boots: 1061
   Leather chaps: 1095
   Lightbearer: 25975
+  Lightbearer: 25975
   Magus ring: 28313
   Master scroll book: 21389
   Max cape: 13280
   Morytania legs 4: 13115
   Music cape(t): 13222
   Necklace of passage: 21146
+  Obligator: 34715
   Occult necklace: 12002
   Pendant of Ates: 29893
   Perfected quetzal whistle(i): 33120
@@ -531,6 +530,7 @@ never_highlighted:
     30843: Aether rune, for spells
   master:
     12926: Toxic blowpipe, for the KBD lair step (584)
+    12954: Dragon defender, for Falo (607) if you use a hilt
     30843: Aether rune, for spells
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
@@ -616,10 +616,10 @@ step_needs:
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
   580: [11232, 314]  # Dragon dart tip, Feather
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
-  584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
-  586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
+  584: [12524, 2503, 2491, 34725, 12002, 27638]  # Black dragon mask, Black d'hide body, Black d'hide vambraces, Zorya's tome, Occult necklace, Forgotten brew(1)
+  586: [11095, 11097, 11099, 11101, 11103, 1273, 34725, 12002, 27638]  # Abyssal bracelet, Mithril pickaxe, Zorya's tome, Occult necklace, Forgotten brew(1)
   592: [11808, 20374]  # Zamorak godsword, Zamorak godsword (or)
-  594: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
+  594: [11095, 11097, 11099, 11101, 11103, 1273, 34725, 12002, 27638]  # Abyssal bracelet, Mithril pickaxe, Zorya's tome, Occult necklace, Forgotten brew(1)
   598: [6392, 6394, 6396]  # Menaphite purple hat, Menaphite purple top, Menaphite purple robe
   600: [4587]  # Dragon scimitar
   601: [3842]  # Unholy book
@@ -628,7 +628,7 @@ step_needs:
   604: [11849]  # Mark of Grace
   605: [11943]  # Lava dragon bones
   606: [11826]  # Armadyl helmet
-  607: [12954]  # Dragon defender
+  607: [27553]  # Ghommal's avernic defender 6
   608: [8851]  # Warrior guild token
   609: [5743]  # Greenman's ale(m)
   610: [10887]  # Barrelchest anchor
@@ -753,6 +753,8 @@ colours:
 moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
+  Extended stamina potion(4):
+    master: The second weapon is in this spot, like hard and elite
   Pendant of Ates:
     hard: The Death rune is in this spot, to keep the runes together and match master
   Hunter cape(t):
@@ -865,13 +867,14 @@ versions_change:
       medium: [Steel key ring, Hunter cape(t)]
       hard: [Death rune, Hunter cape(t)]
       elite: [Perfected quetzal whistle(i), Ring of shadows, Desert amulet 4, Strength cape(t)]
+      master: [Morytania legs 4, Skills necklace]
     # Items only this version banks for. They go in the first empty slots of the bank tag's extras
     also_banks:
       easy: [Hunter cape(t)]
       medium: [Fishing cape(t), Steel key ring]
       hard: [Fishing cape(t), Chef's hat]
       elite: [Hunter cape(t), Fishing cape(t), Perfected quetzal whistle(i)]
-      master: [Graceful cape]
+      master: [Graceful cape, Morytania legs 4]
     # The same, but for suicide steps, so they go with the Wilderness items
     also_banks_wilderness:
       master: [Revenant cave teleport, Hunter cape(t)]
