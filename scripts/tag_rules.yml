@@ -33,14 +33,45 @@ rewriting:
   # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
   close_by: 10
   far_away: 20
-  # Steps whose routes in routes.json go back to Sherlock, not to where his task is
-  sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
   # These tiers always suicide in the Wilderness, as their setups cost more to lose
   always_suicide: [elite, master]
   # Capes that aren't for a skill, so every version has them
   not_skill_capes: [Quest point cape, Music cape, Achievement diary cape, Mythical cape]
   # A - that isn't for the Wilderness
   not_wilderness: [entrana, naked]
+
+# ---------------------------------------------------------------------------
+# Generated setups: what unmaxed carries instead of maxed's items. The least used item goes, for the one that saves the
+# most ticks per clue. scripts/generator/choose_setups.js does this, and groups decides where the new item goes.
+# ---------------------------------------------------------------------------
+ranking:
+  # How often each step comes up. In master, each type of step is as likely as the others. Its cryptics aren't
+  # listed, as you do them with a saved triple step
+  clues:
+    easy: {steps: 3, out_of: 166}
+    medium: {steps: 4, out_of: 166}
+    hard: {steps: 5, out_of: 185}
+    elite: {steps: 6, out_of: 138}
+    master:
+      types:
+        - {steps: 16, ids: [[500, 515]]}  # Anagram
+        - {steps: 27, ids: [[516, 542]]}  # Coordinate
+        - {steps: 25, ids: [[576, 599], [778, 778]]}  # Emote
+        - {steps: 20, ids: [[600, 618], [779, 779]], anywhere: true}  # Falo
+        - {steps: 26, ids: [[619, 644]]}  # Sherlock
+        - {steps: 135, ids: [[645, 777], [780, 783]]}  # Hot Cold
+  # Ticks to grab one more item when you're already at a bank
+  grab: 2
+  # Items that stay whatever they save
+  always_carried:
+    master:
+      Combat bracelet: A placeholder for whatever your saved triple step needs
+  # What items that aren't for a teleport or a step save, in ticks per clue
+  other_items: {}
+  # Items that stay if they save the same as another
+  other_use:
+    elite:
+      Desert amulet 4: It's also how you restore Special Attack
 
 # ---------------------------------------------------------------------------
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
@@ -88,8 +119,14 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Elite Sherlock tasks, which highlight the Kandarin headgear to go back to him. First and last step.
-sherlock_tasks: [400, 424]
+# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task is
+sherlock:
+  # What he asks for in elite. These highlight the Kandarin headgear to go back to him
+  tasks: [400, 424]
+  # The steps that take you to him. Elite goes for the task and again afterwards, and master only goes back
+  trips:
+    - {ids: [12113, 12127], times: 2}
+    - {ids: [619, 644], times: 1}
 
 # Style: items go in the order you use them. First these, then the teleport, then items for the
 # step with the spade last, then the suicide kit.
@@ -159,6 +196,34 @@ carried_slots:
   hard: {below: 32, also: [39, 55]}
   elite: {below: 32, also: [39, 47]}
   master: {below: 32, also: [39, 47]}
+
+# The order you withdraw what goes in the inventory. The first 16 items are in slots 16 to 31, one column at a time from the top.
+# These are the slots after that. The 5th and 6th of them fill the last free row, so you drag those two down to the bottom row
+withdraw_order:
+  easy: [35, 43, 36, 44, 37, 45, 38, 46]
+  medium: [35, 43, 36, 44, 37, 45, 38, 46]
+  hard: [5, 13, 6, 14, 7, 15, 39, 47]
+  elite: [5, 13, 6, 14, 7, 15, 39, 47]
+  master: [5, 13, 6, 14, 7, 15, 39, 47]
+
+# Tiers that the layout checks skip. #168 fixes hard's layout, so remove this then
+skip_layout_checks: [hard]
+
+# How many parts each bank tag has, with one empty row between them: the setup and Wilderness items, the extra items,
+# then a last section in elite and master. Easy and medium don't need the empty row, as none of the maxed items touch
+bank_tag_parts: {easy: 1, medium: 1, hard: 2, elite: 3, master: 3}
+
+# Items next to the Wilderness ones in the bank tag that no suicide step uses
+also_wilderness:
+  master:
+    22599: Icy basalt, to narrow down which Wilderness step a Hot Cold clue is
+    2552: Ring of dueling, to narrow down which Wilderness step a Hot Cold clue is
+
+# Items with a gap before them on purpose. No other extra item can have one
+gap_before:
+  master:
+    12524: Black dragon mask, below the rest of the Black d'hide for 584
+    29309: Huntsman's kit, after the spot for the Graceful cape in unmaxed
 
 spells:
   VARR: 14286874       # Varrock Teleport
@@ -239,9 +304,6 @@ upstairs: [
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
-
-# Tiers whose bank tag ends with a section that starts with the clue again
-last_section: [elite, master]
 
 # What the Webweaver bow always goes with on suicide steps: a name, then any of these items
 bow_kit:
@@ -472,8 +534,8 @@ setup_items:
   Spade: 952
   Steam rune: 4694
   Steel key ring: 4446
-  Strange device: 19939
   Strange device (beginner): 23183
+  Strange device: 19939
   Strength cape(t): 9751
   Torva full helm: 26382
   Torva platebody: 26384
@@ -756,6 +818,32 @@ moved_items:
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
 
+# Similar items that go together in the inventory. Each one has to touch another in its group, and diagonally counts too
+groups:
+  capes: [Achievement diary cape (t), Quest point cape (t), Max cape, Construct. cape(t), Music cape(t), Hunter cape(t), Strength cape(t), Fishing cape(t), Ardougne cloak 4]
+  runes: [Blood rune, Aether rune, Death rune]
+  potions: [Extended stamina potion(4), Divine super combat potion(4)]
+  neck items: [Games necklace, Necklace of passage, Skills necklace, Xeric's talisman, Burning amulet, Amulet of glory(6), Giantsoul amulet, Digsite pendant, Desert amulet 4, Drakan's medallion, Pendant of Ates, Camulet, Sailors' amulet]
+  rings: [Ring of dueling, Ring of wealth, Slayer ring (eternal), Ring of shadows, Ring of the elements]
+  tablets: [Draynor manor teleport (tablet), Senntisten teleport (tablet), Kharyrll teleport (tablet), Khazard teleport (tablet), Catherby teleport (tablet)]
+
+# Items that are away from their group on purpose
+away_from_group:
+  easy:
+    Draynor manor teleport (tablet): It's in the last slot of the first row, in the same column as the other tablets
+    Senntisten teleport (tablet): The Sailors' amulet is between it and the other tablets in unmaxed
+  medium:
+    Pendant of Ates: It's in the bottom row, to match hard and elite
+  hard:
+    Pendant of Ates: It's in the bottom row with the Camulet, to match medium and elite
+    Camulet: It's in the bottom rows with the Pendant of Ates, as it isn't used in the other tiers
+  elite:
+    Pendant of Ates: It's in the bottom row, to match medium and hard
+
+# The same for the extra items in a bank tag, by item id
+bank_groups:
+  Graceful set: [11850, 11854, 11852, 11858, 11856, 11860]
+
 # Inventory slots each setup leaves free
 free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
 
@@ -845,8 +933,6 @@ buttons:
 # ---------------------------------------------------------------------------
 versions_change:
   unmaxed:
-    # Unmaxed has the Hunter cape in the 5th slot. #168 fills it in maxed too, so remove this and fills_free_slot then
-    free_slots: {hard: 4}
     # Extra items for a step that maxed doesn't need
     step_needs:
       625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
@@ -854,26 +940,23 @@ versions_change:
     # The capes it does without, and the ones it has instead
     without: [Max cape]
     has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
-    # Teleport items one tier doesn't carry, so its tags teleport another way
-    leaves_out: {medium: [Steel key ring]}
-    # What the setup and bank tag have instead of maxed's items. The first item is left out and the next one takes
-    # its place, then the one after that takes the next one's place, and so on. The Construction cape has the Max cape's place
-    setup_swaps:
-      easy: [Kharyrll teleport (tablet), Sailors' amulet]
-      medium: [Steel key ring, Hunter cape(t)]
-      elite: [Drakan's medallion, Desert amulet 4, Strength cape(t)]
-    # Temporary, until #168 fills this slot in maxed too: an item that goes in the setup's last free slot
-    fills_free_slot: {hard: Hunter cape(t)}
-    # Items only this version banks for. They go in the first empty slots of the bank tag's extras
+    # Unmaxed has the Hunter cape in the 5th slot. #168 fills it in maxed too, so remove this then
+    free_slots: {hard: 4}
+    # Items only this version banks for. They go in the first empty slots of the bank tag's extras, then the item it left out
+    # of the setup if a tag still uses it
     also_banks:
       easy: [Hunter cape(t)]
-      medium: [Fishing cape(t), Steel key ring]
+      medium: [Fishing cape(t)]
       hard: [Fishing cape(t), Chef's hat]
       elite: [Drakan's medallion, Fishing cape(t)]
       master: [Graceful cape]
     # The same, but for suicide steps, so they go with the Wilderness items
     also_banks_wilderness:
       master: [Revenant cave teleport, Hunter cape(t)]
+    # Setups that stay as they are until their gear PR (#168 and #170), instead of using the ranking
+    keep_setup:
+      hard: [~, Hunter cape(t)]
+      master: []
     # Teleports that go to the same place another way, so nothing else in the tag changes
     same_place:
       MAX A: CON 1

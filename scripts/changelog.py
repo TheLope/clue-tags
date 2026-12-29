@@ -91,8 +91,8 @@ def labels(files, commit, parent, paths):
         same = tag[2] == "details.json" and in_game(files.read(parent, path)) == in_game(files.read(commit, path))
         (optional if same else update)[KINDS[tag[2]], tag[1]] |= versions
 
-    if generated and any(path.startswith(("scripts/generator/", "scripts/tag_rules.yml", "tags/", "docs/bank/data/", "variants/")) for path in paths):
-        # They aren't in the repository, so a change to the maxed tags, the bank tags or the generator can change them
+    if generated:
+        # They aren't in the repository, so any change to what they're made from can change them
         before = generate_unmaxed.at(parent)
         for path, text in generated.items():
             tag = re.fullmatch(r"tags/(\w+)/(details\.json|bank\.txt)", path)
@@ -121,6 +121,9 @@ def main():
     # Older changes kept the tags in other files, so there's nothing reliable to say about them
     start = git_text("log", "--diff-filter=A", "--format=%H", "--", "tags/easy/details.json").split()[-1]
     labelled = set(git_text("rev-list", f"{start}..HEAD").split())
+    # The commits since the unmaxed files are generated
+    if added := git_text("log", "--diff-filter=A", "--format=%H", "--", "scripts/generate_unmaxed.py").split():
+        generate_unmaxed.prepare(git_text("rev-list", "--first-parent", f"{added[-1]}^..HEAD").split())
     entries = [INTRO]
     for record in git_text("log", "--format=%x1e%H%x1f%h%x1f%P%x1f%ad%x1f%s", "--date=short", "-m", "--first-parent", "--name-only").split("\x1e")[1:]:
         fields, _, changed = record.partition("\n")

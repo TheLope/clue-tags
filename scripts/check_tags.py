@@ -117,6 +117,11 @@ def load_setup(variant, tier):
     return yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
 
 
+def load_inventory(variant, tier):
+    """The name in each inventory slot of a setup page, or nothing if it's empty. Blood rune/1025 is an amount."""
+    return [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+
+
 def check_format(where, tags):
     for step, count in Counter(t.id for t in tags).items():
         if count > 1:
@@ -286,7 +291,7 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not says_dig and not name.startswith("Unobtainable"):
             report("dig", where, t.id, f"'{t.text}' highlights the spade, but doesn't say dig")
-        first, last = RULES["sherlock_tasks"]
+        first, last = RULES["sherlock"]["tasks"]
         if first <= t.id <= last and not t.degear and KANDARIN_HEADGEAR not in t.items:
             report("sherlock", where, t.id, f"'{t.text}' is a Sherlock task, but doesn't highlight the Kandarin headgear to go back to him")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
@@ -443,17 +448,6 @@ def check_limits(where, tier, tags, faq):
             report("faq", where, t.id, f"'{t.text}': the FAQ doesn't explain {name}")
 
 
-def check_layout(where, tier, bank):
-    """The last section of a long bank tag starts with the clue again, after an empty row."""
-    if tier not in RULES["last_section"]:
-        return
-    last = RULES["setup_items"][f"Clue scroll ({tier})"]
-    rows = [slot // 8 for slot, item in bank.items() if slot % 8 == 0 and item == last]
-    row = max(rows, default=0)
-    if any(slot // 8 == row - 1 for slot in bank):
-        report("bank-tag-layout", where, tier, f"the last section starts on row {row + 1}, so row {row} should be empty")
-
-
 def step_range(key):
     """Turns 401 or '400-424' into the steps it covers."""
     first, _, last = str(key).partition("-")
@@ -502,15 +496,13 @@ def check_banking(where, tier, tags, bank):
                 report("plus", where, t.id, f"'{t.text}' has no +, but '{groups[True][0].text}' does")
 
     # Highlighted items have to be in the bank tag. Any version will do.
-    families = [set(v) for v in list(RULES["charged"].values()) + list(RULES["versions"].values())]
     in_bank = set(bank.values())
     optional = [step_range(key) for key in RULES["optional_steps"].get(tier, {})]
     for t in tags:
         if any(t.id in steps for steps in optional):
             continue
         for item in t.items:
-            family = next((f for f in families if item in f), {item})
-            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
+            if not any_version(item) & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
                 report("missing-from-bank-tag", where, t.id, f"'{t.text}' highlights item {item}, which isn't in the bank tag")
 
     # The bank filter only shows highlighted items
@@ -544,7 +536,9 @@ def check_variants(tier, maxed, unmaxed, carried):
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             uses = set(RULES["teleport_items"].get(m.teleport.split(" ")[0], []))
             uses |= {item for item, names in RULES["spell_items"].items() if m.teleport in names and item in m.items}
-            if not uses & carried["maxed"] or uses & carried["unmaxed"]:
+            # Unmaxed can also carry something faster that maxed doesn't
+            new = set(RULES["teleport_items"].get(u.teleport.split(" ")[0], [])) & carried["unmaxed"] - carried["maxed"]
+            if not new and (not uses & carried["maxed"] or uses & carried["unmaxed"]):
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but unmaxed has everything maxed uses for it")
         same_teleport = m.teleport == u.teleport and not m.teleport.startswith("Unobtainable")
         if same_teleport and bool(set(m.items) & capes) != bool(set(u.items) & (capes | {GRACEFUL_CAPE})):
@@ -588,6 +582,11 @@ def own_items(t):
     return items
 
 
+def any_version(item):
+    """An item with its other charges and versions, as one of them in the bank tag is enough."""
+    return next((set(items) for items in [*RULES["charged"].values(), *RULES["versions"].values()] if item in items), {item})
+
+
 def carried_items(tier, bank):
     slots = RULES["carried_slots"].get(tier, {"below": 0, "also": []})
     return {item for slot, item in bank.items() if slot < slots["below"] or slot in slots["also"]}
@@ -623,6 +622,86 @@ def check_setups(variant):
         if len(set(by_tier.values())) > 1:
             detail = ", ".join(f"{t} row {r} column {c}" for t, (r, c) in by_tier.items())
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
+
+
+def is_together(places, width):
+    """Whether you can get from each place to the others through ones that touch, also diagonally."""
+    left = set(places)
+    reached = [left.pop()] if left else []
+    for place in reached:
+        near = {other for other in left if abs(other // width - place // width) <= 1 and abs(other % width - place % width) <= 1}
+        left -= near
+        reached += near
+    return not left
+
+
+def check_groups(variant, tier):
+    """Similar items are together in the inventory, and in the extra items of the bank tag."""
+    names = load_inventory(variant, tier)
+    away = RULES["away_from_group"].get(tier, {})
+    for group, items in RULES["groups"].items():
+        places = {place: name for place, name in enumerate(names) if name in items and name not in away}
+        if not is_together(places, 4):
+            report("groups", f"{variant} {tier} setup", group, f"the {group} aren't together: {', '.join(places.values())}")
+    for group, items in RULES["bank_groups"].items():
+        extras = [slot for slot, item in load_bank(variant, tier).items() if item in items and slot >= RULES["carried_slots"][tier]["below"]]
+        if not is_together(extras, 8):
+            report("groups", f"{variant} {tier} bank tag", group, f"the {group} isn't together, in slots {extras}")
+
+
+def check_wilderness_items(variant, tier, tags, bank):
+    """The rows from the second clue scroll to the first empty row are for suicide steps."""
+    slots = RULES["carried_slots"][tier]
+    allowed = {RULES["setup_items"][f"Clue scroll ({tier})"], *RULES["also_wilderness"].get(tier, {}), *RULES["never_highlighted"].get(tier, {})}
+    used = {item for t in tags if t.suicide for item in t.items}
+    row = slots["below"] // 8
+    while places := [slot for slot in sorted(bank) if slot // 8 == row]:
+        for slot in places:
+            if slot not in slots["also"] and bank[slot] not in allowed and not any_version(bank[slot]) & used:
+                report("wilderness-items", f"{variant} {tier} bank tag", bank[slot], f"item {bank[slot]} (slot {slot}) is with the Wilderness items, but no suicide step uses it")
+        row += 1
+
+
+def check_gaps(tier, banks):
+    """The extra items have no gaps, and there's one empty row between each part."""
+    carried = RULES["carried_slots"][tier]
+    first = max(carried["below"] - 1, *carried["also"], 0) // 8 + 1
+    on_purpose = RULES["gap_before"].get(tier, {})
+    used = set()
+    for variant, bank in banks.items():
+        where = f"{variant} {tier} bank tag"
+        rows = sorted({slot // 8 for slot in bank})
+        jumps = [(before, after) for before, after in zip(rows, rows[1:]) if after > before + 1]
+        parts = RULES["bank_tag_parts"][tier]
+        if len(jumps) + 1 != parts:
+            report("bank-tag-parts", where, tier, f"has {len(jumps) + 1} parts with an empty row between them, not {parts}")
+        for before, after in jumps:
+            if after > before + 2:
+                report("bank-tag-parts", where, after + 1, f"rows {before + 2} to {after} are all empty, but one empty row is enough")
+        slots = sorted(slot for slot in bank if slot // 8 >= first)
+        starts = [first * 8 - 1, *slots]
+        for before, slot in zip(starts, slots):
+            # A new part starts at the left of its row
+            before = max(before, slot // 8 * 8 - 1) if slot // 8 > before // 8 + 1 else before
+            if slot > before + 1:
+                used.add(bank[slot])
+                if bank[slot] not in on_purpose:
+                    report("bank-tag-gaps", where, before + 1, f"slot {before + 1} is empty, but item {bank[slot]} comes after it in slot {slot}")
+    for item in set(on_purpose) - used:
+        report("bank-tag-gaps", f"{tier} bank tags", item, f"item {item} is in gap_before, but there's no gap before it")
+
+
+def check_withdraw_order(variant, tier):
+    """Withdrawing the bank tag in order fills the inventory like the setup page, apart from two items you drag to the bottom row."""
+    names = load_inventory(variant, tier)
+    # The last two rows start with free slots, which the dragged items fill until you move them
+    dragged = [name for name in names[20:22] + names[24:] if name]
+    wanted = names[:20] + (dragged + ["", ""])[:2] + names[22:24]
+    bank = load_bank(variant, tier)
+    slots = [slot + row for slot in range(16, 24) for row in (0, 8)] + RULES["withdraw_order"][tier]
+    for slot, name in zip(slots, wanted):
+        if bank.get(slot) != RULES["setup_items"].get(name):
+            report("withdraw-order", f"{variant} {tier} bank tag", slot, f"slot {slot} should have {name or 'nothing'}, to match the inventory on the setup page")
 
 
 def worn_items(variant, tier):
@@ -705,16 +784,22 @@ def main():
         check_teleports(where, tags, bank, worn_items(variant, tier))
         if tier != "beginner":
             check_banking(where, tier, tags, bank)
-            check_layout(where, tier, bank)
+            if RULES["carried_slots"][tier]["below"] < 48 and tier not in RULES["skip_layout_checks"]:
+                check_wilderness_items(variant, tier, tags, bank)
     for tier in TIERS:
         banks = {variant: load_bank(variant, tier) for variant in VARIANTS}
         carried = {variant: carried_items(tier, bank) for variant, bank in banks.items()}
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier], carried)
         check_item_lists(tier, banks["maxed"])
+        if tier in RULES["bank_tag_parts"] and tier not in RULES["skip_layout_checks"]:
+            check_gaps(tier, banks)
     for variant in VARIANTS:
         check_setups(variant)
         for tier in (*TIERS, "mimic"):
             check_setup_items(variant, tier)
+            if tier in RULES["withdraw_order"] and tier not in RULES["skip_layout_checks"]:
+                check_withdraw_order(variant, tier)
+                check_groups(variant, tier)
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)

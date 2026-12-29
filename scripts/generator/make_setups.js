@@ -1,12 +1,13 @@
-// Makes a version's bank tag and setup page from the maxed ones. The rules are in versions_change in tag_rules.yml.
+// Makes a version's bank tag and setup page from the maxed ones.
 //
-//   setup_swaps    an item is left out, the next one takes its place, the one after that takes the next one's place, and so on
-//   also_banks     items it needs from the bank, which go in the first empty slots of the extras
-//   also_banks_wilderness  the same, but in the Wilderness items next to the setup
+//   chain   from choose_setups.js: the first item is left out, and each one after it takes the place of the one before
+//   extras  items it needs from the bank, which go in the first empty slots of the extras. The ones in also_banks_wilderness
+//           go in the Wilderness items next to the setup
 //
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
-import { isCarried, readLayout, writeLayout } from "./file_formats.js";
+import { isCarried, mapInventory, readLayout, readSetup, writeLayout } from "./file_formats.js";
+import { hasMaxCape, homeCape, nameOf } from "./rules.js";
 
 const ROW = 8;
 const rowOf = (slot) => Math.floor(slot / ROW);
@@ -22,81 +23,75 @@ function sectionsOf(slots) {
   }, []);
 }
 
-/** What each item is replaced with, by name. */
-function swapsFor(tier, version) {
-  const chain = version.setup_swaps?.[tier] ?? [];
-  return chain.slice(1).map((name, i) => [chain[i], name]);
+/** A mistake in tag_rules.yml, which is shown without the code around it. */
+class RulesError extends Error {
+  name = "RulesError";
+}
+
+/** What each item in a chain is replaced with, by name. */
+const swapsIn = (chain) => chain.slice(1).map((name, i) => [chain[i], name]);
+
+/** Puts an item in the first empty slot from a row. The parts below it move down if that fills the empty row above them. */
+function addItem(slots, item, fromRow) {
+  let slot = fromRow * ROW;
+  while (slots.has(slot)) slot += 1;
+  const next = sectionsOf(slots).find(({ first }) => first > rowOf(slot));
+  const startsNewRow = ![...slots.keys()].some((other) => rowOf(other) === rowOf(slot));
+  if (!next || !startsNewRow || rowOf(slot) !== next.first - 1) return new Map(slots).set(slot, item);
+  return new Map([...slots].map(([other, id]) => [other < next.first * ROW ? other : other + ROW, id])).set(slot, item);
 }
 
 /** Makes one tier's bank tag. */
-export function makeBank(text, tier, version, rules) {
+export function makeBank(text, tier, version, chain, extras, rules) {
   const { header, slots } = readLayout(text);
   const { items, setup_items: ids } = rules;
   const carried = rules.carried_slots[tier];
   const fail = (problem) => {
-    throw new Error(`${tier} bank tag: ${problem}`);
+    throw new RulesError(`${tier} bank tag: ${problem}`);
   };
   const idOf = (name) => ids[name] ?? fail(`${name} isn't in setup_items`);
   let made = new Map(slots);
 
   // The Construction cape is carried, and the diary cape is what you leave the Wilderness with
-  if (version.without?.includes("Max cape")) {
-    for (const [slot, item] of slots) if (item === items.max_cape) made.set(slot, isCarried(slot, carried) ? items.construction_cape : items.diary_cape);
+  if (!hasMaxCape(version)) {
+    for (const [slot, item] of slots) if (item === items.max_cape) made.set(slot, isCarried(slot, carried) ? homeCape(version, rules) : items.diary_cape);
   }
-  for (const [from, to] of swapsFor(tier, version)) {
+  for (const [from, to] of swapsIn(chain)) {
+    // Temporary, until #168: with no first item, the new one goes in the last free slot of the setup
+    if (!from) {
+      made.set(carried.also.find((free) => !slots.has(free)), idOf(to));
+      continue;
+    }
     const slot = [...slots.keys()].sort((a, b) => a - b).find((s) => isCarried(s, carried) && slots.get(s) === idOf(from));
     if (slot === undefined) fail(`${from} isn't in the setup, so ${to} can't take its place`);
     made.set(slot, idOf(to));
   }
 
-  // Temporary, until #168
-  const filler = version.fills_free_slot?.[tier];
-  if (filler) made.set(carried.also.find((slot) => !slots.has(slot)) ?? fail(`there's no free slot for ${filler}`), idOf(filler));
-
   // A later part that starts with the clue is a kit for some steps, so the extras are the last part that doesn't
   const sections = sectionsOf(slots);
   const clue = idOf(`Clue scroll (${tier})`);
-  const extras = sections.filter(({ first }, i) => i === 0 || slots.get(first * ROW) !== clue).at(-1);
+  const extrasPart = sections.filter(({ first }, i) => i === 0 || slots.get(first * ROW) !== clue).at(-1);
   const afterSetup = rowOf(Math.max(carried.below - 1, ...carried.also)) + 1;
-  const add = (names, section) => {
-    const later = sections.slice(sections.indexOf(section) + 1);
-    for (const name of names ?? []) {
-      let slot = Math.max(section.first, afterSetup) * ROW;
-      while (made.has(slot)) slot += 1;
-      // The parts below it move down a row if that fills the empty row above them
-      if (later.length && rowOf(slot) === later[0].first - 1) {
-        const from = later[0].first * ROW;
-        made = new Map([...made].map(([s, item]) => [s < from ? s : s + ROW, item]));
-        for (const part of later) part.first += 1;
-      }
-      made.set(slot, idOf(name));
-    }
-  };
-  add(version.also_banks?.[tier], extras);
-  add(version.also_banks_wilderness?.[tier], sections[0]);
+  for (const name of extras) made = addItem(made, idOf(name), Math.max(extrasPart.first, afterSetup));
+  // The Wilderness items are above the extras, so these come last
+  for (const name of version.also_banks_wilderness?.[tier] ?? []) made = addItem(made, idOf(name), afterSetup);
 
-  const unused = version.without?.includes("Max cape") ? String(-items.max_cape) : null;
+  const unused = hasMaxCape(version) ? null : String(-items.max_cape);
   return writeLayout({ header: header.filter((entry) => entry !== unused), slots: made });
 }
 
-/** Makes one tier's setup page. Only the rows of items change, so comments and the order stay. */
-export function makeSetup(text, tier, version, rules) {
-  const nameOf = (id) => Object.keys(rules.setup_items).find((name) => rules.setup_items[name] === id);
-  const swaps = new Map(swapsFor(tier, version));
-  if (version.without?.includes("Max cape")) swaps.set(nameOf(rules.items.max_cape), nameOf(rules.items.construction_cape));
-  const found = new Set();
-  const made = text.replace(/^( *- \[)(.*)(\])/gm, (_, start, row, end) => {
-    const names = row.split(", ").map((entry) => {
-      // Death rune/1025 is an amount
-      const [name] = entry.split("/");
-      if (swaps.has(name)) found.add(name);
-      return swaps.get(name) ?? entry;
-    });
-    return start + names.join(", ") + end;
-  });
-  const missing = [...swaps.keys()].filter((name) => !found.has(name));
-  if (missing.length) throw new Error(`${tier} setup page: ${missing.join(" and ")} isn't in the inventory, so nothing can take its place`);
+/** Makes one tier's setup page. */
+export function makeSetup(text, tier, version, chain, rules) {
+  const swaps = new Map(swapsIn(chain));
+  if (!hasMaxCape(version)) swaps.set(nameOf(rules.items.max_cape, rules), nameOf(homeCape(version, rules), rules));
   // Temporary, until #168
-  const filler = version.fills_free_slot?.[tier];
-  return filler ? made.replace(/~(?=[^~]*$)/, filler) : made;
+  const fillsSlot = chain[0] === null;
+  if (fillsSlot) {
+    text = text.replace(/~(?=[^~]*$)/, chain[1]);
+    swaps.delete(null);
+  }
+  const { inventory } = readSetup(text);
+  const missing = [...swaps.keys()].filter((name) => !inventory.includes(name));
+  if (missing.length) throw new RulesError(`${tier} setup page: ${missing.join(" and ")} isn't in the inventory, so nothing can take its place`);
+  return mapInventory(text, (entry) => swaps.get(entry.split("/")[0]) ?? entry);
 }

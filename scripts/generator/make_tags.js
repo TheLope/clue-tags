@@ -8,10 +8,11 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
+import { canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
+import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
 const NO_ITEM = ["House", "Spell"];
-const within = (id, ranges) => ranges.some(([first, last]) => id >= first && id <= last);
 const hasPlus = (words) => words.some((word) => word.startsWith("+"));
 
 /** Puts a + on the first word that isn't a direction. */
@@ -33,16 +34,15 @@ function addPlus(words) {
  */
 export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items, widgets, costs, rewriting } = rules;
-  const { without = [], has = [], leaves_out = {}, same_place = {}, step_needs = {} } = version;
-  const missing = [...without, ...(leaves_out[tier] ?? [])];
-  const isMissing = (teleport) => missing.includes(teleport?.uses);
-  const noMaxCape = missing.includes("Max cape");
-  const noDiaryCape = missing.includes("Achievement diary cape");
+  const { without = [], same_place = {}, step_needs = {} } = version;
+  const isMissing = (teleport) => without.includes(teleport?.uses);
+  const noMaxCape = !hasMaxCape(version);
+  const noDiaryCape = without.includes("Achievement diary cape");
   const spellbook = rules.spellbook[tier];
   const notes = [];
 
   // The cape that takes you home, and the one you leave the Wilderness with
-  const homeCape = noMaxCape ? items.construction_cape : items.max_cape;
+  const homeCape = homeCapeOf(version, rules);
   const leaveCape = noMaxCape && !noDiaryCape ? items.diary_cape : homeCape;
 
   // What you take on a suicide step, in order. "cape" is the one you leave with
@@ -58,15 +58,7 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
 
   // ---- Reading a tag -------------------------------------------------------------------------------------------------
 
-  /** The key of a tag's teleport in teleports.json. A tablet says the same as its spell. */
-  function keyOf(tag, parts) {
-    if (parts.teleport.startsWith("GLIDE")) return "POD";
-    const tablet = `${parts.teleport} tablet`;
-    return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : parts.teleport;
-  }
-
-  /** Revenant cave teleports are in the Master scroll book, unless it's a suicide step. */
-  const inBook = (teleport, suicide) => (teleport?.inBook && !suicide ? { ...teleport, ...teleport.inBook } : teleport);
+  const keyOf = (tag, parts) => keyIn(tag, parts.teleport, teleports);
   const teleportOf = (tag, parts) => inBook(teleports[keyOf(tag, parts)], parts.degear);
   const allItems = (teleport) => [...(teleport?.items ?? []).flat(), ...(teleport?.loose ?? [])];
 
@@ -120,12 +112,24 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
     const itemIds = tag.itemIds ?? [];
     const buttons = tag.widgetIds ?? [];
     parts = bankForStep(tag, parts);
+    if (newItemIsFaster(tag, parts)) return reroute(tag, parts);
     if (noMaxCape && itemIds.includes(items.max_cape)) return write(tag, parts, replaceMaxCape(parts, itemIds), buttons);
 
     const teleport = teleports[keyOf(tag, parts)];
     const nowBanked = teleport?.items && !parts.degear && !parts.banks && parts.hasDirections && carriedOnlyInMaxed(teleport.items.flat());
     if (!nowBanked) return write(tag, parts, itemIds, buttons);
     return worthBankingFor(tag, parts, teleport) ? write(tag, { ...parts, banks: true }, itemIds, buttons) : reroute(tag, parts);
+  }
+
+  /** This version can carry something maxed doesn't, such as the Skills necklace in master. Maxed has the capes' teleports too. */
+  function newItemIsFaster(tag, parts) {
+    if (parts.degear || !parts.hasDirections) return false;
+    const found = options(tag, parts);
+    const now = found.find((option) => option.key === keyOf(tag, parts));
+    const isNew = ({ teleport, itemIds }) => teleport.uses !== "House" && !isSkillCape(teleport.uses, rules) &&
+      itemIds.some((item) => bank.carried.has(item)) && !itemIds.some((item) => maxedBank.carried.has(item));
+    const best = found.find((option) => !option.suicide && isNew(option));
+    return Boolean(now && best) && best === fastest(found) && best.ticks < now.ticks;
   }
 
   const carriedOnlyInMaxed = (wanted) => wanted.some((item) => maxedBank.carried.has(item)) && !wanted.some((item) => bank.carried.has(item));
@@ -164,7 +168,7 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
 
   /** Every teleport this version could use for a step, fastest first. */
   function options(tag, parts) {
-    if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && within(tag.id, rewriting.sherlock_routes)) return [];
+    if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && isForSherlock(tag.id, rules)) return [];
     const notWilderness = rewriting.not_wilderness.some((word) => tag.text.toLowerCase().includes(word));
     const alwaysSuicide = rewriting.always_suicide.includes(tier);
     const forStep = stepBanks(tag, parts);
@@ -174,25 +178,20 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
       const teleport = inBook(teleports[key], suicide);
       const needsItem = !NO_ITEM.includes(teleport.uses);
       const itemIds = itemsFor(teleport);
-      const isSpell = teleport.uses === "Spell";
-      const swapped = isSpell && teleport.book !== spellbook;
+      const time = timeOf(teleport, run, spellbook, costs);
 
-      if (isMissing(teleport) || (needsItem && !itemIds.some((item) => bank.all.has(item)))) return [];
-      if (isSkillCape(teleport) && !has.includes(teleport.uses)) return [];
-      if (swapped && spellbook === 1) return []; // Spellbook Swap is on the Lunar spellbook
+      if (!time || !canHave(teleport.uses, version, rules) || (needsItem && !itemIds.some((item) => bank.all.has(item)))) return [];
       // You keep four items on suicide steps, so the house, spells and the scroll book are out
       if (suicide && (!needsItem || teleport.uses === "Master scroll book")) return [];
 
       const banks = needsItem && !suicide && !itemIds.some((item) => bank.carried.has(item));
       // If the step needs something from the bank anyway, getting the teleport too costs nothing extra
       const extraTrip = banks && !forStep;
-      const ticks = run + teleport.ticks + (swapped ? costs.spellbook_swap : 0) + (extraTrip ? costs.bank_trip : 0);
-      const needsTab = isSpell || teleport.uses === "Minigame" || itemIds.some((item) => worn.has(item));
-      return [{ key, teleport, itemIds, direction, distance, suicide, swapped, banks, extraTrip, needsTab, ticks }];
+      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0);
+      const needsTab = teleport.uses === "Spell" || teleport.uses === "Minigame" || itemIds.some((item) => worn.has(item));
+      return [{ key, teleport, itemIds, direction, distance, suicide, swapped: time.swapped, banks, extraTrip, needsTab, ticks }];
     }).sort((a, b) => a.ticks - b.ticks);
   }
-
-  const isSkillCape = ({ uses }) => /cape$/.test(uses) && !rewriting.not_skill_capes.includes(uses);
 
   /** A teleport item can come in several versions. Use the one that's in this setup. */
   function itemsFor(teleport) {

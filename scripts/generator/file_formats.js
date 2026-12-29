@@ -1,4 +1,4 @@
-// Reads and writes tags and bank tags. Nothing here knows any rules.
+// Reads and writes tags, bank tags and setup pages. Nothing here knows any rules.
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
 export function parse(text) {
@@ -47,6 +47,20 @@ export function readBank(text, carriedSlots) {
 }
 
 export const isCarried = (slot, { below, also }) => slot < below || also.includes(slot);
+
+/** Reads a setup page: the names of the items you wear, and of the ones in each inventory slot. */
+export function readSetup(text) {
+  // Death rune/1025 is an amount
+  const nameIn = (entry) => (entry === "~" ? null : entry.trim().split("/")[0]);
+  const worn = [...text.matchAll(/^ {4}\w+: (.*)$/gm)].map(([, entry]) => nameIn(entry)).filter(Boolean);
+  return { worn, inventory: rowsOf(text).flat().map(nameIn) };
+}
+
+const ROWS = /^( *- \[)(.*)(\])/gm;
+const rowsOf = (text) => [...text.matchAll(ROWS)].map(([, , row]) => row.split(", "));
+
+/** Changes the items in a setup page's inventory. The rest stays, such as comments. */
+export const mapInventory = (text, change) => text.replace(ROWS, (_, start, row, end) => start + row.split(", ").map(change).join(", ") + end);
 
 /** A highlighted button, from its id, or its id and which child it is if there are several. */
 export const button = (entry) => {

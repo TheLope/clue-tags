@@ -23,15 +23,18 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 
 | Code | What it does |
 | ---- | ------------ |
-| `make_tags.js` | Decides what each tag becomes. **Start here** |
+| `make_version.js` | Makes everything for one version, by using the parts below in order. **Start here** |
+| `choose_setups.js` | Decides what a setup carries, and where it goes |
 | `make_setups.js` | Makes the bank tags and setup pages |
-| `teleports.js` | Works out what each teleport highlights, from its name and the rules |
-| `file_formats.js` | Reads and writes tags and bank tags |
-| `load.mjs` | Reads the files above, for the two below |
+| `make_tags.js` | Decides what each tag becomes |
+| `teleports.js` | What each teleport highlights, and how long it takes |
+| `rules.js` | Questions about the rules that several parts ask, such as which capes a version has |
+| `file_formats.js` | Reads and writes tags, bank tags and setup pages |
+| `load.mjs` | Reads the files, for the two below |
 | `build.mjs` | Writes the unmaxed files |
-| `test.mjs` | Looks for edge cases that unmaxed doesn't have |
+| `test.mjs` | Looks for edge cases that unmaxed doesn't have, and for setups that could be better |
 
-The first four only work on the data they're given, so a browser can run them too.
+The `.js` files only work on the data they're given, so a browser can run them too. The `.mjs` files need Node.js.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.
@@ -43,7 +46,7 @@ the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100
 ## How a tag is made
 
 1. **Another teleport goes to the same place:** it's swapped, such as `CON 3` for `MAX C`.
-2. **The teleport still works:** the tag stays as it is. Only the cape changes, and it gets a `+` if the item is now banked.
+2. **The teleport still works:** the tag stays as it is, unless an item that only unmaxed carries is faster. Only the cape changes, and it gets a `+` if the item is now banked.
 3. **The teleport is gone:** the fastest one left takes over, from the items in unmaxed's bank tag. Words about the step stay,
    words about the way there go, and the direction is worked out again.
 
@@ -55,13 +58,16 @@ step used the Max cape itself, the extra item takes its place, such as the Grace
 Everything stays where it is in maxed, apart from what's listed for unmaxed in `tag_rules.yml`:
 
 1. **The Construction cape** takes the Max cape's place. On suicide steps, it's the diary cape.
-2. **`setup_swaps`** says which item takes whose place. Each item takes the place of the one before it, so in elite the Desert
-   amulet goes where the medallion was, and the Strength cape where the amulet was. That keeps similar items together.
-3. **`also_banks`** lists extra items to bank for. They fill the first empty slots after the setup, or go at the end. If
+2. **The least used item** is left out, for the one that saves the most ticks per clue. `ranking` in `tag_rules.yml` has how often
+   each step comes up. If items save the same, the ones listed under `other_use` stay.
+3. **The new item goes** where similar items stay together, from `groups`. If there are several ways, it's the one that matches
+   the other tiers, then the one that moves the fewest items. That can take a chain: in elite, the Enchanted lyre goes where the
+   whistle was, and the Strength cape where the lyre was.
+4. **`also_banks`** lists extra items to bank for. They fill the first empty slots after the setup, or go at the end. If
    that fills the empty row above the next part, everything below moves down a row.
    `also_banks_wilderness` is the same, but next to the Wilderness items.
 
-It stops if an item isn't there to swap, or if its name isn't in `setup_items`.
+It stops if a name isn't in `setup_items`. The edge case test also fails if another item would save more in any setup, maxed or unmaxed.
 
 ## What it depends on
 
