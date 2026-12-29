@@ -152,21 +152,21 @@ def measure_to(step, spots, before, furthest):
     return routes
 
 
-def choose(measured, before, teleports):
-    """The teleports a step lists: the ones it had, and any others that are fast enough."""
+def choose(measured, before, teleports, own):
+    """The teleports a step lists: the ones it had, the tag's own, and any others that are fast enough."""
     total = {name: route[0] + teleports[name]["ticks"] for name, route in measured.items() if name in before or teleports[name]["uses"] not in LIMITED}
     ranked = sorted(total, key=total.get)
     fast = [name for name in ranked if total[name] <= total[ranked[0]] + WITHIN][:MOST]
-    return {*before, *fast}
+    return {*before, *fast, *({own} & set(measured))}
 
 
-def new_routes(measured, before, by_hand, teleports):
+def new_routes(measured, before, by_hand, teleports, own):
     """routes.json with the new measurements, and the routes that couldn't be measured."""
     result, lost = {}, []
     for step in sorted({*before, *measured, *by_hand}):
         old, new, fixed = before.get(step, {}), measured.get(step, {}), by_hand.get(step, {})
         routes = {}
-        for name in choose(new, old, teleports) | set(fixed) if new else {*old, *fixed}:
+        for name in choose(new, old, teleports, own.get(step)) | set(fixed) if new else {*old, *fixed}:
             if name not in fixed and name not in new:
                 lost.append((step, name))
             routes[name] = fixed.get(name) or new.get(name) or old[name]
@@ -223,9 +223,10 @@ def main():
 
     spots = read_spots(clue_details(), download(HOT_COLD))
     spots |= {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
-    # Sherlock's tasks have no location of their own
+    # Sherlock's tasks have no location of their own, only his
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
-    jobs = [(step, places, before.get(step, {}), teleport_in(tags.get(step, ""))) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
+    own = {step: teleport_in(text) for step, text in tags.items() if not any(step in steps for steps in sherlock)}
+    jobs = [(step, places, before.get(step, {}), own.get(step)) for step, places in sorted(spots.items()) if places and (step in before or step in own)]
 
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
     tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]
@@ -237,7 +238,7 @@ def main():
     for entry in by_hand["routes"]:
         for step, routes in entry["steps"].items():
             fixed.setdefault(step, {}).update(routes)
-    after, lost = new_routes(measured, before, fixed, teleports)
+    after, lost = new_routes(measured, before, fixed, teleports, own)
     report(before, after, lost, tags)
     if options.write:
         write_routes(after)

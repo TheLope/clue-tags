@@ -93,6 +93,9 @@ spots:
   - why: The closest tile you can walk to, as the rest isn't on the map
     steps:
       598: [[1941, 4429, 3]]
+  - why: Eluned moves here after Song of the Elves
+    steps:
+      19898: [[3229, 6062, 0]]
   - why: You can dig from the other side of the fence
     steps:
       12045: [[2380, 3467, 0], [2381, 3468, 0]]
