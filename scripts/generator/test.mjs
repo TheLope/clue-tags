@@ -1,6 +1,7 @@
 // Looks for edge cases, by taking away one teleport item at a time from maxed and unmaxed. Run it with python scripts/generate_unmaxed.py --test.
 //
-// It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item.
+// It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item,
+// and the ones that would need a direction.
 
 import { format, parse, readBank, readSetup, serialise } from "./file_formats.js";
 import { data, makeUnmaxed, rules, tiers, unmaxed } from "./load.mjs";
@@ -69,6 +70,7 @@ const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.use
 // its own Revenant cave teleports
 const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll"];
 const onlyWay = new Map();
+const noDirection = new Map();
 let changed = 0;
 
 for (const [name, base] of Object.entries(versions)) {
@@ -78,7 +80,9 @@ for (const [name, base] of Object.entries(versions)) {
     const left = (items) => new Set([...items].filter((id) => !gone.has(id)));
     for (const tier of tiers) {
       const { all, carried } = readBank(files[name].bankTags[tier], rules.carried_slots[tier]);
-      detailsFor(tier, version, { all: left(all), carried: left(carried) }, data).tags.forEach((tag, i) => {
+      const made = detailsFor(tier, version, { all: left(all), carried: left(carried) }, data);
+      for (const note of made.notes.filter((each) => each.noDirection)) noDirection.set(note.id, `${tier} ${note.id}: ${note.from}  ->  ${note.to}`);
+      made.tags.forEach((tag, i) => {
         const before = tags[tier][i];
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
@@ -98,5 +102,6 @@ for (const [problem, list] of problems) {
 }
 console.log(`Took away ${uses.length} items one at a time, which changed ${changed} tags: ${problems.size ? `${problems.size} kinds of problem` : "no problems"}.`);
 console.log(`${onlyWay.size} steps have no other measured route when their item is gone.`);
-if (process.argv.includes("--list")) for (const step of onlyWay.values()) console.log(`    ${step}`);
+console.log(`${noDirection.size} steps would need a direction that isn't in routes.json when their item is gone.`);
+if (process.argv.includes("--list")) for (const step of [...onlyWay.values(), ...noDirection.values()]) console.log(`    ${step}`);
 process.exit(problems.size ? 1 : 0);
