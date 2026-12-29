@@ -625,6 +625,19 @@ def check_setups(variant):
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
 
 
+def check_withdraw_order(variant, tier):
+    """Withdrawing the bank tag in order fills the inventory like the setup page, apart from two items you drag to the bottom row."""
+    names = [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+    # The last two rows start with free slots, which the dragged items fill until you move them
+    dragged = [name for name in names[20:22] + names[24:] if name]
+    wanted = names[:20] + (dragged + ["", ""])[:2] + names[22:24]
+    bank = load_bank(variant, tier)
+    slots = [slot + row for slot in range(16, 24) for row in (0, 8)] + RULES["withdraw_order"][tier]
+    for slot, name in zip(slots, wanted):
+        if bank.get(slot) != RULES["setup_items"].get(name):
+            report("withdraw-order", f"{variant} {tier} bank tag", slot, f"slot {slot} should have {name or 'nothing'}, to match the inventory on the setup page")
+
+
 def worn_items(variant, tier):
     setup = load_setup(variant, tier)
     return {RULES["setup_items"].get(name) for name in setup["equipment"].values()} - {None}
@@ -715,6 +728,8 @@ def main():
         check_setups(variant)
         for tier in (*TIERS, "mimic"):
             check_setup_items(variant, tier)
+            if tier in RULES["withdraw_order"]:
+                check_withdraw_order(variant, tier)
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)
