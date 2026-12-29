@@ -31,6 +31,8 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 
 The first three only work on the data they're given, so a browser can run them too.
 
+`routes.json` has one route per line, under the step it goes to.
+
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.
 
