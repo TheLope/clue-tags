@@ -62,7 +62,7 @@ def in_game(text):
 
 
 def generated_at(files, commit):
-    """The unmaxed tags at a commit, or None if it's from before they were generated."""
+    """The unmaxed Clue Details at a commit, or None if it's from before they were generated."""
     return generate_unmaxed.at(commit) if files.read(commit, "scripts/generate_unmaxed.py") else None
 
 
@@ -89,7 +89,7 @@ def labels(files, commit, parent, paths):
         (optional if same else update)[KINDS[tag[2]], tag[1]] |= versions
 
     if generated and any(path.startswith(("scripts/generator/", "scripts/tag_rules.yml", "tags/", "variants/")) for path in paths):
-        # They aren't in the repository, so a change to the maxed tags, the bank tags or the generator can change them
+        # They aren't in the repository, so a change to the maxed Clue Details, the bank tags or the generator can change them
         before = generated_at(files, parent)
         for tier, text in generated.items():
             old = before[tier] if before else files.read(parent, f"{OVERLAY}tags/{tier}/details.json")

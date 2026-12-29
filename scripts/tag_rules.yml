@@ -1,5 +1,5 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
+# work out the unmaxed Clue Details. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
@@ -25,7 +25,7 @@ exceptions:
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
 
 # ---------------------------------------------------------------------------
-# Generated tags: how a tag is rewritten when its teleport isn't available. See scripts/generator/README.md.
+# Generated Clue Details: how a tag is rewritten when its teleport isn't available. See scripts/generator/README.md.
 # ---------------------------------------------------------------------------
 rewriting:
   # Words about the way there, which go when the teleport changes. Everything else is about the step

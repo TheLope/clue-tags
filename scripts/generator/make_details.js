@@ -1,6 +1,6 @@
-// Generates a version of the tags, such as unmaxed, from the maxed ones.
+// Generates a version of the Clue Details, such as unmaxed, from the maxed ones.
 //
-// Each tag goes one of three ways, in makeTags() at the bottom:
+// Each tag goes one of three ways, in makeDetails() at the bottom:
 //   samePlace  another teleport goes to the same spot, such as CON 3 for MAX C
 //   keep       the teleport still works, though its item might be banked now
 //   reroute    the teleport is gone, so the fastest one left takes over
@@ -31,7 +31,7 @@ function addPlus(words) {
  * routes     routes.json
  * Returns the new tags, and a note on each one that got another teleport, or couldn't.
  */
-export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
+export function makeDetails({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items, widgets, costs, rewriting } = rules;
   const { without = [], has = [], leaves_out = {}, same_place = {}, step_needs = {} } = version;
   const missing = [...without, ...(leaves_out[tier] ?? [])];

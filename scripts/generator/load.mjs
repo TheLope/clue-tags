@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { makeTags } from "./make_tags.js";
+import { makeDetails } from "./make_details.js";
 import { readBank } from "./file_formats.js";
 import { describe } from "./teleports.js";
 
@@ -27,4 +27,4 @@ export const tags = byTier((tier) => JSON.parse(read(`tags/${tier}/details.json`
 export const banks = { maxed: banksIn("tags"), unmaxed: banksIn(folder) };
 
 /** Generates one tier. The bank tag is the version's own, or one with something taken away. */
-export const make = (tier, version, bank) => makeTags({ tags: tags[tier], tier, bank, maxedBank: banks.maxed[tier], version, rules, teleports, routes });
+export const make = (tier, version, bank) => makeDetails({ tags: tags[tier], tier, bank, maxedBank: banks.maxed[tier], version, rules, teleports, routes });

@@ -1,7 +1,7 @@
-# Tag generator
+# Generator
 
-Generates the unmaxed tags from the maxed ones, by taking items away and working out what changes. The site build and the
-checks run it, so the unmaxed tags aren't in the repository. To change one, change the maxed tag, a rule or a route.
+Generates the unmaxed Clue Details from the maxed ones, by taking items away and working out what changes. The site build and the
+checks run it, so the unmaxed Clue Details aren't in the repository. To change a tag, change the maxed one, a rule or a route.
 
 ```
 python scripts/generate_unmaxed.py                     writes variants/unmaxed/tags/*/details.json, which git ignores
@@ -22,11 +22,11 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 
 | Code | What it does |
 | ---- | ------------ |
-| `make_tags.js` | Decides what each tag becomes. **Start here** |
+| `make_details.js` | Decides what each tag becomes. **Start here** |
 | `teleports.js` | Works out what each teleport highlights, from its name and the rules |
-| `file_formats.js` | Reads and writes tags and bank tags |
+| `file_formats.js` | Reads and writes Clue Details and bank tags |
 | `load.mjs` | Reads the files above, for the two below |
-| `build.mjs` | Writes the unmaxed tags |
+| `build.mjs` | Writes the unmaxed Clue Details |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 
 The first three only work on the data they're given, so a browser can run them too.

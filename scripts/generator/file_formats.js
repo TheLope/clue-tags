@@ -1,4 +1,4 @@
-// Reads and writes tags and bank tags. Nothing here knows any rules.
+// Reads and writes Clue Details and bank tags. Nothing here knows any rules.
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
 export function parse(text) {
