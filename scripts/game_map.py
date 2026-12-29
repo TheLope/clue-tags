@@ -69,8 +69,9 @@ def around(tile, radius):
 
 
 class World:
-    def __init__(self, walkable, walls, transports):
-        self.map, self.walls = walkable, walls
+    def __init__(self, walkable, walls, transports, slow=None):
+        """transports are (from, to, tiles). slow is how many extra tiles it takes to step on a tile, such as for a closed door."""
+        self.map, self.walls, self.slow = walkable, walls, slow or {}
         self.into = defaultdict(list)
         for start, end, tiles in transports:
             self.into[end].append((start, tiles))
@@ -109,7 +110,7 @@ class World:
             distance, tile = heapq.heappop(queue)
             if distance > found[tile]:
                 continue
-            for other, tiles in [(step, 1) for step in self.map.steps(tile)] + self.into.get(tile, []):
+            for other, tiles in [(step, 1 + self.slow.get(step, 0)) for step in self.map.steps(tile)] + self.into.get(tile, []):
                 total = distance + tiles
                 if total <= furthest and total < found.get(other, math.inf):
                     found[other] = total

@@ -14,6 +14,9 @@ crossings:
   - {ticks: 15, names: [Jump-to Stepping stone 62401]}
   - {ticks: 6, names: [Exit Cave exit 679]}
 
+# Doors that are usually closed. Opening one takes 1 tick, timed in game. The map counts every other door as open
+closed_doors: [[3061, 3374, 0], [3038, 3361, 0], [3047, 3357, 0], [3037, 3347, 0]]
+
 # Crossings the plugin doesn't have. The ones with "only" are just for steps whose tag says to use them, as the tag has to explain them
 links:
   - {from: [1572, 3466, 0], to: [1590, 3620, 0], ticks: 6, only: [762, 19776]}  # Minecart
@@ -25,6 +28,10 @@ links:
   - {from: [3299, 3482, 0], to: [2941, 3420, 0], ticks: 7, only: [12190, 2821]}  # Balloon to Taverley
   - {from: [3299, 3482, 0], to: [2459, 3110, 0], ticks: 7, only: [10270]}  # Balloon to Castle Wars
   - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 5, only: [21524]}  # Magic mushtree
+  - {from: [2337, 3088, 0], to: [2333, 3076, 0], ticks: 13}  # Grapple at the Poison Waste
+  - {from: [3348, 2981, 0], to: [3339, 2981, 0], ticks: 5}  # Slope at Pollnivneach, which hasn't been timed
+  - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 3}  # Ditch at Pollnivneach, which hasn't been timed
+  - {from: [2902, 10337, 0], to: [2867, 3938, 0], ticks: 15}  # Ghorrock Dungeon to Weiss, past the basalt mine. Worked out from the whole route
   - {from: [2764, 9103, 0], to: [2764, 2703, 0], ticks: 3}  # Ladder out of the Ape Atoll dungeon
   - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 1}  # Lift to Neypotzli, which hasn't been timed
   - {from: [2637, 4011, 1], to: [2658, 10371, 0], ticks: 1, only: [543]}  # Avalanche to the penguins, which hasn't been timed
@@ -62,11 +69,9 @@ busy_places:
 
 # Where a step is, if the Clue Details plugin's location isn't the best one to measure to
 spots:
-  - why: A task for Sherlock, whose routes are all set by hand below
-    steps:
-      412: []
   - why: The plugin has where Sherlock stands, but this is where the task is
     steps:
+      412: [[2526, 2894, 0]]  # The chinchompa cave
       415: [[2604, 3401, 0]]
       421: [[1248, 3725, 0]]
   - why: Measured to where you emote, not to the middle of the garden
@@ -93,6 +98,23 @@ spots:
   - why: The closest tile you can walk to, as the rest isn't on the map
     steps:
       598: [[1941, 4429, 3]]
+  - why: Charlie wanders, but stays on the street
+    steps:
+      13: [[3208, 3392, 0]]
+      26: [[3208, 3392, 0]]
+      27: [[3208, 3392, 0]]
+      28: [[3208, 3392, 0]]
+      29: [[3208, 3392, 0]]
+      30: [[3208, 3392, 0]]
+      31: [[3208, 3392, 0]]
+      32: [[3208, 3392, 0]]
+      33: [[3208, 3392, 0]]
+  - why: The bookcase with the workshop key. The rest of the way is the same from anywhere
+    steps:
+      7250: [[2716, 3481, 0]]
+  - why: Your Viggora is in one of three places. It's only worth doing if it's this one, in the Slayer Tower
+    steps:
+      550: [[3448, 3550, 0]]
   - why: Eluned moves here after Song of the Elves
     steps:
       19898: [[3229, 6062, 0]]
@@ -135,27 +157,6 @@ spots:
 
 # Routes, like in routes.json: [run in ticks, way to start running, tiles away]. Wilderness routes also say risk or suicide
 routes:
-  - why: Timed in game, and slower than on the map
-    steps:
-      13: {COMB 2: [17, ne, 26]}
-      657: {CAMU 2: [54, s, 109]}
-      660: {CAMU 2: [51, ne, 110]}
-      746: {CARR tablet: [39, nw, 72, risk]}
-  - why: Uses a climb the map doesn't have, and was faster in game than the next best teleport. The time is an estimate
-    steps:
-      12100: {MAX D: [30, e, 41], CON 4: [30, e, 41]}
-      19791: {MAX I: [24, ne, 59], CON 9: [24, ne, 59]}
-  - why: The doors on the way are nearly always closed
-    steps:
-      3497: {SKIL 2: [28, ne, null]}
-      3498: {SKIL 2: [29, ne, null]}
-  - why: Goes past the workshop key's bank or crate first
-    steps:
-      7250: {SEER: [24, w, null], CAMELOT: [40, sw, null]}
   - why: The way goes past aberrant spectres, so it needs a bank trip for a Slayer helmet
     steps:
       19801: {SLAY 2: [27, nw, 21]}
-  - why: The map has no way from there to the step, so it was measured in parts, or only to the entrance
-    steps:
-      412: {MAX 6: [2, null, 3], HUNT 1: [2, null, 3], FELDIP: [9, null, 17]}
-      12587: {PHAR 2: [39, null, null]}

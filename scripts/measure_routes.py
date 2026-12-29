@@ -30,7 +30,7 @@ FURTHEST, LAST_RESORT = 200, 320
 # A step lists the teleports within this many ticks of its fastest one, up to MOST of them
 WITHIN, MOST = 45, 24
 # These are limited, so they're only measured for the steps that already list them
-LIMITED = ("Minigame", "Boat")
+LIMITED = ("Minigame", "Boat", "Balloon")
 
 
 # ---- Reading the sources -----------------------------------------------------------------------------------------------
@@ -117,9 +117,10 @@ def prepare(*arguments):
     global WORLDS, LANDINGS, BUSY
     maps, tables, by_hand, LANDINGS = arguments
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
+    slow = {tuple(door): 2 for door in by_hand["closed_doors"]}
     # Most steps share a world. The ones with an item or a link of their own get another
     special = {*by_hand["items"], *(step for link in by_hand["links"] for step in link.get("only", []))}
-    WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step)) for step in [None, *special]}
+    WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step), slow) for step in [None, *special]}
     BUSY = by_hand["busy_places"]
 
 
@@ -131,7 +132,8 @@ def measure(job):
     for furthest in (FURTHEST, LAST_RESORT):
         for floor in (None, 0, 1, 2, 3):
             routes = measure_to(step, [spot if floor is None else (*spot[:2], floor) for spot in spots], before, furthest)
-            if own in routes:
+            # The slowest ones it had can be further away
+            if own in routes and (before.keys() <= routes.keys() or furthest == LAST_RESORT):
                 return step, routes
             found = found or routes
     return step, found
@@ -222,10 +224,11 @@ def main():
     tags = read_tags()
 
     spots = read_spots(clue_details(), download(HOT_COLD))
-    spots |= {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
-    # Sherlock's tasks have no location of their own, only his
+    moved = {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
+    spots |= moved
+    # Sherlock's tasks have no location of their own, only his, apart from the ones in set_by_hand.yml
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
-    own = {step: teleport_in(text) for step, text in tags.items() if not any(step in steps for steps in sherlock)}
+    own = {step: teleport_in(text) for step, text in tags.items() if step in moved or not any(step in steps for steps in sherlock)}
     jobs = [(step, places, before.get(step, {}), own.get(step)) for step, places in sorted(spots.items()) if places and (step in before or step in own)]
 
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
