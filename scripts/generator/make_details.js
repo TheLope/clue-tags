@@ -295,7 +295,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
   const result = tags.map((tag) => {
     const parts = parse(tag.text);
-    const made = samePlace(tag, parts) ?? (isMissing(teleportOf(tag, parts)) ? reroute(tag, parts) : keep(tag, parts));
+    const made = samePlace(tag, bankForStep(tag, parts)) ?? (isMissing(teleportOf(tag, parts)) ? reroute(tag, parts) : keep(tag, parts));
     if (made) return addStepNeeds(tag, made);
     notes.push({ id: tag.id, tier, from: tag.text, to: null });
     return { ...tag, text: `No route: ${tag.text}` };
