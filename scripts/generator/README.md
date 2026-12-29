@@ -47,6 +47,24 @@ Runs are measured on a map, and only to the entrance of dungeons, islands and lo
 the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100, 19776, 19791, 19798 and 21524. The
 [methodology page](../../docs/methodology.md) explains how.
 
+## Updating the times and routes
+
+`teleports.json` and `routes.json` are updated by hand.
+
+| What changed | What to do | Do the checks notice? |
+| ------------ | ---------- | --------------------- |
+| A maxed tag or setup | Usually nothing | Yes, if a route or direction that unmaxed needs is missing |
+| A new clue step | Add its routes | Only if unmaxed needs one |
+| A new teleport | Add it to `teleports.json`, and a route for each step it could be the fastest for | **No,** it just isn't considered |
+| A game update made a run or teleport faster or slower | Correct its lines | **No,** the old time is still used |
+
+To time one in game, count in ticks of 0.6 seconds:
+
+- **A teleport** is from the first click until you land, including any menus.
+- **A run** is from landing until you arrive at the step. The direction is where you click first, not where the step is.
+
+Then run `python scripts/generate_unmaxed.py --routes` to see which teleport each step gets.
+
 ## How a tag is made
 
 1. **Another teleport goes to the same place:** it's swapped, such as `CON 3` for `MAX C`.
