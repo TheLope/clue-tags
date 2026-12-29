@@ -47,9 +47,11 @@ def place(text):
     return tuple(map(int, text.split())) if re.fullmatch(r"\d+ \d+ \d+", text.strip()) else None
 
 
-def crossings(tables, by_hand, item=None):
-    """Doors, shortcuts, boats and so on: where from, where to, and how long in tiles. Not the ones that need an item."""
-    found = []
+def crossings(tables, by_hand, step=None):
+    """Doors, shortcuts, boats and so on: where from, where to, and how long in tiles. Not the ones that need an item, unless
+    this step has it."""
+    item = by_hand["items"].get(step)
+    found = [(tuple(link["from"]), tuple(link["to"]), 2 * link["ticks"]) for link in by_hand["links"] if step in link.get("only", [step])]
     for row in tables:
         start, end = place(row["Origin"]), place(row["Destination"])
         needs = row.get("Items", "")
@@ -57,7 +59,7 @@ def crossings(tables, by_hand, item=None):
         if not start or not end or (needs and "SHANTAY" not in needs and not (item and item in needs and "COINS" not in needs)):
             continue
         name = next(value for column, value in row.items() if column.startswith("menuOption"))
-        ticks = next((entry["ticks"] for entry in by_hand if name in entry["names"]), int(row["Duration"] or 1))
+        ticks = next((entry["ticks"] for entry in by_hand["crossings"] if name in entry["names"]), int(row["Duration"] or 1))
         found.append((start, end, 2 * ticks))
     return found
 
@@ -115,26 +117,35 @@ def prepare(*arguments):
     global WORLDS, LANDINGS, BUSY
     maps, tables, by_hand, LANDINGS = arguments
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
-    items = {None, *by_hand["items"].values()}
-    WORLDS = {item: World(walkable, walls, crossings(tables, by_hand["crossings"], item)) for item in items}
+    # Most steps share a world. The ones with an item or a link of their own get another
+    special = {*by_hand["items"], *(step for link in by_hand["links"] for step in link.get("only", []))}
+    WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step)) for step in [None, *special]}
     BUSY = by_hand["busy_places"]
 
 
 def measure(job):
-    """Every teleport's route to one step."""
-    step, spots, item, before = job
-    world = WORLDS[item]
+    """Every teleport's route to one step. The plugin often has the wrong floor, so if there's no way there, it tries the others."""
+    step, spots, before = job
+    for floor in (None, 0, 1, 2, 3):
+        routes = measure_to(step, [spot if floor is None else (*spot[:2], floor) for spot in spots], before)
+        if routes:
+            break
+    return step, routes
+
+
+def measure_to(step, spots, before):
+    world = WORLDS.get(step, WORLDS[None])
     distances = world.distances(spots, FURTHEST)
     routes = {}
     for teleport, landings in LANDINGS.items():
         for landing in landings:
-            # Don't go through the Wilderness for a step outside it
-            if wilderness_level(landing) and not any(map(wilderness_level, spots)):
+            # Don't go through the Wilderness for a step outside it. The King Black Dragon is, so those routes are already listed
+            if wilderness_level(landing) and not any(map(wilderness_level, spots)) and teleport not in before:
                 continue
             route = world.route(landing, spots, distances, before.get(teleport, [None, None])[1])
             if route and (teleport not in routes or route[0] < routes[teleport][0]):
                 routes[teleport] = route + risk(landing, spots, BUSY)
-    return step, routes
+    return routes
 
 
 def choose(measured, before, teleports):
@@ -205,7 +216,7 @@ def main():
     spots |= {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
     # Sherlock's tasks have no location of their own
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
-    jobs = [(step, places, by_hand["items"].get(step), before.get(step, {})) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
+    jobs = [(step, places, before.get(step, {})) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
 
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
     tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]

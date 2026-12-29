@@ -64,7 +64,8 @@ way. The checks don't run it, so run it after a game update that changes how you
 | A new clue step, or the map | Run it |
 | A new teleport | Add it to `teleports.json`, with its time and where it `lands`, then run it |
 | A door, shortcut or boat is slower than the map says | Add its time to `crossings` in `set_by_hand.yml`, then run it |
-| The map gets one route wrong, or doesn't have it | Add it to `routes` in `set_by_hand.yml` with the reason, then run it |
+| A door, ladder or cart is missing from the map | Add it to `links`, or measure to the way in with `spots`, both in `set_by_hand.yml` |
+| The map gets one route wrong, or can't do it | Add it to `routes` in `set_by_hand.yml` with the reason, then run it |
 
 `set_by_hand.yml` always wins over the map, so measuring again can't undo what was timed in game. Minigames and boats are limited, so
 they're only measured for the steps that already list them. Add a new one by hand first.
