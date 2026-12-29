@@ -404,7 +404,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | ------ | ------------- | --------------- | --- |
 | Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
-| Hard   | Death runes | Hunter cape | It saves more than Vengeance |
+| Hard   | Ring of dueling | Hunter cape | It saves more, and the ring is the least used item |
 | Elite  | Quetzal whistle | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
 | Master | Morytania legs | Skills necklace | It replaces `MAX 4` and bank trips to the Crafting Guild |
 
