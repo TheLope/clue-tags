@@ -49,10 +49,6 @@ export function makeBank(text, tier, version, rules) {
     made.set(slot, idOf(to));
   }
 
-  // Temporary, until #168
-  const filler = version.fills_free_slot?.[tier];
-  if (filler) made.set(carried.also.find((slot) => !slots.has(slot)) ?? fail(`there's no free slot for ${filler}`), idOf(filler));
-
   // A later part that starts with the clue is a kit for some steps, so the extras are the last part that doesn't
   const sections = sectionsOf(slots);
   const clue = idOf(`Clue scroll (${tier})`);
@@ -96,7 +92,5 @@ export function makeSetup(text, tier, version, rules) {
   });
   const missing = [...swaps.keys()].filter((name) => !found.has(name));
   if (missing.length) throw new Error(`${tier} setup page: ${missing.join(" and ")} isn't in the inventory, so nothing can take its place`);
-  // Temporary, until #168
-  const filler = version.fills_free_slot?.[tier];
-  return filler ? made.replace(/~(?=[^~]*$)/, filler) : made;
+  return made;
 }
