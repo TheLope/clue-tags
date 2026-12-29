@@ -23,16 +23,18 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 
 | Code | What it does |
 | ---- | ------------ |
-| `make_tags.js` | Decides what each tag becomes. **Start here** |
+| `make_version.js` | Makes everything for one version, by using the parts below in order. **Start here** |
 | `choose_setups.js` | Decides what a setup carries, and where it goes |
 | `make_setups.js` | Makes the bank tags and setup pages |
-| `teleports.js` | Works out what each teleport highlights, from its name and the rules |
-| `file_formats.js` | Reads and writes tags and bank tags |
-| `load.mjs` | Reads the files above, for the two below |
+| `make_tags.js` | Decides what each tag becomes |
+| `teleports.js` | What each teleport highlights, and how long it takes |
+| `rules.js` | Questions about the rules that several parts ask, such as which capes a version has |
+| `file_formats.js` | Reads and writes tags, bank tags and setup pages |
+| `load.mjs` | Reads the files, for the two below |
 | `build.mjs` | Writes the unmaxed files |
-| `test.mjs` | Looks for edge cases that unmaxed doesn't have |
+| `test.mjs` | Looks for edge cases that unmaxed doesn't have, and for setups that could be better |
 
-The first five only work on the data they're given, so a browser can run them too.
+The `.js` files only work on the data they're given, so a browser can run them too. The `.mjs` files need Node.js.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.

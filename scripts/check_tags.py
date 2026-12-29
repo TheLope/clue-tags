@@ -117,6 +117,11 @@ def load_setup(variant, tier):
     return yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
 
 
+def load_inventory(variant, tier):
+    """The name in each inventory slot of a setup page, or nothing if it's empty. Blood rune/1025 is an amount."""
+    return [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+
+
 def check_format(where, tags):
     for step, count in Counter(t.id for t in tags).items():
         if count > 1:
@@ -640,7 +645,7 @@ def is_together(places, width):
 
 def check_groups(variant, tier):
     """Similar items are together in the inventory, and in the extra items of the bank tag."""
-    names = [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+    names = load_inventory(variant, tier)
     away = RULES["away_from_group"].get(tier, {})
     for group, items in RULES["groups"].items():
         places = {place: name for place, name in enumerate(names) if name in items and name not in away}
@@ -698,7 +703,7 @@ def check_gaps(tier, banks):
 
 def check_withdraw_order(variant, tier):
     """Withdrawing the bank tag in order fills the inventory like the setup page, apart from two items you drag to the bottom row."""
-    names = [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+    names = load_inventory(variant, tier)
     # The last two rows start with free slots, which the dragged items fill until you move them
     dragged = [name for name in names[20:22] + names[24:] if name]
     wanted = names[:20] + (dragged + ["", ""])[:2] + names[22:24]

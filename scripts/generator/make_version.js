@@ -1,0 +1,65 @@
+// Makes everything for one version, such as unmaxed: its setups first, then its bank tags, then its tags.
+//
+// This only works on data that's passed in, so the same code can run in Node and in a browser.
+
+import { whatToSwap, whereToPut } from "./choose_setups.js";
+import { readBank, readSetup } from "./file_formats.js";
+import { makeBank, makeSetup } from "./make_setups.js";
+import { makeTags } from "./make_tags.js";
+import { homeCape, nameOf } from "./rules.js";
+
+/**
+ * version  what it changes, from versions_change in tag_rules.yml. Maxed is {}
+ * data     rules, teleports and routes, and maxed's tags, bankTags and setups by tier
+ * Returns its bank tags, setup pages and tags by tier, and a note on each tag that got another teleport, or couldn't.
+ */
+export function makeVersion(version, data) {
+  const made = { bankTags: {}, setups: {}, tags: {}, notes: [] };
+  for (const tier of Object.keys(data.tags)) {
+    const chain = chooseSwap(tier, version, data);
+    made.setups[tier] = makeSetup(data.setups[tier], tier, version, chain, data.rules);
+    made.bankTags[tier] = bankTagWithExtras(tier, version, chain, data);
+    const { tags, notes } = tagsFor(tier, version, readBank(made.bankTags[tier], data.rules.carried_slots[tier]), data);
+    made.tags[tier] = tags;
+    made.notes.push(...notes);
+  }
+  return made;
+}
+
+/** One tier's tags for a bank tag, which can be the version's own or one with something taken away. */
+export function tagsFor(tier, version, bank, { tags, bankTags, rules, teleports, routes }) {
+  const maxedBank = readBank(bankTags[tier], rules.carried_slots[tier]);
+  return makeTags({ tags: tags[tier], tier, bank, maxedBank, version, rules, teleports, routes });
+}
+
+/** The swaps that would save the most in a setup, or none if it can't be better. */
+export function betterSwaps(tier, version, { worn, inventory }, { tags, rules, teleports, routes }) {
+  return whatToSwap({ tags: tags[tier], tier, version, worn, inventory: inventory.filter(Boolean), rules, teleports, routes });
+}
+
+/** What a version carries instead of maxed's items, as a chain of items that each take the last one's place. Beginner is always the same. */
+function chooseSwap(tier, version, data) {
+  const { rules } = data;
+  const tiers = Object.keys(rules.ranking.clues);
+  if (!version.without?.length || !tiers.includes(tier)) return [];
+  const [from, to] = [nameOf(rules.items.max_cape, rules), nameOf(homeCape(version, rules), rules)];
+  const setupOf = (name) => {
+    const { worn, inventory } = readSetup(data.setups[name]);
+    return { worn, inventory: inventory.map((item) => (item === from ? to : item)) };
+  };
+  const setup = setupOf(tier);
+  const others = tiers.filter((other) => other !== tier).map((other) => setupOf(other).inventory);
+  return whereToPut({ inventory: setup.inventory, swaps: betterSwaps(tier, version, setup, data), others, tier, rules });
+}
+
+/** The item that was left out of the setup is in the bank tag too, if a tag still uses it. */
+function bankTagWithExtras(tier, version, chain, data) {
+  const { rules, bankTags } = data;
+  const extras = version.also_banks?.[tier] ?? [];
+  const without = makeBank(bankTags[tier], tier, version, chain, extras, rules);
+  if (!chain.length) return without;
+  const [leftOut] = chain;
+  const text = makeBank(bankTags[tier], tier, version, chain, [...extras, leftOut], rules);
+  const { tags } = tagsFor(tier, version, readBank(text, rules.carried_slots[tier]), data);
+  return tags.some((tag) => tag.itemIds?.includes(rules.setup_items[leftOut])) ? text : without;
+}

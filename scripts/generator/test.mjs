@@ -2,30 +2,31 @@
 //
 // It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item.
 
-import { banks, betterSwaps, inventories, make, maxedBanks, maxedSetups, rules, setups, tags, teleports, tiers, unmaxed } from "./load.mjs";
-import { inventoryOf } from "./choose_setups.js";
-import { makeBank, makeSetup } from "./make_setups.js";
-import { format, parse, serialise } from "./file_formats.js";
+import { format, parse, readBank, readSetup, serialise } from "./file_formats.js";
+import { data, makeUnmaxed, rules, tiers, unmaxed } from "./load.mjs";
+import { betterSwaps, makeVersion, tagsFor } from "./make_version.js";
 
+const { tags, teleports } = data;
 const versions = { maxed: {}, unmaxed };
+const files = { maxed: data, unmaxed: makeUnmaxed() };
 const problems = new Map();
 const report = (problem, where) => problems.set(problem, [...(problems.get(problem) ?? []), where]);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const hasDuplicates = (list = []) => new Set(list.map((entry) => JSON.stringify(entry))).size !== list.length;
 
 // Taking nothing away shouldn't change anything
+const nothingChanged = makeVersion({}, data);
 for (const tier of tiers) {
   for (const tag of tags[tier]) if (format(parse(tag.text)) !== tag.text) report("can't be read and written back", tag.text);
-  if (serialise(make(tier, {}, banks.maxed[tier]).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
-  if (makeBank(maxedBanks[tier], tier, {}, rules) !== maxedBanks[tier].trim()) report("nothing was taken away, but the bank tag changes", tier);
-  if (makeSetup(maxedSetups[tier], tier, {}, rules) !== maxedSetups[tier]) report("nothing was taken away, but the setup changes", tier);
+  if (serialise(nothingChanged.tags[tier]) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+  if (nothingChanged.bankTags[tier] !== data.bankTags[tier].trim()) report("nothing was taken away, but the bank tag changes", tier);
+  if (nothingChanged.setups[tier] !== data.setups[tier]) report("nothing was taken away, but the setup changes", tier);
 }
 
 // Both setups should carry the items that save the most
-for (const tier of Object.keys(inventories)) {
-  const [maxedInventory, unmaxedInventory] = [inventories[tier], inventoryOf(setups[`docs/bank/data/${tier}.yml`])];
-  for (const [name, version, inventory] of [["maxed", { without: [], has: ["Max cape"] }, maxedInventory], ["unmaxed", unmaxed, unmaxedInventory]]) {
-    const [swap] = betterSwaps(tier, version, inventory);
+for (const [name, version] of Object.entries({ maxed: { has: ["Max cape"] }, unmaxed })) {
+  for (const tier of Object.keys(rules.ranking.clues)) {
+    const [swap] = betterSwaps(tier, version, readSetup(files[name].setups[tier]), data);
     if (swap) report("another item would save more", `${name} ${tier}: ${swap.add} instead of ${swap.drop} saves ${swap.saves.toFixed(2)} ticks per clue`);
   }
 }
@@ -63,8 +64,8 @@ for (const [name, base] of Object.entries(versions)) {
     const gone = new Set(Object.values(teleports).filter((teleport) => teleport.uses === item).flatMap((teleport) => (teleport.items ?? []).flat()));
     const left = (items) => new Set([...items].filter((id) => !gone.has(id)));
     for (const tier of tiers) {
-      const { all, carried } = banks[name][tier];
-      make(tier, version, { all: left(all), carried: left(carried) }).tags.forEach((tag, i) => {
+      const { all, carried } = readBank(files[name].bankTags[tier], rules.carried_slots[tier]);
+      tagsFor(tier, version, { all: left(all), carried: left(carried) }, data).tags.forEach((tag, i) => {
         const before = tags[tier][i];
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);

@@ -4,32 +4,33 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { banks, bankTags, folder, make, root, setups, tags, tiers, unmaxed } from "./load.mjs";
 import { serialise } from "./file_formats.js";
+import { data, makeUnmaxed, root, setupPath, tiers } from "./load.mjs";
 
-const made = tiers.map((tier) => ({ tier, ...make(tier, unmaxed, banks.unmaxed[tier]) }));
-const notes = made.flatMap((result) => result.notes);
+const made = makeUnmaxed();
 
-const unreachable = notes.filter((note) => !note.to);
+const unreachable = made.notes.filter((note) => !note.to);
 for (const { tier, id, from } of unreachable) {
   console.error(`${tier} ${id}: '${from}' needs an item that unmaxed doesn't have, and scripts/generator/routes.json has no other route for it`);
 }
 if (unreachable.length) process.exit(1);
 
 if (process.argv.includes("--routes")) {
-  for (const { tier, id, from, to, ticks, next } of notes) {
+  for (const { tier, id, from, to, ticks, next } of made.notes) {
     console.log(`${tier} ${id}: ${from}  ->  ${to} (${ticks} ticks${next ? `, then ${next.teleport.name} at ${next.ticks}` : ""})`);
   }
 }
-const files = { ...setups };
-for (const { tier, tags: list } of made) {
-  files[`tags/${tier}/details.json`] = serialise(list);
-  files[`tags/${tier}/bank.txt`] = bankTags[tier];
-}
-for (const [path, text] of Object.entries(files)) {
-  const file = join(root, folder, path);
+
+const files = tiers.flatMap((tier) => [
+  [`tags/${tier}/details.json`, serialise(made.tags[tier])],
+  [`tags/${tier}/bank.txt`, made.bankTags[tier]],
+  [setupPath(tier), made.setups[tier]],
+]);
+for (const [path, text] of files) {
+  const file = join(root, "variants/unmaxed", path);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);
 }
-const changed = made.flatMap(({ tier, tags: list }) => list.filter((tag, i) => JSON.stringify(tag) !== JSON.stringify(tags[tier][i])));
+
+const changed = tiers.flatMap((tier) => made.tags[tier].filter((tag, i) => JSON.stringify(tag) !== JSON.stringify(data.tags[tier][i])));
 console.log(`Wrote the unmaxed tags. ${changed.length} steps are different from maxed.`);
