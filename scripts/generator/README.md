@@ -19,7 +19,8 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | ---- | ----- |
 | Every rule, id and cost, and what unmaxed does without | [`tag_rules.yml`](../tag_rules.yml), which the checks use too |
 | Each teleport's time | `teleports.json` |
-| How far each step is from each teleport | `routes.json` |
+| How far each step is from each teleport | `routes.json`, which `measure_routes.py` writes |
+| What the maps get wrong or don't have | `set_by_hand.yml` |
 
 | Code | What it does |
 | ---- | ------------ |
@@ -43,27 +44,37 @@ means you keep your normal gear on, and `suicide` means you degear first. Elite 
 
 `null` means there's no direction or distance, such as when you land next to the step, or need a boat. The time is always there.
 
-Runs are measured on a map, and only to the entrance of dungeons, islands and locked rooms. A few are estimates that agree with
-the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100, 19776, 19791, 19798 and 21524. The
-[methodology page](../../docs/methodology.md) explains how.
+Runs are measured on a map, and some only to the entrance of a dungeon, island or locked room. The ones that were timed in game or
+estimated are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
 
 ## Updating the times and routes
 
-`teleports.json` and `routes.json` are updated by hand.
+```
+python scripts/measure_routes.py          lists the routes that would change, starting with the ones tags use
+python scripts/measure_routes.py --write  also saves them in routes.json
+```
 
-| What changed | What to do | Do the checks notice? |
-| ------------ | ---------- | --------------------- |
-| A maxed tag or setup | Usually nothing | Yes, if a route or direction that unmaxed needs is missing |
-| A new clue step | Add its routes | Only if unmaxed needs one |
-| A new teleport | Add it to `teleports.json`, and a route for each step it could be the fastest for | **No,** it just isn't considered |
-| A game update made a run or teleport faster or slower | Correct its lines | **No,** the old time is still used |
+It takes about 2 minutes, and measures every route again on the newest maps from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin)
+and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, with the step locations from Clue Details. `game_map.py` finds the
+way. The checks don't run it, so run it after a game update that changes how you get around.
+
+| What changed | What to do |
+| ------------ | ---------- |
+| A maxed tag or setup | Usually nothing. The checks fail if a route or direction that unmaxed needs is missing |
+| A new clue step, or the map | Run it |
+| A new teleport | Add it to `teleports.json`, with its time and where it `lands`, then run it |
+| A door, shortcut or boat is slower than the map says | Add its time to `crossings` in `set_by_hand.yml`, then run it |
+| The map gets one route wrong, or doesn't have it | Add it to `routes` in `set_by_hand.yml` with the reason, then run it |
+
+`set_by_hand.yml` always wins over the map, so measuring again can't undo what was timed in game. Minigames and boats are limited, so
+they're only measured for the steps that already list them. Add a new one by hand first.
 
 To time one in game, count in ticks of 0.6 seconds:
 
 - **A teleport** is from the first click until you land, including any menus.
 - **A run** is from landing until you arrive at the step. The direction is where you click first, not where the step is.
 
-Then run `python scripts/generate_unmaxed.py --routes` to see which teleport each step gets.
+Then run `python scripts/compare_unmaxed.py HEAD` to see which unmaxed files change. Maxed tags aren't generated, so compare those by hand.
 
 ## How a tag is made
 

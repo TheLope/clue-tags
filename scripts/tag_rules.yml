@@ -1,5 +1,6 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
+# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere, in that folder: teleports.json, routes.json and
+# set_by_hand.yml.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them

@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Measures how far each step is from where each teleport lands, for generator/routes.json.
+
+    python scripts/measure_routes.py          lists what would change
+    python scripts/measure_routes.py --write  also saves it
+
+It downloads the newest maps and step locations, and takes a few minutes. What the maps get wrong or don't have is in
+generator/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection.
+"""
+
+import argparse
+import json
+import re
+from concurrent.futures import ProcessPoolExecutor
+
+import yaml
+
+from check_game_data import clue_details, step_number
+from game_map import Map, World
+from shared import ROOT, RULES, TIERS, download
+
+GENERATOR = ROOT / "scripts/generator"
+GPS = "https://raw.githubusercontent.com/PauloAguiar/runelite-gps-plugin/HEAD/src/main/resources"
+SHORTEST_PATH = "https://raw.githubusercontent.com/Skretzo/shortest-path/HEAD/src/main/resources"
+HOT_COLD = "https://raw.githubusercontent.com/runelite/runelite/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdLocation.java"
+CROSSINGS = ("transports", "agility_shortcuts", "boats", "ships", "magic_carpets", "teleportation_levers")
+
+# How far to look. You run 2 tiles a tick
+FURTHEST = 200
+# A step lists the teleports within this many ticks of its fastest one, up to MOST of them
+WITHIN, MOST = 45, 24
+# These are limited, so they're only measured for the steps that already list them
+LIMITED = ("Minigame", "Boat")
+
+
+# ---- Reading the sources -----------------------------------------------------------------------------------------------
+
+
+def read_table(text):
+    """The rows of one of the plugins' tables."""
+    first, *lines = text.splitlines()
+    names = [name.strip() for name in first.lstrip("# ").split("\t")]
+    return [dict(zip(names, line.split("\t") + [""] * len(names))) for line in lines if line.strip() and not line.startswith("#")]
+
+
+def place(text):
+    return tuple(map(int, text.split())) if re.fullmatch(r"\d+ \d+ \d+", text.strip()) else None
+
+
+def crossings(tables, by_hand, item=None):
+    """Doors, shortcuts, boats and so on: where from, where to, and how long in tiles. Not the ones that need an item."""
+    found = []
+    for row in tables:
+        start, end = place(row["Origin"]), place(row["Destination"])
+        needs = row.get("Items", "")
+        # The Shantay pass is free after the Desert diary
+        if not start or not end or (needs and "SHANTAY" not in needs and not (item and item in needs and "COINS" not in needs)):
+            continue
+        name = next(value for column, value in row.items() if column.startswith("menuOption"))
+        ticks = next((entry["ticks"] for entry in by_hand if name in entry["names"]), int(row["Duration"] or 1))
+        found.append((start, end, 2 * ticks))
+    return found
+
+
+def read_spots(clues, hot_cold):
+    """Where each step is, from the Clue Details plugin."""
+    digs = {name: tuple(map(int, spot)) for name, *spot in re.findall(r"^\s*(\w+)\([^\n]*?new WorldPoint\((\d+), (\d+), (\d+)\)", hot_cold, re.M)}
+    spots = {}
+    for entry in re.split(r"new Clues\(", clues)[1:]:
+        found = re.match(r'\s*(?:(\d+),\s*)?"(?:[^"\\]|\\.)*",\s*\w+\.(\w+)', entry)
+        if not found:
+            continue
+        step = step_number(*found.groups())
+        places = [tuple(map(int, spot)) for spot in re.findall(r"WorldPoint\(\s*(\d+),\s*(\d+),\s*(\d+)\)", entry)]
+        places += [digs[name] for name in sorted(set(re.findall(r"HotColdLocation\.(\w+)\.getWorldPoint", entry))) if name in digs]
+        if step and places:
+            spots[int(step)] = places
+    return spots
+
+
+# ---- The Wilderness ----------------------------------------------------------------------------------------------------
+
+
+def wilderness_level(spot):
+    x, y, _ = spot
+    if 2944 <= x <= 3392:
+        if 3523 <= y <= 3970:
+            return (y - 3520) // 8 + 1
+        if 9923 <= y <= 10370:
+            return (y - 9920) // 8 + 1
+    return 0
+
+
+def risk(landing, spots, busy):
+    """Nothing outside the Wilderness. "risk" keeps your gear on, and "suicide" is too dangerous for that."""
+
+    def is_calm(spot):
+        if wilderness_level(spot) < 20:
+            return True
+        x, y = spot[0], spot[1] - (6400 if spot[1] > 9000 else 0)
+        # Up to 10 tiles above level 30, where you can still teleport, and not close to where players go to fight
+        return y - 3767 <= 10 and all((x - a) ** 2 + (y - b) ** 2 > 30**2 for a, b in busy)
+
+    step = max(spots, key=wilderness_level)
+    if not wilderness_level(step) and not wilderness_level(landing):
+        return []
+    return ["risk"] if is_calm(step) and is_calm(landing) else ["suicide"]
+
+
+# ---- Measuring ---------------------------------------------------------------------------------------------------------
+
+
+def prepare(*arguments):
+    """Each process keeps the maps, as they're too big to send along with every step."""
+    global WORLDS, LANDINGS, BUSY
+    maps, tables, by_hand, LANDINGS = arguments
+    walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
+    items = {None, *by_hand["items"].values()}
+    WORLDS = {item: World(walkable, walls, crossings(tables, by_hand["crossings"], item)) for item in items}
+    BUSY = by_hand["busy_places"]
+
+
+def measure(job):
+    """Every teleport's route to one step."""
+    step, spots, item, before = job
+    world = WORLDS[item]
+    distances = world.distances(spots, FURTHEST)
+    routes = {}
+    for teleport, landings in LANDINGS.items():
+        for landing in landings:
+            # Don't go through the Wilderness for a step outside it
+            if wilderness_level(landing) and not any(map(wilderness_level, spots)):
+                continue
+            route = world.route(landing, spots, distances, before.get(teleport, [None, None])[1])
+            if route and (teleport not in routes or route[0] < routes[teleport][0]):
+                routes[teleport] = route + risk(landing, spots, BUSY)
+    return step, routes
+
+
+def choose(measured, before, teleports):
+    """The teleports a step lists: the ones it had, and any others that are fast enough."""
+    total = {name: route[0] + teleports[name]["ticks"] for name, route in measured.items() if name in before or teleports[name]["uses"] not in LIMITED}
+    ranked = sorted(total, key=total.get)
+    fast = [name for name in ranked if total[name] <= total[ranked[0]] + WITHIN][:MOST]
+    return {*before, *fast}
+
+
+def new_routes(measured, before, by_hand, teleports):
+    """routes.json with the new measurements, and the routes that couldn't be measured."""
+    result, lost = {}, []
+    for step in sorted({*before, *measured, *by_hand}):
+        old, new, fixed = before.get(step, {}), measured.get(step, {}), by_hand.get(step, {})
+        routes = {}
+        for name in choose(new, old, teleports) | set(fixed) if new else {*old, *fixed}:
+            if name not in fixed and name not in new:
+                lost.append((step, name))
+            routes[name] = fixed.get(name) or new.get(name) or old[name]
+        # Keep the order, so only the lines that changed are different
+        order = {name: place for place, name in enumerate(old)}
+        result[step] = dict(sorted(routes.items(), key=lambda route: (order.get(route[0], len(order)), route[1][0])))
+    return result, lost
+
+
+def write_routes(routes):
+    steps = (f"  {json.dumps(str(step))}: {{\n" + ",\n".join(f"    {json.dumps(name)}: {json.dumps(route)}" for name, route in listed.items()) + "\n  }" for step, listed in routes.items())
+    (GENERATOR / "routes.json").write_text("{\n" + ",\n".join(steps) + "\n}\n", encoding="utf-8", newline="\n")
+
+
+# ---- The report --------------------------------------------------------------------------------------------------------
+
+
+def read_tags():
+    return {tag["id"]: tag["text"] for tier in TIERS for tag in json.loads((ROOT / f"tags/{tier}/details.json").read_text(encoding="utf-8"))}
+
+
+def report(before, after, lost, tags):
+    """Lists the changes, starting with the routes that tags use."""
+    changes = []
+    for step, routes in after.items():
+        text = tags.get(step, "")
+        for name, route in routes.items():
+            old = before.get(step, {}).get(name)
+            if old != route:
+                used = re.sub(r"^\+?([1-4] )?", "", text.split(":")[0]) == name.replace(" tablet", "")
+                changes.append((not used, old is not None, step, f"{step} {text} | {name}: {old or 'new'} -> {route}" + (" (the tag uses this)" if used else "")))
+    for *_, line in sorted(changes):
+        print(line)
+    for step, name in lost:
+        print(f"{step} {tags.get(step, '')} | {name}: the map has no way there any more, so it keeps its old time. If it's right, add it to set_by_hand.yml")
+    timed = sum(before.get(step, {}).get(name, [None])[0] != route[0] for step, routes in after.items() for name, route in routes.items())
+    print(f"{sum(map(len, after.values()))} routes, {len(changes)} changed: {timed} have a new time, and the rest only another direction or distance.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Measures how far each step is from each teleport.")
+    parser.add_argument("--write", action="store_true", help="save the changes")
+    options = parser.parse_args()
+
+    by_hand = yaml.safe_load((GENERATOR / "set_by_hand.yml").read_text(encoding="utf-8"))
+    teleports = json.loads((GENERATOR / "teleports.json").read_text(encoding="utf-8"))
+    before = {int(step): routes for step, routes in json.loads((GENERATOR / "routes.json").read_text(encoding="utf-8")).items()}
+    tags = read_tags()
+
+    spots = read_spots(clue_details(), download(HOT_COLD))
+    spots |= {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
+    # Sherlock's tasks have no location of their own
+    sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
+    jobs = [(step, places, by_hand["items"].get(step), before.get(step, {})) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
+
+    maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
+    tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]
+    landings = {name: [tuple(spot) for spot in teleport["lands"]] for name, teleport in teleports.items() if "lands" in teleport}
+    with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings)) as pool:
+        measured = dict(pool.map(measure, jobs, chunksize=8))
+
+    fixed = {}
+    for entry in by_hand["routes"]:
+        for step, routes in entry["steps"].items():
+            fixed.setdefault(step, {}).update(routes)
+    after, lost = new_routes(measured, before, fixed, teleports)
+    report(before, after, lost, tags)
+    if options.write:
+        write_routes(after)
+        print("Saved. Run python scripts/compare_unmaxed.py HEAD to see which unmaxed files change.")
+
+
+if __name__ == "__main__":
+    main()

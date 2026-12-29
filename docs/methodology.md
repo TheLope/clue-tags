@@ -512,6 +512,8 @@ It also builds the site, to catch broken pages and links.
 - The emote in each easy, hard and elite tag
 - Setup pages against their bank tags
 
+**When the map changes,** a [third script](https://github.com/TheLope/clue-tags/blob/master/scripts/measure_routes.py) measures every route in the generator again, and lists the ones that changed. Times taken in game are kept in [their own file](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml), each with the reason.
+
 **When tags or rules change,** these are checked with map data and other sources that aren't in this repository, so they don't run by themselves:
 
 - Whether each route is the fastest, against every teleport on the map, including closed doors and networks such as fairy rings
