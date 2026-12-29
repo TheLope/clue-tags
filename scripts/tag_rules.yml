@@ -698,10 +698,10 @@ colours:
 moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
-  Death rune:
-    hard: The Pendant of Ates is in this spot, to match medium
+  Pendant of Ates:
+    hard: The Death rune is in this spot, to keep the runes together and match master
   Hunter cape(t):
-    hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
+    hard: It's in the Death rune's spot. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
 

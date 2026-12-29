@@ -233,7 +233,8 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 
 ## Choosing a setup
 
-- **Same spot in every tier** where possible, so you don't have to relearn where things are.
+- **Similar items go together**, such as runes, jewellery, capes or combat gear.
+- **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Items for the same step** go one above the other in the bank tag.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
@@ -464,7 +465,7 @@ These aren't calculated, so they come down to what most people would rather have
 
 - 3 minigame steps per tier
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
-- Keeping items in the same spot across tiers, even if another layout is tidier
+- Keeping similar items together, even if one is then in a different spot than in another tier
 - Which places are well known enough not to need a direction
 - How much risk is acceptable in the Wilderness
 - How much detail digs need, now that the Clue Scroll plugin's *Identify* option highlights the tile. That tile isn't always the closest one you can dig from
