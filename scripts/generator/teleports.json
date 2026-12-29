@@ -225,7 +225,7 @@
   "SEER": {"name": "Camelot Teleport: Seers", "ticks": 4, "uses": "Spell", "lands": [[2726, 3487, 0]]},
   "ARDY": {"name": "Ardougne Teleport", "ticks": 4, "uses": "Spell", "lands": [[2662, 3305, 0]]},
   "YANIL": {"name": "Watchtower Teleport: Yanille", "ticks": 4, "uses": "Spell", "lands": [[2584, 3097, 0]]},
-  "WATCH": {"name": "Watchtower Teleport", "ticks": 4, "uses": "Spell", "lands": [[2546, 3112, 0]]},
+  "WATCH": {"name": "Watchtower Teleport", "ticks": 4, "uses": "Spell", "lands": [[2549, 3112, 2]]},
   "CIV": {"name": "Civitas illa Fortis Teleport", "ticks": 4, "uses": "Spell", "lands": [[1681, 3133, 0]]},
   "TROL": {"name": "Trollheim Teleport", "ticks": 4, "uses": "Spell", "lands": [[2890, 3679, 0]]},
   "SENN": {"name": "Senntisten Teleport", "ticks": 5, "uses": "Spell", "lands": [[3320, 3337, 0]]},
@@ -337,5 +337,7 @@
   "TREE D": {"name": "House spirit tree: Poison Waste", "ticks": 13, "uses": "House", "lands": [[2339, 3109, 0]]},
   "ARC HT": {"name": "Arceuus Home Teleport", "ticks": 24, "uses": "Spell", "lands": [[1700, 3882, 0]]},
   "BOX 8": {"name": "House jewellery box: Chasm of Tears", "ticks": 13, "uses": "House", "lands": [[3245, 9500, 2]]},
-  "HIDEOUT": {"name": "House fairy ring to the Fairy Queen's hideout", "ticks": 17, "uses": "House", "lands": [[2328, 4426, 0]]}
+  "HIDEOUT": {"name": "House fairy ring to the Fairy Queen's hideout", "ticks": 17, "uses": "House", "lands": [[2328, 4426, 0]]},
+  "SOUL": {"name": "Soul Wars minigame", "ticks": 21, "uses": "Minigame", "lands": [[2210, 2857, 0]]},
+  "ENTRANA": {"name": "Balloon to Entrana", "ticks": 15, "uses": "Balloon", "lands": [[2808, 3354, 0]]}
 }

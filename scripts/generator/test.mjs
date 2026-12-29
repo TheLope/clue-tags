@@ -37,11 +37,12 @@ function check(tag, before, tier, version, where) {
   if (parts.teleport !== old.teleport && !isKnown(parts.teleport, version)) report("unknown teleport", where);
 }
 
-const notItems = ["House", "Spell", "Minigame", "Boat", "Max cape", "Construction cape"];
+const notItems = ["House", "Spell", "Minigame", "Boat", "Balloon", "Max cape", "Construction cape"];
 const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.uses))].filter((name) => !notItems.includes(name));
-// The sword also cuts webs, so some steps need it whichever way you get there. Falo can ask for the hilt, and the scroll book has
+// The sword also cuts webs, so some steps need it whichever way you get there. Falo can ask for the hilt, the ring shows the
+// Shadow Dungeon, and the scroll book has
 // its own Revenant cave teleports
-const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll"];
+const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll", "Ring of shadows"];
 const onlyWay = new Map();
 const noDirection = new Map();
 let changed = 0;
