@@ -134,10 +134,15 @@
     },
     {
         "id": 13,
-        "text": "DIA D: Charlie",
+        "text": "COMB 2: Charlie",
         "color": "#FFC8C8C8",
         "itemIds": [
-            13069
+            11972,
+            11974,
+            11118,
+            11120,
+            11122,
+            11124
         ]
     },
     {

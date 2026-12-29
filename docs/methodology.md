@@ -449,13 +449,11 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-| Beginner | 13  | `DIA D: Charlie` | 20 | Combat bracelet, Champions' Guild | 19 | It was faster when timed in game |
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 3497  | `ROW 3: house n up` | 32 | Skills necklace, Mining Guild | 30 | The guild's stairs haven't been timed in game yet |
 | Easy   | 3498  | `ROW 3: house s` | 33 | Skills necklace, Mining Guild | 32 | The guild's stairs haven't been timed in game yet |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
-| Medium | 7303  | `BIQ: camp` | 59 | Max cape, Pollnivneach portal | 58 | It was faster when timed in game |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |

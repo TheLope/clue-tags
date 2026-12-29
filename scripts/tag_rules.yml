@@ -310,7 +310,6 @@ upstairs: [
 # Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
 # test compares every other step
 slower_on_purpose:
-  13: Faster when timed in game
   583: ETC 2 looks 6 ticks faster on the map, by another way with a log balance. Not timed in game yet
   591: It passes the house pool
   592: Faster when timed in game, through the shortcut
@@ -321,7 +320,6 @@ slower_on_purpose:
   3575: Heckel Funch is upstairs, which the map doesn't count
   3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
   3618: MAX 6 shares 5 teleports a day with steps that save more
-  7303: Faster when timed in game
   12581: Faster when timed in game
 
 # Teleport names that are clear without the FAQ
@@ -571,23 +569,15 @@ setup_items:
   Zorya's tome: 34725
 
 # Items next to the setup in a bank tag, that aren't carried
-next_to_setup:
-  beginner:
-    11240: Young impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  easy:
-    11242: Gourmet impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  medium:
-    11248: Eclectic impling jar, to loot between clues
+next_to_setup: {}
 
 # Hard steps that give a puzzle box. The box's item id is always one more than the step.
 puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
   12587, 19886, 19890, 19894, 19896, 19902, 19910, 23170, 23172, 24493, 28916]
 
-# Optional items for a different teleport to the one in the tag. They're only
-# faster if you're already at a bank, so they don't make a tag need a +. Only use
-# items that are used up or dropped, as anything else holds a slot until you bank.
+# Optional items for a different teleport to the one in the tag. They save time if you
+# grab them from the bank while you pick up the clue, so they don't make a tag need a +.
+# Only use items that are used up or dropped, as anything else holds a slot until you bank.
 optional_items:
   558: {steps: [648], reason: "Mind rune, for Mind Altar Teleport"}
   561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
@@ -691,6 +681,7 @@ step_needs:
   540: [13111]  # Wilderness sword 4
   543: [10595]  # Clockwork suit
   547: [4675]  # Ancient staff
+  545: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet and a pickaxe, for the Abyss
   550: [4657, 28327]  # Ring of visibility, Ring of shadows
   561: [6617, 6625]  # White platebody, White platelegs
   562: [1351, 6313]  # Bronze axe, Opal machete

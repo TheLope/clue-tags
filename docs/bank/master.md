@@ -26,6 +26,7 @@ icon: clue/master
 ### Cryptic clues
 - Items assume the use of the ["3-stepping" method](https://discord.com/channels/922245627092541450/1233850882156789881/1235639466828234814). *See footer for Discord invite*
 - **Combat bracelet**: Replace as needed for your cryptic clue
+- **Viggora** (`+SLAY 2: ring`): In one of three places, which is always the same for your account. The tag is for the Slayer Tower, and the others aren't worth doing
 -  ??? info "Fastest cryptic steps"
     | Step                   | Ticks | Slots | Items/Notes                                                              | Clue Details ID |
     | ---------------------- | ----- | ----- | ------------------------------------------------------------------------ | --------------- |
