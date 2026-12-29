@@ -1,4 +1,4 @@
-// Reads and writes Clue Details, bank tags and setup pages. Nothing here knows any rules.
+// Turns the text of a tag, bank tag or setup page into data, and back. It doesn't open or save files, or know any rules.
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
 export function parse(text) {
