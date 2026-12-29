@@ -1,4 +1,4 @@
-// Makes everything for one version, such as unmaxed: its setups first, then its bank tags, then its tags.
+// Makes everything for one version, such as unmaxed: its setups first, then its bank tags, then its Clue Details.
 //
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
@@ -11,7 +11,7 @@ import { nameOf } from "./rules.js";
 /**
  * version  what it changes, from versions_change in tag_rules.yml. Maxed is {}
  * data     rules, teleports and routes, and maxed's tags, bankTags and setups by tier
- * Returns its bank tags, setup pages and tags by tier, and a note on each tag that got another teleport, or couldn't.
+ * Returns its bank tags, setup pages and Clue Details by tier, and a note on each tag that got another teleport, or couldn't.
  */
 export function makeVersion(version, data) {
   const made = { bankTags: {}, setups: {}, tags: {}, notes: [] };
@@ -26,7 +26,7 @@ export function makeVersion(version, data) {
   return made;
 }
 
-/** One tier's tags for a bank tag, which can be the version's own or one with something taken away. */
+/** One tier's Clue Details for a bank tag, which can be the version's own or one with something taken away. */
 export function detailsFor(tier, version, bank, { tags, bankTags, rules, teleports, routes }) {
   const maxedBank = readBank(bankTags[tier], rules.carried_slots[tier]);
   return makeDetails({ tags: tags[tier], tier, bank, maxedBank, version, rules, teleports, routes });

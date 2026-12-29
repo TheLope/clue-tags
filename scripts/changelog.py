@@ -121,7 +121,7 @@ def main():
     # Older changes kept the tags in other files, so there's nothing reliable to say about them
     start = git_text("log", "--diff-filter=A", "--format=%H", "--", "tags/easy/details.json").split()[-1]
     labelled = set(git_text("rev-list", f"{start}..HEAD").split())
-    # The commits since the unmaxed files are generated
+    # The commits since the unmaxed files have been generated
     if added := git_text("log", "--diff-filter=A", "--format=%H", "--", "scripts/generate_unmaxed.py").split():
         generate_unmaxed.prepare(git_text("rev-list", "--first-parent", f"{added[-1]}^..HEAD").split())
     entries = [INTRO]

@@ -63,8 +63,8 @@ Everything stays where it is in maxed, apart from what's listed for unmaxed in `
 2. **The least used item** is left out, for the one that saves the most ticks per clue. `ranking` in `tag_rules.yml` has how often
    each step comes up. If items save the same, the ones listed under `other_use` stay.
 3. **The new item goes** where similar items stay together, from `groups`. If there are several ways, it's the one that matches
-   the other tiers, then the one that moves the fewest items. That can take a chain: in elite, the Enchanted lyre goes where the
-   whistle was, and the Strength cape where the lyre was.
+   the other tiers, then the one that moves the fewest items. That can take a chain: another item takes the empty slot, so the new
+   one can go next to its group.
 4. **Items to bank for** fill the first empty slots of the extras, or go at the end: the capes in `also_banks`, the items in
    `step_needs`, and the item that was left out if a tag still uses it. If that fills the empty row above the next part,
    everything below moves down a row. `also_banks_wilderness` is the same, but next to the Wilderness items.
