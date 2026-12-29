@@ -30,7 +30,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | `teleports.js` | What each teleport highlights, and how long it takes |
 | `rules.js` | Questions about the rules that several parts ask, such as which capes a version has |
 | `file_formats.js` | Reads and writes Clue Details, bank tags and setup pages |
-| `load.mjs` | Reads the files, for the two below |
+| `load.mjs` | Reads the rules, times, routes and maxed files, for the two below |
 | `build.mjs` | Writes the unmaxed files |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have, and for setups that could be better |
 
@@ -48,7 +48,8 @@ the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100
 ## How a tag is made
 
 1. **Another teleport goes to the same place:** it's swapped, such as `CON 3` for `MAX C`.
-2. **The teleport still works:** the tag stays as it is, unless an item that only unmaxed carries is faster. Only the cape changes, and it gets a `+` if the item is now banked.
+2. **The teleport still works:** the tag stays as it is, unless an item that only unmaxed carries is faster. Only the cape changes,
+   and it gets a `+` if the item is now banked.
 3. **The teleport is gone:** the fastest one left takes over, from the items in unmaxed's bank tag. Words about the step stay,
    words about the way there go, and the direction is worked out again.
 
@@ -57,7 +58,7 @@ step used the Max cape itself, the extra item takes its place, such as the Grace
 
 ## How a bank tag and setup are made
 
-Everything stays where it is in maxed, apart from what's listed for unmaxed in `tag_rules.yml`:
+Everything stays where it is in maxed, apart from these changes:
 
 1. **The Construction cape** takes the Max cape's place. On suicide steps, it's the diary cape.
 2. **The least used item** is left out, for the one that saves the most ticks per clue. `ranking` in `tag_rules.yml` has how often
