@@ -18,29 +18,28 @@ from pathlib import Path
 
 import yaml
 
+import shared
 import generate_unmaxed
+from shared import RULES, TIERS
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-RULES = yaml.safe_load((Path(__file__).resolve().parent / "tag_rules.yml").read_text(encoding="utf-8"))
-
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else shared.ROOT
 RULES["exceptions"] = RULES["exceptions"] or {}  # The list can be empty
 
-TIERS = ("beginner", "easy", "medium", "hard", "elite", "master")
 VARIANTS = ("maxed", "unmaxed")
 
 # RuneLite component ids are (interface id << 16) | child id
 SPELLBOOK, JEWELLERY_BOX, SCROLL_BOOK = 218, 590, 597
-EMOTE_TAB, MUSIC_TAB = 10747946, 10747947
-MAGIC_TAB, EQUIPMENT_TAB, SPELLBOOK_SWAP, SWAP_MENU = (RULES["widgets"][name] for name in ("magic_tab", "equipment_tab", "spellbook_swap", "swap_menu"))
+MAGIC_TAB, EQUIPMENT_TAB, EMOTE_TAB, MUSIC_TAB, SPELLBOOK_SWAP, SWAP_MENU = (
+    RULES["widgets"][name] for name in ("magic_tab", "equipment_tab", "emote_tab", "music_tab", "spellbook_swap", "swap_menu"))
 
-SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, WEBWEAVER_BOW = (RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "webweaver_bow"))
-WILDERNESS_SWORD, KANDARIN_HEADGEAR = 13111, 13140
-CAPES = {"maxed": {RULES["items"]["max_cape"]}, "unmaxed": {RULES["items"]["construction_cape"], RULES["items"]["diary_cape"]}}
-WORN_MAX_CAPE = 13342
+SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, KANDARIN_HEADGEAR, WEBWEAVER_BOW, WILDERNESS_SWORD = (
+    RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "kandarin_headgear", "webweaver_bow", "wilderness_sword"))
+MAX_CAPE, WORN_MAX_CAPE, CONSTRUCTION_CAPE, DIARY_CAPE = (RULES["items"][name] for name in ("max_cape", "worn_max_cape", "construction_cape", "diary_cape"))
+CAPES = {"maxed": {MAX_CAPE}, "unmaxed": {CONSTRUCTION_CAPE, DIARY_CAPE}}
 # You can leave the Wilderness with the cape you came with
-HUNTER_CAPE = 9949
+HUNTER_CAPE = RULES["items"]["hunter_cape"]
 # Unmaxed wears this for 625, where maxed wears the Max cape
-GRACEFUL_CAPE = 11852
+GRACEFUL_CAPE = RULES["items"]["graceful_cape"]
 
 problems = []
 used_exceptions = set()
@@ -61,7 +60,7 @@ def changes(variant, table):
 
 
 def path_for(variant, relative):
-    """The unmaxed site only holds the files that differ from maxed. Its tags are generated first."""
+    """The unmaxed site only holds the files that differ from maxed. They're generated first."""
     if variant != "maxed":
         overlay = ROOT / "variants" / variant / relative
         if overlay.exists():
@@ -98,19 +97,24 @@ def load_tags(variant, tier):
 
 def load_bank(variant, tier):
     """Returns the bank tag as {slot: item id}."""
-    header, layout = read(variant, f"tags/{tier}/bank.txt").strip().split(",layout,")
-    if not header.startswith(f"banktags,1,{tier},{RULES['clue_icons'][tier]}"):
-        report("bank-tag-format", f"{variant} {tier} bank tag", tier, f"should start with banktags,1,{tier},{RULES['clue_icons'][tier]}")
-    layout = layout.split(",")
-    slots = [int(s) for s in layout[::2]]
-    items = [abs(int(i)) for i in layout[1::2]]
+    text = read(variant, f"tags/{tier}/bank.txt")
     where = f"{variant} {tier} bank tag"
-    for slot, count in Counter(slots).items():
+    if not text.startswith(f"banktags,1,{tier},{RULES['clue_icons'][tier]}"):
+        report("bank-tag-format", where, tier, f"should start with banktags,1,{tier},{RULES['clue_icons'][tier]}")
+    try:
+        _, slots = shared.read_bank(text)
+    except ValueError:
+        report("bank-tag-format", where, tier, "a slot has no item, or something isn't a number")
+        return {}
+    for slot, count in Counter(slot for slot, _ in slots).items():
         if count > 1:
             report("bank-tag-format", where, slot, f"slot {slot} is used {count} times")
-    if len(slots) != len(items):
-        report("bank-tag-format", where, tier, "a slot has no item")
-    return dict(zip(slots, items))
+    return {slot: abs(item) for slot, item in slots}
+
+
+def load_setup(variant, tier):
+    """What a setup page shows."""
+    return yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
 
 
 def check_format(where, tags):
@@ -297,14 +301,14 @@ def check_highlights(where, variant, tags):
             report("strange-device", where, t.id, f"'{t.text}' is a Hot Cold step, but doesn't highlight the Strange device")
 
         # House and cape teleports highlight this version's cape
-        other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {13069}
+        other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {DIARY_CAPE}
         if other & set(t.items):
             report("cape", where, t.id, f"'{t.text}' highlights the other version's cape")
         if re.match(r"(MAX|CON|TREE|BOX|NEX) |(CRAFT|BANK|ZANA|[ABCD][IJKL][PQRS])$", name) and not CAPES[variant] & set(t.items):
             report("cape", where, t.id, f"'{t.text}' doesn't highlight a cape to teleport with")
 
         if WORN_MAX_CAPE in t.items:
-            report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use 13280")
+            report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use {MAX_CAPE}")
         if t.suicide and not (CAPES[variant] | {HUNTER_CAPE}) & set(t.items):
             report("cape", where, t.id, f"'{t.text}' is a suicide step, but doesn't highlight a cape")
 
@@ -333,7 +337,7 @@ def check_teleports(where, tags, bank, worn):
             wanted = set(RULES["teleport_items"][name])
             # Without the item, you use the one mounted in your house
             if name in RULES["mounted"] and not t.banks_first and not wanted & set(bank.values()):
-                wanted = {13280, 9790}
+                wanted = {MAX_CAPE, CONSTRUCTION_CAPE}
             if not wanted & set(t.items):
                 report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
         for item in t.items:
@@ -441,9 +445,9 @@ def check_limits(where, tier, tags, faq):
 
 def check_layout(where, tier, bank):
     """The last section of a long bank tag starts with the clue again, after an empty row."""
-    last = RULES["last_section"].get(tier)
-    if not last:
+    if tier not in RULES["last_section"]:
         return
+    last = RULES["setup_items"][f"Clue scroll ({tier})"]
     rows = [slot // 8 for slot, item in bank.items() if slot % 8 == 0 and item == last]
     row = max(rows, default=0)
     if any(slot // 8 == row - 1 for slot in bank):
@@ -589,28 +593,20 @@ def carried_items(tier, bank):
     return {item for slot, item in bank.items() if slot < slots["below"] or slot in slots["also"]}
 
 
-def check_bank_variants(tier, maxed, unmaxed):
-    """Both versions of a bank tag hold the same items, except for the capes and bank_differences."""
-    where = f"{tier} bank tags"
-    capes = CAPES["maxed"] | CAPES["unmaxed"]
-    m, u = (Counter("cape" if item in capes else item for item in bank.values()) for bank in (maxed, unmaxed))
-    allowed = changes("unmaxed", "bank_differences").get(tier, {})
-    different = {item for item in m | u if m[item] != u[item]}
-    for item in sorted(different - set(allowed), key=str):
-        report("bank-variants", where, item, f"maxed has {m[item]} of item {item} and unmaxed has {u[item]}. If that's right, add it to bank_differences")
-    for item in sorted(set(allowed) - different):
-        report("bank-variants", where, item, f"item {item} is in bank_differences, but both versions have {m[item]}")
+def check_item_lists(tier, bank):
+    """Items that the rules explain are still in the bank tag."""
+    where = f"{tier} bank tag"
     for table in ("never_highlighted", "next_to_setup"):
         for item in RULES[table].get(tier, {}):
-            if item not in m:
-                report("bank-variants", where, item, f"item {item} is in {table}, but isn't in the bank tag")
+            if item not in bank.values():
+                report("item-lists", where, item, f"item {item} is in {table}, but isn't in the bank tag")
 
 
 def check_setups(variant):
     """Shared items sit in the same inventory spot in every tier."""
     spots = defaultdict(dict)
     for tier in TIERS[1:]:
-        setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+        setup = load_setup(variant, tier)
         free = 28 - sum(bool(item) for items in setup["inventory"] for item in items)
         expected = changes(variant, "free_slots").get(tier, RULES["free_slots"][tier])
         if free != expected:
@@ -630,14 +626,14 @@ def check_setups(variant):
 
 
 def worn_items(variant, tier):
-    setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+    setup = load_setup(variant, tier)
     return {RULES["setup_items"].get(name) for name in setup["equipment"].values()} - {None}
 
 
 def check_setup_items(variant, tier):
     """Everything on a setup page is in its bank tag, and the other way around."""
     where = f"{variant} {tier} setup"
-    setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+    setup = load_setup(variant, tier)
     bank = load_bank(variant, tier)
     carried = [*setup["equipment"].values(), *(item for row in setup["inventory"] for item in row)]
     # The runes in the pouch are optional in a bank tag, but it has all of them or none
@@ -714,7 +710,7 @@ def main():
         banks = {variant: load_bank(variant, tier) for variant in VARIANTS}
         carried = {variant: carried_items(tier, bank) for variant, bank in banks.items()}
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier], carried)
-        check_bank_variants(tier, banks["maxed"], banks["unmaxed"])
+        check_item_lists(tier, banks["maxed"])
     for variant in VARIANTS:
         check_setups(variant)
         for tier in (*TIERS, "mimic"):

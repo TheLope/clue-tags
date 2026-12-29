@@ -192,7 +192,7 @@ export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleport
     }).sort((a, b) => a.ticks - b.ticks);
   }
 
-  const isSkillCape = ({ uses }) => /cape$/.test(uses) && !["Quest point cape", "Music cape", "Achievement diary cape", "Mythical cape"].includes(uses);
+  const isSkillCape = ({ uses }) => /cape$/.test(uses) && !rewriting.not_skill_capes.includes(uses);
 
   /** A teleport item can come in several versions. Use the one that's in this setup. */
   function itemsFor(teleport) {

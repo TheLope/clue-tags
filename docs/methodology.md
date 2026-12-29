@@ -396,7 +396,7 @@ For players without a Max cape. About 1 in 10 tags say something different. They
 
 **Setups**
 
-The Construction cape takes the Max cape's spot in every tier. These also change:
+These are generated from the maxed setups too. The Construction cape takes the Max cape's spot in every tier. These also change:
 
 | Tier   | Maxed carries | Unmaxed carries | Why |
 | ------ | ------------- | --------------- | --- |

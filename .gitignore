@@ -1,6 +1,6 @@
 tags/*/filtered
-# Generated from the maxed tags, see scripts/generator/README.md
-variants/unmaxed/tags/*/details.json
+# Generated from the maxed files, see scripts/generator/README.md
+variants/unmaxed/
 docs/bank/data/item-names.json
 docs/bank/data/diagram-icons.json
 __pycache__/main.cpython-310.pyc

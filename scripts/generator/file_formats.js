@@ -21,18 +21,32 @@ export function format({ unobtainable, banks, teleport, hasDirections, degear, w
   return hasDirections ? `${tag}: ${degear ? "-" : ""}${words.join(" ")}` : tag;
 }
 
-/** Reads a bank tag: every item in it, and the ones you wear or carry. */
-export function readBank(text, slots) {
-  const layout = text.trim().split(",layout,")[1].split(",").map(Number);
+/** Reads "banktags,1,easy,2677,...,layout,0,13068,...". */
+export function readLayout(text) {
+  const [header, layout] = text.trim().split(",layout,");
+  const numbers = layout.split(",").map(Number);
+  const slots = new Map();
+  for (let i = 0; i < numbers.length; i += 2) slots.set(numbers[i], numbers[i + 1]);
+  return { header: header.split(","), slots };
+}
+
+export function writeLayout({ header, slots }) {
+  return `${header.join(",")},layout,${[...slots].flat().join(",")}`;
+}
+
+/** Every item in a bank tag, and the ones you wear or carry. */
+export function readBank(text, carriedSlots) {
   const all = new Set();
   const carried = new Set();
-  for (let i = 0; i < layout.length; i += 2) {
-    const [slot, item] = [layout[i], Math.abs(layout[i + 1])];
+  for (const [slot, entry] of readLayout(text).slots) {
+    const item = Math.abs(entry);
     all.add(item);
-    if (slot < slots.below || slots.also.includes(slot)) carried.add(item);
+    if (isCarried(slot, carriedSlots)) carried.add(item);
   }
   return { all, carried };
 }
+
+export const isCarried = (slot, { below, also }) => slot < below || also.includes(slot);
 
 /** A highlighted button, from its id, or its id and which child it is if there are several. */
 export const button = (entry) => {

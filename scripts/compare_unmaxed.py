@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Lists what's different in unmaxed from a commit, as its files aren't in the repository. The check-tags summary shows this.
+
+    python scripts/compare_unmaxed.py <commit>
+"""
+
+import difflib
+import json
+import sys
+from pathlib import Path
+
+import generate_unmaxed
+from shared import ROOT, RULES, read_bank
+
+
+def compare_tags(before, after):
+    """A row for each tag that's different."""
+    old_tags, new_tags = ({tag["id"]: (path.split("/")[1], tag) for path, text in files.items() if path.endswith("details.json") for tag in json.loads(text)} for files in (before, after))
+    for step in sorted(old_tags.keys() | new_tags.keys()):
+        (tier, old), (_, new) = old_tags.get(step, new_tags.get(step)), new_tags.get(step, old_tags.get(step))
+        if step in old_tags and step in new_tags and old == new:
+            continue
+        texts = [f"`{tags[step][1]['text']}`" if step in tags else "" for tags in (old_tags, new_tags)]
+        other = [name for name, fields in (("Highlights", ("itemIds", "widgetIds")), ("Colour", ("color",))) if any(old.get(f) != new.get(f) for f in fields)]
+        yield f"| {tier.title()} | {step} | {' | '.join(texts)} | {', '.join(other)} |"
+
+
+def compare_banks(before, after):
+    """A row for each bank tag slot that's different."""
+    names = {item: name for name, item in RULES["setup_items"].items()}
+    for path in sorted(path for path in before.keys() & after.keys() if path.endswith("bank.txt")):
+        old, new = (dict(read_bank(files[path])[1]) for files in (before, after))
+        for slot in sorted(old.keys() | new.keys()):
+            if old.get(slot) != new.get(slot):
+                items = [names.get(abs(slots[slot]), slots[slot]) if slot in slots else "" for slots in (old, new)]
+                yield f"| {path.split('/')[1].title()} | {slot} | {items[0]} | {items[1]} |"
+
+
+def compare_setups(before, after):
+    """A row for each line of a setup page that's different."""
+    for path in sorted(path for path in before.keys() & after.keys() if path.endswith(".yml")):
+        for change in difflib.ndiff(before[path].splitlines(), after[path].splitlines()):
+            if change[0] in "+-":
+                yield f"| {Path(path).stem.title()} | {'Before' if change[0] == '-' else 'After'} | {change[2:].strip().removeprefix('- ')} |"
+
+
+def changes(commit):
+    """Tables of what's different in unmaxed from a commit."""
+    before, after = generate_unmaxed.at(commit), generate_unmaxed.read_files(ROOT)
+    parts = ["## Unmaxed", "These files are generated, so they aren't in the diff."]
+    for title, columns, compare in (("Tags", ("Tier", "ID", "Before", "After", "Also changed"), compare_tags),
+                                    ("Bank tags", ("Tier", "Slot", "Before", "After"), compare_banks),
+                                    ("Setups", ("Tier", "Version", "Row"), compare_setups)):
+        rows = list(compare(before, after))
+        table = "\n".join([f"| {' | '.join(columns)} |", "| --- " * len(columns) + "|", *rows])
+        parts.append(f"**{title}**\n\n{table}" if rows else f"**{title}:** nothing changes.")
+    return "\n\n".join(parts)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    generate_unmaxed.generate()
+    print(changes(sys.argv[1]))

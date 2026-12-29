@@ -17,11 +17,8 @@ import urllib.error
 import urllib.request
 from collections import defaultdict
 
-import yaml
-
 import generate_unmaxed
-
-from check_tags import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
+from check_tags import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_setup, load_tags
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
@@ -167,7 +164,7 @@ def check_setups(source):
     checked = 0
     for variant in VARIANTS:
         for tier in (*TIERS, "mimic"):
-            setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+            setup = load_setup(variant, tier)
             banked = set(load_bank(variant, tier).values())
             for name in [*setup["equipment"].values(), *(i for row in setup["inventory"] for i in row)]:
                 if not name or name == "Mimic":  # The casket

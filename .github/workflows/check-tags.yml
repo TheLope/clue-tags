@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The commit before too, to compare the unmaxed tags with
+          # The commit before too, to compare the unmaxed files with
           fetch-depth: 2
 
       - uses: actions/setup-python@v5
@@ -36,9 +36,9 @@ jobs:
       - name: Look for edge cases in the generator
         run: python scripts/generate_unmaxed.py --test
 
-      - name: List the unmaxed tags that change
+      - name: List what changes in unmaxed
         if: github.event_name == 'pull_request'
-        run: python scripts/generate_unmaxed.py --changes HEAD^1 >> "$GITHUB_STEP_SUMMARY"
+        run: python scripts/compare_unmaxed.py HEAD^1 >> "$GITHUB_STEP_SUMMARY"
 
   build-site:
     runs-on: ubuntu-latest

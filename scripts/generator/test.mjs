@@ -2,7 +2,8 @@
 //
 // It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item.
 
-import { banks, make, rules, tags, teleports, tiers } from "./load.mjs";
+import { banks, make, maxedBanks, maxedSetups, rules, tags, teleports, tiers } from "./load.mjs";
+import { makeBank, makeSetup } from "./make_setups.js";
 import { format, parse, serialise } from "./file_formats.js";
 
 const versions = { maxed: {}, unmaxed: rules.versions_change.unmaxed };
@@ -15,6 +16,8 @@ const hasDuplicates = (list = []) => new Set(list.map((entry) => JSON.stringify(
 for (const tier of tiers) {
   for (const tag of tags[tier]) if (format(parse(tag.text)) !== tag.text) report("can't be read and written back", tag.text);
   if (serialise(make(tier, {}, banks.maxed[tier]).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+  if (makeBank(maxedBanks[tier], tier, {}, rules) !== maxedBanks[tier].trim()) report("nothing was taken away, but the bank tag changes", tier);
+  if (makeSetup(maxedSetups[tier], tier, {}, rules) !== maxedSetups[tier]) report("nothing was taken away, but the setup changes", tier);
 }
 
 const isKnown = (name, version) => {

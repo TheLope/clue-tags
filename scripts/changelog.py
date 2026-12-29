@@ -11,13 +11,12 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
-from pathlib import Path
 
 import generate_unmaxed
+from shared import ROOT, TIERS, git, read_bank
 
-ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/TheLope/clue-tags"
-TIERS = ["beginner", "easy", "medium", "hard", "elite", "master", "mimic"]
+TAGS = (*TIERS, "mimic")
 KINDS = {"details.json": "Clue Details", "bank.txt": "Bank Tags"}
 OVERLAY = "variants/unmaxed/"
 INTRO = """---
@@ -30,8 +29,8 @@ icon: material/clock
 """
 
 
-def git(*arguments):
-    return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+def git_text(*arguments):
+    return git(*arguments).decode("utf-8", "replace")
 
 
 class Files:
@@ -53,6 +52,9 @@ class Files:
 
 def in_game(text):
     """What a tag file does in game, ignoring the order things are listed in."""
+    if text and text.startswith("banktags,"):
+        header, slots = read_bank(text)
+        return set(header), dict(slots)
     try:
         return {tag["id"]: (tag.get("text"), tag.get("color"), sorted(tag.get("itemIds") or []),
                             sorted(json.dumps(w, sort_keys=True) for w in tag.get("widgetIds") or []))
@@ -62,7 +64,7 @@ def in_game(text):
 
 
 def generated_at(files, commit):
-    """The unmaxed tags at a commit, or None if it's from before they were generated."""
+    """The unmaxed files at a commit, or None if it's from before any were generated."""
     return generate_unmaxed.at(commit) if files.read(commit, "scripts/generate_unmaxed.py") else None
 
 
@@ -76,29 +78,30 @@ def labels(files, commit, parent, paths):
             keys.add(swap[1])
         shared = path.removeprefix(OVERLAY)
         tag = re.fullmatch(r"tags/(\w+)/(details\.json|bank\.txt)", shared)
-        if not tag or tag[1] not in TIERS:
+        if not tag or tag[1] not in TAGS:
             continue
         # The generated ones are compared below
-        if generated and path != shared and tag[2] == "details.json":
+        if generated and path != shared:
             continue
         # Unmaxed uses the maxed file, unless it has its own
         versions = {"unmaxed"} if path != shared else {"maxed"}
-        if path == shared and files.read(commit, OVERLAY + path) is None and not (generated and tag[2] == "details.json"):
+        has_own = path in generated if generated else files.read(commit, OVERLAY + path) is not None
+        if path == shared and not has_own:
             versions.add("unmaxed")
         same = tag[2] == "details.json" and in_game(files.read(parent, path)) == in_game(files.read(commit, path))
         (optional if same else update)[KINDS[tag[2]], tag[1]] |= versions
 
-    if generated and any(path.startswith(("scripts/generator/", "scripts/tag_rules.yml", "tags/", "variants/")) for path in paths):
+    if generated and any(path.startswith(("scripts/generator/", "scripts/tag_rules.yml", "tags/", "docs/bank/data/", "variants/")) for path in paths):
         # They aren't in the repository, so a change to the maxed tags, the bank tags or the generator can change them
-        before = generated_at(files, parent)
-        for tier, text in generated.items():
-            old = before[tier] if before else files.read(parent, f"{OVERLAY}tags/{tier}/details.json")
-            if old is not None and old.replace("\r\n", "\n") != text:
-                (optional if in_game(old) == in_game(text) else update)["Clue Details", tier].add("unmaxed")
+        before = generate_unmaxed.at(parent)
+        for path, text in generated.items():
+            tag = re.fullmatch(r"tags/(\w+)/(details\.json|bank\.txt)", path)
+            if tag and path in before and before[path].strip() != text.strip():
+                (optional if in_game(before[path]) == in_game(text) else update)[KINDS[tag[2]], tag[1]].add("unmaxed")
 
     def tiers(found, kind):
         groups = defaultdict(list)
-        for tier in TIERS:
+        for tier in TAGS:
             if versions := found.get((kind, tier)):
                 only = "" if len(versions) == 2 or not has_unmaxed else f"{min(versions)} only: "
                 groups[only].append(tier.title())
@@ -116,10 +119,10 @@ def labels(files, commit, parent, paths):
 def main():
     files = Files()
     # Older changes kept the tags in other files, so there's nothing reliable to say about them
-    start = git("log", "--diff-filter=A", "--format=%H", "--", "tags/easy/details.json").split()[-1]
-    labelled = set(git("rev-list", f"{start}..HEAD").split())
+    start = git_text("log", "--diff-filter=A", "--format=%H", "--", "tags/easy/details.json").split()[-1]
+    labelled = set(git_text("rev-list", f"{start}..HEAD").split())
     entries = [INTRO]
-    for record in git("log", "--format=%x1e%H%x1f%h%x1f%P%x1f%ad%x1f%s", "--date=short", "-m", "--first-parent", "--name-only").split("\x1e")[1:]:
+    for record in git_text("log", "--format=%x1e%H%x1f%h%x1f%P%x1f%ad%x1f%s", "--date=short", "-m", "--first-parent", "--name-only").split("\x1e")[1:]:
         fields, _, changed = record.partition("\n")
         commit, short, parents, date, subject = fields.split("\x1f")
         lines = [f"**Committed on** {date}"]

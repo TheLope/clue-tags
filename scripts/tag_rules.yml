@@ -1,5 +1,5 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
+# work out the unmaxed tags and bank tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
@@ -37,6 +37,8 @@ rewriting:
   sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
   # These tiers always suicide in the Wilderness, as their setups cost more to lose
   always_suicide: [elite, master]
+  # Capes that aren't for a skill, so every version has them
+  not_skill_capes: [Quest point cape, Music cape, Achievement diary cape, Mythical cape]
   # A - that isn't for the Wilderness
   not_wilderness: [entrana, naked]
 
@@ -44,18 +46,25 @@ rewriting:
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
 # ---------------------------------------------------------------------------
 
-# Ids that several rules use
+# Items and buttons that the scripts treat differently. Items are a name from setup_items, or an id if they aren't on a setup page
 items:
-  spade: 952
-  strange_device: 19939
-  scroll_book: 21389
-  max_cape: 13280
-  construction_cape: 9790
-  diary_cape: 13069
+  spade: Spade
+  strange_device: Strange device
+  scroll_book: Master scroll book
+  kandarin_headgear: Kandarin headgear 4
+  max_cape: Max cape
+  construction_cape: Construct. cape(t)
+  diary_cape: Achievement diary cape (t)
+  hunter_cape: Hunter cape(t)
+  graceful_cape: Graceful cape
+  worn_max_cape: 13342
   webweaver_bow: 27652
+  wilderness_sword: 13111
 widgets:
   magic_tab: 10747962
   equipment_tab: 10747960
+  emote_tab: 10747946
+  music_tab: 10747947
   spellbook_swap: 14286997
   swap_menu: 14352385
   teleport_to_boat: 14286931
@@ -231,8 +240,8 @@ upstairs: [
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
 
-# The clue that starts the last section of the longer bank tags
-last_section: {elite: 23146, master: 19835}
+# Tiers whose bank tag ends with a section that starts with the clue again
+last_section: [elite, master]
 
 # What the Webweaver bow always goes with on suicide steps: a name, then any of these items
 bow_kit:
@@ -395,6 +404,7 @@ setup_items:
   Extended stamina potion(4): 31638
   Ferocious gloves: 22981
   Fighter torso: 24175
+  Fishing cape(t): 9799
   Fremennik sea boots 4: 13132
   Games necklace: 3853
   Ghommal's avernic defender 6: 27553
@@ -403,6 +413,7 @@ setup_items:
   Gold necklace: 1654
   Gold ring: 1635
   Graceful boots: 11860
+  Graceful cape: 11852
   Graceful gloves: 11858
   Graceful legs: 11856
   Graceful top: 11854
@@ -441,6 +452,7 @@ setup_items:
   Raw herring: 345
   Raw trout: 335
   Red cape: 1007
+  Revenant cave teleport: 21802
   Reward casket (beginner): 23245
   Reward casket (easy): 20546
   Reward casket (medium): 20545
@@ -833,37 +845,35 @@ buttons:
 # ---------------------------------------------------------------------------
 versions_change:
   unmaxed:
-    # Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
+    # Unmaxed has the Hunter cape in the 5th slot. #168 fills it in maxed too, so remove this and fills_free_slot then
     free_slots: {hard: 4}
     # Extra items for a step that maxed doesn't need
     step_needs:
       625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
       19853: [1949]  # Chef's hat, to get into the Cooks' Guild. In maxed, the Max cape does that
-    # Items that only this bank tag or the maxed one has, or has more of. Capes are left out
-    bank_differences:
-      easy:
-        9949: Hunter cape
-        12779: Kharyrll teleport tablet, only in maxed
-        32399: Sailors' amulet
-      medium:
-        9799: Fishing cape
-        9949: Hunter cape
-      hard:
-        1949: Chef's hat, for 19853
-        9799: Fishing cape
-        9949: Hunter cape
-      elite:
-        9751: Strength cape
-        9799: Fishing cape
-      master:
-        9949: Hunter cape
-        11852: Graceful cape, for 625
-        21802: Revenant cave teleport
     # The capes it does without, and the ones it has instead
     without: [Max cape]
     has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
-    # Items left out of one tier's setup, to make room for something else
+    # Teleport items one tier doesn't carry, so its tags teleport another way
     leaves_out: {medium: [Steel key ring]}
+    # What the setup and bank tag have instead of maxed's items. The first item is left out and the next one takes
+    # its place, then the one after that takes the next one's place, and so on. The Construction cape has the Max cape's place
+    setup_swaps:
+      easy: [Kharyrll teleport (tablet), Sailors' amulet]
+      medium: [Steel key ring, Hunter cape(t)]
+      elite: [Drakan's medallion, Desert amulet 4, Strength cape(t)]
+    # Temporary, until #168 fills this slot in maxed too: an item that goes in the setup's last free slot
+    fills_free_slot: {hard: Hunter cape(t)}
+    # Items only this version banks for. They go in the first empty slots of the bank tag's extras
+    also_banks:
+      easy: [Hunter cape(t)]
+      medium: [Fishing cape(t), Steel key ring]
+      hard: [Fishing cape(t), Chef's hat]
+      elite: [Drakan's medallion, Fishing cape(t)]
+      master: [Graceful cape]
+    # The same, but for suicide steps, so they go with the Wilderness items
+    also_banks_wilderness:
+      master: [Revenant cave teleport, Hunter cape(t)]
     # Teleports that go to the same place another way, so nothing else in the tag changes
     same_place:
       MAX A: CON 1

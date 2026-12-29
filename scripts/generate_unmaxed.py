@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generates the unmaxed tags, which aren't in the repository. See generator/README.md.
+"""Generates the unmaxed tags, bank tags and setups, which aren't in the repository. See generator/README.md.
 
     python scripts/generate_unmaxed.py                    writes them
     python scripts/generate_unmaxed.py --routes           also shows each new teleport, and the next best one
     python scripts/generate_unmaxed.py --test             takes away one teleport item at a time, and looks for broken tags
-    python scripts/generate_unmaxed.py --changes <commit> lists the unmaxed tags that are different from that commit
 
 The generator is in JavaScript, so a browser can run it too. This passes it tag_rules.yml. Needs Node.js and PyYAML.
 """
@@ -20,12 +19,11 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-import yaml
+from shared import ROOT, RULES, git
 
-ROOT = Path(__file__).resolve().parent.parent
-FOLDER = "variants/unmaxed/tags"
-# What the generated tags depend on
-SOURCES = ("scripts", "tags", "variants")
+FOLDER = "variants/unmaxed"
+# What the generated files depend on. Older commits still have some of the unmaxed ones in variants
+SOURCES = ("scripts", "tags", "docs/bank/data", "variants")
 
 
 def run(script, *options):
@@ -33,8 +31,7 @@ def run(script, *options):
     node = shutil.which("node")
     if not node:
         sys.exit("The unmaxed tags are generated with Node.js, so install it first: https://nodejs.org")
-    rules = yaml.safe_load((ROOT / "scripts/tag_rules.yml").read_text(encoding="utf-8"))
-    result = subprocess.run([node, ROOT / "scripts/generator" / script, *options], input=json.dumps(rules), capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([node, ROOT / "scripts/generator" / script, *options], input=json.dumps(RULES), capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
         sys.exit(f"The unmaxed tags have a problem:\n{result.stdout}{result.stderr}")
     return result.stdout
@@ -44,13 +41,10 @@ def generate():
     return run("build.mjs")
 
 
-def read_tags(folder):
-    """The text of each tier's tags."""
-    return {path.parent.name: path.read_text(encoding="utf-8") for path in sorted(Path(folder, FOLDER).glob("*/details.json"))}
-
-
-def git(*arguments):
-    return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, check=True).stdout
+def read_files(folder):
+    """The text of each unmaxed file, by its path in the maxed site."""
+    base = Path(folder, FOLDER)
+    return {path.relative_to(base).as_posix(): path.read_text(encoding="utf-8") for path in sorted(base.rglob("*")) if path.suffix in (".json", ".txt", ".yml")}
 
 
 @functools.lru_cache(maxsize=None)
@@ -58,48 +52,27 @@ def generated(trees):
     """Commits with the same sources share the result."""
     with tempfile.TemporaryDirectory() as folder:
         for path, tree in zip(SOURCES, trees):
+            if not tree:
+                continue
             with tarfile.open(fileobj=io.BytesIO(git("archive", f"--prefix={path}/", tree))) as archive:
                 archive.extractall(folder, filter="data")
         # Each commit uses its own rules and generator
-        subprocess.run([sys.executable, Path(folder, "scripts/generate_unmaxed.py")], capture_output=True, check=True)
-        return read_tags(folder)
+        if Path(folder, "scripts/generate_unmaxed.py").exists():
+            subprocess.run([sys.executable, Path(folder, "scripts/generate_unmaxed.py")], capture_output=True, check=True)
+        return read_files(folder)
 
 
 def at(commit):
-    """The generated tags at a commit from after they were taken out of the repository."""
-    return generated(tuple(git("rev-parse", f"{commit}:{path}").decode().strip() for path in SOURCES))
-
-
-def changes(commit):
-    """A table of the unmaxed tags that are different from a commit."""
-    if git("ls-tree", "-r", "--name-only", commit, f"{FOLDER}/easy/details.json"):
-        old_tags = {tier: git("show", f"{commit}:{FOLDER}/{tier}/details.json").decode("utf-8") for tier in read_tags(ROOT)}
-    else:
-        old_tags = at(commit)
-    before, after = ({tag["id"]: (tier, tag) for tier, text in tags.items() for tag in json.loads(text)} for tags in (old_tags, read_tags(ROOT)))
-    rows = []
-    for step in sorted(before.keys() | after.keys()):
-        (tier, old), (_, new) = before.get(step, after.get(step)), after.get(step, before.get(step))
-        if step in before and step in after and old == new:
-            continue
-        texts = [f"`{tags[step][1]['text']}`" if step in tags else "" for tags in (before, after)]
-        other = [name for name, fields in (("Highlights", ("itemIds", "widgetIds")), ("Colour", ("color",))) if any(old.get(f) != new.get(f) for f in fields)]
-        rows.append(f"| {tier.title()} | {step} | {' | '.join(texts)} | {', '.join(other)} |")
-    table = ["| Tier | ID | Before | After | Also changed |", "| --- | --- | --- | --- | --- |", *rows]
-    return "## Unmaxed tags\n\nThese are generated, so they aren't in the diff.\n\n" + ("\n".join(table) if rows else "Nothing changes.")
+    """The unmaxed files at a commit, whether they were in the repository or generated."""
+    return generated(tuple(git("ls-tree", "-d", "--format=%(objectname)", commit, path).decode().strip() for path in SOURCES))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generates the unmaxed tags.")
+    parser = argparse.ArgumentParser(description="Generates the unmaxed files.")
     parser.add_argument("--routes", action="store_true", help="show each new teleport")
     parser.add_argument("--test", action="store_true", help="look for edge cases")
-    parser.add_argument("--changes", metavar="COMMIT", help="list what's different from a commit")
     options = parser.parse_args()
-    if options.test:
-        print(run("test.mjs"), end="")
-        return
-    written = run("build.mjs", *(["--routes"] if options.routes else []))
-    print(changes(options.changes) if options.changes else written.rstrip())
+    print(run("test.mjs") if options.test else run("build.mjs", *(["--routes"] if options.routes else [])), end="")
 
 
 if __name__ == "__main__":

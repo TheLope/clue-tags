@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/check-game-data.yml
       - scripts/check_game_data.py
+      - scripts/shared.py
       - scripts/generate_unmaxed.py
   workflow_dispatch:
 
