@@ -324,16 +324,18 @@
   "MAX K Brit": {"name": "Boat: Brittle Isle", "ticks": 6, "uses": "Boat", "lands": [[1955, 4058, 0], [1954, 4055, 0]]},
   "MAX K Drum": {"name": "Boat: Drumstick Isle", "ticks": 6, "uses": "Boat", "lands": [[2151, 3532, 0], [2150, 3529, 0]]},
   "GLIDE Gand": {"name": "Royal seed pod, then a glider: Gandius", "ticks": 19, "uses": "Royal seed pod", "lands": [[2971, 2968, 0]]},
-  "GLIDE L Undri": {"name": "Royal seed pod, then a glider: Lemantolly Undri", "ticks": 19, "uses": "Royal seed pod"},
+  "GLIDE L Undri": {"name": "Royal seed pod, then a glider: Lemantolly Undri", "ticks": 19, "uses": "Royal seed pod", "lands": [[2550, 2970, 0]]},
   "GLIDE Sind": {"name": "Royal seed pod, then a glider: Sindarpos", "ticks": 19, "uses": "Royal seed pod", "lands": [[2850, 3498, 0]]},
   "APE ATOLL": {"name": "Ape Atoll Teleport", "ticks": 4, "uses": "Spell", "lands": [[2771, 9102, 0]]},
   "XER 5": {"name": "Xeric's talisman: Xeric's Honour", "ticks": 4, "uses": "Xeric's talisman", "lands": [[1254, 3560, 0]]},
-  "SAIL 4": {"name": "Sailors' amulet: Deepfin Point", "ticks": 4, "uses": "Sailors' amulet"},
+  "SAIL 4": {"name": "Sailors' amulet: Deepfin Point", "ticks": 4, "uses": "Sailors' amulet", "lands": [[1943, 2757, 0]]},
   "ROR": {"name": "Ring of returning", "ticks": 4, "uses": "Ring of returning", "lands": [[3095, 3469, 0]]},
   "HUNT 1": {"name": "Hunter cape: Feldip Hills", "ticks": 4, "uses": "Hunter cape", "lands": [[2556, 2917, 0]]},
   "HUNT 2": {"name": "Hunter cape: Black chinchompas", "ticks": 4, "uses": "Hunter cape", "lands": [[3144, 3772, 0]]},
   "HUNT 3": {"name": "Hunter cape: Hunter Guild", "ticks": 4, "uses": "Hunter cape", "lands": [[1558, 3046, 0]]},
   "OBEL 6": {"name": "House obelisk: level 50 Wilderness", "ticks": 14, "uses": "House", "lands": [[3307, 3916, 0]]},
   "TREE D": {"name": "House spirit tree: Poison Waste", "ticks": 13, "uses": "House", "lands": [[2339, 3109, 0]]},
-  "ARC HT": {"name": "Arceuus Home Teleport", "ticks": 24, "uses": "Spell", "lands": [[1700, 3882, 0]]}
+  "ARC HT": {"name": "Arceuus Home Teleport", "ticks": 24, "uses": "Spell", "lands": [[1700, 3882, 0]]},
+  "BOX 8": {"name": "House jewellery box: Chasm of Tears", "ticks": 13, "uses": "House", "lands": [[3245, 9500, 2]]},
+  "HIDEOUT": {"name": "House fairy ring to the Fairy Queen's hideout", "ticks": 17, "uses": "House", "lands": [[2328, 4426, 0]]}
 }
