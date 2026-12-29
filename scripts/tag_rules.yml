@@ -189,6 +189,7 @@ maps:
     Civ: [62193676, 0]
     Gorge: [62193676, 9]
     Guild: [62193676, 3]
+    Kast: [62193676, 13]
     Out: [62193676, 6]
     Over: [62193676, 10]
     Sunset: [62193676, 2]
@@ -323,6 +324,7 @@ slower_on_purpose:
   3498: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
   3575: Heckel Funch is upstairs, which the map doesn't count
   3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
+  3582: You can land on different tiles, and it's faster on average
   3618: MAX 6 shares 5 teleports a day with steps that save more
   12581: Faster when timed in game
 
