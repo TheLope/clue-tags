@@ -124,11 +124,11 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
 - Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
-- Doors are open, unless a closed one would make the chosen route slower. Opening a normal one costs about 1 tick, which doesn't change any choice. The Ardougne wall door takes 5, and that's counted
+- Doors are open, apart from a few that are usually closed. Opening one takes 1 or 2 ticks, and the Ardougne wall door 5
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
-- Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
-- A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
+- Dungeons and islands are measured all the way where the map allows it. Otherwise it's to the entrance, as the rest of the way is usually the same. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
+- What the map gets wrong or doesn't have, such as slow shortcuts and missing ladders, is [set by hand](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml) with the reason
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport. Clue Details only has where Sherlock stands, so the spots for his tasks come from the OSRS Wiki and [lists of the game's objects and NPCs](https://github.com/mejrs/data_osrs)
 
 ### Suicide steps
