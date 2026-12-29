@@ -82,7 +82,8 @@ Everything stays where it is in maxed, apart from these changes:
 
 1. **The Construction cape** takes the Max cape's place. On suicide steps, it's the diary cape.
 2. **The least used item** is left out, for the one that saves the most ticks per clue. `ranking` in `tag_rules.yml` has how often
-   each step comes up. If items save the same, the ones listed under `other_use` stay.
+   each step comes up. If items save the same, the ones listed under `other_use` stay. `always_carried` items stay whatever they
+   save, and `not_worth_adding` ones are left out, each with a reason.
 3. **The new item goes** where similar items stay together, from `groups`. If there are several ways, it's the one that matches
    the other tiers, then the one that moves the fewest items. That can take a chain: another item takes the empty slot, so the new
    one can go next to its group.
