@@ -26,6 +26,8 @@ export function describe(times, rules) {
     const [group, ...rest] = key.split(" ");
     const place = rest.join(" ");
     // An item that goes to the same place as a spell, such as "CATH tablet" or "FISH cape"
+    // The Digsite pendant and Xeric's talisman in the house, which the Max cape gets you to
+    if (rest.at(-1) === "house") return { tag: key.replace(/ house$/, ""), items: [[items.max_cape]] };
     if (/^(tablet|cape)$/.test(rest.at(-1))) return { tag: key.replace(/ \w+$/, ""), items: insteadOfSpell(key.replace(/ \w+$/, "")) };
     if (uses === "Spell") return { buttons: [rules.spells[key]], book: spellbook(rules.spells[key]) };
     if (uses === "Master scroll book") return fromBook(rules.scrolls[key]);
