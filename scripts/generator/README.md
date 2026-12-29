@@ -1,6 +1,6 @@
-# Tag generator
+# Generator
 
-Generates the unmaxed tags, bank tags and setup pages from the maxed ones, by taking items away and working out what changes.
+Generates the unmaxed Clue Details, bank tags and setup pages from the maxed ones, by taking items away and working out what changes.
 The site build and the checks run it, so the unmaxed files aren't in the repository. To change one, change the maxed file, a
 rule or a route.
 
@@ -26,10 +26,10 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | `make_version.js` | Makes everything for one version, by using the parts below in order. **Start here** |
 | `choose_setups.js` | Decides what a setup carries, and where it goes |
 | `make_setups.js` | Makes the bank tags and setup pages |
-| `make_tags.js` | Decides what each tag becomes |
+| `make_details.js` | Decides what each tag becomes |
 | `teleports.js` | What each teleport highlights, and how long it takes |
 | `rules.js` | Questions about the rules that several parts ask, such as which capes a version has |
-| `file_formats.js` | Reads and writes tags, bank tags and setup pages |
+| `file_formats.js` | Reads and writes Clue Details, bank tags and setup pages |
 | `load.mjs` | Reads the files, for the two below |
 | `build.mjs` | Writes the unmaxed files |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have, and for setups that could be better |

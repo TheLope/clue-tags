@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the unmaxed tags, bank tags and setups, which aren't in the repository. See generator/README.md.
+"""Generates the unmaxed Clue Details, bank tags and setups, which aren't in the repository. See generator/README.md.
 
     python scripts/generate_unmaxed.py                    writes them
     python scripts/generate_unmaxed.py --routes           also shows each new teleport, and the next best one
@@ -31,10 +31,10 @@ def run(script, *options):
     """Runs part of the generator, and stops if it finds a problem."""
     node = shutil.which("node")
     if not node:
-        sys.exit("The unmaxed tags are generated with Node.js, so install it first: https://nodejs.org")
+        sys.exit("The unmaxed files are generated with Node.js, so install it first: https://nodejs.org")
     result = subprocess.run([node, ROOT / "scripts/generator" / script, *options], input=json.dumps(RULES), capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
-        sys.exit(f"The unmaxed tags have a problem:\n{result.stdout}{result.stderr}")
+        sys.exit(f"The unmaxed files have a problem:\n{result.stdout}{result.stderr}")
     return result.stdout
 
 

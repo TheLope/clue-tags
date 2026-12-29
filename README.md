@@ -75,7 +75,7 @@ scripts/build.sh
 
 ## Checks
 
-Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
+Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the Clue Details, bank tags, setups and
 hotkey swaps, in both maxed and unmaxed. It also builds both sites, to catch broken links. Run the script locally with
 Node.js installed, and:
 

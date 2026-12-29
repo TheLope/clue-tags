@@ -5,7 +5,7 @@
 import { whatToSwap, whereToPut } from "./choose_setups.js";
 import { readBank, readSetup } from "./file_formats.js";
 import { makeBank, makeSetup } from "./make_setups.js";
-import { makeTags } from "./make_tags.js";
+import { makeDetails } from "./make_details.js";
 import { nameOf } from "./rules.js";
 
 /**
@@ -19,7 +19,7 @@ export function makeVersion(version, data) {
     const chain = chooseSwap(tier, version, data);
     made.setups[tier] = makeSetup(data.setups[tier], tier, version, chain, data.rules);
     made.bankTags[tier] = bankTagWithExtras(tier, version, chain, data);
-    const { tags, notes } = tagsFor(tier, version, readBank(made.bankTags[tier], data.rules.carried_slots[tier]), data);
+    const { tags, notes } = detailsFor(tier, version, readBank(made.bankTags[tier], data.rules.carried_slots[tier]), data);
     made.tags[tier] = tags;
     made.notes.push(...notes);
   }
@@ -27,9 +27,9 @@ export function makeVersion(version, data) {
 }
 
 /** One tier's tags for a bank tag, which can be the version's own or one with something taken away. */
-export function tagsFor(tier, version, bank, { tags, bankTags, rules, teleports, routes }) {
+export function detailsFor(tier, version, bank, { tags, bankTags, rules, teleports, routes }) {
   const maxedBank = readBank(bankTags[tier], rules.carried_slots[tier]);
-  return makeTags({ tags: tags[tier], tier, bank, maxedBank, version, rules, teleports, routes });
+  return makeDetails({ tags: tags[tier], tier, bank, maxedBank, version, rules, teleports, routes });
 }
 
 /** The swaps that would save the most in a setup, or none if it can't be better. */
@@ -60,6 +60,6 @@ function bankTagWithExtras(tier, version, chain, data) {
   const [leftOut] = chain;
   if (!leftOut || extras.includes(leftOut)) return without;
   const text = makeBank(bankTags[tier], tier, version, chain, [...extras, leftOut], rules);
-  const { tags } = tagsFor(tier, version, readBank(text, rules.carried_slots[tier]), data);
+  const { tags } = detailsFor(tier, version, readBank(text, rules.carried_slots[tier]), data);
   return tags.some((tag) => tag.itemIds?.includes(rules.setup_items[leftOut])) ? text : without;
 }

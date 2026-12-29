@@ -4,7 +4,7 @@
 
 import { format, parse, readBank, readSetup, serialise } from "./file_formats.js";
 import { data, makeUnmaxed, rules, tiers, unmaxed } from "./load.mjs";
-import { betterSwaps, makeVersion, tagsFor } from "./make_version.js";
+import { betterSwaps, makeVersion, detailsFor } from "./make_version.js";
 import { nameOf } from "./rules.js";
 
 const { tags, teleports } = data;
@@ -39,7 +39,7 @@ for (const tier of tiers) {
   const { all, carried } = readBank(files.unmaxed.bankTags[tier], rules.carried_slots[tier]);
   if (unmaxed.missing_capes?.includes(tier)) continue;
   for (const cape of [...capes].filter((item) => !all.has(item))) {
-    const better = tagsFor(tier, unmaxed, { all: new Set(all).add(cape), carried }, data).tags.filter((tag) => tag.itemIds?.includes(cape));
+    const better = detailsFor(tier, unmaxed, { all: new Set(all).add(cape), carried }, data).tags.filter((tag) => tag.itemIds?.includes(cape));
     for (const tag of better) report("a cape should be in also_banks", `${tier} ${tag.id}: ${tag.text} with the ${nameOf(cape, rules)}`);
   }
 }
@@ -78,7 +78,7 @@ for (const [name, base] of Object.entries(versions)) {
     const left = (items) => new Set([...items].filter((id) => !gone.has(id)));
     for (const tier of tiers) {
       const { all, carried } = readBank(files[name].bankTags[tier], rules.carried_slots[tier]);
-      tagsFor(tier, version, { all: left(all), carried: left(carried) }, data).tags.forEach((tag, i) => {
+      detailsFor(tier, version, { all: left(all), carried: left(carried) }, data).tags.forEach((tag, i) => {
         const before = tags[tier][i];
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
