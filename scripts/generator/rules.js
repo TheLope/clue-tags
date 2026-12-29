@@ -2,6 +2,9 @@
 
 export const within = (id, ranges) => ranges.some(([first, last]) => id >= first && id <= last);
 
+/** These teleports are limited, so they only count for the steps whose tags use them. */
+export const LIMITED = ["Minigame", "Boat", "Balloon"];
+
 /** An item's name on the setup pages. */
 export const nameOf = (id, rules) => Object.keys(rules.setup_items).find((name) => rules.setup_items[name] === id);
 
