@@ -6,14 +6,17 @@
 #   optional_steps      Steps whose items aren't in the bank tag: Sherlock tasks and master cryptics
 #   never_highlighted   Items in a bank tag that no tag uses
 #   moved_items         Items in a different inventory spot in some tiers
+#   away_from_group     Items that aren't next to similar ones in the inventory
+#   gap_before          Empty slots between the extra items of a bank tag
+#   also_wilderness     Items next to the Wilderness ones that no suicide step uses
 #   free_slots          Free slots in each tier
 #   minigame_limit      The most minigame teleport steps in a tier
+#   ranking             How the generator chooses unmaxed's setups, and the items that stay whatever they save
 #   versions_change     What unmaxed does without, and does differently
 #
-# This script doesn't compare routes, so these are on the methodology page instead:
+# check_tags.py doesn't compare routes, so these are on the methodology page instead:
 #   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
 #   house pool in master, and the house obelisk staying on 6
-#   "Choosing the teleport items": items that are always carried, such as master's Combat bracelet
 
 # ---------------------------------------------------------------------------
 # Exceptions: tags that break a rule on purpose, by rule and then by step.
@@ -933,7 +936,7 @@ buttons:
 # ---------------------------------------------------------------------------
 versions_change:
   unmaxed:
-    # Extra items for a step that maxed doesn't need
+    # Extra items for a step that maxed doesn't need. They go in the bank tag too
     step_needs:
       625: [11852]  # Graceful cape. In maxed, the Max cape counts as it
       19853: [1949]  # Chef's hat, to get into the Cooks' Guild. In maxed, the Max cape does that
@@ -942,15 +945,16 @@ versions_change:
     has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
     # Unmaxed has the Hunter cape in the 5th slot. #168 fills it in maxed too, so remove this then
     free_slots: {hard: 4}
-    # Items only this version banks for. They go in the first empty slots of the bank tag's extras, then the item it left out
-    # of the setup if a tag still uses it
+    # Capes only this version banks for. They go in the first empty slots of the bank tag's extras. After them come the items
+    # from step_needs, then the item it left out of the setup if a tag still uses it. The generator's test says if a cape is missing
     also_banks:
       easy: [Hunter cape(t)]
       medium: [Fishing cape(t)]
-      hard: [Fishing cape(t), Chef's hat]
+      hard: [Fishing cape(t)]
       elite: [Drakan's medallion, Fishing cape(t)]
-      master: [Graceful cape]
-    # The same, but for suicide steps, so they go with the Wilderness items
+    # Tiers where another cape would help. #169 adds the Hunter cape to elite, so remove this then
+    missing_capes: [elite]
+    # Items for suicide steps, which go with the Wilderness items
     also_banks_wilderness:
       master: [Revenant cave teleport, Hunter cape(t)]
     # Setups that stay as they are until their gear PR (#168 and #170), instead of using the ranking

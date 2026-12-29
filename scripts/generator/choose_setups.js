@@ -54,7 +54,7 @@ function stepsOf(tags, tier, version, data) {
     const parts = parse(tag.text);
     const { chance, anywhere } = howCommon(tag.id, ranking.clues[tier]);
     if (!parts.hasDirections || parts.degear || parts.unobtainable || !chance || within(tag.id, [sherlock.tasks])) return [];
-    const own = parts.teleport.replace(/^[1-4] /, "");
+    const own = keyOf(tag, parts.teleport, teleports);
     const atBank = parts.banks || parts.words.some((word) => word.startsWith("+")) || ["CRAFT", "BANK"].includes(parts.teleport);
     const trip = atBank ? ranking.grab : costs.bank_trip + costs.put_away;
     const visits = sherlock.trips.find(({ ids }) => within(tag.id, [ids]))?.times;
@@ -64,7 +64,7 @@ function stepsOf(tags, tier, version, data) {
     if (!visits && !anywhere && routes[tag.id]?.[own]) steps.push({ chance, trip, ...timesTo(tag, own, tier, version, data) });
     else if (!visits || own !== "HEAD") {
       // With no other measured route, the most an item can save is the trip to bank for it
-      const teleport = teleports[keyOf(tag, own, teleports)];
+      const teleport = teleports[own];
       const usesItem = (teleport?.items ?? []).flat().some((id) => tag.itemIds?.includes(id));
       if (usesItem && canHave(teleport.uses, version, rules)) steps.push({ chance, trip, withoutItem: Infinity, withItem: { [teleport.uses]: teleport.ticks } });
     }

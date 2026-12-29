@@ -2,8 +2,9 @@
 
 const STANDARD = 1;
 
-/** The key of a tag's teleport in teleports.json. A tablet says the same as its spell. */
-export function keyOf(tag, name, teleports) {
+/** The key of a tag's teleport in teleports.json. A tablet says the same as its spell, and 1 to 4 in front is for Spellbook Swap. */
+export function keyOf(tag, teleport, teleports) {
+  const name = teleport.replace(/^[1-4] /, "");
   if (name.startsWith("GLIDE")) return "POD";
   const tablet = `${name} tablet`;
   return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : name;

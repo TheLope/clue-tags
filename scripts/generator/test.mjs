@@ -5,6 +5,7 @@
 import { format, parse, readBank, readSetup, serialise } from "./file_formats.js";
 import { data, makeUnmaxed, rules, tiers, unmaxed } from "./load.mjs";
 import { betterSwaps, makeVersion, tagsFor } from "./make_version.js";
+import { nameOf } from "./rules.js";
 
 const { tags, teleports } = data;
 const versions = { maxed: {}, unmaxed };
@@ -29,6 +30,17 @@ for (const [name, version] of Object.entries({ maxed: { has: ["Max cape"] }, unm
     if (version.keep_setup?.[tier]) continue;
     const [swap] = betterSwaps(tier, version, readSetup(files[name].setups[tier]), data);
     if (swap) report("another item would save more", `${name} ${tier}: ${swap.add} instead of ${swap.drop} saves ${swap.saves.toFixed(2)} ticks per clue`);
+  }
+}
+
+// A skill cape that isn't in a bank tag shouldn't give a faster route
+const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
+for (const tier of tiers) {
+  const { all, carried } = readBank(files.unmaxed.bankTags[tier], rules.carried_slots[tier]);
+  if (unmaxed.missing_capes?.includes(tier)) continue;
+  for (const cape of [...capes].filter((item) => !all.has(item))) {
+    const better = tagsFor(tier, unmaxed, { all: new Set(all).add(cape), carried }, data).tags.filter((tag) => tag.itemIds?.includes(cape));
+    for (const tag of better) report("a cape should be in also_banks", `${tier} ${tag.id}: ${tag.text} with the ${nameOf(cape, rules)}`);
   }
 }
 
