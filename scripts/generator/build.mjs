@@ -1,4 +1,4 @@
-// Writes the unmaxed tags, bank tags and setup pages. Run it with python scripts/generate_unmaxed.py. With --routes, it also shows each new teleport and the next best one.
+// Writes the unmaxed Clue Details, bank tags and setup pages. Run it with python scripts/generate_unmaxed.py. With --routes, it also shows each new teleport and the next best one.
 //
 // It writes nothing and exits with 1 if a step can't be reached.
 
@@ -33,4 +33,4 @@ for (const [path, text] of files) {
 }
 
 const changed = tiers.flatMap((tier) => made.tags[tier].filter((tag, i) => JSON.stringify(tag) !== JSON.stringify(data.tags[tier][i])));
-console.log(`Wrote the unmaxed tags. ${changed.length} steps are different from maxed.`);
+console.log(`Wrote the unmaxed files. ${changed.length} steps are different from maxed.`);

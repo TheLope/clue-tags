@@ -4,8 +4,8 @@
 #
 # A variant is an overlay: it holds full copies of the files that differ from the
 # maxed setup, at their normal repository paths. Everything not present in the
-# overlay is shared, so it only ever has to be edited once. The unmaxed tags aren't
-# in the repository, so they're generated from the maxed ones first.
+# overlay is shared, so it only ever has to be edited once. The unmaxed Clue Details
+# aren't in the repository, so they're generated from the maxed ones first.
 
 set -euo pipefail
 
