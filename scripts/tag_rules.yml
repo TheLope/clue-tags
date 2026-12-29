@@ -170,6 +170,12 @@ withdraw_order:
 # then a last section in elite and master. Easy and medium don't need the empty row, as none of the maxed items touch
 bank_tag_parts: {easy: 1, medium: 1, hard: 2, elite: 3, master: 3}
 
+# Items next to the Wilderness ones in the bank tag that no suicide step uses
+also_wilderness:
+  master:
+    22599: Icy basalt, to narrow down which Wilderness step a Hot Cold clue is
+    2552: Ring of dueling, to narrow down which Wilderness step a Hot Cold clue is
+
 # Items with a gap before them on purpose. No other extra item can have one
 gap_before:
   master:
@@ -778,9 +784,38 @@ moved_items:
   Pendant of Ates:
     hard: The Death rune is in this spot, to keep the runes together and match master
   Hunter cape(t):
-    hard: It's in the Death rune's spot. In medium it's in the Steel key ring's spot
+    hard: It's next to the Construction cape. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
+
+# Similar items that go together in the inventory. Each one has to touch another in its group, and diagonally counts too
+groups:
+  capes: [Achievement diary cape (t), Quest point cape (t), Max cape, Construct. cape(t), Music cape(t), Hunter cape(t), Strength cape(t), Fishing cape(t), Ardougne cloak 4]
+  runes: [Blood rune, Aether rune, Death rune]
+  potions: [Extended stamina potion(4), Divine super combat potion(4)]
+  neck items: [Games necklace, Necklace of passage, Skills necklace, Xeric's talisman, Burning amulet, Amulet of glory(6), Giantsoul amulet, Digsite pendant, Desert amulet 4, Drakan's medallion, Pendant of Ates, Camulet, Sailors' amulet]
+  rings: [Ring of dueling, Ring of wealth, Slayer ring (eternal), Ring of shadows, Ring of the elements]
+  fight switches: [Obligator, Ultor ring]
+  off-hand items: [Ghommal's avernic defender 6, Book of the Dead]
+  tablets: [Draynor manor teleport (tablet), Senntisten teleport (tablet), Kharyrll teleport (tablet), Khazard teleport (tablet), Catherby teleport (tablet)]
+
+# Items that are away from their group on purpose
+away_from_group:
+  easy:
+    Draynor manor teleport (tablet): It's in the last slot of the first row, in the same column as the other tablets
+    Senntisten teleport (tablet): The Sailors' amulet is between it and the other tablets in unmaxed
+  medium:
+    Pendant of Ates: It's in the bottom row, to match hard and elite
+  hard:
+    Pendant of Ates: It's in the bottom row with the Camulet, to match medium and elite
+    Camulet: It's in the bottom rows with the Pendant of Ates, as it isn't used in the other tiers
+  elite:
+    Pendant of Ates: It's in the bottom row, to match medium and hard
+    Ring of shadows: It's in the spot of the item it replaced, as there's no room next to the other rings
+
+# The same for the extra items in a bank tag, by item id
+bank_groups:
+  Graceful set: [11850, 11854, 11852, 11858, 11856, 11860]
 
 # Inventory slots each setup leaves free
 free_slots: {easy: 4, medium: 4, hard: 4, elite: 4, master: 4}
@@ -885,7 +920,7 @@ versions_change:
     setup_swaps:
       easy: [Kharyrll teleport (tablet), Sailors' amulet]
       medium: [Steel key ring, Hunter cape(t)]
-      hard: [Death rune, Hunter cape(t)]
+      hard: [Death rune, Royal seed pod, Hunter cape(t)]
       elite: [Perfected quetzal whistle(i), Ring of shadows, Desert amulet 4, Strength cape(t)]
       master: [Morytania legs 4, Skills necklace]
     # Items only this version banks for. They go in the first empty slots of the bank tag's extras
