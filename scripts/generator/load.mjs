@@ -1,4 +1,4 @@
-// Reads everything the generator needs. The rules come from scripts/generate_unmaxed.py on standard input, as Node can't read YAML.
+// Opens every file the generator needs. The rules come from scripts/generate_unmaxed.py on standard input, as Node can't read YAML.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
