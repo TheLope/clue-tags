@@ -58,10 +58,12 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
   // ---- Reading a tag -------------------------------------------------------------------------------------------------
 
-  /** The key of a tag's teleport in teleports.json. A tablet says the same as its spell. */
+  /** The key of a tag's teleport in teleports.json. A tablet says the same as its spell,
+   * and the pendant and talisman in the house the same as the ones you carry. */
   function keyOf(tag, parts) {
-    const tablet = `${parts.teleport} tablet`;
-    return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : parts.teleport;
+    const name = parts.teleport;
+    const other = ["tablet", "house"].map((kind) => `${name} ${kind}`).find((key) => (teleports[key]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)));
+    return other ?? name;
   }
 
   /** Revenant cave teleports are in the Master scroll book, unless it's a suicide step. */
