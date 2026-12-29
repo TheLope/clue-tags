@@ -99,7 +99,8 @@ export function whatToSwap({ tags, tier, version, worn, inventory, rules, telepo
   const carried = new Set([...worn, ...inventory].map(useOf).filter(Boolean));
   const stays = [nameOf(homeCape(version, rules), rules), nameOf(items.diary_cape, rules), ...Object.keys(ranking.always_carried[tier] ?? {})];
   const drops = inventory.filter((name) => !stays.includes(name) && (canCarry(useOf(name)) || otherWorth(name) > 0));
-  const adds = Object.keys(names).filter((uses) => canCarry(uses) && !carried.has(uses));
+  const notWorthIt = ranking.not_worth_adding[tier] ?? {};
+  const adds = Object.keys(names).filter((uses) => canCarry(uses) && !carried.has(uses) && ![...names[uses]].some((name) => name in notWorthIt));
 
   const before = ticksWith(carried, steps);
   const swaps = adds.flatMap((uses) => drops.map((drop) => {

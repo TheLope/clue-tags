@@ -70,6 +70,10 @@ ranking:
   always_carried:
     master:
       Combat bracelet: A placeholder for whatever your saved triple step needs
+  # Items that would save a little more than one in the setup, but not enough to change it for
+  not_worth_adding:
+    medium:
+      Digsite pendant: It would save about 0.1 ticks per clue more than the Steel key ring, which is too little to matter
   # What items that aren't for a teleport or a step save, in ticks per clue
   other_items: {}
   # Items that stay if they save the same as another

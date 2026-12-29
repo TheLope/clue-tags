@@ -6,7 +6,8 @@ crossings:
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}
   - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}
-  - {ticks: 9, names: [Squeeze-through Obstacle pipe 16511]}
+  - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}
+  - {ticks: 4, names: [Climb-up Slope 62414, Climb-down Slope 62415]}
   - {ticks: 5, names: [Climb-down Ladder 16680]}
   - {ticks: 6, names: [Jump-over Strange floor 16544]}
   - {ticks: 4, names: [Cross Stepping stone 13504]}
@@ -33,11 +34,10 @@ links:
   - {from: [3299, 3482, 0], to: [2459, 3110, 0], ticks: 7, only: [10270]}  # Balloon to Castle Wars
   - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 5, only: [21524]}  # Magic mushtree
   - {from: [2337, 3088, 0], to: [2333, 3076, 0], ticks: 13}  # Grapple at the Poison Waste
-  - {from: [3348, 2981, 0], to: [3339, 2981, 0], ticks: 5}  # Slope at Pollnivneach, which hasn't been timed
-  - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 3}  # Ditch at Pollnivneach, which hasn't been timed
+  - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 7}  # Ditch at Pollnivneach
   - {from: [2902, 10337, 0], to: [2867, 3938, 0], ticks: 15}  # Ghorrock Dungeon to Weiss, past the basalt mine. Worked out from the whole route
   - {from: [2764, 9103, 0], to: [2764, 2703, 0], ticks: 3}  # Ladder out of the Ape Atoll dungeon
-  - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 1}  # Lift to Neypotzli, which hasn't been timed
+  - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 5}  # Lift to Neypotzli
   - {from: [2637, 4011, 1], to: [2658, 10371, 0], ticks: 1, only: [543]}  # Avalanche to the penguins, which hasn't been timed
   - {from: [1943, 2757, 0], to: [3001, 3032, 0], ticks: 6, only: [3538]}  # Charter ship to the Shipyard
   - {from: [1943, 2757, 0], to: [2142, 3122, 0], ticks: 6, only: [741]}  # Charter ship to Port Tyras
@@ -122,6 +122,10 @@ spots:
   - why: Inside, as the plugin has the entrance
     steps:
       24493: [[3821, 9778, 2]]
+  - why: You land on the island by zip line, and can dig from there
+    steps:
+      21527: [[3766, 3899, 0]]
+      23137: [[3766, 3899, 0]]
   - why: Eluned moves here after Song of the Elves
     steps:
       19898: [[3229, 6062, 0]]
