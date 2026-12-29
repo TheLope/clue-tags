@@ -625,6 +625,46 @@ def check_setups(variant):
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
 
 
+def is_together(places, width):
+    """Whether you can get from each place to the others through ones that touch, also diagonally."""
+    left = set(places)
+    reached = [left.pop()] if left else []
+    for place in reached:
+        near = {other for other in left if abs(other // width - place // width) <= 1 and abs(other % width - place % width) <= 1}
+        left -= near
+        reached += near
+    return not left
+
+
+def check_groups(variant, tier):
+    """Similar items are together in the inventory, and in the extra items of the bank tag."""
+    names = [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
+    away = RULES["away_from_group"].get(tier, {})
+    for group, items in RULES["groups"].items():
+        places = {place: name for place, name in enumerate(names) if name in items and name not in away}
+        if not is_together(places, 4):
+            report("groups", f"{variant} {tier} setup", group, f"the {group} aren't together: {', '.join(places.values())}")
+    for group, items in RULES["bank_groups"].items():
+        extras = [slot for slot, item in load_bank(variant, tier).items() if item in items and slot >= RULES["carried_slots"][tier]["below"]]
+        if not is_together(extras, 8):
+            report("groups", f"{variant} {tier} bank tag", group, f"the {group} isn't together, in slots {extras}")
+
+
+def check_wilderness_items(variant, tier, tags, bank):
+    """The rows from the second clue scroll to the first empty row are for suicide steps."""
+    slots = RULES["carried_slots"][tier]
+    allowed = {RULES["setup_items"][f"Clue scroll ({tier})"], *RULES["also_wilderness"].get(tier, {}), *RULES["never_highlighted"].get(tier, {})}
+    families = [set(items) for items in [*RULES["charged"].values(), *RULES["versions"].values()]]
+    used = {item for t in tags if t.suicide for item in t.items}
+    row = slots["below"] // 8
+    while places := [slot for slot in sorted(bank) if slot // 8 == row]:
+        for slot in places:
+            family = next((items for items in families if bank[slot] in items), {bank[slot]})
+            if slot not in slots["also"] and bank[slot] not in allowed and not family & used:
+                report("wilderness-items", f"{variant} {tier} bank tag", bank[slot], f"item {bank[slot]} (slot {slot}) is with the Wilderness items, but no suicide step uses it")
+        row += 1
+
+
 def check_gaps(tier, banks):
     """The extra items have no gaps, and there's one empty row between each part."""
     carried = RULES["carried_slots"][tier]
@@ -748,6 +788,8 @@ def main():
         if tier != "beginner":
             check_banking(where, tier, tags, bank)
             check_layout(where, tier, bank)
+            if RULES["carried_slots"][tier]["below"] < 48:
+                check_wilderness_items(variant, tier, tags, bank)
     for tier in TIERS:
         banks = {variant: load_bank(variant, tier) for variant in VARIANTS}
         carried = {variant: carried_items(tier, bank) for variant, bank in banks.items()}
@@ -761,6 +803,7 @@ def main():
             check_setup_items(variant, tier)
             if tier in RULES["withdraw_order"]:
                 check_withdraw_order(variant, tier)
+                check_groups(variant, tier)
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)
