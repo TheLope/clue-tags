@@ -33,6 +33,12 @@ for (const [name, version] of Object.entries({ maxed: { has: ["Max cape"] }, unm
     if (swap) report("another item would save more", `${name} ${tier}: ${swap.add} instead of ${swap.drop} saves ${swap.saves.toFixed(2)} ticks per clue`);
   }
 }
+for (const [tier, items] of Object.entries(rules.ranking.not_worth_adding)) {
+  // Each item that's left out as it saves too little should still save something
+  const without = { ...data, rules: { ...rules, ranking: { ...rules.ranking, not_worth_adding: {} } } };
+  const swaps = Object.entries({ maxed: { has: ["Max cape"] }, unmaxed }).flatMap(([name, version]) => betterSwaps(tier, version, readSetup(files[name].setups[tier]), without));
+  for (const item of Object.keys(items)) if (!swaps.some(({ add }) => add === item)) report("is in not_worth_adding, but wouldn't save anything", `${tier}: ${item}`);
+}
 
 // Every maxed tag should use the fastest teleport, unless slower_on_purpose says why not
 for (const tier of tiers) {

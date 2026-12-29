@@ -339,5 +339,13 @@
   "BOX 8": {"name": "House jewellery box: Chasm of Tears", "ticks": 13, "uses": "House", "lands": [[3245, 9500, 2]]},
   "HIDEOUT": {"name": "House fairy ring to the Fairy Queen's hideout", "ticks": 17, "uses": "House", "lands": [[2328, 4426, 0]]},
   "SOUL": {"name": "Soul Wars minigame", "ticks": 21, "uses": "Minigame", "lands": [[2210, 2857, 0]]},
-  "ENTRANA": {"name": "Balloon to Entrana", "ticks": 15, "uses": "Balloon", "lands": [[2808, 3354, 0]]}
+  "ENTRANA": {"name": "Balloon to Entrana", "ticks": 15, "uses": "Balloon", "lands": [[2808, 3354, 0]]},
+  "DIGS 1 house": {"name": "House Digsite pendant: Digsite", "ticks": 16, "uses": "House", "lands": [[3341, 3445, 0]]},
+  "DIGS 2 house": {"name": "House Digsite pendant: Fossil Island", "ticks": 16, "uses": "House", "lands": [[3763, 3869, 1]]},
+  "DIGS 3 house": {"name": "House Digsite pendant: Lithkren", "ticks": 16, "uses": "House", "lands": [[3549, 10456, 0]]},
+  "XER 1 house": {"name": "House Xeric's talisman: Xeric's Lookout", "ticks": 16, "uses": "House", "lands": [[1579, 3530, 0]]},
+  "XER 2 house": {"name": "House Xeric's talisman: Xeric's Glade", "ticks": 16, "uses": "House", "lands": [[1752, 3566, 0]]},
+  "XER 3 house": {"name": "House Xeric's talisman: Xeric's Inferno", "ticks": 16, "uses": "House", "lands": [[1504, 3815, 0]]},
+  "XER 4 house": {"name": "House Xeric's talisman: Xeric's Heart", "ticks": 16, "uses": "House", "lands": [[1644, 3673, 0]]},
+  "ROS 2": {"name": "Ring of shadows: Ghorrock Dungeon", "ticks": 4, "uses": "Ring of shadows", "lands": [[2912, 10336, 0]]}
 }
