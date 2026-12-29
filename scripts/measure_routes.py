@@ -117,7 +117,7 @@ def prepare(*arguments):
     global WORLDS, LANDINGS, BUSY
     maps, tables, by_hand, LANDINGS = arguments
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
-    slow = {tuple(door): 2 for door in by_hand["closed_doors"]}
+    slow = {tuple(door): 2 * entry["ticks"] for entry in by_hand["closed_doors"] for door in entry["doors"]}
     # Most steps share a world. The ones with an item or a link of their own get another
     special = {*by_hand["items"], *(step for link in by_hand["links"] for step in link.get("only", []))}
     WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step), slow) for step in [None, *special]}

@@ -11,11 +11,15 @@ crossings:
   - {ticks: 6, names: [Jump-over Strange floor 16544]}
   - {ticks: 4, names: [Cross Stepping stone 13504]}
   - {ticks: 15, names: [Open Pyramid entrance 6545, Open Pyramid entrance 6547]}
-  - {ticks: 15, names: [Jump-to Stepping stone 62401]}
+  - {ticks: 11, names: [Jump-to Stepping stone 62401]}
+  - {ticks: 2, names: [Leave Tomb Tomb Door 20932]}
+  - {ticks: 4, names: [Climb-under Castle wall 16519, Climb-under Castle wall 16520]}
   - {ticks: 6, names: [Exit Cave exit 679]}
 
-# Doors that are usually closed. Opening one takes 1 tick, timed in game. The map counts every other door as open
-closed_doors: [[3061, 3374, 0], [3038, 3361, 0], [3047, 3357, 0], [3037, 3347, 0]]
+# Doors that are usually closed, and the ticks to open one, timed in game. The map counts every other door as open
+closed_doors:
+  - {ticks: 1, doors: [[3061, 3374, 0], [3038, 3361, 0], [3047, 3357, 0], [3037, 3347, 0]]}
+  - {ticks: 2, doors: [[3284, 2809, 0]]}
 
 # Crossings the plugin doesn't have. The ones with "only" are just for steps whose tag says to use them, as the tag has to explain them
 links:
@@ -115,6 +119,9 @@ spots:
   - why: Your Viggora is in one of three places. It's only worth doing if it's this one, in the Slayer Tower
     steps:
       550: [[3448, 3550, 0]]
+  - why: Inside, as the plugin has the entrance
+    steps:
+      24493: [[3821, 9778, 2]]
   - why: Eluned moves here after Song of the Elves
     steps:
       19898: [[3229, 6062, 0]]
