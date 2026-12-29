@@ -25,8 +25,8 @@ SHORTEST_PATH = "https://raw.githubusercontent.com/Skretzo/shortest-path/HEAD/sr
 HOT_COLD = "https://raw.githubusercontent.com/runelite/runelite/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdLocation.java"
 CROSSINGS = ("transports", "agility_shortcuts", "boats", "ships", "magic_carpets", "teleportation_levers")
 
-# How far to look. You run 2 tiles a tick
-FURTHEST = 200
+# How far to look, and again if nothing reaches a step. You run 2 tiles a tick
+FURTHEST, LAST_RESORT = 200, 320
 # A step lists the teleports within this many ticks of its fastest one, up to MOST of them
 WITHIN, MOST = 45, 24
 # These are limited, so they're only measured for the steps that already list them
@@ -124,18 +124,22 @@ def prepare(*arguments):
 
 
 def measure(job):
-    """Every teleport's route to one step. The plugin often has the wrong floor, so if there's no way there, it tries the others."""
-    step, spots, before = job
-    for floor in (None, 0, 1, 2, 3):
-        routes = measure_to(step, [spot if floor is None else (*spot[:2], floor) for spot in spots], before)
-        if routes:
-            break
-    return step, routes
+    """Every teleport's route to one step. The plugin often has the wrong floor, so if the tag's teleport can't get there, it
+    tries the others, and then further away."""
+    step, spots, before, own = job
+    found = {}
+    for furthest in (FURTHEST, LAST_RESORT):
+        for floor in (None, 0, 1, 2, 3):
+            routes = measure_to(step, [spot if floor is None else (*spot[:2], floor) for spot in spots], before, furthest)
+            if own in routes:
+                return step, routes
+            found = found or routes
+    return step, found
 
 
-def measure_to(step, spots, before):
+def measure_to(step, spots, before, furthest):
     world = WORLDS.get(step, WORLDS[None])
-    distances = world.distances(spots, FURTHEST)
+    distances = world.distances(spots, furthest)
     routes = {}
     for teleport, landings in LANDINGS.items():
         for landing in landings:
@@ -184,6 +188,11 @@ def read_tags():
     return {tag["id"]: tag["text"] for tier in TIERS for tag in json.loads((ROOT / f"tags/{tier}/details.json").read_text(encoding="utf-8"))}
 
 
+def teleport_in(text):
+    """The teleport's name in a tag, without the + or the spellbook's number."""
+    return re.sub(r"^\+?([1-4] )?", "", text.split(":")[0])
+
+
 def report(before, after, lost, tags):
     """Lists the changes, starting with the routes that tags use."""
     changes = []
@@ -192,7 +201,7 @@ def report(before, after, lost, tags):
         for name, route in routes.items():
             old = before.get(step, {}).get(name)
             if old != route:
-                used = re.sub(r"^\+?([1-4] )?", "", text.split(":")[0]) == name.replace(" tablet", "")
+                used = teleport_in(text) == name.replace(" tablet", "")
                 changes.append((not used, old is not None, step, f"{step} {text} | {name}: {old or 'new'} -> {route}" + (" (the tag uses this)" if used else "")))
     for *_, line in sorted(changes):
         print(line)
@@ -216,7 +225,7 @@ def main():
     spots |= {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
     # Sherlock's tasks have no location of their own
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
-    jobs = [(step, places, before.get(step, {})) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
+    jobs = [(step, places, before.get(step, {}), teleport_in(tags.get(step, ""))) for step, places in sorted(spots.items()) if places and (step in before or (step in tags and not any(step in steps for steps in sherlock)))]
 
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
     tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]

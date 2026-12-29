@@ -11,6 +11,8 @@ crossings:
   - {ticks: 6, names: [Jump-over Strange floor 16544]}
   - {ticks: 4, names: [Cross Stepping stone 13504]}
   - {ticks: 15, names: [Open Pyramid entrance 6545, Open Pyramid entrance 6547]}
+  - {ticks: 15, names: [Jump-to Stepping stone 62401]}
+  - {ticks: 6, names: [Exit Cave exit 679]}
 
 # Crossings the plugin doesn't have. The ones with "only" are just for steps whose tag says to use them, as the tag has to explain them
 links:
@@ -24,8 +26,18 @@ links:
   - {from: [3299, 3482, 0], to: [2459, 3110, 0], ticks: 7, only: [10270]}  # Balloon to Castle Wars
   - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 5, only: [21524]}  # Magic mushtree
   - {from: [2764, 9103, 0], to: [2764, 2703, 0], ticks: 3}  # Ladder out of the Ape Atoll dungeon
+  - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 1}  # Lift to Neypotzli, which hasn't been timed
+  - {from: [2637, 4011, 1], to: [2658, 10371, 0], ticks: 1, only: [543]}  # Avalanche to the penguins, which hasn't been timed
+  - {from: [1943, 2757, 0], to: [3001, 3032, 0], ticks: 6, only: [3538]}  # Charter ship to the Shipyard
+  - {from: [1943, 2757, 0], to: [2142, 3122, 0], ticks: 6, only: [741]}  # Charter ship to Port Tyras
+  - {from: [1943, 2757, 0], to: [3702, 3503, 0], ticks: 6, only: [726, 727, 12085]}  # Charter ship to Port Phasmatys
+  - {from: [3703, 3487, 0], to: [3792, 3560, 0], ticks: 6, only: [726, 727, 12085]}  # Boat to Dragontooth Island
+  - {from: [2709, 3209, 0], to: [2703, 3209, 0], ticks: 5}  # Rope swing to Moss Giant Island
+  - {from: [2816, 3083, 0], to: [2817, 3083, 0], ticks: 1}  # Hardwood Grove, which is free after the elite Karamja diary
+  - {from: [2816, 3084, 0], to: [2817, 3084, 0], ticks: 1}
 
-# Steps with an item that opens another way, by its name in the plugin's tables. The jungle bushes need the machete, and the webs a sword
+# Steps with an item that opens another way, by its name in the plugin's tables. The jungle bushes need the machete, and the webs a sword.
+# 4084 is the sled
 items:
   562: MACHETE
   709: MACHETE
@@ -41,6 +53,8 @@ items:
   12095: SLASH
   12134: SLASH
   23144: SLASH
+  12141: "4084"
+  19787: "4084"
 
 # Where players go to fight in the Wilderness. A step within 30 tiles of one is a suicide step from level 20
 busy_places:
@@ -76,9 +90,16 @@ spots:
     steps:
       7300: [[2719, 3304, 0]]
       12079: [[2719, 3304, 0]]
+  - why: The closest tile you can walk to, as the rest isn't on the map
+    steps:
+      598: [[1941, 4429, 3]]
+  - why: You can dig from the other side of the fence
+    steps:
+      12045: [[2380, 3467, 0], [2381, 3468, 0]]
   - why: The way into the dungeon, as the map doesn't have it
     steps:
       19782: [[2651, 3162, 0]]
+      12550: [[3355, 2830, 0]]
       12076: [[2543, 3425, 0]]
       19809: [[2527, 3744, 0]]
       30932: [[1312, 3044, 0]]
@@ -114,10 +135,9 @@ routes:
   - why: Timed in game, and slower than on the map
     steps:
       13: {COMB 2: [17, ne, 26]}
-      657: {PHAR 1: [54, s, null], CAMU 2: [54, s, 109]}
+      657: {CAMU 2: [54, s, 109]}
       660: {CAMU 2: [51, ne, 110]}
-      12099: {PHAR 1: [53, s, null]}
-      746: {CARR tablet: [39, nw, 72, risk], GAME 3: [41, null, null, risk], BOX 7: [41, null, null, risk]}
+      746: {CARR tablet: [39, nw, 72, risk]}
   - why: Uses a climb the map doesn't have, and was faster in game than the next best teleport. The time is an estimate
     steps:
       12100: {MAX D: [30, e, 41], CON 4: [30, e, 41]}
@@ -135,9 +155,4 @@ routes:
   - why: The map has no way from there to the step, so it was measured in parts, or only to the entrance
     steps:
       412: {MAX 6: [2, null, 3], HUNT 1: [2, null, 3], FELDIP: [9, null, 17]}
-      2815: {DIA 9: [74, null, null]}
-      23136: {DIA 9: [74, null, null]}
-      3548: {GLIDE L Undri: [40, null, null]}
-      12110: {TAI BWO: [20, null, null], CON 8: [46, null, null], MAX H: [46, null, null], CKR: [39, null, null], DIA 7: [53, null, null]}
-      12550: {PHAR 2: [12, null, null]}
-      12587: {PHAR 1: [7, null, null], PHAR 2: [39, null, null]}
+      12587: {PHAR 2: [39, null, null]}
