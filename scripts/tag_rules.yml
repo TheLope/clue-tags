@@ -67,7 +67,9 @@ ranking:
     master:
       Combat bracelet: A placeholder for whatever your saved triple step needs
   # What items that aren't for a teleport or a step save, in ticks per clue
-  other_items: {}
+  other_items:
+    hard:
+      Death rune: 0.61  # For Vengeance, from the fight simulations
   # Items that stay if they save the same as another
   other_use:
     elite:
@@ -193,7 +195,7 @@ carried_slots:
   beginner: {below: 48, also: []}
   easy: {below: 48, also: []}
   medium: {below: 48, also: []}
-  hard: {below: 32, also: [39, 55]}
+  hard: {below: 32, also: [39, 47]}
   elite: {below: 32, also: [39, 47]}
   master: {below: 32, also: [39, 47]}
 
@@ -205,9 +207,6 @@ withdraw_order:
   hard: [5, 13, 6, 14, 7, 15, 39, 47]
   elite: [5, 13, 6, 14, 7, 15, 39, 47]
   master: [5, 13, 6, 14, 7, 15, 39, 47]
-
-# Tiers that the layout checks skip. #168 fixes hard's layout, so remove this then
-skip_layout_checks: [hard]
 
 # How many parts each bank tag has, with one empty row between them: the setup and Wilderness items, the extra items,
 # then a last section in elite and master. Easy and medium don't need the empty row, as none of the maxed items touch
@@ -427,6 +426,7 @@ setup_items:
   Ancestral robe bottom: 21024
   Ancestral robe top: 21021
   Anglerfish: 13441
+  Aranea boots: 29806
   Ardougne cloak 4: 13124
   Astral rune: 9075
   Avernic treads (max): 31097
@@ -813,8 +813,10 @@ colours:
 moved_items:
   Combat bracelet:
     master: The teleport crystal is in this spot, to match elite
+  Pendant of Ates:
+    hard: The Death rune is in this spot, to keep the runes together and match master
   Hunter cape(t):
-    hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
+    hard: It's next to the Construction cape. In medium it's in the Steel key ring's spot
   Kandarin headgear 4:
     master: The Strange device is in this spot, to match beginner
 
@@ -845,7 +847,7 @@ bank_groups:
   Graceful set: [11850, 11854, 11852, 11858, 11856, 11860]
 
 # Inventory slots each setup leaves free
-free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
+free_slots: {easy: 4, medium: 4, hard: 4, elite: 4, master: 4}
 
 # The clue or item that is each bank tag's icon
 clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
@@ -940,8 +942,6 @@ versions_change:
     # The capes it does without, and the ones it has instead
     without: [Max cape]
     has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
-    # Unmaxed has the Hunter cape in the 5th slot. #168 fills it in maxed too, so remove this then
-    free_slots: {hard: 4}
     # Items only this version banks for. They go in the first empty slots of the bank tag's extras, then the item it left out
     # of the setup if a tag still uses it
     also_banks:
@@ -955,7 +955,6 @@ versions_change:
       master: [Revenant cave teleport, Hunter cape(t)]
     # Setups that stay as they are until their gear PR (#168 and #170), instead of using the ranking
     keep_setup:
-      hard: [~, Hunter cape(t)]
       master: []
     # Teleports that go to the same place another way, so nothing else in the tag changes
     same_place:
