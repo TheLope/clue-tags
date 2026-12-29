@@ -915,8 +915,8 @@ versions_change:
     setup_swaps:
       easy: [Kharyrll teleport (tablet), Sailors' amulet]
       medium: [Steel key ring, Hunter cape(t)]
-      hard: [Death rune, Royal seed pod, Hunter cape(t)]
-      elite: [Perfected quetzal whistle(i), Ring of shadows, Desert amulet 4, Strength cape(t)]
+      hard: [Ring of dueling, Royal seed pod, Hunter cape(t)]
+      elite: [Perfected quetzal whistle(i), Enchanted lyre(i), Strength cape(t)]
     # Items only this version banks for. They go in the first empty slots of the bank tag's extras
     also_banks:
       easy: [Hunter cape(t)]
