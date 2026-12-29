@@ -5,10 +5,10 @@ The site build and the checks run it, so the unmaxed files aren't in the reposit
 rule or a route.
 
 ```
-python scripts/generate_unmaxed.py                     writes variants/unmaxed, which git ignores
-python scripts/generate_unmaxed.py --routes            also shows each new teleport, and the next best one
-python scripts/generate_unmaxed.py --test              takes away one teleport item at a time, and looks for broken tags
-python scripts/compare_unmaxed.py <commit>    lists what's different in unmaxed from that commit
+python scripts/generate_unmaxed.py           writes variants/unmaxed, which git ignores
+python scripts/generate_unmaxed.py --routes  also shows each new teleport, and the next best one
+python scripts/generate_unmaxed.py --test    looks for broken tags and setups, see below
+python scripts/compare_unmaxed.py <commit>   lists what's different in unmaxed from that commit
 ```
 
 It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
@@ -63,13 +63,21 @@ Everything stays where it is in maxed, apart from what's listed for unmaxed in `
 3. **The new item goes** where similar items stay together, from `groups`. If there are several ways, it's the one that matches
    the other tiers, then the one that moves the fewest items. That can take a chain: in elite, the Enchanted lyre goes where the
    whistle was, and the Strength cape where the lyre was.
-4. **`also_banks`** lists extra items to bank for. They fill the first empty slots after the setup, or go at the end. If
-   that fills the empty row above the next part, everything below moves down a row.
-   `also_banks_wilderness` is the same, but next to the Wilderness items.
+4. **Items to bank for** fill the first empty slots of the extras, or go at the end: the capes in `also_banks`, the items in
+   `step_needs`, and the item that was left out if a tag still uses it. If that fills the empty row above the next part,
+   everything below moves down a row. `also_banks_wilderness` is the same, but next to the Wilderness items.
 
-It stops if a name isn't in `setup_items`. The edge case test also fails if another item would save more in any setup, maxed or unmaxed.
+Beginner only gets the Construction cape, as it has slots to spare.
 
-## What it depends on
+## When it stops
 
 - **A step with no measured route** can't get a new teleport, so the build fails and says which one. The same goes for Sherlock's
   tasks, as their routes are for going back to him. Add the route to `routes.json`.
+- **A name that isn't in `setup_items`** stops the build too.
+
+`--test` also fails in these cases, so the checks on a pull request do:
+
+- **A tag would break without an item.** It takes away one teleport item at a time and looks for mistakes, such as a tag that still
+  highlights it. That finds problems before a setup changes.
+- **A setup could be better,** maxed or unmaxed, because another item would save more.
+- **A skill cape would give a faster route,** but isn't in the bank tag.

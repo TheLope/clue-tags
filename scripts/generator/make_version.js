@@ -6,7 +6,7 @@ import { whatToSwap, whereToPut } from "./choose_setups.js";
 import { readBank, readSetup } from "./file_formats.js";
 import { makeBank, makeSetup } from "./make_setups.js";
 import { makeTags } from "./make_tags.js";
-import { homeCape, nameOf } from "./rules.js";
+import { nameOf } from "./rules.js";
 
 /**
  * version  what it changes, from versions_change in tag_rules.yml. Maxed is {}
@@ -37,27 +37,25 @@ export function betterSwaps(tier, version, { worn, inventory }, { tags, rules, t
   return whatToSwap({ tags: tags[tier], tier, version, worn, inventory: inventory.filter(Boolean), rules, teleports, routes });
 }
 
-/** What a version carries instead of maxed's items, as a chain of items that each take the last one's place. Beginner is always the same. */
+/** What a version carries instead of maxed's items, as a chain of items that each take the last one's place. Beginner isn't ranked, as it has slots to spare. */
 function chooseSwap(tier, version, data) {
   // Temporary, until #170
   if (version.keep_setup?.[tier]) return version.keep_setup[tier];
   const { rules } = data;
   const tiers = Object.keys(rules.ranking.clues);
   if (!version.without?.length || !tiers.includes(tier)) return [];
-  const [from, to] = [nameOf(rules.items.max_cape, rules), nameOf(homeCape(version, rules), rules)];
-  const setupOf = (name) => {
-    const { worn, inventory } = readSetup(data.setups[name]);
-    return { worn, inventory: inventory.map((item) => (item === from ? to : item)) };
-  };
+  // With this version's cape, but before any swap
+  const setupOf = (name) => readSetup(makeSetup(data.setups[name], name, version, [], rules));
   const setup = setupOf(tier);
   const others = tiers.filter((other) => other !== tier).map((other) => setupOf(other).inventory);
   return whereToPut({ inventory: setup.inventory, swaps: betterSwaps(tier, version, setup, data), others, tier, rules });
 }
 
-/** The item that was left out of the setup is in the bank tag too, if a tag still uses it. */
+/** Besides also_banks, the bank tag has what the steps need, and the item that was left out of the setup if a tag still uses it. */
 function bankTagWithExtras(tier, version, chain, data) {
   const { rules, bankTags } = data;
-  const extras = version.also_banks?.[tier] ?? [];
+  const needs = data.tags[tier].flatMap(({ id }) => version.step_needs?.[id] ?? []).map((id) => nameOf(id, rules));
+  const extras = [...(version.also_banks?.[tier] ?? []), ...needs];
   const without = makeBank(bankTags[tier], tier, version, chain, extras, rules);
   const [leftOut] = chain;
   if (!leftOut || extras.includes(leftOut)) return without;

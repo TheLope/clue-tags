@@ -82,5 +82,12 @@ export function makeSetup(text, tier, version, chain, rules) {
   const { inventory } = readSetup(text);
   const missing = [...swaps.keys()].filter((name) => !inventory.includes(name));
   if (missing.length) throw new RulesError(`${tier} setup page: ${missing.join(" and ")} isn't in the inventory, so nothing can take its place`);
-  return mapInventory(text, (entry) => swaps.get(entry.split("/")[0]) ?? entry);
+  // An item that moves keeps its amount, such as Death rune/1025
+  const nameIn = (entry) => entry.split("/")[0];
+  const entries = new Map();
+  mapInventory(text, (entry) => entries.set(nameIn(entry), entry) && entry);
+  return mapInventory(text, (entry) => {
+    const name = swaps.get(nameIn(entry));
+    return name ? entries.get(name) ?? name : entry;
+  });
 }
