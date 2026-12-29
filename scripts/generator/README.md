@@ -25,7 +25,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | `make_details.js` | Decides what each tag becomes. **Start here** |
 | `teleports.js` | Works out what each teleport highlights, from its name and the rules |
 | `file_formats.js` | Reads and writes Clue Details and bank tags |
-| `load.mjs` | Reads the files above, for the two below |
+| `load.mjs` | Reads the rules, times, routes and maxed files, for the two below |
 | `build.mjs` | Writes the unmaxed Clue Details |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 
