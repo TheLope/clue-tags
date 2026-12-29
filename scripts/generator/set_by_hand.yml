@@ -7,6 +7,7 @@ crossings:
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}
   - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}
   - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}
+  - {ticks: 1, names: [Enter Cave exit 11836]}
   - {ticks: 4, names: [Climb-up Slope 62414, Climb-down Slope 62415]}
   - {ticks: 5, names: [Climb-down Ladder 16680]}
   - {ticks: 6, names: [Jump-over Strange floor 16544]}

@@ -52,11 +52,13 @@ estimated are in `set_by_hand.yml`, each with the reason. The [methodology page]
 ```
 python scripts/measure_routes.py          lists the routes that would change, starting with the ones tags use
 python scripts/measure_routes.py --write  also saves them in routes.json
+python scripts/measure_routes.py --networks  lists the steps where a glider, quetzal, mushtree, minecart or portal is faster
 ```
 
 It takes about 2 minutes, and measures every route again on the newest maps from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin)
 and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, with the step locations from Clue Details. `game_map.py` finds the
-way. The checks don't run it, so run it after a game update that changes how you get around.
+way. It runs once a month, and fails if a route has a new time, so you know to look. Run it yourself after a game update that changes how you get
+around. Networks aren't used by themselves, as a tag has to say which stop to pick.
 
 | What changed | What to do |
 | ------------ | ---------- |

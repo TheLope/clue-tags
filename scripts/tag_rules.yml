@@ -49,7 +49,7 @@ rewriting:
 # most ticks per clue. scripts/generator/choose_setups.js does this, and groups decides where the new item goes.
 # ---------------------------------------------------------------------------
 ranking:
-  # How often each step comes up. In master, each type of step is as likely as the others. Its cryptics aren't
+  # How often each step comes up. In master, each type of step is as likely as the others, which Mod Ash confirmed. Its cryptics aren't
   # listed, as you do them with a saved triple step
   clues:
     easy: {steps: 3, out_of: 166}
@@ -188,6 +188,7 @@ maps:
     Civ: [62193676, 0]
     Gorge: [62193676, 9]
     Guild: [62193676, 3]
+    Kast: [62193676, 13]
     Out: [62193676, 6]
     Over: [62193676, 10]
     Sunset: [62193676, 2]

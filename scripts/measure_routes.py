@@ -3,6 +3,7 @@
 
     python scripts/measure_routes.py          lists what would change
     python scripts/measure_routes.py --write  also saves it
+    python scripts/measure_routes.py --networks  lists the steps where a glider, quetzal, mushtree, minecart or portal is faster
 
 It downloads the newest maps and step locations, and takes a few minutes. What the maps get wrong or don't have is in
 generator/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection.
@@ -11,6 +12,7 @@ generator/set_by_hand.yml, which always wins. Needs PyYAML and an internet conne
 import argparse
 import json
 import re
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import yaml
@@ -24,6 +26,10 @@ GPS = "https://raw.githubusercontent.com/PauloAguiar/runelite-gps-plugin/HEAD/sr
 SHORTEST_PATH = "https://raw.githubusercontent.com/Skretzo/shortest-path/HEAD/src/main/resources"
 HOT_COLD = "https://raw.githubusercontent.com/runelite/runelite/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdLocation.java"
 CROSSINGS = ("transports", "agility_shortcuts", "boats", "ships", "magic_carpets", "teleportation_levers")
+# You can go from any stop to any other. Only used with --networks, as a tag has to say which stop to pick
+NETWORKS = ("gnome_gliders", "quetzals", "magic_mushtrees", "minecarts", "teleportation_portals", "mountain_guides")
+# Choosing a stop, if the plugin has no time for the whole trip
+NETWORK_TICKS = 6
 
 # How far to look, and again if nothing reaches a step. You run 2 tiles a tick
 FURTHEST, LAST_RESORT = 200, 320
@@ -62,6 +68,15 @@ def crossings(tables, by_hand, step=None):
         ticks = next((entry["ticks"] for entry in by_hand["crossings"] if name in entry["names"]), int(row["Duration"] or 1))
         found.append((start, end, 2 * ticks))
     return found
+
+
+def network_crossings(rows):
+    """Every way between the stops of one network. Some rows are a whole trip, and others only a stop to leave from or to arrive at."""
+    rows = [row for row in rows if not row.get("Items")]
+    stops = [(place(row["Origin"]), place(row["Destination"]), row["Duration"]) for row in rows]
+    trips = [(start, end, ticks) for start, end, ticks in stops if start and end]
+    trips += [(start, end, ticks) for start, no_end, _ in stops if start and not no_end for no_start, end, ticks in stops if end and not no_start]
+    return [(start, end, 2 * int(ticks or NETWORK_TICKS)) for start, end, ticks in trips if start != end]
 
 
 def read_spots(clues, hot_cold):
@@ -114,13 +129,14 @@ def risk(landing, spots, busy):
 
 def prepare(*arguments):
     """Each process keeps the maps, as they're too big to send along with every step."""
-    global WORLDS, LANDINGS, BUSY
-    maps, tables, by_hand, LANDINGS = arguments
+    global WORLDS, LANDINGS, BUSY, NETWORK_ONLY
+    maps, tables, by_hand, LANDINGS, networks = arguments
+    NETWORK_ONLY = bool(networks)
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
     slow = {tuple(door): 2 * entry["ticks"] for entry in by_hand["closed_doors"] for door in entry["doors"]}
     # Most steps share a world. The ones with an item or a link of their own get another
     special = {*by_hand["items"], *(step for link in by_hand["links"] for step in link.get("only", []))}
-    WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step), slow) for step in [None, *special]}
+    WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step) + networks, slow) for step in [None, *special]}
     BUSY = by_hand["busy_places"]
 
 
@@ -128,6 +144,10 @@ def measure(job):
     """Every teleport's route to one step. The plugin often has the wrong floor, so if the tag's teleport can't get there, it
     tries the others, and then further away."""
     step, spots, before, own = job
+    if NETWORK_ONLY:
+        # Only faster ways matter, so there's no need to look further than the tag goes now
+        now = before.get(own)
+        return step, measure_to(step, spots, before, 2 * now[0]) if now else {}
     found = {}
     for furthest in (FURTHEST, LAST_RESORT):
         for floor in (None, 0, 1, 2, 3):
@@ -211,11 +231,28 @@ def report(before, after, lost, tags):
         print(f"{step} {tags.get(step, '')} | {name}: the map has no way there any more, so it keeps its old time. If it's right, add it to set_by_hand.yml")
     timed = sum(before.get(step, {}).get(name, [None])[0] != route[0] for step, routes in after.items() for name, route in routes.items())
     print(f"{sum(map(len, after.values()))} routes, {len(changes)} changed: {timed} have a new time, and the rest only another direction or distance.")
+    return timed
+
+
+def report_networks(before, measured, own, teleports, tags):
+    """Lists where a network makes a teleport faster than what the tag uses now. You might not have the teleport in that tier."""
+    for step, routes in measured.items():
+        now = before.get(step, {}).get(own.get(step))
+        if not now:
+            continue
+        total = {name: route[0] + teleports[name]["ticks"] for name, route in routes.items() if teleports[name]["uses"] not in LIMITED}
+        usual = {name: route[0] + teleports[name]["ticks"] for name, route in before[step].items()}
+        faster = {name: ticks for name, ticks in total.items() if ticks < min(usual[own[step]], usual.get(name, ticks + 1))}
+        if faster:
+            best = ", ".join(f"{name} {faster[name]}" for name in sorted(faster, key=faster.get)[:5])
+            print(f"{step} {tags[step]} takes {usual[own[step]]} ticks | with a network: {best}")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Measures how far each step is from each teleport.")
     parser.add_argument("--write", action="store_true", help="save the changes")
+    parser.add_argument("--check", action="store_true", help="fail if a route has a new time")
+    parser.add_argument("--networks", action="store_true", help="list the steps where a glider, quetzal, mushtree, minecart or portal is faster")
     options = parser.parse_args()
 
     by_hand = yaml.safe_load((GENERATOR / "set_by_hand.yml").read_text(encoding="utf-8"))
@@ -234,19 +271,26 @@ def main():
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
     tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]
     landings = {name: [tuple(spot) for spot in teleport["lands"]] for name, teleport in teleports.items() if "lands" in teleport}
-    with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings)) as pool:
+    networks = []
+    if options.networks:
+        networks = [trip for name in NETWORKS for trip in network_crossings(read_table(download(f"{GPS}/transports/{name}.tsv")))]
+    with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings, networks)) as pool:
         measured = dict(pool.map(measure, jobs, chunksize=8))
 
+    if options.networks:
+        return report_networks(before, measured, own, teleports, tags)
     fixed = {}
     for entry in by_hand["routes"]:
         for step, routes in entry["steps"].items():
             fixed.setdefault(step, {}).update(routes)
     after, lost = new_routes(measured, before, fixed, teleports, own)
-    report(before, after, lost, tags)
+    timed = report(before, after, lost, tags)
+    if options.check and timed:
+        return "The map or a location changed. Run python scripts/measure_routes.py --write to update routes.json, and check if a tag should change."
     if options.write:
         write_routes(after)
         print("Saved. Run python scripts/compare_unmaxed.py HEAD to see which unmaxed files change.")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
