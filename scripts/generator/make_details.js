@@ -233,7 +233,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     const buttons = [...openingTab(choice), ...(teleport.buttons ?? [])].map(button)
       .concat((tag.widgetIds ?? []).filter((w) => w.componentId !== widgets.equipment_tab && !oldButtons.includes(JSON.stringify(w))));
 
-    notes.push({ id: tag.id, tier, from: tag.text, to: format(text), ticks: choice.ticks, next: found.find((option) => option !== choice) });
+    notes.push({ id: tag.id, tier, from: tag.text, to: format(text), ticks: choice.ticks, next: found.find((option) => option !== choice), noDirection: needsDirection(tag, parts, choice) });
     return write(tag, text, itemIds, buttons, suicide ? rules.wilderness_colour : tag.color);
   }
 
@@ -243,17 +243,28 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return itemIds.some((item) => worn.has(item)) ? [widgets.equipment_tab] : [];
   }
 
+  /** Whether both teleports land in the same place. If the new route has no direction or distance, there's no way to tell. */
+  function sameLanding(tag, parts, { direction, distance }) {
+    const [, oldDirection, oldDistance] = routes[tag.id][keyOf(tag, parts)] ?? [];
+    return (direction !== null || distance !== null) && oldDirection === direction && oldDistance === distance;
+  }
+
+  /** Whether the tag gives a direction that could now be wrong, as the new route doesn't have one. */
+  function needsDirection(tag, parts, choice) {
+    return !choice.direction && parts.words.some((word) => COMPASS.test(word)) && !sameLanding(tag, parts, choice);
+  }
+
   /** Words about the step stay, words about the way there go, and the direction is worked out again. */
   function rewriteWords(tag, parts, choice) {
     let words = parts.words.filter((word) => !rewriting.route_words.includes(word.replace("+", "")));
     // If it's all the tag says, it's the step
     if (!words.length) words = parts.words;
 
-    const [, oldDirection, oldDistance] = routes[tag.id][keyOf(tag, parts)] ?? [];
-    const sameLanding = oldDirection === choice.direction && oldDistance === choice.distance;
-    if (!sameLanding && words.some((word) => COMPASS.test(word))) {
+    const [, , oldDistance] = routes[tag.id][keyOf(tag, parts)] ?? [];
+    const landsElsewhere = !sameLanding(tag, parts, choice);
+    if (landsElsewhere && words.some((word) => COMPASS.test(word))) {
       words = words.map((word) => (COMPASS.test(word) ? choice.direction ?? word : word));
-    } else if (!sameLanding && choice.direction && (oldDistance ?? 0) <= rewriting.close_by && choice.distance > rewriting.far_away) {
+    } else if (landsElsewhere && choice.direction && (oldDistance ?? 0) <= rewriting.close_by && choice.distance > rewriting.far_away) {
       words = [choice.direction, ...words];
     }
 
