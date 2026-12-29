@@ -13,6 +13,8 @@ import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
 const NO_ITEM = ["House", "Spell"];
+// These are limited, so they only count for the steps whose tags use them
+const LIMITED = ["Minigame", "Boat"];
 const hasPlus = (words) => words.some((word) => word.startsWith("+"));
 
 /** Puts a + on the first word that isn't a direction. */
@@ -30,7 +32,7 @@ function addPlus(words) {
  * rules      tag_rules.yml
  * teleports  from describe in teleports.js
  * routes     routes.json
- * Returns the new tags, and a note on each one that got another teleport, or couldn't.
+ * Returns the new tags, a note on each one that got another teleport, or couldn't, and betterTeleport to compare a tag with.
  */
 export function makeDetails({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items, widgets, costs, rewriting } = rules;
@@ -51,7 +53,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
   const packKit = (kit, cape) => kitOrder.flatMap((item) => (item === "cape" ? cape : kit.includes(item) ? [item] : []));
 
   // The tags show which items are worn, as they highlight the equipment tab
-  const worn = new Set(tags.filter((tag) => tag.widgetIds?.some((w) => w.componentId === widgets.equipment_tab)).flatMap((tag) => tag.itemIds ?? []));
+  const notWorn = [items.max_cape, items.spade, ...rules.start_items];
+  const worn = new Set(tags.filter((tag) => tag.widgetIds?.some((w) => w.componentId === widgets.equipment_tab)).flatMap((tag) => tag.itemIds ?? []).filter((item) => !notWorn.includes(item)));
 
   // The Kandarin headgear is for going back to Sherlock, so it isn't shown if you don't have it
   const hidden = Object.values(teleports).filter(isMissing).flatMap((teleport) => (teleport.items ?? []).flat()).filter((item) => rules.start_items.includes(item));
@@ -176,7 +179,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return Object.entries(routes[tag.id] ?? {}).flatMap(([key, [run, direction, distance, wilderness]]) => {
       const suicide = !notWilderness && Boolean(parts.degear || wilderness === "suicide" || (wilderness && alwaysSuicide));
       const teleport = inBook(teleports[key], suicide);
-      const needsItem = !NO_ITEM.includes(teleport.uses);
+      const isOwn = LIMITED.includes(teleport.uses) && key === keyOf(tag, parts);
+      const needsItem = !NO_ITEM.includes(teleport.uses) && !isOwn;
       const itemIds = itemsFor(teleport);
       const time = timeOf(teleport, run, spellbook, costs);
 
@@ -201,10 +205,11 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
   }
 
   /** The faster one wins, even by a tick. On an exact tie, use something in the inventory, as it needs no tab change. */
-  function fastest(found) {
+  function compare(a, b) {
     const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
-    return [...found].sort((a, b) => cost(a) - cost(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab)[0];
+    return cost(a) - cost(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab;
   }
+  const fastest = (found) => [...found].sort(compare)[0];
 
   /** Returns nothing if there's no other way. */
   function reroute(tag, parts) {
@@ -300,5 +305,15 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     notes.push({ id: tag.id, tier, from: tag.text, to: null });
     return { ...tag, text: `No route: ${tag.text}` };
   });
-  return { tags: result, notes };
+  /** The teleport that should replace the tag's own one, if there is one. Sherlock's steps are done together, so they aren't compared. */
+  function betterTeleport(tag) {
+    const parts = parse(tag.text);
+    if (!parts.hasDirections || parts.unobtainable || isForSherlock(tag.id, rules)) return undefined;
+    const found = options(tag, parts).filter((option) => parts.degear || !option.suicide);
+    const now = found.find(({ key }) => key === keyOf(tag, parts));
+    const best = fastest(found);
+    return now && compare(best, now) < 0 ? { now, best } : undefined;
+  }
+
+  return { tags: result, notes, betterTeleport };
 }

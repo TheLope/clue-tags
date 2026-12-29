@@ -3,6 +3,7 @@
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
+#   slower_on_purpose   Tags that don't use the teleport that looks fastest
 #   optional_steps      Steps whose items aren't in the bank tag: Sherlock tasks and master cryptics
 #   never_highlighted   Items in a bank tag that no tag uses
 #   moved_items         Items in a different inventory spot in some tiers
@@ -304,6 +305,20 @@ upstairs: [
   19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
   511, 531, 546, 561
 ]
+
+# Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
+# test compares every other step
+slower_on_purpose:
+  591: It passes the house pool
+  592: Faster when timed in game, through the shortcut
+  660: Until #170, which uses CAMU 2
+  713: It passes the house pool
+  3575: Heckel Funch is upstairs, which the map doesn't count
+  3579: You bank at the Crafting Guild first, as you can't take gear to Entrana
+  3618: MAX 6 shares 5 teleports a day with steps that save more
+  7303: Faster when timed in game
+  12581: Faster when timed in game
+  24493: It lands inside the Sisterhood Sanctuary, and the others are only measured to the entrance
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]

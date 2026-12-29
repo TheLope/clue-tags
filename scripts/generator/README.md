@@ -104,5 +104,8 @@ Beginner only gets the Construction cape, as it has slots to spare.
 
 - **A tag would break without an item.** It takes away one teleport item at a time and looks for mistakes, such as a tag that still
   highlights it. That finds problems before a setup changes.
+- **Another teleport looks faster** than the one a maxed tag uses, or just as fast without a tab change. If the tag is right, add the
+  step to `slower_on_purpose` in `tag_rules.yml` with the reason. Minigames and boats are limited, so it doesn't suggest them, and a
+  step with no measured route can't be compared.
 - **A setup could be better,** maxed or unmaxed, because another item would save more.
 - **A skill cape would give a faster route,** but isn't in the bank tag.

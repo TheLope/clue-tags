@@ -34,6 +34,17 @@ for (const [name, version] of Object.entries({ maxed: { has: ["Max cape"] }, unm
   }
 }
 
+// Every maxed tag should use the fastest teleport, unless slower_on_purpose says why not
+for (const tier of tiers) {
+  const { betterTeleport } = detailsFor(tier, { has: ["Max cape"] }, readBank(data.bankTags[tier], rules.carried_slots[tier]), data);
+  for (const tag of tags[tier]) {
+    const better = betterTeleport(tag);
+    const isListed = tag.id in rules.slower_on_purpose;
+    if (better && !isListed) report("another teleport looks faster", `${tier} ${tag.id}: ${tag.text} takes ${better.now.ticks} ticks, and ${better.best.key} takes ${better.best.ticks}`);
+    if (!better && isListed) report("is in slower_on_purpose, but nothing looks faster", `${tier} ${tag.id}: ${tag.text}`);
+  }
+}
+
 // A skill cape that isn't in a bank tag shouldn't give a faster route
 const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
 for (const tier of tiers) {
