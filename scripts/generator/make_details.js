@@ -121,7 +121,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return worthBankingFor(tag, parts, teleport) ? write(tag, { ...parts, banks: true }, itemIds, buttons) : reroute(tag, parts);
   }
 
-  /** This version can carry something maxed doesn't, such as the Skills necklace in master. Maxed has the capes' teleports too. */
+  /** This version can carry something maxed doesn't, such as the Sailors' amulet in easy. Maxed has the capes' teleports too. */
   function newItemIsFaster(tag, parts) {
     if (parts.degear || !parts.hasDirections) return false;
     const found = options(tag, parts);
