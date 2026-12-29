@@ -8,13 +8,11 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
-import { canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
+import { LIMITED, canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
 import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
 const NO_ITEM = ["House", "Spell"];
-// These are limited, so they only count for the steps whose tags use them
-const LIMITED = ["Minigame", "Boat"];
 const hasPlus = (words) => words.some((word) => word.startsWith("+"));
 
 /** Puts a + on the first word that isn't a direction. */

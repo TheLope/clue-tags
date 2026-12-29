@@ -6,7 +6,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { parse } from "./file_formats.js";
-import { canHave, homeCape, nameOf, within } from "./rules.js";
+import { LIMITED, canHave, homeCape, nameOf, within } from "./rules.js";
 import { inBook, keyOf, timeOf } from "./teleports.js";
 
 const COLUMNS = 4;
@@ -39,9 +39,8 @@ function timesTo(tag, own, tier, version, { rules, teleports, routes }) {
     const { uses } = teleport;
     const time = timeOf(teleport, run, rules.spellbook[tier], rules.costs);
     if (wilderness === "suicide" || !time) continue;
-    // Minigames and boats are limited, so they only count for the steps whose tags use them
-    if (["House", "Spell"].includes(uses) || (["Minigame", "Boat"].includes(uses) && key === own)) times.withoutItem = Math.min(times.withoutItem, time.ticks);
-    else if (!["Minigame", "Boat"].includes(uses) && canHave(uses, version, rules)) times.withItem[uses] = Math.min(times.withItem[uses] ?? Infinity, time.ticks);
+    if (["House", "Spell"].includes(uses) || (LIMITED.includes(uses) && key === own)) times.withoutItem = Math.min(times.withoutItem, time.ticks);
+    else if (!LIMITED.includes(uses) && canHave(uses, version, rules)) times.withItem[uses] = Math.min(times.withItem[uses] ?? Infinity, time.ticks);
   }
   return times;
 }
