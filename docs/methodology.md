@@ -460,7 +460,6 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
-| Elite  | 19791 | `MAX I: climb Bang` | 39 | Watchtower Teleport, Yanille | 36 | The tunnel under the wall hasn't been timed in game yet |
 | Master | 583   | `ETC 1: Dance` | 119 | Eternal teleport crystal, Prifddinas | 113 | It hasn't been compared in game yet |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |

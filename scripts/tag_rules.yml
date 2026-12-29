@@ -319,12 +319,10 @@ slower_on_purpose:
   3497: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
   3498: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
   3575: Heckel Funch is upstairs, which the map doesn't count
-  3579: You bank at the Crafting Guild first, as you can't take gear to Entrana
+  3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
   3618: MAX 6 shares 5 teleports a day with steps that save more
   7303: Faster when timed in game
   12581: Faster when timed in game
-  19791: YANIL looks faster on the map, but the tunnel under Yanille's wall hasn't been timed
-  24493: It lands inside the Sisterhood Sanctuary, and the others are only measured to the entrance
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
