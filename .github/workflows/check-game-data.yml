@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/check-game-data.yml
       - scripts/check_game_data.py
+      - scripts/generate_unmaxed.py
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - run: pip install pyyaml
 

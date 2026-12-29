@@ -1,0 +1,75 @@
+// Looks for edge cases, by taking away one teleport item at a time from maxed and unmaxed. Run it with python scripts/generate_unmaxed.py --test.
+//
+// It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item.
+
+import { banks, make, rules, tags, teleports, tiers } from "./load.mjs";
+import { format, parse, serialise } from "./file_formats.js";
+
+const versions = { maxed: {}, unmaxed: rules.versions_change.unmaxed };
+const problems = new Map();
+const report = (problem, where) => problems.set(problem, [...(problems.get(problem) ?? []), where]);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const hasDuplicates = (list = []) => new Set(list.map((entry) => JSON.stringify(entry))).size !== list.length;
+
+// Taking nothing away shouldn't change anything
+for (const tier of tiers) {
+  for (const tag of tags[tier]) if (format(parse(tag.text)) !== tag.text) report("can't be read and written back", tag.text);
+  if (serialise(make(tier, {}, banks.maxed[tier]).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+}
+
+const isKnown = (name, version) => {
+  const plain = name.replace(/^[1-4] /, "");
+  return plain in teleports || `${plain} tablet` in teleports || /^(BOAT|BANK|GLIDE)/.test(plain) || Object.values(version.same_place ?? {}).includes(plain);
+};
+
+/** Everything that can be wrong with a tag that changed. */
+function check(tag, before, tier, version, where) {
+  const items = tag.itemIds ?? [];
+  const [parts, old] = [parse(tag.text), parse(before.text)];
+  if (format(parts) !== tag.text || /undefined|null| {2}|:\s*$/.test(tag.text)) report("broken text", where);
+  if (hasDuplicates(items) || hasDuplicates(tag.widgetIds)) report("highlights something twice", where);
+  if (version.without.includes("Max cape") && items.includes(rules.items.max_cape)) report("highlights the Max cape without having it", where);
+  if (old.degear && !parts.degear) report("doesn't degear any more", where);
+  if (parts.degear && !/entrana|naked/i.test(tag.text) && tag.color !== rules.wilderness_colour) report("risky, but not red", where);
+  if (parts.banks && !old.banks && parts.words.some((word) => word.startsWith("+"))) report("has two + signs", where);
+  if (/^[1-4] /.test(parts.teleport) && rules.spellbook[tier] === 1) report("needs Spellbook Swap, which isn't on this spellbook", where);
+  if (parts.teleport !== old.teleport && !isKnown(parts.teleport, version)) report("unknown teleport", where);
+}
+
+const notItems = ["House", "Spell", "Minigame", "Boat", "Max cape", "Construction cape"];
+const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.uses))].filter((name) => !notItems.includes(name));
+// The sword also cuts webs, so some steps need it whichever way you get there. Falo can ask for the hilt, and the scroll book has
+// its own Revenant cave teleports
+const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll"];
+const onlyWay = new Map();
+let changed = 0;
+
+for (const [name, base] of Object.entries(versions)) {
+  for (const item of uses) {
+    const version = { ...base, without: [...(base.without ?? []), item], has: (base.has ?? []).filter((other) => other !== item) };
+    const gone = new Set(Object.values(teleports).filter((teleport) => teleport.uses === item).flatMap((teleport) => (teleport.items ?? []).flat()));
+    const left = (items) => new Set([...items].filter((id) => !gone.has(id)));
+    for (const tier of tiers) {
+      const { all, carried } = banks[name][tier];
+      make(tier, version, { all: left(all), carried: left(carried) }).tags.forEach((tag, i) => {
+        const before = tags[tier][i];
+        const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
+        if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
+        const reachable = before.text.includes(": ") && !parse(before.text).unobtainable;
+        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
+        if (same(tag, before)) return;
+        changed += 1;
+        check(tag, before, tier, version, where);
+      });
+    }
+  }
+}
+
+for (const [problem, list] of problems) {
+  console.log(`${problem}: ${list.length}`);
+  for (const where of list.slice(0, 10)) console.log(`    ${where}`);
+}
+console.log(`Took away ${uses.length} items one at a time, which changed ${changed} tags: ${problems.size ? `${problems.size} kinds of problem` : "no problems"}.`);
+console.log(`${onlyWay.size} steps have no other measured route when their item is gone.`);
+if (process.argv.includes("--list")) for (const step of onlyWay.values()) console.log(`    ${step}`);
+process.exit(problems.size ? 1 : 0);

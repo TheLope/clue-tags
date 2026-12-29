@@ -18,6 +18,8 @@ from pathlib import Path
 
 import yaml
 
+import generate_unmaxed
+
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 RULES = yaml.safe_load((Path(__file__).resolve().parent / "tag_rules.yml").read_text(encoding="utf-8"))
 
@@ -28,13 +30,12 @@ VARIANTS = ("maxed", "unmaxed")
 
 # RuneLite component ids are (interface id << 16) | child id
 SPELLBOOK, JEWELLERY_BOX, SCROLL_BOOK = 218, 590, 597
-MAGIC_TAB, EMOTE_TAB, EQUIPMENT_TAB, MUSIC_TAB = 10747962, 10747946, 10747960, 10747947
-SPELLBOOK_SWAP, SWAP_MENU = 14286997, 14352385
+EMOTE_TAB, MUSIC_TAB = 10747946, 10747947
+MAGIC_TAB, EQUIPMENT_TAB, SPELLBOOK_SWAP, SWAP_MENU = (RULES["widgets"][name] for name in ("magic_tab", "equipment_tab", "spellbook_swap", "swap_menu"))
 
-SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
-WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
-KANDARIN_HEADGEAR = 13140
-CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
+SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, WEBWEAVER_BOW = (RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "webweaver_bow"))
+WILDERNESS_SWORD, KANDARIN_HEADGEAR = 13111, 13140
+CAPES = {"maxed": {RULES["items"]["max_cape"]}, "unmaxed": {RULES["items"]["construction_cape"], RULES["items"]["diary_cape"]}}
 WORN_MAX_CAPE = 13342
 # You can leave the Wilderness with the cape you came with
 HUNTER_CAPE = 9949
@@ -60,7 +61,7 @@ def changes(variant, table):
 
 
 def path_for(variant, relative):
-    """The unmaxed site only holds the files that differ from maxed."""
+    """The unmaxed site only holds the files that differ from maxed. Its tags are generated first."""
     if variant != "maxed":
         overlay = ROOT / "variants" / variant / relative
         if overlay.exists():
@@ -692,6 +693,7 @@ def check_quotes(all_tags):
 
 
 def main():
+    generate_unmaxed.generate()
     all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
     faq = (ROOT / "docs/faq.md").read_text(encoding="utf-8-sig")
     for (variant, tier), tags in all_tags.items():

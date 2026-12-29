@@ -19,6 +19,8 @@ from collections import defaultdict
 
 import yaml
 
+import generate_unmaxed
+
 from check_tags import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
@@ -179,6 +181,7 @@ def check_setups(source):
 
 
 def main():
+    generate_unmaxed.generate()
     all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
     item_source = download(f"{GAMEVAL}/ItemID.java")
     items = java_constants(item_source)

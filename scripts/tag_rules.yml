@@ -1,4 +1,5 @@
-# Lookup tables and exceptions for check_tags.py.
+# Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
+# work out the unmaxed tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
@@ -7,7 +8,7 @@
 #   moved_items         Items in a different inventory spot in some tiers
 #   free_slots          Free slots in each tier
 #   minigame_limit      The most minigame teleport steps in a tier
-#   versions_change     What unmaxed does differently
+#   versions_change     What unmaxed does without, and does differently
 #
 # This script doesn't compare routes, so these are on the methodology page instead:
 #   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
@@ -24,8 +25,46 @@ exceptions:
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
 
 # ---------------------------------------------------------------------------
+# Generated tags: how a tag is rewritten when its teleport isn't available. See scripts/generator/README.md.
+# ---------------------------------------------------------------------------
+rewriting:
+  # Words about the way there, which go when the teleport changes. Everything else is about the step
+  route_words: [balloon, exit, gate, portal, around, gp, row, cart]
+  # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
+  close_by: 10
+  far_away: 20
+  # Steps whose routes in routes.json go back to Sherlock, not to where his task is
+  sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
+  # These tiers always suicide in the Wilderness, as their setups cost more to lose
+  always_suicide: [elite, master]
+  # A - that isn't for the Wilderness
+  not_wilderness: [entrana, naked]
+
+# ---------------------------------------------------------------------------
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
 # ---------------------------------------------------------------------------
+
+# Ids that several rules use
+items:
+  spade: 952
+  strange_device: 19939
+  scroll_book: 21389
+  max_cape: 13280
+  construction_cape: 9790
+  diary_cape: 13069
+  webweaver_bow: 27652
+widgets:
+  magic_tab: 10747962
+  equipment_tab: 10747960
+  spellbook_swap: 14286997
+  swap_menu: 14352385
+  teleport_to_boat: 14286931
+
+# What a choice between two teleports costs, in ticks. The methodology page explains each
+costs:
+  bank_trip: 10
+  put_away: 1  # Putting a teleport item back later, if you only banked for that
+  spellbook_swap: 4
 
 # Steps in each tier. Update this when a clue step is added to the game.
 steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283}
@@ -94,6 +133,7 @@ maps:
     Cam: [62193676, 4]
     Civ: [62193676, 0]
     Gorge: [62193676, 9]
+    Guild: [62193676, 3]
     Out: [62193676, 6]
     Over: [62193676, 10]
     Sunset: [62193676, 2]
@@ -104,6 +144,7 @@ maps:
 
 # Bank tag slots that hold the worn and carried items
 carried_slots:
+  beginner: {below: 48, also: []}
   easy: {below: 48, also: []}
   medium: {below: 48, also: []}
   hard: {below: 32, also: [39, 55]}
@@ -154,7 +195,7 @@ spellbooks:
   4: [14286961, 14287000]
   3: [14287001, 14287030]
 # The spellbook each tier is on. Tags with no number use this one.
-spellbook: {easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
+spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 
 # Items that go to the same place as a spell, so the spell isn't highlighted
 spell_items:
@@ -231,13 +272,13 @@ scrolls:
 charged:
   Ring of dueling: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
   Games necklace: [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]
-  Amulet of glory: [1706, 1708, 1710, 1712, 11976, 11978]
-  Skills necklace: [11105, 11107, 11109, 11111, 11968, 11970]
-  Combat bracelet: [11118, 11120, 11122, 11124, 11972, 11974]
+  Amulet of glory: [11978, 11976, 1712, 1710, 1708, 1706]
+  Skills necklace: [11968, 11970, 11105, 11107, 11109, 11111]
+  Combat bracelet: [11972, 11974, 11118, 11120, 11122, 11124]
   Ring of wealth: [11980, 11982, 11984, 11986, 11988]
   Necklace of passage: [21146, 21149, 21151, 21153, 21155]
   Burning amulet: [21166, 21169, 21171, 21173, 21175]
-  Digsite pendant: [11190, 11191, 11192, 11193, 11194]
+  Digsite pendant: [11194, 11193, 11192, 11191, 11190]
   Pharaoh's sceptre: [9044, 26948, 26950]
   Abyssal bracelet: [11095, 11097, 11099, 11101, 11103]
   Ring of returning: [21129, 21132, 21134, 21136, 21138]
@@ -436,6 +477,7 @@ setup_items:
 # Items next to the setup in a bank tag, that aren't carried
 next_to_setup:
   beginner:
+    11240: Young impling jar, to loot between clues
     25139: Bone fragments, to recharge the Skull sceptre
   easy:
     11242: Gourmet impling jar, to loot between clues
@@ -817,3 +859,22 @@ versions_change:
         9949: Hunter cape
         11852: Graceful cape, for 625
         21802: Revenant cave teleport
+    # The capes it does without, and the ones it has instead
+    without: [Max cape]
+    has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
+    # Items left out of one tier's setup, to make room for something else
+    leaves_out: {medium: [Steel key ring]}
+    # Teleports that go to the same place another way, so nothing else in the tag changes
+    same_place:
+      MAX A: CON 1
+      MAX B: CON 2
+      MAX C: CON 3
+      MAX D: CON 4
+      MAX E: CON 5
+      MAX F: CON 6
+      MAX G: CON 7
+      MAX H: CON 8
+      MAX I: CON 9
+      MAX J: CON A
+      MAX K: 1 BOAT
+      CRAFT: BANK
