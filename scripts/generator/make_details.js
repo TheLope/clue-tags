@@ -60,7 +60,6 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
   /** The key of a tag's teleport in teleports.json. A tablet says the same as its spell. */
   function keyOf(tag, parts) {
-    if (parts.teleport.startsWith("GLIDE")) return "POD";
     const tablet = `${parts.teleport} tablet`;
     return (teleports[tablet]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)) ? tablet : parts.teleport;
   }
