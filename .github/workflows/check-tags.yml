@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: 22
 
-      - run: pip install mkdocs-material mkdocs-macros-plugin
+      - run: pip install -r requirements.txt
 
       - name: Generate the changelog
         run: python scripts/changelog.py

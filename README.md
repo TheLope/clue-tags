@@ -73,7 +73,7 @@ The unmaxed Clue Details aren't in the repository. They're generated from the ma
 Build the whole site locally with [Node.js](https://nodejs.org) installed, and:
 
 ```
-pip install mkdocs-material mkdocs-macros-plugin
+pip install -r requirements.txt
 scripts/build.sh
 ```
 
