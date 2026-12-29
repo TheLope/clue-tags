@@ -1,6 +1,6 @@
-// Writes the unmaxed Clue Details, bank tags and setup pages. Run it with python scripts/generate_unmaxed.py. With --routes, it also shows each new teleport and the next best one.
+// Runs the generator and saves the unmaxed files. Run it with python scripts/generate_unmaxed.py. With --routes, it also shows each new teleport and the next best one.
 //
-// It writes nothing and exits with 1 if a step can't be reached.
+// It saves nothing and exits with 1 if a step can't be reached.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
