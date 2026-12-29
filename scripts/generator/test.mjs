@@ -2,11 +2,12 @@
 //
 // It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item.
 
-import { banks, make, maxedBanks, maxedSetups, rules, tags, teleports, tiers } from "./load.mjs";
+import { banks, betterSwaps, inventories, make, maxedBanks, maxedSetups, rules, setups, tags, teleports, tiers, unmaxed } from "./load.mjs";
+import { inventoryOf } from "./choose_setups.js";
 import { makeBank, makeSetup } from "./make_setups.js";
 import { format, parse, serialise } from "./file_formats.js";
 
-const versions = { maxed: {}, unmaxed: rules.versions_change.unmaxed };
+const versions = { maxed: {}, unmaxed };
 const problems = new Map();
 const report = (problem, where) => problems.set(problem, [...(problems.get(problem) ?? []), where]);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -18,6 +19,15 @@ for (const tier of tiers) {
   if (serialise(make(tier, {}, banks.maxed[tier]).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
   if (makeBank(maxedBanks[tier], tier, {}, rules) !== maxedBanks[tier].trim()) report("nothing was taken away, but the bank tag changes", tier);
   if (makeSetup(maxedSetups[tier], tier, {}, rules) !== maxedSetups[tier]) report("nothing was taken away, but the setup changes", tier);
+}
+
+// Both setups should carry the items that save the most
+for (const tier of Object.keys(inventories)) {
+  const [maxedInventory, unmaxedInventory] = [inventories[tier], inventoryOf(setups[`docs/bank/data/${tier}.yml`])];
+  for (const [name, version, inventory] of [["maxed", { without: [], has: ["Max cape"] }, maxedInventory], ["unmaxed", unmaxed, unmaxedInventory]]) {
+    const [swap] = betterSwaps(tier, version, inventory);
+    if (swap) report("another item would save more", `${name} ${tier}: ${swap.add} instead of ${swap.drop} saves ${swap.saves.toFixed(2)} ticks per clue`);
+  }
 }
 
 const isKnown = (name, version) => {

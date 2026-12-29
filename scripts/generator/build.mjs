@@ -4,10 +4,10 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { banks, bankTags, folder, make, root, rules, setups, tags, tiers } from "./load.mjs";
+import { banks, bankTags, folder, make, root, setups, tags, tiers, unmaxed } from "./load.mjs";
 import { serialise } from "./file_formats.js";
 
-const made = tiers.map((tier) => ({ tier, ...make(tier, rules.versions_change.unmaxed, banks.unmaxed[tier]) }));
+const made = tiers.map((tier) => ({ tier, ...make(tier, unmaxed, banks.unmaxed[tier]) }));
 const notes = made.flatMap((result) => result.notes);
 
 const unreachable = notes.filter((note) => !note.to);

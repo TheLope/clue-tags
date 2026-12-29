@@ -33,11 +33,10 @@ function addPlus(words) {
  */
 export function makeTags({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items, widgets, costs, rewriting } = rules;
-  const { without = [], has = [], leaves_out = {}, same_place = {}, step_needs = {} } = version;
-  const missing = [...without, ...(leaves_out[tier] ?? [])];
-  const isMissing = (teleport) => missing.includes(teleport?.uses);
-  const noMaxCape = missing.includes("Max cape");
-  const noDiaryCape = missing.includes("Achievement diary cape");
+  const { without = [], has = [], same_place = {}, step_needs = {} } = version;
+  const isMissing = (teleport) => without.includes(teleport?.uses);
+  const noMaxCape = without.includes("Max cape");
+  const noDiaryCape = without.includes("Achievement diary cape");
   const spellbook = rules.spellbook[tier];
   const notes = [];
 

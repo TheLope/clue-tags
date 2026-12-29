@@ -40,6 +40,49 @@ rewriting:
   not_wilderness: [entrana, naked]
 
 # ---------------------------------------------------------------------------
+# Generated setups: what unmaxed carries instead of maxed's items. The least used item goes, for the one that saves the
+# most ticks per clue. scripts/generator/choose_setups.js does this, and groups decides where the new item goes.
+# ---------------------------------------------------------------------------
+ranking:
+  # How often each step comes up. In master, each type of step is as likely as the others. Cryptics aren't counted, as you
+  # do them with a saved triple step
+  clues:
+    easy: {steps: 3, out_of: 166}
+    medium: {steps: 4, out_of: 166}
+    hard: {steps: 5, out_of: 185}
+    elite: {steps: 6, out_of: 138}
+    master:
+      types:
+        - {steps: 16, ids: [[500, 515]]}  # Anagram
+        - {steps: 27, ids: [[516, 542]]}  # Coordinate
+        - {steps: 25, ids: [[576, 599], [778, 778]]}  # Emote
+        - {steps: 20, ids: [[600, 618], [779, 779]]}  # Falo
+        - {steps: 26, ids: [[619, 644]]}  # Sherlock
+        - {steps: 135, ids: [[645, 777], [780, 783]]}  # Hot Cold
+  # Steps that aren't counted: elite's Sherlock tasks, and master's cryptics
+  saved_steps: [[400, 424], [543, 575]]
+  # Trips to Sherlock. Elite goes to him for the task and again afterwards, and master only goes back
+  sherlock_visits:
+    - {ids: [12113, 12127], times: 2}
+    - {ids: [619, 644], times: 1}
+  # Falo steps, which can be done anywhere
+  any_teleport: [[600, 618], [779, 779]]
+  # Ticks to grab one more item when you're already at a bank
+  grab: 2
+  # Items that stay whatever they save
+  always_carried:
+    master:
+      Combat bracelet: A placeholder for whatever your saved triple step needs
+  # What items that aren't for a teleport or a step save, in ticks per clue
+  other_items:
+    hard:
+      Death rune: 0.61  # For Vengeance, from the fight simulations
+  # Items that stay if they save the same as another
+  other_use:
+    elite:
+      Desert amulet 4: It's also how you restore Special Attack
+
+# ---------------------------------------------------------------------------
 # Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
 # ---------------------------------------------------------------------------
 
@@ -913,23 +956,14 @@ versions_change:
     # The capes it does without, and the ones it has instead
     without: [Max cape]
     has: [Construction cape, Fishing cape, Strength cape, Hunter cape]
-    # Teleport items one tier doesn't carry, so its tags teleport another way
-    leaves_out: {medium: [Steel key ring]}
-    # What the setup and bank tag have instead of maxed's items. The first item is left out and the next one takes
-    # its place, then the one after that takes the next one's place, and so on. The Construction cape has the Max cape's place
-    setup_swaps:
-      easy: [Kharyrll teleport (tablet), Sailors' amulet]
-      medium: [Steel key ring, Hunter cape(t)]
-      hard: [Ring of dueling, Royal seed pod, Hunter cape(t)]
-      elite: [Perfected quetzal whistle(i), Enchanted lyre(i), Strength cape(t)]
-      master: [Morytania legs 4, Skills necklace]
-    # Items only this version banks for. They go in the first empty slots of the bank tag's extras
+    # Items only this version banks for. They go in the first empty slots of the bank tag's extras, then the item it left out
+    # of the setup if a tag still uses it
     also_banks:
       easy: [Hunter cape(t)]
-      medium: [Fishing cape(t), Steel key ring]
+      medium: [Fishing cape(t)]
       hard: [Fishing cape(t), Chef's hat]
-      elite: [Hunter cape(t), Fishing cape(t), Perfected quetzal whistle(i)]
-      master: [Graceful cape, Morytania legs 4]
+      elite: [Hunter cape(t), Fishing cape(t)]
+      master: [Graceful cape]
     # The same, but for suicide steps, so they go with the Wilderness items
     also_banks_wilderness:
       master: [Revenant cave teleport, Hunter cape(t)]

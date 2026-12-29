@@ -24,6 +24,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | Code | What it does |
 | ---- | ------------ |
 | `make_tags.js` | Decides what each tag becomes. **Start here** |
+| `choose_setups.js` | Decides what a setup carries, and where it goes |
 | `make_setups.js` | Makes the bank tags and setup pages |
 | `teleports.js` | Works out what each teleport highlights, from its name and the rules |
 | `file_formats.js` | Reads and writes tags and bank tags |
@@ -31,7 +32,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | `build.mjs` | Writes the unmaxed files |
 | `test.mjs` | Looks for edge cases that unmaxed doesn't have |
 
-The first four only work on the data they're given, so a browser can run them too.
+The first five only work on the data they're given, so a browser can run them too.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.
@@ -55,13 +56,16 @@ step used the Max cape itself, the extra item takes its place, such as the Grace
 Everything stays where it is in maxed, apart from what's listed for unmaxed in `tag_rules.yml`:
 
 1. **The Construction cape** takes the Max cape's place. On suicide steps, it's the diary cape.
-2. **`setup_swaps`** says which item takes whose place. Each item takes the place of the one before it, so in elite the Desert
-   amulet goes where the medallion was, and the Strength cape where the amulet was. That keeps similar items together.
-3. **`also_banks`** lists extra items to bank for. They fill the first empty slots after the setup, or go at the end. If
+2. **The least used item** is left out, for the one that saves the most ticks per clue. `ranking` in `tag_rules.yml` has how often
+   each step comes up. If items save the same, the ones listed under `other_use` stay.
+3. **The new item goes** where similar items stay together, from `groups`. If there are several ways, it's the one that matches
+   the other tiers, then the one that moves the fewest items. That can take a chain: in elite, the Enchanted lyre goes where the
+   whistle was, and the Strength cape where the lyre was.
+4. **`also_banks`** lists extra items to bank for. They fill the first empty slots after the setup, or go at the end. If
    that fills the empty row above the next part, everything below moves down a row.
    `also_banks_wilderness` is the same, but next to the Wilderness items.
 
-It stops if an item isn't there to swap, or if its name isn't in `setup_items`.
+It stops if a name isn't in `setup_items`. The edge case test also fails if another item would save more in any setup, maxed or unmaxed.
 
 ## What it depends on
 

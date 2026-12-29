@@ -1,6 +1,6 @@
 // Makes a version's bank tag and setup page from the maxed ones. The rules are in versions_change in tag_rules.yml.
 //
-//   setup_swaps    an item is left out, the next one takes its place, the one after that takes the next one's place, and so on
+//   setup_swaps    from choose_setups.js: an item is left out, the next one takes its place, and so on
 //   also_banks     items it needs from the bank, which go in the first empty slots of the extras
 //   also_banks_wilderness  the same, but in the Wilderness items next to the setup
 //
