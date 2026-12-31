@@ -167,8 +167,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
   // ---- The teleport is gone ------------------------------------------------------------------------------------------
 
-  /** Every teleport this version could use for a step, fastest first. */
-  function options(tag, parts) {
+  /** Every teleport this version could use for a step, fastest first. Limited ones only count if the tag uses them, or they're of the kind asked for. */
+  function options(tag, parts, kind) {
     if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && isForSherlock(tag.id, rules)) return [];
     const notWilderness = rewriting.not_wilderness.some((word) => tag.text.toLowerCase().includes(word));
     const alwaysSuicide = rewriting.always_suicide.includes(tier);
@@ -177,8 +177,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return Object.entries(routes[tag.id] ?? {}).flatMap(([key, [run, direction, distance, wilderness]]) => {
       const suicide = !notWilderness && Boolean(parts.degear || wilderness === "suicide" || (wilderness && alwaysSuicide));
       const teleport = inBook(teleports[key], suicide);
-      const isOwn = LIMITED.includes(teleport.uses) && key === keyOf(tag, parts);
-      const needsItem = !NO_ITEM.includes(teleport.uses) && !isOwn;
+      const isAllowed = LIMITED.includes(teleport.uses) && (key === keyOf(tag, parts) || teleport.uses === kind);
+      const needsItem = !NO_ITEM.includes(teleport.uses) && !isAllowed;
       const itemIds = itemsFor(teleport);
       const time = timeOf(teleport, run, spellbook, costs);
 
@@ -202,9 +202,9 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return [...found, ...(teleport.loose ?? [])];
   }
 
+  const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
   /** The faster one wins, even by a tick. On an exact tie, use something in the inventory, as it needs no tab change. */
   function compare(a, b) {
-    const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
     return cost(a) - cost(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab;
   }
   const fastest = (found) => [...found].sort(compare)[0];
@@ -316,5 +316,16 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return now && compare(best, now) < 0 ? { now, best } : undefined;
   }
 
-  return { tags: result, notes, betterTeleport };
+  /** How many ticks each minigame or boat saves on a step, against the best teleport of any other kind. It's Infinity if there isn't one. */
+  function savings(tag, kind) {
+    const parts = parse(tag.text);
+    if (!parts.hasDirections || parts.unobtainable || isForSherlock(tag.id, rules)) return [];
+    const found = options(tag, parts, kind);
+    // A step with no measured route for its own teleport can't be compared
+    if (!found.some(({ key }) => key === keyOf(tag, parts))) return [];
+    const best = Math.min(...found.filter(({ teleport }) => teleport.uses !== kind).map(cost));
+    return found.filter(({ teleport }) => teleport.uses === kind).map((option) => ({ key: option.key, saves: best - option.ticks }));
+  }
+
+  return { tags: result, notes, betterTeleport, savings };
 }

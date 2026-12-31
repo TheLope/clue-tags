@@ -38,7 +38,8 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 The `.js` files only work on the data they're given, so a browser can run them too. The `.mjs` files need Node.js.
 
 The files in `routes` have one route per line, under the step it goes to. The fastest is first, counting the teleport and the run, so
-it's normally the one the maxed tag uses. Teleports that land in the same place, such as `SKIL 5` and `BOX I`, each have their own
+it's normally the one the maxed tag uses. Minigames and boats are listed for every step too, but they're limited, so the generator
+only uses one if the maxed tag does. Teleports that land in the same place, such as `SKIL 5` and `BOX I`, each have their own
 line. `--test` fails if those are different, or if the order is wrong.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
@@ -110,8 +111,10 @@ Beginner only gets the Construction cape, as it has slots to spare.
 - **A tag would break without an item.** It takes away one teleport item at a time and looks for mistakes, such as a tag that still
   highlights it. That finds problems before a setup changes.
 - **Another teleport looks faster** than the one a maxed tag uses, or just as fast without a tab change. If the tag is right, add the
-  step to `slower_on_purpose` in `tag_rules.yml` with the reason. Minigames and boats are limited, so it doesn't suggest them, and a
-  step with no measured route can't be compared. **Sherlock's steps are left out,** as the Clue Details plugin only has where he stands
+  step to `slower_on_purpose` in `tag_rules.yml` with the reason. A step with no measured
+  route can't be compared. **Sherlock's steps are left out,** as the Clue Details plugin only has where he stands
   and not where the task is, so their routes go to him.
+- **A minigame teleport would save more on another step.** Each tier uses them for up to `minigame_limit` steps. It also says if another
+  dock would save more than one of the boats, but that doesn't fail, as it depends on which tiers you do and moving a boat takes time.
 - **A setup could be better,** maxed or unmaxed, because another item would save more.
 - **A skill cape would give a faster route,** but isn't in the bank tag.

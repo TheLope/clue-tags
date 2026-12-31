@@ -493,7 +493,8 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Setup pages that don't match their bank tag
 - Teleports that don't match the highlighted item or menu
 - A setup that gains or loses a free slot
-- More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
+- More than 3 minigame steps in a tier, or another step where one would save more
+- Boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Upstairs steps that don't say `up`, `top` or `climb`
 - Items that move between tiers
