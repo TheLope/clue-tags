@@ -29,7 +29,7 @@ function addPlus(words) {
  * version    what this version changes, from versions_change in tag_rules.yml. Maxed is {}
  * rules      tag_rules.yml
  * teleports  from describe in teleports.js
- * routes     routes.json
+ * routes     every tier in routes, together
  * Returns the new tags, and a note on each one that got another teleport, or couldn't.
  */
 export function makeDetails({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {

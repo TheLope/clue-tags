@@ -8,6 +8,7 @@ rule or a route.
 python scripts/generate_unmaxed.py           writes variants/unmaxed, which git ignores
 python scripts/generate_unmaxed.py --routes  also shows each new teleport, and the next best one
 python scripts/generate_unmaxed.py --test    looks for broken tags and setups, see below
+python scripts/generate_unmaxed.py --sort-routes  puts the routes in order, after changing one
 python scripts/compare_unmaxed.py <commit>   lists what's different in unmaxed from that commit
 ```
 
@@ -19,7 +20,7 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 | ---- | ----- |
 | Every rule, id and cost, and what unmaxed does without | [`tag_rules.yml`](../tag_rules.yml), which the checks use too |
 | Each teleport's time, and where it lands | `teleports.json` |
-| How far each step is from each teleport | `routes.json` |
+| How far each step is from each teleport | `routes`, with a file per tier |
 
 | Code | What it does |
 | ---- | ------------ |
@@ -36,7 +37,9 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 
 The `.js` files only work on the data they're given, so a browser can run them too. The `.mjs` files need Node.js.
 
-`routes.json` has one route per line, under the step it goes to.
+The files in `routes` have one route per line, under the step it goes to. The fastest is first, counting the teleport and the run, so
+it's normally the one the maxed tag uses. Teleports that land in the same place, such as `SKIL 5` and `BOX I`, each have their own
+line. `--test` fails if those are different, or if the order is wrong.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
 means you keep your normal gear on, and `suicide` means you degear first. Elite and master degear either way.
@@ -49,7 +52,8 @@ the order found in game, as the map gets them wrong: 13, 2837, 3497, 3498, 12100
 
 ## Updating the times and routes
 
-`teleports.json` and `routes.json` are updated by hand.
+`teleports.json` and `routes` are updated by hand. Run `python scripts/generate_unmaxed.py --sort-routes` afterwards, as a new time can
+change the order.
 
 | What changed | What to do | Do the checks notice? |
 | ------------ | ---------- | --------------------- |
@@ -96,9 +100,9 @@ Beginner only gets the Construction cape, as it has slots to spare.
 ## When it stops
 
 - **A step with no measured route** can't get a new teleport, so the build fails and says which one. The same goes for Sherlock's
-  tasks, as their routes are for going back to him. Add the route to `routes.json`.
+  tasks, as their routes are for going back to him. Add the route to that tier's file in `routes`.
 - **A step that says a direction,** such as `ne dig`, stops the build too if its new route has `null` for it. Add the direction to
-  `routes.json`.
+  that tier's file in `routes`.
 - **A name that isn't in `setup_items`** stops the build too.
 
 `--test` also fails in these cases, so the checks on a pull request do:

@@ -3,8 +3,10 @@
 // It exits with 1 if any generated tag is broken. With --list, it also lists the steps that can only be reached with one item,
 // and the ones that would need a direction.
 
-import { format, parse, readBank, readSetup, serialise } from "./file_formats.js";
-import { data, makeUnmaxed, rules, tiers, unmaxed } from "./load.mjs";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { format, parse, readBank, readSetup, serialise, serialiseRoutes } from "./file_formats.js";
+import { data, makeUnmaxed, root, routesByTier, routesPath, rules, tiers, unmaxed } from "./load.mjs";
 import { betterSwaps, makeVersion, detailsFor } from "./make_version.js";
 import { nameOf } from "./rules.js";
 
@@ -15,6 +17,25 @@ const problems = new Map();
 const report = (problem, where) => problems.set(problem, [...(problems.get(problem) ?? []), where]);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const hasDuplicates = (list = []) => new Set(list.map((entry) => JSON.stringify(entry))).size !== list.length;
+
+// Each tier's routes should be in its own file, with the fastest first, and the same for teleports that land in the same place
+for (const tier of tiers) {
+  const routes = routesByTier[tier];
+  const steps = new Set(tags[tier].map(({ id }) => String(id)));
+  for (const id of Object.keys(routes)) if (!steps.has(id)) report("isn't a step in that tier", `${id} in ${routesPath(tier)}`);
+  if (readFileSync(join(root, routesPath(tier)), "utf8").replaceAll("\r\n", "\n") !== serialiseRoutes(routes, teleports)) {
+    report("isn't in order. Run python scripts/generate_unmaxed.py --sort-routes", routesPath(tier));
+  }
+  for (const [id, list] of Object.entries(routes)) {
+    const first = {};
+    for (const [name, route] of Object.entries(list)) {
+      const { lands } = teleports[name];
+      if (!lands) continue;
+      const other = (first[JSON.stringify(lands)] ??= name);
+      if (!same(list[other], route)) report("lands in the same place, but has another route", `${tier} ${id}: ${other} and ${name}`);
+    }
+  }
+}
 
 // Taking nothing away shouldn't change anything
 const nothingChanged = makeVersion({}, data);
@@ -109,6 +130,6 @@ for (const [problem, list] of problems) {
 }
 console.log(`Took away ${uses.length} items one at a time, which changed ${changed} tags: ${problems.size ? `${problems.size} kinds of problem` : "no problems"}.`);
 console.log(`${onlyWay.size} steps have no other measured route when their item is gone.`);
-console.log(`${noDirection.size} steps would need a direction that isn't in routes.json when their item is gone.`);
+console.log(`${noDirection.size} steps would need a direction that their routes don't have when their item is gone.`);
 if (process.argv.includes("--list")) for (const step of [...onlyWay.values(), ...noDirection.values()]) console.log(`    ${step}`);
 process.exit(problems.size ? 1 : 0);
