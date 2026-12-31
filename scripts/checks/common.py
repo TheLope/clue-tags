@@ -8,12 +8,12 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent.parent
-RULES = yaml.safe_load((Path(__file__).resolve().parent.parent / "tag_rules.yml").read_text(encoding="utf-8"))
+from lib import shared
+from lib.shared import RULES
 
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else shared.ROOT
 RULES["exceptions"] = RULES["exceptions"] or {}  # The list can be empty
 
-TIERS = ("beginner", "easy", "medium", "hard", "elite", "master")
 VARIANTS = ("maxed", "unmaxed")
 
 # RuneLite component ids are (interface id << 16) | child id
@@ -24,10 +24,9 @@ WIDGET_ORDER = {RULES["widgets"][name]: stage for name, stage in RULES["widget_o
 # What a minigame teleport highlights, in order
 GROUPING = [RULES["widgets"][name] for name in RULES["grouping"]]
 
-SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM = 952, 19939, 21389
-WILDERNESS_SWORD, WEBWEAVER_BOW = 13111, 27652
-KANDARIN_HEADGEAR = 13140
-CAPES = {"maxed": {13280}, "unmaxed": {9790, 13069}}
+SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, WEBWEAVER_BOW = (RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "webweaver_bow"))
+WILDERNESS_SWORD, KANDARIN_HEADGEAR = 13111, 13140
+CAPES = {"maxed": {RULES["items"]["max_cape"]}, "unmaxed": {RULES["items"]["construction_cape"], RULES["items"]["diary_cape"]}}
 WORN_MAX_CAPE = 13342
 # You can leave the Wilderness with the cape you came with
 HUNTER_CAPE = 9949
@@ -53,7 +52,7 @@ def changes(variant, table):
 
 
 def path_for(variant, relative):
-    """The unmaxed site only holds the files that differ from maxed."""
+    """The unmaxed site only holds the files that differ from maxed. Its Clue Details are generated first."""
     if variant != "maxed":
         overlay = ROOT / "variants" / variant / relative
         if overlay.exists():
@@ -76,7 +75,7 @@ class Tag:
         self.banks_first = self.text.startswith("+")
         self.degear = ": -" in self.text
         # Entrana doesn't allow weapons and naked emotes don't allow anything, but they aren't in the Wilderness
-        self.suicide = self.degear and not re.search("entrana|naked", self.text.lower())
+        self.suicide = self.degear and not any(word in self.text.lower() for word in RULES["rewriting"]["not_wilderness"])
         teleport, _, self.directions = self.text.partition(":")
         self.teleport = teleport.lstrip("+").strip()
 

@@ -5,8 +5,9 @@ import re
 from collections import Counter, defaultdict
 from itertools import zip_longest
 
+from lib.shared import RULES
 from checks.common import (
-    CAPES, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR, MAGIC_TAB, MUSIC_TAB, RULES,
+    CAPES, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR, MAGIC_TAB, MUSIC_TAB,
     SCROLL_BOOK, SCROLL_BOOK_ITEM, SPADE, SPELLBOOK, SPELLBOOK_SWAP, STRANGE_DEVICE, SWAP_MENU, WEBWEAVER_BOW, WIDGET_ORDER, WILDERNESS_SWORD,
     WORN_MAX_CAPE, changes, optional_items, own_items, read, report, step_range, teleport_items,
 )
@@ -347,7 +348,8 @@ def check_variants(tier, maxed, unmaxed, carried):
         # The Construction cape goes to the same places as MAX A to J, and Teleport to Boat replaces MAX K
         if same := re.match(r"MAX ([A-K])\b", m.teleport):
             wanted = m.text.replace(same[0], "1 BOAT" if same[1] == "K" else f"CON {'123456789A'['ABCDEFGHIJ'.index(same[1])]}")
-            if u.text != wanted:
+            # Unmaxed can have an item banked that maxed carries, and the + is checked on its own
+            if u.text.replace("+", "") != wanted.replace("+", ""):
                 report("variants", where, m.id, f"'{m.text}' should be '{wanted}' in unmaxed, not '{u.text}'")
         if m.text == u.text:
             extra = capes | set(changes("unmaxed", "step_needs").get(m.id, []))

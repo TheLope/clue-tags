@@ -6,14 +6,16 @@ Run from anywhere:
     python scripts/check_tags.py
 
 Exits with 1 if anything needs fixing. The lookup tables and the allowed
-exceptions are in tag_rules.yml, next to this file. The checks are in the
+exceptions are in data/tag_rules.yml. The checks are in the
 checks folder. Needs PyYAML.
 """
 
 import sys
 from collections import defaultdict
 
-from checks.common import ROOT, RULES, TIERS, VARIANTS, carried_items, load_bank, load_tags, problems, used_exceptions, worn_items
+import generate_unmaxed
+from lib.shared import RULES, TIERS
+from checks.common import ROOT, VARIANTS, carried_items, load_bank, load_tags, problems, used_exceptions, worn_items
 from checks.clue_details import (
     check_colours, check_file_format, check_format, check_highlights, check_limits, check_step_needs, check_style, check_teleports,
     check_variants,
@@ -23,6 +25,7 @@ from checks.site import check_methodology, check_quotes, check_swaps
 
 
 def main():
+    generate_unmaxed.generate()
     all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
     faq = (ROOT / "docs/faq.md").read_text(encoding="utf-8-sig")
     for (variant, tier), tags in all_tags.items():
@@ -55,7 +58,7 @@ def main():
     for rule, steps in RULES["exceptions"].items():
         for step in steps or {}:
             if (rule, step) not in used_exceptions:
-                problems.append(("unused-exception", "scripts/tag_rules.yml", step, f"'{rule}' doesn't need an exception for {step} any more, so remove it"))
+                problems.append(("unused-exception", "scripts/data/tag_rules.yml", step, f"'{rule}' doesn't need an exception for {step} any more, so remove it"))
 
     checked = sum(len(tags) for tags in all_tags.values())
     if not problems:
@@ -67,7 +70,7 @@ def main():
     for rule, lines in by_rule.items():
         print(f"\n{rule} ({len(lines)})")
         print("\n".join(lines))
-    print(f"\n{len(problems)} problems in {checked} tags. If one is deliberate, add it to the exceptions in scripts/tag_rules.yml with a reason.")
+    print(f"\n{len(problems)} problems in {checked} tags. If one is deliberate, add it to the exceptions in scripts/data/tag_rules.yml with a reason.")
     return 1
 
 

@@ -4,7 +4,8 @@
 #
 # A variant is an overlay: it holds full copies of the files that differ from the
 # maxed setup, at their normal repository paths. Everything not present in the
-# overlay is shared, so it only ever has to be edited once.
+# overlay is shared, so it only ever has to be edited once. The unmaxed Clue Details
+# aren't in the repository, so they're generated from the maxed ones first.
 
 set -euo pipefail
 
@@ -16,6 +17,8 @@ work=.variant-build
 sources=(docs tags overrides main.py mkdocs.yml)
 
 rm -rf "$site" "$work"
+
+python scripts/generate_unmaxed.py
 
 # Set MKDOCS_FLAGS=--strict to fail on warnings, such as broken links
 mkdocs build ${MKDOCS_FLAGS:-} --site-dir "$site"

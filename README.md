@@ -64,20 +64,28 @@ The maxed site is built from this branch as-is, and every directory in `variants
 overlay on top of it, published under that name (`variants/unmaxed` becomes `/clue-tags/unmaxed/`).
 
 An overlay holds full copies of only the files that differ, at their normal repository paths, so
-`variants/unmaxed/tags/hard/details.json` replaces `tags/hard/details.json` for that build. Anything
+`variants/unmaxed/tags/hard/bank.txt` replaces `tags/hard/bank.txt` for that build. Anything
 not present in the overlay is shared, and edits to it apply everywhere at once.
 
-Build the whole site locally with:
+The unmaxed Clue Details aren't in the repository. They're generated from the maxed ones when the site is built, see
+[the generator's README](scripts/generator/README.md). Each pull request's `check-tags` summary lists the ones it changes.
+
+Build the whole site locally with [Node.js](https://nodejs.org) installed, and:
 
 ```
 pip install mkdocs-material mkdocs-macros-plugin
 scripts/build.sh
 ```
 
+## Scripts
+
+What each script does, and which file to change, is in [the scripts' README](scripts/README.md).
+
 ## Checks
 
-Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the tags, bank tags, setups and
-hotkey swaps, in both maxed and unmaxed. It also builds both sites, to catch broken links. Run the script locally with:
+Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the Clue Details, bank tags, setups and
+hotkey swaps, in both maxed and unmaxed. It also builds both sites, to catch broken links. Run the script locally with
+Node.js installed, and:
 
 ```
 pip install pyyaml
@@ -85,7 +93,7 @@ python scripts/check_tags.py
 ```
 
 The checks are in `scripts/checks`, in a file for the tags, the bank tags and setups, and the site.
-The lookup tables and exceptions are in `scripts/tag_rules.yml`. If something it reports is deliberate, add an
+The rules, lookup tables and exceptions are in `scripts/data/tag_rules.yml`, which the generator uses too. If something it reports is deliberate, add an
 exception there with a reason. It will tell you when an exception isn't needed any more.
 
 `scripts/changelog.py` writes the site's changelog, including which tiers each change needs importing again. The site

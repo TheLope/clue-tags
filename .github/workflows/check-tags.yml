@@ -16,15 +16,29 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The commit before too, to compare the unmaxed files with
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - run: pip install pyyaml
 
-      - name: Check tags, bank tags, setups and hotkey swaps
+      - name: Check Clue Details, bank tags, setups and hotkey swaps
         run: python scripts/check_tags.py
+
+      - name: Look for edge cases in the generator
+        run: python scripts/generate_unmaxed.py --test
+
+      - name: List what changes in unmaxed
+        if: github.event_name == 'pull_request'
+        run: python scripts/generate_unmaxed.py --changes HEAD^1 >> "$GITHUB_STEP_SUMMARY"
 
   build-site:
     runs-on: ubuntu-latest
@@ -38,6 +52,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - run: pip install mkdocs-material mkdocs-macros-plugin
 

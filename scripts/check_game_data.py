@@ -11,20 +11,18 @@ Exits with 1 if anything needs fixing. Needs PyYAML and an internet connection.
 
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from collections import defaultdict
 
 import yaml
 
-from checks.common import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
+import generate_unmaxed
+from checks.common import EMOTE_TAB, MUSIC_TAB, SPADE, VARIANTS, load_bank, load_tags, read
+from lib.plugin import clue_details, step_number
+from lib.shared import RULES, TIERS, download
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
 EMOTE_CLUES = f"{RUNELITE}/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/EmoteClue.java"
-PLUGIN = "https://raw.githubusercontent.com/runelite/plugin-hub/master/plugins/clue-details"
-CLUES = "https://raw.githubusercontent.com/{repository}/{commit}/src/main/java/com/cluedetails/Clues.java"
 
 # Emotes whose name in a tag isn't in the clue's text
 EMOTE_WORDS = {"Bang": "headbang", "Rasp": "raspberr", "Swing": "bullroarer|swing"}
@@ -34,21 +32,6 @@ problems = []
 
 def report(where, message):
     problems.append(f"  {where}: {message}")
-
-
-def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "clue-tags-check/1.0"})
-    # GitHub is sometimes too busy for a moment, so try again before giving up
-    for wait in (5, 15, 30, None):
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                return response.read().decode("utf-8")
-        except urllib.error.URLError as error:
-            busy = not isinstance(error, urllib.error.HTTPError) or error.code == 429 or error.code >= 500
-            if wait is None or not busy:
-                raise
-            print(f"{url}: {error}. Trying again in {wait} seconds.")
-            time.sleep(wait)
 
 
 def java_constants(source):
@@ -74,18 +57,13 @@ def expect(what, count, least):
 
 def check_steps(all_tags):
     """Every step in the released version of the plugin has a tag, and nothing else does."""
-    release = dict(line.split("=", 1) for line in download(PLUGIN).splitlines() if "=" in line)
-    repository = re.search(r"github\.com/(.+?)(?:\.git)?$", release["repository"])[1]
-    source = download(CLUES.format(repository=repository, commit=release["commit"]))
+    source = clue_details()
     found = re.findall(r'new Clues\((?:(\d+), )?"((?:[^"\\]|\\.)*)", \w+\.(\w+)', source)
     expect("Clue Details steps", len(found), 1000)
 
-    # The first clue, key and challenge of each tier has no number in RuneLite's old names
-    first = {"CLUE_SCROLL_EASY": 2677, "CLUE_SCROLL_MEDIUM": 2801, "CLUE_SCROLL_HARD": 2722, "CLUE_SCROLL_ELITE": 12073,
-             "KEY_MEDIUM": 2832, "CHALLENGE_SCROLL_MEDIUM": 2842, "CHALLENGE_SCROLL_HARD": 7269}
     steps = {}
     for step, description, item in found:
-        number = step or first.get(item) or next(iter(re.findall(r"_(\d+)$", item)), None)
+        number = step_number(step, item)
         if number:
             steps[int(number)] = description
         else:
@@ -178,6 +156,7 @@ def check_setups(source):
 
 
 def main():
+    generate_unmaxed.generate()
     all_tags = {(v, t): load_tags(v, t) for v in VARIANTS for t in TIERS}
     item_source = download(f"{GAMEVAL}/ItemID.java")
     items = java_constants(item_source)

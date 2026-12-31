@@ -13,6 +13,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import generate_unmaxed
+
 ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = "https://github.com/TheLope/clue-tags"
 TIERS = ["beginner", "easy", "medium", "hard", "elite", "master", "mimic"]
@@ -59,10 +61,16 @@ def in_game(text):
         return text
 
 
+def generated_at(files, commit):
+    """The unmaxed Clue Details at a commit, or None if it's from before they were generated."""
+    return generate_unmaxed.at(commit) if files.read(commit, "scripts/generate_unmaxed.py") else None
+
+
 def labels(files, commit, parent, paths):
     """Returns the lines that say what to import again."""
     update, optional, keys = defaultdict(set), defaultdict(set), set()
-    has_unmaxed = files.read(commit, f"{OVERLAY}tags/easy/details.json") is not None
+    generated = generated_at(files, commit)
+    has_unmaxed = generated is not None or files.read(commit, f"{OVERLAY}tags/easy/details.json") is not None
     for path in paths:
         if swap := re.fullmatch(r"docs/swaps/hotkeys/(\w+)\.txt", path):
             keys.add(swap[1])
@@ -70,12 +78,23 @@ def labels(files, commit, parent, paths):
         tag = re.fullmatch(r"tags/(\w+)/(details\.json|bank\.txt)", shared)
         if not tag or tag[1] not in TIERS:
             continue
+        # The generated ones are compared below
+        if generated and path != shared and tag[2] == "details.json":
+            continue
         # Unmaxed uses the maxed file, unless it has its own
         versions = {"unmaxed"} if path != shared else {"maxed"}
-        if path == shared and files.read(commit, OVERLAY + path) is None:
+        if path == shared and files.read(commit, OVERLAY + path) is None and not (generated and tag[2] == "details.json"):
             versions.add("unmaxed")
         same = tag[2] == "details.json" and in_game(files.read(parent, path)) == in_game(files.read(commit, path))
         (optional if same else update)[KINDS[tag[2]], tag[1]] |= versions
+
+    if generated and any(path.startswith(("scripts/data/", "scripts/generator/", "tags/", "variants/")) for path in paths):
+        # They aren't in the repository, so a change to the maxed Clue Details, the bank tags or the generator can change them
+        before = generated_at(files, parent)
+        for tier, text in generated.items():
+            old = before[tier] if before else files.read(parent, f"{OVERLAY}tags/{tier}/details.json")
+            if old is not None and old.replace("\r\n", "\n") != text:
+                (optional if in_game(old) == in_game(text) else update)["Clue Details", tier].add("unmaxed")
 
     def tiers(found, kind):
         groups = defaultdict(list)
