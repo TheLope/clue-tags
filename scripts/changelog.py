@@ -13,7 +13,7 @@ import sys
 from collections import defaultdict
 
 import generate_unmaxed
-from shared import ROOT, TIERS, git, read_bank
+from lib.shared import ROOT, TIERS, git, read_bank
 
 REPOSITORY = "https://github.com/TheLope/clue-tags"
 TAGS = (*TIERS, "mimic")

@@ -131,7 +131,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Dungeons and islands are measured all the way where the map allows it. Otherwise it's to the entrance, as the rest of the way is usually the same. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
-- What the map gets wrong or doesn't have, such as slow shortcuts and missing ladders, is [set by hand](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml) with the reason
+- What the map gets wrong or doesn't have, such as slow shortcuts and missing ladders, is [set by hand](https://github.com/TheLope/clue-tags/blob/master/scripts/data/set_by_hand.yml) with the reason
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport. Clue Details only has where Sherlock stands, so the spots for his tasks come from the OSRS Wiki and [lists of the game's objects and NPCs](https://github.com/mejrs/data_osrs)
 
 ### Suicide steps
@@ -505,7 +505,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Tags quoted on the site that have changed
 - Differences between the maxed and unmaxed tags or bank tags that aren't because of the Max cape
 
-Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Sherlock's steps are left out, as those routes go to him and not to the task. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
+Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/data/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Sherlock's steps are left out, as those routes go to him and not to the task. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
 
 It also builds the site, to catch broken pages and links.
 
@@ -516,7 +516,7 @@ It also builds the site, to catch broken pages and links.
 - The emote in each easy, hard and elite tag
 - Setup pages against their bank tags
 
-**Once a month,** and when the map changes, a [third script](https://github.com/TheLope/clue-tags/blob/master/scripts/measure_routes.py) measures every route in the generator again, and lists the ones that changed. Times taken in game are kept in [their own file](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml), each with the reason.
+**Once a month,** and when the map changes, a [third script](https://github.com/TheLope/clue-tags/blob/master/scripts/measure_routes.py) measures every route in the generator again, and lists the ones that changed. Times taken in game are kept in [their own file](https://github.com/TheLope/clue-tags/blob/master/scripts/data/set_by_hand.yml), each with the reason.
 
 **When tags or rules change,** these are checked with map data and other sources that aren't in this repository, so they don't run by themselves:
 

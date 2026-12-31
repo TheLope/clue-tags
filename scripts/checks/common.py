@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-import shared
-from shared import RULES
+from lib import shared
+from lib.shared import RULES
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else shared.ROOT
 RULES["exceptions"] = RULES["exceptions"] or {}  # The list can be empty

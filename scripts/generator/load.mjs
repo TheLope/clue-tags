@@ -18,13 +18,13 @@ export const rules = JSON.parse(readFileSync(0, "utf8"));
 export const tiers = Object.keys(rules.steps);
 export const setupPath = (tier) => `docs/bank/data/${tier}.yml`;
 const byTier = (load) => Object.fromEntries(tiers.map((tier) => [tier, load(tier)]));
-export const routesPath = (tier) => `scripts/generator/routes/${tier}.json`;
+export const routesPath = (tier) => `scripts/data/routes/${tier}.json`;
 export const routesByTier = byTier((tier) => JSON.parse(read(routesPath(tier))));
 
 /** The rules and measurements, and maxed's files by tier. */
 export const data = {
   rules,
-  teleports: describe(JSON.parse(read("scripts/generator/teleports.json")), rules),
+  teleports: describe(JSON.parse(read("scripts/data/teleports.json")), rules),
   routes: Object.assign({}, ...Object.values(routesByTier)),
   tags: byTier((tier) => JSON.parse(read(`tags/${tier}/details.json`))),
   bankTags: byTier((tier) => read(`tags/${tier}/bank.txt`)),

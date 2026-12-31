@@ -15,7 +15,7 @@ from collections import defaultdict
 
 import generate_unmaxed
 from checks.common import EMOTE_TAB, MUSIC_TAB, SPADE, VARIANTS, load_bank, load_setup, load_tags
-from shared import RULES, TIERS, download
+from lib.shared import RULES, TIERS, download
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
