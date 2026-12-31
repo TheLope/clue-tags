@@ -75,7 +75,7 @@ class Tag:
         self.banks_first = self.text.startswith("+")
         self.degear = ": -" in self.text
         # Entrana doesn't allow weapons and naked emotes don't allow anything, but they aren't in the Wilderness
-        self.suicide = self.degear and not re.search("entrana|naked", self.text.lower())
+        self.suicide = self.degear and not any(word in self.text.lower() for word in RULES["rewriting"]["not_wilderness"])
         teleport, _, self.directions = self.text.partition(":")
         self.teleport = teleport.lstrip("+").strip()
 
