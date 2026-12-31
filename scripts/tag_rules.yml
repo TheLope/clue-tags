@@ -1,5 +1,5 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed Clue Details. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
+# work out the unmaxed Clue Details. Only measurements are kept elsewhere: teleports.json and routes in that folder.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
@@ -33,7 +33,7 @@ rewriting:
   # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
   close_by: 10
   far_away: 20
-  # Steps whose routes in routes.json go back to Sherlock, not to where his task is
+  # Steps whose routes go back to Sherlock, not to where his task is
   sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
   # These tiers always suicide in the Wilderness, as their setups cost more to lose
   always_suicide: [elite, master]

@@ -1,4 +1,4 @@
-// Turns the text of a tag or bank tag into data, and back. It doesn't open or save files, or know any rules.
+// Turns the text of a tag, bank tag or route file into data, and back. It doesn't open or save files, or know any rules.
 
 /** Splits "+GAME 2: +rope dig" into its parts. */
 export function parse(text) {
@@ -44,4 +44,16 @@ export const button = (entry) => {
 export function serialise(tags) {
   const escaped = { "'": "\\u0027", "<": "\\u003c", ">": "\\u003e", "&": "\\u0026", "=": "\\u003d" };
   return `${JSON.stringify(tags, null, 4).replace(/['<>&=]/g, (character) => escaped[character])}\n`;
+}
+
+/** Writes one tier's routes, with the fastest first. If two are the same, they go in the order of teleports.json. */
+export function serialiseRoutes(routes, teleports) {
+  const order = Object.keys(teleports);
+  const total = ([name, [run]]) => teleports[name].ticks + run;
+  const steps = Object.entries(routes).map(([id, list]) => {
+    const sorted = Object.entries(list).sort((a, b) => total(a) - total(b) || order.indexOf(a[0]) - order.indexOf(b[0]));
+    const lines = sorted.map(([name, route]) => `    ${JSON.stringify(name)}: ${JSON.stringify(route).replaceAll(",", ", ")}`);
+    return `  "${id}": ${lines.length ? `{\n${lines.join(",\n")}\n  }` : "{}"}`;
+  });
+  return `{\n${steps.join(",\n")}\n}\n`;
 }
