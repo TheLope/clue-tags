@@ -21,7 +21,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from shared import ROOT, RULES, git
+from lib.shared import ROOT, RULES, git
 
 FOLDER = "variants/unmaxed"
 # What the generated files depend on. Older commits still have some of the unmaxed ones in variants

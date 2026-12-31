@@ -3,7 +3,7 @@
 import re
 from collections import defaultdict
 
-from shared import RULES, TIERS
+from lib.shared import RULES, TIERS
 from checks.common import (
     CAPES, SPADE, STRANGE_DEVICE, any_version, carried_items, changes, load_bank, load_inventory, load_setup, optional_items, report,
     step_range,

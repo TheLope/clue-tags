@@ -9,12 +9,12 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_rules():
     """Reads tag_rules.yml. Its items can be a name from setup_items, which becomes the id here."""
-    rules = yaml.safe_load((ROOT / "scripts/tag_rules.yml").read_text(encoding="utf-8"))
+    rules = yaml.safe_load((ROOT / "scripts/data/tag_rules.yml").read_text(encoding="utf-8"))
     for key, item in rules["items"].items():
         if isinstance(item, str):
             if item not in rules["setup_items"]:

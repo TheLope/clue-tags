@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import generate_unmaxed
-from shared import ROOT, RULES, read_bank
+from lib.shared import ROOT, RULES, read_bank
 
 
 def tags_by_step(files):
