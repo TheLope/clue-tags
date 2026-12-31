@@ -17,9 +17,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 import yaml
 
-from check_game_data import clue_details, step_number
 from generate_unmaxed import run
 from lib.game_map import Map, World
+from lib.plugin import clue_details, step_number
 from lib.shared import ROOT, RULES, TIERS, download
 
 DATA = ROOT / "scripts/data"
@@ -36,8 +36,6 @@ NETWORK_TICKS = 6
 FURTHEST, LAST_RESORT = 200, 320
 # A step lists the teleports within this many ticks of its fastest one, up to MOST of them
 WITHIN, MOST = 45, 24
-# These are limited, so --networks doesn't suggest them
-LIMITED = ("Minigame", "Boat", "Balloon")
 
 
 # ---- Reading the sources -----------------------------------------------------------------------------------------------
@@ -130,9 +128,8 @@ def risk(landing, spots, busy):
 
 def prepare(*arguments):
     """Each process keeps the maps, as they're too big to send along with every step."""
-    global WORLDS, LANDINGS, BUSY, NETWORK_ONLY
+    global WORLDS, LANDINGS, BUSY
     maps, tables, by_hand, LANDINGS, networks = arguments
-    NETWORK_ONLY = bool(networks)
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
     slow = {tuple(door): 2 * entry["ticks"] for entry in by_hand["closed_doors"] for door in entry["doors"]}
     # Most steps share a world. The ones with an item or a link of their own get another
@@ -144,11 +141,9 @@ def prepare(*arguments):
 def measure(job):
     """Every teleport's route to one step. The plugin often has the wrong floor, so if the tag's teleport can't get there, it
     tries the others, and then further away."""
-    step, spots, before, own = job
-    if NETWORK_ONLY:
-        # Only faster ways matter, so there's no need to look further than the tag goes now
-        now = before.get(own)
-        return step, measure_to(step, spots, before, 2 * now[0]) if now else {}
+    step, spots, before, own, reach = job
+    if reach is not None:
+        return step, measure_to(step, spots, before, reach)
     found = {}
     for furthest in (FURTHEST, LAST_RESORT):
         for floor in (None, 0, 1, 2, 3):
@@ -259,22 +254,23 @@ def takes(name, run, teleport, tier):
     return None if RULES["spellbook"][tier] == 1 else ticks + RULES["costs"]["spellbook_swap"]
 
 
-def report_networks(before, measured, fixed, own, teleports, tags):
+def tag_time(own, routes, teleports, tier):
+    """How long a tag's own teleport takes to its step, or None if it has no route. A tag says the same for a tablet as for its spell."""
+    times = [takes(name, routes[name][0], teleports[name], tier) for name in (own, f"{own} tablet") if name in routes]
+    return next((ticks for ticks in times if ticks is not None), None)
+
+
+def report_networks(before, measured, fixed, now, teleports, tags, tier_of):
     """Lists where a network makes a teleport faster than what the tag uses now. You might not have the teleport in that tier."""
-    tier_of = {step: tier for tier, steps in read_routes_by_tier().items() for step in steps}
     for step, routes in measured.items():
-        if own.get(step) not in before.get(step, {}):
-            continue
         # The ones set by hand always win
         total, usual = ({name: ticks for name, route in found.items() if (ticks := takes(name, route[0], teleports[name], tier_of[step])) is not None}
                         for found in ({**routes, **fixed.get(step, {})}, before[step]))
-        total = {name: ticks for name, ticks in total.items() if teleports[name]["uses"] not in LIMITED}
-        # A tag says the same for a tablet as for its spell
-        now = usual.get(own[step]) or usual[f"{own[step]} tablet"]
-        faster = {name: ticks for name, ticks in total.items() if ticks < min(now, usual.get(name, ticks + 1))}
+        total = {name: ticks for name, ticks in total.items() if teleports[name]["uses"] not in RULES["limited_teleports"]}
+        faster = {name: ticks for name, ticks in total.items() if ticks < min(now[step], usual.get(name, ticks + 1))}
         if faster:
             best = ", ".join(f"{name} {faster[name]}" for name in sorted(faster, key=faster.get)[:5])
-            print(f"{step} {tags[step]} takes {now} ticks | with a network: {best}")
+            print(f"{step} {tags[step]} takes {now[step]} ticks | with a network: {best}")
 
 
 def main():
@@ -295,13 +291,18 @@ def main():
     # Sherlock's tasks have no location of their own, only his, apart from the ones in set_by_hand.yml
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
     own = {step: teleport_in(text) for step, text in tags.items() if step in moved or not any(step in steps for steps in sherlock)}
-    jobs = [(step, places, before.get(step, {}), own.get(step)) for step, places in sorted(spots.items()) if places and (step in before or step in own)]
+    jobs = [(step, places, before.get(step, {}), own.get(step), None) for step, places in sorted(spots.items()) if places and (step in before or step in own)]
 
     maps = [download(f"{source}/collision-map.zip", binary=True) for source in (GPS, SHORTEST_PATH)]
     tables = [row for name in CROSSINGS for row in read_table(download(f"{GPS}/transports/{name}.tsv"))]
     landings = {name: [tuple(spot) for spot in teleport["lands"]] for name, teleport in teleports.items() if "lands" in teleport}
     networks = []
     if options.networks:
+        tier_of = {step: tier for tier, steps in read_routes_by_tier().items() for step in steps}
+        now = {step: ticks for step, routes in before.items() if (ticks := tag_time(own.get(step), routes, teleports, tier_of[step])) is not None}
+        # Only faster ways matter, so a run can't be longer than the tag's whole time without the quickest teleport
+        quickest = min(teleport["ticks"] for teleport in teleports.values())
+        jobs = [(step, *job, 2 * (now[step] - quickest)) for step, *job, _ in jobs if step in now]
         networks = [trip for name in NETWORKS for trip in network_crossings(read_table(download(f"{GPS}/transports/{name}.tsv")))]
     with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings, networks)) as pool:
         measured = dict(pool.map(measure, jobs, chunksize=8))
@@ -311,7 +312,7 @@ def main():
         for step, routes in entry["steps"].items():
             fixed.setdefault(step, {}).update(routes)
     if options.networks:
-        return report_networks(before, measured, fixed, own, teleports, tags)
+        return report_networks(before, measured, fixed, now, teleports, tags, tier_of)
     after, lost = new_routes(measured, before, fixed, teleports, own)
     timed = report(before, after, lost, tags)
     if options.check and timed:

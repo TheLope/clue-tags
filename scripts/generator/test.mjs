@@ -139,17 +139,16 @@ function check(tag, before, tier, version, where) {
   if (hasDuplicates(items) || hasDuplicates(tag.widgetIds)) report("highlights something twice", where);
   if (version.without.includes("Max cape") && items.includes(rules.items.max_cape)) report("highlights the Max cape without having it", where);
   if (old.degear && !parts.degear) report("doesn't degear any more", where);
-  if (parts.degear && !/entrana|naked/i.test(tag.text) && tag.color !== rules.wilderness_colour) report("risky, but not red", where);
+  if (parts.degear && !rules.rewriting.not_wilderness.some((word) => tag.text.toLowerCase().includes(word)) && tag.color !== rules.wilderness_colour) report("risky, but not red", where);
   if (parts.banks && !old.banks && parts.words.some((word) => word.startsWith("+"))) report("has two + signs", where);
   if (/^[1-4] /.test(parts.teleport) && rules.spellbook[tier] === 1) report("needs Spellbook Swap, which isn't on this spellbook", where);
   if (parts.teleport !== old.teleport && !isKnown(parts.teleport, version)) report("unknown teleport", where);
 }
 
-const notItems = ["House", "Spell", "Minigame", "Boat", "Balloon", "Max cape", "Construction cape"];
+const notItems = ["House", "Spell", ...rules.limited_teleports, "Max cape", "Construction cape"];
 const uses = [...new Set(Object.values(teleports).map((teleport) => teleport.uses))].filter((name) => !notItems.includes(name));
 // The sword also cuts webs, so some steps need it whichever way you get there. Falo can ask for the hilt, the ring shows the
-// Shadow Dungeon, and the scroll book has
-// its own Revenant cave teleports
+// Shadow Dungeon, and the scroll book has its own Revenant cave teleports
 const alsoForSteps = ["Wilderness sword", "Ghommal's hilt", "Revenant cave scroll", "Ring of shadows"];
 const onlyWay = new Map();
 const noDirection = new Map();

@@ -8,7 +8,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
-import { LIMITED, canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
+import { canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isLimited, isSkillCape } from "./rules.js";
 import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
@@ -177,7 +177,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return Object.entries(routes[tag.id] ?? {}).flatMap(([key, [run, direction, distance, wilderness]]) => {
       const suicide = !notWilderness && Boolean(parts.degear || wilderness === "suicide" || (wilderness && alwaysSuicide));
       const teleport = inBook(teleports[key], suicide);
-      const isAllowed = LIMITED.includes(teleport.uses) && (key === keyOf(tag, parts) || teleport.uses === kind);
+      const isAllowed = isLimited(teleport.uses, rules) && (key === keyOf(tag, parts) || teleport.uses === kind);
       const needsItem = !NO_ITEM.includes(teleport.uses) && !isAllowed;
       const itemIds = itemsFor(teleport);
       const time = timeOf(teleport, run, spellbook, costs);

@@ -64,9 +64,6 @@ never_highlighted:
     12926: Toxic blowpipe, for the KBD lair step (584)
     30843: Aether rune, for spells
 
-# Items next to the setup in a bank tag, that aren't carried
-next_to_setup: {}
-
 # Items that can't be in their usual inventory spot, and the tiers where they aren't
 moved_items:
   Combat bracelet:
@@ -336,6 +333,9 @@ wilderness_colour: "#FFFF0000"
 
 # The spellbook each tier is on. Tags with no number use this one.
 spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
+
+# These teleports are limited, so they only count for the steps whose tags use them
+limited_teleports: [Minigame, Boat, Balloon]
 
 # The most steps in a tier that can use a minigame teleport
 minigame_limit: 3
