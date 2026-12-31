@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
-from shared import RULES, TIERS
+from lib.shared import RULES, TIERS
 from checks.common import CAPES, SPADE, STRANGE_DEVICE, carried_items, changes, load_bank, optional_items, read, report, step_range
 
 

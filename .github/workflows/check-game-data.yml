@@ -8,13 +8,12 @@ on:
       - .github/workflows/check-game-data.yml
       - scripts/check_game_data.py
       - scripts/checks/common.py
-      - scripts/shared.py
       - scripts/generate_unmaxed.py
       - scripts/measure_routes.py
-      - scripts/game_map.py
-      - scripts/generator/routes/**
-      - scripts/generator/set_by_hand.yml
-      - scripts/generator/teleports.json
+      - scripts/lib/**
+      - scripts/data/routes/**
+      - scripts/data/set_by_hand.yml
+      - scripts/data/teleports.json
   workflow_dispatch:
 
 permissions:

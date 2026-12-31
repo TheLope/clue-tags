@@ -12,11 +12,11 @@ const notes = made.flatMap((result) => result.notes);
 
 const unreachable = notes.filter((note) => !note.to);
 for (const { tier, id, from } of unreachable) {
-  console.error(`${tier} ${id}: '${from}' needs an item that unmaxed doesn't have, and scripts/generator/routes/${tier}.json has no other route for it`);
+  console.error(`${tier} ${id}: '${from}' needs an item that unmaxed doesn't have, and scripts/data/routes/${tier}.json has no other route for it`);
 }
 const unsure = notes.filter((note) => note.noDirection);
 for (const { tier, id, from, to } of unsure) {
-  console.error(`${tier} ${id}: '${from}' becomes '${to}', but that direction could be wrong, as scripts/generator/routes/${tier}.json has none for the new route`);
+  console.error(`${tier} ${id}: '${from}' becomes '${to}', but that direction could be wrong, as scripts/data/routes/${tier}.json has none for the new route`);
 }
 if (unreachable.length || unsure.length) process.exit(1);
 

@@ -88,7 +88,7 @@ def labels(files, commit, parent, paths):
         same = tag[2] == "details.json" and in_game(files.read(parent, path)) == in_game(files.read(commit, path))
         (optional if same else update)[KINDS[tag[2]], tag[1]] |= versions
 
-    if generated and any(path.startswith(("scripts/generator/", "scripts/tag_rules.yml", "tags/", "variants/")) for path in paths):
+    if generated and any(path.startswith(("scripts/data/", "scripts/generator/", "tags/", "variants/")) for path in paths):
         # They aren't in the repository, so a change to the maxed Clue Details, the bank tags or the generator can change them
         before = generated_at(files, parent)
         for tier, text in generated.items():
