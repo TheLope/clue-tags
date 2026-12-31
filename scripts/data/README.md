@@ -54,3 +54,16 @@ To time one in game, count in ticks of 0.6 seconds:
 - **A run** is from landing until you arrive at the step. The direction is where you click first, not where the step is.
 
 Then run `python scripts/compare_unmaxed.py HEAD` to see which unmaxed files change. Maxed tags aren't generated, so compare those by hand.
+
+## When the monthly checks find something
+
+`check_game_data.py` and `measure_routes.py --check` run on the 1st of each month. If one fails, it opens an issue with what it found, or
+adds a comment if that issue is still open. Nothing on the site changes until someone fixes it, then closes the issue.
+
+| What it found | What to do |
+| ------------- | ---------- |
+| A new or removed clue step | Add or remove its tag, and change the number in `steps` in `tag_rules.yml` |
+| A button with another id | Change it in `tag_rules.yml`, and in the tags that highlight it |
+| An item, emote, dig or setup that doesn't match | Fix the tag, bank tag or setup page it names |
+| A route with a new time | Run `measure_routes.py --write`. Unmaxed updates itself. `generate_unmaxed.py --test` says if a maxed tag should change |
+| It couldn't download something, or stopped with an error | Run it again. If it still fails, a source has moved or changed |
