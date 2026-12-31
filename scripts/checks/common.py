@@ -8,12 +8,12 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent.parent
-RULES = yaml.safe_load((Path(__file__).resolve().parent.parent / "tag_rules.yml").read_text(encoding="utf-8"))
+import shared
+from shared import RULES
 
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else shared.ROOT
 RULES["exceptions"] = RULES["exceptions"] or {}  # The list can be empty
 
-TIERS = ("beginner", "easy", "medium", "hard", "elite", "master")
 VARIANTS = ("maxed", "unmaxed")
 
 # RuneLite component ids are (interface id << 16) | child id
