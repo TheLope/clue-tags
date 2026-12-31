@@ -3,6 +3,7 @@
 # Crossings that take longer than the map says, in ticks. They were timed in game, or worked out from a whole route that was. The names
 # are from the GPS plugin's tables
 crossings:
+  - {ticks: 5, names: [Enter City Gate 36518, Enter City Gate 36519, Exit City Gate 36522, Exit City Gate 36523]}
   - {ticks: 2, names: [Climb-up Staircase 23969]}
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}
