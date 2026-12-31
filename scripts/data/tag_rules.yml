@@ -305,6 +305,9 @@ wilderness_colour: "#FFFF0000"
 # The spellbook each tier is on. Tags with no number use this one.
 spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 
+# These teleports are limited, so they only count for the steps whose tags use them
+limited_teleports: [Minigame, Boat, Balloon]
+
 # The most steps in a tier that can use a minigame teleport
 minigame_limit: 3
 

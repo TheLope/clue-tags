@@ -1,4 +1,5 @@
 # What builds the site. The versions are fixed, so an update can't break it by itself. Update them together, and check the site.
+# The Python version is in .github/workflows, in ci.yml and check-tags.yml
 # Material for MkDocs gets fixes until May 5, 2027, and Zensical is its successor: https://zensical.org
 mkdocs==1.6.1
 mkdocs-material==9.8.3
