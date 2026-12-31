@@ -29,6 +29,7 @@
     "PADD": [39, "s", null, "suicide"],
     "BOX O": [38, "s", null, "suicide"],
     "DIA E": [50, "sw", null, "suicide"],
+    "RATS 1": [37, "e", null, "suicide"],
     "TREE 3": [53, "ne", null, "suicide"],
     "W ARDY": [70, "ne", null, "suicide"],
     "SKULL": [70, "n", null, "suicide"],
@@ -50,6 +51,7 @@
     "BOX O": [62, "s", null, "suicide"],
     "DIA E": [74, "sw", null, "suicide"],
     "OBEL 6": [64, "w", 127, "suicide"],
+    "RATS 1": [61, "e", null, "suicide"],
     "REV 1": [83, "ne", 145, "suicide"],
     "TREE 3": [78, "ne", null, "suicide"],
     "W ARDY": [94, "ne", null, "suicide"],
@@ -116,6 +118,7 @@
     "DUEL 3": [37, "sw", 45, "risk"],
     "BOX 3": [37, "sw", 45, "risk"],
     "REV 3": [48, "e", 98, "risk"],
+    "BOUNTY": [33, "n", 58, "risk"],
     "REV 2": [52, "se", 119, "risk"]
   },
   "2745": {
@@ -129,7 +132,8 @@
     "DUEL 3": [59, "sw", 114, "risk"],
     "CEME": [64, "se", 101, "risk"],
     "CEME tablet": [64, "se", 101, "risk"],
-    "BOX 3": [59, "sw", 114, "risk"]
+    "BOX 3": [59, "sw", 114, "risk"],
+    "BOUNTY": [53, "nw", 110, "risk"]
   },
   "2747": {
     "W CRAB": [21, "w", 43, "suicide"],
@@ -174,25 +178,33 @@
     "TREE 4": [45, "s", null],
     "SKULL": [61, "e", null],
     "DIA E": [62, "e", null],
-    "DKR": [51, "s", null]
+    "DKR": [51, "s", null],
+    "RATS 2": [49, "nw", null]
   },
   "2778": {
     "RATS 4": [9, "s", 10],
+    "MAX K Port Sarim": [26, "w", 46],
     "MAX B": [33, "e", 60],
     "CON 2": [33, "e", 60],
     "ROTE 1": [35, "se", 63],
+    "MAX K Land's End": [38, "w", null],
     "TREE 7": [32, "sw", 56],
     "EXPL": [42, "s", 79],
+    "MAX K Void Knights' Outpost": [40, "se", null],
     "PEST": [43, "n", null],
     "DIA 2": [48, "n", 305],
+    "MAX K Port Piscarilius": [46, "w", null],
     "SKIL 3": [54, "e", 109],
     "GLORY 3": [56, "w", 96],
     "DIA G": [57, "nw", 82],
     "CRAFT": [58, "ne", 105],
+    "PESTC": [41, "n", null],
+    "MAX K Rimmington": [57, "e", 107],
     "GSA 3": [63, "s", null],
     "BOX G": [54, "e", 109],
     "BOX Q": [56, "w", 96],
     "D AMU Cave": [66, "sw", 324],
+    "MAX K Corsair Cove": [64, "n", null],
     "GLORY 4": [67, "se", 285],
     "AIQ": [57, "n", 109],
     "RADA 1": [72, "sw", null],
@@ -204,9 +216,12 @@
     "BOX Q": [13, "w", 20],
     "TREE 7": [13, "e", 27],
     "EXPL": [26, "s", 49],
+    "MAX K Land's End": [27, "w", null],
+    "MAX K Port Piscarilius": [36, "w", null],
     "PASS 1": [41, "n", 81],
     "MANOR": [50, "s", 99],
     "ROTE 1": [52, "e", 106],
+    "RATS 4": [37, "ne", 71],
     "ROTE 2": [59, "nw", 131],
     "DIS": [57, "ne", 108]
   },
@@ -223,10 +238,12 @@
     "ARDY": [42, "sw", 74],
     "DJP": [36, "nw", 70],
     "TREE 3": [41, "se", 44],
+    "MAX K Ardougne": [50, "n", 73],
     "KHAZ": [54, "nw", 107],
     "RESP": [54, "nw", null],
     "KHAZ tablet": [54, "nw", 107],
     "ROR": [54, "nw", null],
+    "RATS 1": [41, "se", 64],
     "GLORY 1": [61, "s", null],
     "PADD": [63, "s", null],
     "SKIL 1": [64, "s", 124],
@@ -258,6 +275,9 @@
     "DUEL 3": [35, "se", 36, "risk"],
     "BOX 3": [35, "se", 36, "risk"],
     "REV 3": [51, "e", 101, "risk"],
+    "BOUNTY": [36, "n", 50, "risk"],
+    "CLAN": [36, "se", 37, "risk"],
+    "LMS": [36, "se", 37, "risk"],
     "REV 2": [55, "se", 131, "risk"]
   },
   "2788": {
@@ -319,6 +339,7 @@
     "BOX H": [56, "ne", 71],
     "LUMBER": [64, "w", 98],
     "CHRON": [65, "n", 119],
+    "RATS 2": [48, "nw", 89],
     "BOX B": [59, "ne", 107],
     "DIGS": [70, "nw", 135]
   },
@@ -330,6 +351,7 @@
     "COMB 2": [37, "ne", 73],
     "SKIL 4": [40, "ne", 77],
     "CHRON": [43, "n", 83],
+    "RATS 2": [26, "nw", 51],
     "BOX L": [35, "se", 72],
     "BOX B": [37, "ne", 73],
     "ROTE 3": [48, "sw", 75],
@@ -343,6 +365,7 @@
     "YANIL": [21, "e", 38],
     "MAX I": [39, "e", 74],
     "CON 9": [39, "e", 74],
+    "NMZ": [23, "se", 38],
     "WATCH": [48, "nw", 76],
     "KHAZ": [56, "w", 92],
     "KHAZ tablet": [56, "w", 92],
@@ -365,6 +388,7 @@
     "BOX 2": [61, "e", 94],
     "ROW 2": [75, "nw", null],
     "GE": [76, "nw", null],
+    "CWARS": [60, "e", 90],
     "BOX L": [75, "nw", null],
     "TREE 1": [75, "w", 86],
     "CLOAK 1": [85, "w", 155]
@@ -390,17 +414,20 @@
   "3530": {
     "DIA 8": [38, "n", 43],
     "CKR": [35, "sw", 48],
+    "MAX K Cairn Isle": [53, "e", 25],
     "DIA 7": [79, "w", 101],
     "TAI BWO": [82, "nw", 96]
   },
   "3532": {
     "DIA 8": [32, "se", 58],
+    "MAX K Cairn Isle": [54, "se", 66],
     "CKR": [63, "s", 115],
     "DURA": [88, "s", 131],
     "DIA 7": [95, "w", 136]
   },
   "3534": {
     "DIA 8": [28, "se", 53],
+    "MAX K Cairn Isle": [50, "se", 95],
     "CKR": [57, "s", 96],
     "DURA": [70, "s", 75],
     "DIA 7": [77, "w", 85],
@@ -415,6 +442,7 @@
     "DIA 7": [75, "w", 129],
     "GEM": [84, "n", null],
     "DIA 8": [87, "e", 161],
+    "MAX K Brimhaven": [85, "se", 379],
     "TREE 9": [83, "w", 336],
     "MAX H": [94, "n", 336],
     "CON 8": [94, "n", 336],
@@ -422,6 +450,7 @@
   },
   "3538": {
     "SAIL 4": [39, "n", null],
+    "MAX K Deepfin Point": [50, "e", null],
     "DKP": [50, "se", 106],
     "GLIDE Gand": [52, "nw", 57],
     "DIA 7": [75, "e", 103],
@@ -460,6 +489,7 @@
     "WATCH": [74, "nw", 81],
     "GLIDE L Undri": [70, "n", 62],
     "DUEL 2": [86, "e", 118],
+    "NMZ": [69, "se", 107],
     "AKS": [79, "n", 80],
     "BOX 2": [86, "e", 118]
   },
@@ -471,6 +501,8 @@
     "AKS": [52, "nw", 75],
     "DUEL 2": [82, "e", 153],
     "BOX 2": [82, "e", 153],
+    "MAX K Corsair Cove": [90, "n", 186],
+    "MAX K Anglers' Retreat": [90, "ne", 331],
     "TREE 5": [85, "ne", 203],
     "BKP": [81, "e", 196],
     "MYTH": [95, "n", 219],
@@ -505,12 +537,14 @@
     "AJQ": [88, "e", null]
   },
   "3554": {
+    "MTA": [36, "se", 61],
     "ROTE 4": [55, "e", 91],
     "DUEL 1": [57, "ne", 85],
     "BOX 1": [57, "ne", 85],
     "GLORY 4": [78, "e", 135],
     "DIA 2": [81, "ne", 157],
     "BOX R": [78, "e", 135],
+    "GARDEN": [72, "ne", 133],
     "PASS 3": [90, "w", 88],
     "DIA B": [95, "ne", 162],
     "SENN tablet": [95, "sw", 121],
@@ -605,6 +639,7 @@
     "BARB": [46, "s", 79],
     "BOX 6": [42, "s", 78],
     "POD": [57, null, 58],
+    "BA": [50, "s", 84],
     "DIA F": [69, "n", 66],
     "SKIL 1": [75, "w", 135],
     "FISH": [76, "w", 136],
@@ -655,19 +690,24 @@
   },
   "3579": {
     "LUMBER": [23, "s", null],
+    "ENTRANA": [14, "e", 10],
     "SKIL 3": [26, "nw", 128],
     "ROTE 3": [28, "ne", null],
     "CRAFT": [31, "ne", 130],
     "BOX G": [26, "nw", 128],
+    "MAX K Entrana": [37, "w", 62],
     "DIGS 1": [48, "nw", null],
     "ROTE 1": [50, "nw", 179],
+    "MAX K Land's End": [55, "w", null],
     "TREE 7": [51, "sw", 258],
     "DIGS 1 house": [48, "nw", null],
     "DIGS": [63, "n", null],
     "MAX B": [65, "n", 186],
     "CON 2": [65, "n", 186],
     "EXPL": [65, "s", 242],
+    "MAX K Port Piscarilius": [64, "w", null],
     "FALLY": [67, "s", 148],
+    "RATS 4": [51, "n", 233],
     "DIA 3": [77, "sw", 160],
     "ROW 3": [79, "sw", 179],
     "BOX M": [79, "sw", 179]
@@ -680,7 +720,10 @@
     "BLP": [44, "n", null],
     "TREE 9": [53, "s", null],
     "MAX H": [69, "ne", null],
-    "CON 8": [69, "ne", null]
+    "CON 8": [69, "ne", null],
+    "MAX K Musa Point": [67, "w", null],
+    "PIT": [59, "e", null],
+    "MAX K Brimhaven": [75, "se", null]
   },
   "7239": {
     "ICE": [30, "se", 53, "suicide"],
@@ -691,15 +734,20 @@
     "BLR": [10, "sw", 22],
     "CLOAK 2": [32, "se", 67],
     "ARDY": [34, "e", 68],
-    "HEAD": [43, "s", 82]
+    "MAX K Witch": [38, "w", 41],
+    "HEAD": [43, "s", 82],
+    "MAX K Ardougne": [43, "ne", 88]
   },
   "7243": {
+    "MAX K Etceteria": [23, "n", 44],
     "TREE 8": [17, "nw", 33],
     "ROW 1": [29, "e", 59],
     "BOX K": [29, "e", 59],
+    "MAX K Rellekka": [36, "s", 179],
     "BOOT": [42, "nw", 211],
     "CIP": [39, "e", 78],
     "W BIRTH": [53, "n", 132],
+    "MAX K Waterbirth Island": [51, "se", 124],
     "LUNAR": [53, "ne", null],
     "LYRE 2": [53, "nw", 130],
     "MOON": [57, "w", null],
@@ -710,6 +758,7 @@
   },
   "7245": {
     "MORT": [1, null, 1],
+    "SHADES": [9, "sw", 23],
     "LEGS": [30, "n", 59],
     "BARRO": [43, "w", 80]
   },
@@ -717,6 +766,7 @@
     "GEM": [7, "n", null],
     "DIA 7": [18, "w", 29],
     "DURA": [35, "s", 37],
+    "MAX K Brimhaven": [43, "se", 249],
     "TREE 9": [41, "w", 214],
     "MAX H": [52, "n", 201],
     "CON 8": [52, "n", 201]
@@ -765,6 +815,7 @@
     "MAX I": [50, "ne", null],
     "CON 9": [50, "ne", null],
     "WATCH": [51, "nw", null],
+    "NMZ": [57, "n", null],
     "KHAZ": [81, "w", null],
     "KHAZ tablet": [81, "w", null],
     "CIQ": [74, "s", null]
@@ -788,6 +839,7 @@
   },
   "7255": {
     "DIA 1": [8, "w", 13],
+    "RATS 1": [2, null, 4],
     "RESP": [25, "nw", null],
     "ROR": [25, "nw", null],
     "GLORY 1": [32, "s", null],
@@ -828,10 +880,13 @@
     "DUEL 3": [29, "sw", 50, "risk"],
     "REV 3": [30, "se", 65, "risk"],
     "BOX 3": [29, "sw", 50, "risk"],
+    "BOUNTY": [23, "sw", 36, "risk"],
     "BURN 2": [42, "se", 90, "risk"],
     "CARR tablet": [45, "w", 78, "risk"],
     "DIA E": [46, "nw", 86, "risk"],
     "CARR": [45, "w", 78, "risk"],
+    "CLAN": [29, "sw", 50, "risk"],
+    "LMS": [29, "sw", 50, "risk"],
     "GLORY 1": [56, "n", 109, "risk"],
     "COMB 3": [59, "ne", 128, "risk"],
     "BURN 1": [63, "w", 125, "risk"],
@@ -858,6 +913,7 @@
     "BOX 3": [79, "se", 164, "risk"]
   },
   "7266": {
+    "MAX K Weiss": [25, "w", 281],
     "DKS": [17, "nw", 35],
     "NEX WEISS": [32, "s", 246],
     "BOOT": [44, "ne", 89],
@@ -866,11 +922,17 @@
     "MAX G": [55, "ne", 108],
     "CON 7": [55, "ne", 108],
     "DIA 4": [57, "ne", 118],
+    "MAX K Jatizso": [56, "e", 304],
+    "MAX K Neitiznot": [56, "s", null],
+    "RATS 3": [42, "n", null],
+    "MAX K Rellekka": [58, "s", 87],
     "LUNAR": [63, "ne", null],
     "W BIRTH": [65, "n", 168],
+    "MAX K Waterbirth Island": [63, "se", 171],
     "MOON": [67, "w", null],
     "SLAY 3": [68, "ne", null],
     "LYRE 2": [65, "nw", 163],
+    "BLAST": [51, "w", null],
     "AJR": [61, "nw", 137]
   },
   "7268": {
@@ -903,13 +965,15 @@
     "DIA 6": [1, null, 1],
     "TREE 9": [16, "se", 14],
     "MAX H": [32, "e", 51],
-    "CON 8": [32, "e", 51]
+    "CON 8": [32, "e", 51],
+    "MAX K Brimhaven": [38, "se", 61]
   },
   "7273": {
     "DIA 6": [1, null, 1],
     "TREE 9": [16, "se", 14],
     "MAX H": [32, "e", 51],
-    "CON 8": [32, "e", 51]
+    "CON 8": [32, "e", 51],
+    "MAX K Brimhaven": [38, "se", 61]
   },
   "10234": {
     "BURN 1": [19, "n", 39, "risk"],
@@ -921,7 +985,9 @@
     "BOX 3": [47, "se", 97, "risk"],
     "W CRAB": [58, "sw", 156, "suicide"],
     "MAX 7": [62, "se", 139, "risk"],
-    "HUNT 2": [62, "se", 139, "risk"]
+    "HUNT 2": [62, "se", 139, "risk"],
+    "CLAN": [47, "se", 98, "risk"],
+    "LMS": [47, "se", 98, "risk"]
   },
   "10236": {
     "MAX 2": [10, "nw", 24],
@@ -963,7 +1029,8 @@
   },
   "10246": {
     "GLORY 2": [4, "sw", 9],
-    "BOX P": [4, "sw", 9]
+    "BOX P": [4, "sw", 9],
+    "MAX K Musa Point": [30, "w", 51]
   },
   "10248": {
     "SLAY 3": [69, "ne", null],
@@ -990,6 +1057,7 @@
     "DURA": [23, "s", 34],
     "DIA 7": [27, "w", 45],
     "GEM": [30, "n", null],
+    "MAX K Brimhaven": [30, "se", 293],
     "TREE 9": [28, "w", 256],
     "MAX H": [39, "n", 245],
     "CON 8": [39, "n", 245],
@@ -1008,6 +1076,7 @@
     "DIA 7": [74, "w", 112],
     "GEM": [83, "n", null],
     "DIA 8": [85, "e", 159],
+    "MAX K Brimhaven": [83, "se", 355],
     "TREE 9": [82, "w", 311],
     "MAX H": [92, "n", 314],
     "CON 8": [92, "n", 314],
@@ -1024,6 +1093,7 @@
     "BOX 2": [44, "e", 57],
     "ROW 2": [58, "nw", null],
     "GE": [59, "nw", null],
+    "CWARS": [43, "se", 58],
     "BKP": [50, "e", 93],
     "BOX L": [58, "nw", null],
     "MAX I": [71, "sw", 82],
@@ -1071,6 +1141,7 @@
     "BARRO": [34, "s", 62],
     "MORT": [41, "se", 64],
     "LEGS": [47, "ne", 67],
+    "SHADES": [38, "s", 61],
     "ECTO": [78, "n", 290],
     "BKR": [76, "sw", 190]
   },
@@ -1105,11 +1176,13 @@
   "12568": {
     "BARRO": [14, "s", 27],
     "MORT": [38, "e", 76],
+    "SHADES": [35, "s", 60],
     "LEGS": [57, "ne", 100]
   },
   "12569": {
     "BARRO": [14, "s", 27],
     "MORT": [38, "e", 76],
+    "SHADES": [35, "s", 60],
     "LEGS": [57, "ne", 100]
   },
   "12570": {
@@ -1119,6 +1192,7 @@
     "MAX 1": [39, "e", null],
     "STR": [39, "e", null],
     "BOX A": [30, "e", null],
+    "BURTH": [25, "s", null],
     "MAX C": [60, "n", null],
     "CON 3": [60, "n", null]
   },
@@ -1129,6 +1203,7 @@
     "MAX 1": [39, "e", null],
     "STR": [39, "e", null],
     "BOX A": [30, "e", null],
+    "BURTH": [25, "s", null],
     "MAX C": [60, "n", null],
     "CON 3": [60, "n", null]
   },
@@ -1138,7 +1213,9 @@
     "BOX Q": [10, "w", 17],
     "TREE 7": [17, "e", 30],
     "EXPL": [31, "s", 52],
+    "MAX K Land's End": [31, "w", null],
     "PASS 1": [39, "n", 78],
+    "MAX K Port Piscarilius": [40, "w", null],
     "MANOR": [55, "s", 100],
     "ROTE 1": [56, "e", 109],
     "ROTE 2": [58, "nw", 128],
@@ -1150,7 +1227,9 @@
     "BOX Q": [10, "w", 17],
     "TREE 7": [17, "e", 30],
     "EXPL": [31, "s", 52],
+    "MAX K Land's End": [31, "w", null],
     "PASS 1": [39, "n", 78],
+    "MAX K Port Piscarilius": [40, "w", null],
     "MANOR": [55, "s", 100],
     "ROTE 1": [56, "e", 109],
     "ROTE 2": [58, "nw", 128],
@@ -1194,6 +1273,7 @@
     "MAX H": [16, "s", 30],
     "CON 8": [16, "s", 30],
     "DIA 6": [42, "s", 75],
+    "MAX K Brimhaven": [46, "se", 80],
     "TAI BWO": [52, "nw", 96],
     "TREE 9": [46, "s", 76]
   },
@@ -1202,6 +1282,7 @@
     "CON 3": [33, "s", 48],
     "CATH": [33, "e", 62],
     "CATH tablet": [33, "e", 62],
+    "MAX K Catherby": [41, "e", 66],
     "KEY": [43, "s", null],
     "GLIDE Sind": [37, "s", 68],
     "CAMELOT": [57, "se", 114],
@@ -1253,6 +1334,7 @@
     "BARRO": [37, "s", 66],
     "LEGS": [44, "e", 67],
     "MORT": [44, "se", 69],
+    "SHADES": [41, "s", 66],
     "ECTO": [75, "n", 294],
     "BKR": [79, "sw", 196]
   },
@@ -1260,14 +1342,18 @@
     "ROW 1": [15, "n", 30],
     "CIP": [9, "ne", 16],
     "BOX K": [15, "n", 30],
+    "MAX K Rellekka": [47, "s", 213],
     "BOOT": [52, "nw", 245],
+    "MAX K Etceteria": [50, "n", 99],
     "TREE 8": [45, "nw", 93]
   },
   "19847": {
     "ROW 1": [15, "n", 30],
     "CIP": [9, "ne", 16],
     "BOX K": [15, "n", 30],
+    "MAX K Rellekka": [47, "s", 213],
     "BOOT": [52, "nw", 245],
+    "MAX K Etceteria": [50, "n", 99],
     "TREE 8": [45, "nw", 93]
   },
   "19848": {
@@ -1288,7 +1374,8 @@
   },
   "19852": {
     "ZUL": [6, "se", 10],
-    "BJS": [32, null, 58]
+    "BJS": [32, null, 58],
+    "MAX K Tyras": [49, "e", 93]
   },
   "19853": {
     "SKIL 4": [3, null, 5],
@@ -1315,6 +1402,7 @@
     "DJP": [45, "w", 90],
     "ARDY": [58, "sw", 107],
     "OURAN": [59, "se", 102],
+    "MAX K Ardougne": [59, "n", 102],
     "RESP": [64, "nw", null],
     "ROR": [64, "nw", null],
     "TREE 1": [63, "w", 85]
@@ -1328,12 +1416,14 @@
     "DJP": [45, "w", 90],
     "ARDY": [58, "sw", 107],
     "OURAN": [59, "se", 102],
+    "MAX K Ardougne": [59, "n", 102],
     "RESP": [64, "nw", null],
     "ROR": [64, "nw", null],
     "TREE 1": [63, "w", 85]
   },
   "19856": {
-    "LYRE 3": [4, "se", 3]
+    "LYRE 3": [4, "se", 3],
+    "MAX K Neitiznot": [24, "ne", 31]
   },
   "19857": {
     "PASS 1": [11, "s", 19],
@@ -1349,6 +1439,7 @@
     "TREE 1": [1, null, 2]
   },
   "19860": {
+    "FOUNDRY": [14, "e", 27],
     "PASS 3": [33, "w", 18],
     "GLORY 4": [66, "e", 96],
     "DIA 2": [69, "ne", 91],
@@ -1387,6 +1478,7 @@
   },
   "19878": {
     "DKS": [2, null, 3],
+    "MAX K Weiss": [42, "w", 275],
     "BOOT": [55, "ne", 113],
     "NEX WEISS": [49, "s", 239]
   },
@@ -1467,7 +1559,9 @@
   },
   "19890": {
     "RATS 3": [15, "n", 28],
+    "BLAST": [24, "w", 43],
     "DKS": [40, "nw", null],
+    "MAX K Weiss": [59, "w", null],
     "BOOT": [70, "ne", null],
     "MAX G": [73, "ne", null],
     "CON 7": [73, "ne", null],
@@ -1503,12 +1597,14 @@
     "CON 5": [36, "nw", 61],
     "WATSON": [46, "ne", 59],
     "XER 2 house": [35, "w", 69],
-    "BOTD 1": [48, "sw", 76]
+    "BOTD 1": [48, "sw", 76],
+    "MAX K Hosidius": [50, "n", 95]
   },
   "19898": {
     "MAX J": [11, "sw", 17],
     "CON A": [11, "sw", 17],
     "ETC 2": [19, "w", 35],
+    "MAX K Prifddinas": [34, "e", null],
     "TREE 6": [42, "s", 76]
   },
   "19899": {
@@ -1610,6 +1706,7 @@
   },
   "23167": {
     "BANN": [8, "ne", 18],
+    "MAX K Piscatoris": [19, "e", 37],
     "PISC": [25, "ne", 48],
     "AKQ": [39, "ne", 81]
   },
@@ -1625,6 +1722,7 @@
   },
   "23170": {
     "BANN": [6, "n", 9],
+    "MAX K Piscatoris": [20, "e", 24],
     "PISC": [23, "ne", 41],
     "AKQ": [37, "ne", 71]
   },
@@ -1632,6 +1730,7 @@
     "BARB": [18, "se", 21],
     "GAME 2": [33, "ne", 31],
     "BOX 6": [33, "ne", 31],
+    "BA": [41, "s", 31],
     "ALP": [66, "s", 96]
   },
   "23174": {
@@ -1725,6 +1824,7 @@
     "DIA A": [84, "nw", null],
     "DJR": [72, "se", null],
     "XER 1": [87, "se", null],
+    "MAX K Hosidius": [87, "n", null],
     "XER 4 house": [82, "nw", null]
   },
   "25792": {
@@ -1784,9 +1884,11 @@
     "AIS": [80, "n", 108]
   },
   "31272": {
-    "MAX K Tear": [2, null, 4]
+    "MAX K Tear": [2, null, 4],
+    "MAX K Isle of Souls": [22, "s", 65]
   },
   "31273": {
-    "TREE E": [8, "sw", 14]
+    "TREE E": [8, "sw", 14],
+    "MAX K Laguna Aurorae": [25, "nw", 42]
   }
 }
