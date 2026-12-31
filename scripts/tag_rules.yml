@@ -315,7 +315,6 @@ upstairs: [
 # Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
 # test compares every other step
 slower_on_purpose:
-  583: ETC 2 looks 5 ticks faster on the map, by another way with a log balance. The log hasn't been timed in game yet
   591: It passes the house pool
   592: Faster when timed in game, through the shortcut
   660: "Until #170, which uses CAMU 2"
