@@ -54,6 +54,8 @@ def changes(commit):
     """Tables of what's different in unmaxed from a commit."""
     before, after = generate_unmaxed.at(commit), generate_unmaxed.read_files(ROOT)
     parts = ["## Unmaxed", "These files are generated, so they aren't in the diff."]
+    if before is None:
+        return "\n\n".join([*parts, "The commit before can't generate them, so there's nothing to compare with."])
     for title, columns, compare in (("Clue Details", ("Tier", "ID", "Before", "After", "Also changed"), compare_tags),
                                     ("Bank tags", ("Tier", "Slot", "Before", "After"), compare_banks),
                                     ("Setups", ("Tier", "Version", "Row"), compare_setups)):

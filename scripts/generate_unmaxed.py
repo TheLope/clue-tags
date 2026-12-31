@@ -51,7 +51,8 @@ def read_files(folder):
 
 @functools.lru_cache(maxsize=None)
 def generated(trees):
-    """Commits with the same sources share the result."""
+    """Commits with the same sources share the result. It's None if a commit's own generator fails, so one bad commit can't stop the
+    changelog, or the check on the pull request that fixes it."""
     with tempfile.TemporaryDirectory() as folder:
         for path, tree in zip(SOURCES, trees):
             if not tree:
@@ -61,12 +62,15 @@ def generated(trees):
                 archive.extractall(folder, filter="data")
         # Each commit uses its own rules and generator
         if Path(folder, "scripts/generate_unmaxed.py").exists():
-            subprocess.run([sys.executable, Path(folder, "scripts/generate_unmaxed.py")], capture_output=True, check=True)
+            result = subprocess.run([sys.executable, Path(folder, "scripts/generate_unmaxed.py")], capture_output=True, text=True, encoding="utf-8")
+            if result.returncode:
+                print(f"An earlier commit's unmaxed files can't be generated: {result.stderr.strip()}", file=sys.stderr)
+                return None
         return read_files(folder)
 
 
 def at(commit):
-    """The unmaxed files at a commit, whether they were in the repository or generated."""
+    """The unmaxed files at a commit, whether they were in the repository or generated. None if that commit can't generate them."""
     return generated(tuple(git("ls-tree", "-d", "--format=%(objectname)", commit, path).decode().strip() for path in SOURCES))
 
 

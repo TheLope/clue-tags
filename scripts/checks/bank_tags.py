@@ -63,10 +63,9 @@ def check_banking(where, tier, tags, bank):
 def check_item_lists(tier, bank):
     """Items that the rules explain are still in the bank tag."""
     where = f"{tier} bank tag"
-    for table in ("never_highlighted", "next_to_setup"):
-        for item in RULES[table].get(tier, {}):
-            if item not in bank.values():
-                report("item-lists", where, item, f"item {item} is in {table}, but isn't in the bank tag")
+    for item in RULES["never_highlighted"].get(tier, {}):
+        if item not in bank.values():
+            report("item-lists", where, item, f"item {item} is in never_highlighted, but isn't in the bank tag")
 
 
 def check_setups(variant):
@@ -182,7 +181,7 @@ def check_setup_items(variant, tier):
     pouch = setup.get("rune_pouch") or []
     if any(RULES["setup_items"].get(rune) in bank.values() for rune in pouch):
         carried += pouch
-    known = set(RULES["next_to_setup"].get(tier, {})) | set(RULES["never_highlighted"].get(tier, {}))
+    known = set(RULES["never_highlighted"].get(tier, {}))
     for name in carried:
         # Blood rune/1025 is an amount. The Mimic is a casket
         name = (name or "").split("/")[0]
