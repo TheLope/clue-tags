@@ -316,7 +316,7 @@ upstairs: [
 # test compares every other step
 slower_on_purpose:
   13: "Until #185, which uses COMB 2"
-  583: ETC 2 looks 6 ticks faster on the map, by another way with a log balance. Not timed in game yet
+  583: ETC 2 looks 5 ticks faster on the map, by another way with a log balance. The log hasn't been timed in game yet
   591: It passes the house pool
   592: Faster when timed in game, through the shortcut
   660: "Until #170, which uses CAMU 2"
