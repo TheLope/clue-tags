@@ -1,14 +1,12 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
 # work out the unmaxed Clue Details. Only measurements are kept elsewhere: teleports.json and routes in that folder.
 #
-# Where to find what's different on purpose:
-#   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
-#   optional_steps      Steps whose items aren't in the bank tag: Sherlock tasks and master cryptics
-#   never_highlighted   Items in a bank tag that no tag uses
-#   moved_items         Items in a different inventory spot in some tiers
-#   free_slots          Free slots in each tier
-#   minigame_limit      The most minigame teleport steps in a tier
-#   versions_change     What unmaxed does without, and does differently
+# The parts of this file:
+#   Exceptions                    What's different on purpose, with a reason for each
+#   Tags                          How a tag is written, and what each step needs
+#   Setups and bank tags          What each tier carries, and where it goes
+#   Teleports, items and buttons  Names and ids are from RuneLite's InterfaceID and ItemID
+#   Other versions                What each version changes from maxed, which is the baseline
 #
 # This script doesn't compare routes, so these are on the methodology page instead:
 #   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
@@ -16,479 +14,21 @@
 #   "Choosing the teleport items": items that are always carried, such as master's Combat bracelet
 
 # ---------------------------------------------------------------------------
-# Exceptions: tags that break a rule on purpose, by rule and then by step.
-# Give a reason for each. The check fails if one isn't needed any more.
+# Exceptions. What's different on purpose, with a reason for each.
 # ---------------------------------------------------------------------------
+
+# Tags that break a rule, by rule and then by step. These are temporary, until a pull request fixes them
 exceptions:
   suicide-kit:
     586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
 
-# ---------------------------------------------------------------------------
-# Generated Clue Details: how a tag is rewritten when its teleport isn't available. See scripts/generator/README.md.
-# ---------------------------------------------------------------------------
-rewriting:
-  # Words about the way there, which go when the teleport changes. Everything else is about the step
-  route_words: [balloon, exit, gate, portal, around, gp, row, cart]
-  # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
-  close_by: 10
-  far_away: 20
-  # Steps whose routes go back to Sherlock, not to where his task is
-  sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
-  # These tiers always suicide in the Wilderness, as their setups cost more to lose
-  always_suicide: [elite, master]
-  # A - that isn't for the Wilderness
-  not_wilderness: [entrana, naked]
-
-# ---------------------------------------------------------------------------
-# Tables. Names and ids are from RuneLite's InterfaceID and ItemID.
-# ---------------------------------------------------------------------------
-
-# Ids that several rules use
-items:
-  spade: 952
-  strange_device: 19939
-  scroll_book: 21389
-  max_cape: 13280
-  construction_cape: 9790
-  diary_cape: 13069
-  webweaver_bow: 27652
-widgets:
-  magic_tab: 10747962
-  equipment_tab: 10747960
-  spellbook_swap: 14286997
-  swap_menu: 14352385
-  teleport_to_boat: 14286931
-
-# What a choice between two teleports costs, in ticks. The methodology page explains each
-costs:
-  bank_trip: 10
-  put_away: 1  # Putting a teleport item back later, if you only banked for that
-  spellbook_swap: 4
-
-# Steps in each tier. Update this when a clue step is added to the game.
-steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283}
-
-wilderness_colour: "#FFFF0000"
-
-# Digs that Clue Details calls something else. The Clue Scroll plugin agrees with the tags
-also_digs:
-  7236: Clue Details calls it a search
-  31272: Clue Details calls it a talk step
-
-# Hot Cold digs, which highlight the Strange device. First and last step of each range.
-hot_cold: [[645, 777], [780, 780], [782, 783]]
-
-# Elite Sherlock tasks, which highlight the Kandarin headgear to go back to him. First and last step.
-sherlock_tasks: [400, 424]
-
-# Style: items go in the order you use them. First these, then the teleport, then items for the
-# step with the spade last, then the suicide kit.
-start_items: [19939, 23183, 13140]  # Strange devices, Kandarin headgear 4
-suicide_kit:
-  - [21800]  # Enchanted symbol
-  - [27652]  # Webweaver bow (u)
-  - [21820]  # Revenant ether
-  - [13280, 13069]  # Max cape, Achievement diary cape
-  - [23742, 24644]  # Divine ranging and bastion potion(1)
-  - [24621]  # Blighted vengeance sack
-  - [10016]  # Snowy knight
-# Suicide steps where a cape is the teleport, so it goes there and not with the kit
-cape_teleports:
-  DIA: [13069]
-  HUNT: [9949]
-  MAX: [13280]
-  OBEL: [13280, 9790]
-
-# Style: highlights go in the order you click them. Anything not listed is the destination (3).
-widget_order:
-  10747960: 0  # Equipment tab
-  10747961: 0  # Prayer tab
-  10747962: 0  # Magic tab
-  10747942: 0  # Chat-channel tab
-  10747947: 0  # Music tab
-  14286997: 1  # Spellbook Swap
-  46333957: 1  # Grouping tab
-  14352385: 2  # Spellbook Swap menu
-  10747946: 4  # Emotes tab
-
-# Emote names used in tags. Some are shortened, see the FAQ.
-emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Flap, Goblin, Jig, Jump, Kiss, Laugh, Panic, Rasp, Salute, Shrug, Slap, Spin, Stamp, Swing, Think, Wave, Yawn]
-
-# Emote steps where the tag has no room for the emote, or doesn't need it
-emote_steps:
-  10256: "3 FENK: bridge"
-  10258: "SKULL: bridge"
-  12021: "ROTE 2: cave"
-  12027: "CATH: shore"
-  12029: "DIA 9: sword"
-  19776: "RADA 1: cart B w"
-  19780: "GLORY 3: jail"
-
-# The button for each place on the quetzal and glider maps
-maps:
-  QUET:
-    Aldarin: [62193676, 8]
-    Aubur: [62193676, 12]
-    Cam: [62193676, 4]
-    Civ: [62193676, 0]
-    Gorge: [62193676, 9]
-    Guild: [62193676, 3]
-    Kast: [62193676, 13]
-    Out: [62193676, 6]
-    Over: [62193676, 10]
-    Sunset: [62193676, 2]
-    Tal: [62193676, 11]
-  GLIDE:
-    Gand: [9043984, ~]
-    Sind: [9043975, ~]
-
-# Bank tag slots that hold the worn and carried items
-carried_slots:
-  beginner: {below: 48, also: []}
-  easy: {below: 48, also: []}
-  medium: {below: 48, also: []}
-  hard: {below: 32, also: [39, 55]}
-  elite: {below: 32, also: [39, 47]}
-  master: {below: 32, also: [39, 47]}
-
-spells:
-  VARR: 14286874       # Varrock Teleport
-  GE: 14286874
-  LUMB: 14286877       # Lumbridge Teleport
-  FALLY: 14286880      # Falador Teleport
-  CAMELOT: 14286885    # Camelot Teleport
-  SEER: 14286885
-  KOUR: 14286887       # Kourend Castle Teleport
-  ARDY: 14286892       # Ardougne Teleport
-  CIV: 14286894        # Civitas illa Fortis Teleport
-  WATCH: 14286898      # Watchtower Teleport
-  YANIL: 14286898
-  TROL: 14286905       # Trollheim Teleport
-  BOAT: 14286931       # Teleport to Boat
-  SENN: 14286949       # Senntisten Teleport
-  KHAR: 14286950       # Kharyrll Teleport
-  LASS: 14286951       # Lassar Teleport
-  CARR: 14286953       # Carrallanger Teleport
-  ANNA: 14286954       # Annakarl Teleport
-  MOON: 14286964       # Moonclan Teleport
-  W BIRTH: 14286968    # Waterbirth Teleport
-  BARB: 14286972       # Barbarian Teleport
-  KHAZ: 14286976       # Khazard Teleport
-  FISH: 14286984       # Fishing Guild Teleport
-  CATH: 14286987       # Catherby Teleport
-  OURAN: 14287000      # Ourania Teleport
-  ARC HT: 14287001     # Arceuus Home Teleport
-  A LIB: 14287003      # Arceuus Library Teleport
-  RESP: 14287010       # Respawn Teleport
-  SALVE: 14287011      # Salve Graveyard Teleport
-  FENK: 14287012       # Fenkenstrain's Castle Teleport
-  W ARDY: 14287013     # West Ardougne Teleport
-  CEME: 14287015       # Cemetery Teleport
-  BARRO: 14287017      # Barrows Teleport
-  APE ATOLL: 14287018  # Ape Atoll Teleport (Arceuus)
-  BATTL: 14287019      # Battlefront Teleport
-
-# First and last component of each spellbook: 1 Standard, 2 Ancient, 3 Arceuus, 4 Lunar
-spellbooks:
-  1: [14286860, 14286930]
-  2: [14286932, 14286960]
-  4: [14286961, 14287000]
-  3: [14287001, 14287030]
-# The spellbook each tier is on. Tags with no number use this one.
-spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
-
-# Items that go to the same place as a spell, so the spell isn't highlighted
-spell_items:
-  12780: [LASS]  # Lassar teleport tablet
-  9799: [FISH]  # Fishing cape
-  12775: [ANNA]  # Annakarl teleport tablet
-  12776: [CARR]  # Carrallanger teleport tablet
-  12779: [KHAR]  # Kharyrll teleport tablet
-  12782: [SENN]  # Senntisten teleport tablet
-  19627: [CEME]  # Cemetery teleport tablet
-  24957: [KHAZ]  # Khazard teleport tablet
-  24961: [CATH]  # Catherby teleport tablet
-
-# Minigame teleports share a 20 minute cooldown, so each tier only uses a few
-# The number is the minigame's place in the grouping menu.
-minigames: {MTA: 13, NMZ: 15, RATS: 18, SOUL: 24, TB: 28}
-# What a minigame teleport highlights: the chat-channel tab, the grouping tab, then the menu
-grouping: [10747942, 46333957, 4980758]
-minigame_limit: 3
-
-# Steps that use the Max cape's Hunter teleports, which share 5 a day
-hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
-
-# Steps where you go up a floor after landing, so the tag says up, top or climb
-upstairs: [
-  12, 2677, 2678, 2680, 2687, 2691, 2694, 2703, 2708, 2710, 2711, 3494, 3495, 3497, 3502, 3507,
-  3508, 10206, 12169, 12182, 12191, 19828, 23163, 28913, 2819, 2834, 2836, 2840, 2855, 3606,
-  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584,
-  19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
-  511, 531, 546, 561
-]
-
-# Teleport names that are clear without the FAQ
-plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
-
-# The clue that starts the last section of the longer bank tags
-last_section: {elite: 23146, master: 19835}
-
-# What the Webweaver bow always goes with on suicide steps: a name, then any of these items
-bow_kit:
-  symbol: [Enchanted symbol, 21800]
-  ether: [Revenant ether, 21820]
-  potion: [Divine ranging or bastion potion, 23742, 24644]
-
-# House jewellery box: each section's component, and the keys it lists
-jewellery_box:
-  38666242: "1234"     # Ring of dueling
-  38666243: "56789"    # Games necklace
-  38666244: "ABCD"     # Combat bracelet
-  38666245: "EFGHIJ"   # Skills necklace
-  38666246: "KLMN"     # Ring of wealth
-  38666247: "OPQR"     # Amulet of glory
-
-# Master scroll book: the row in the book, and the loose scroll
-scrolls:
-  NARDAH: {row: 39124997, item: 12402}
-  DIGS: {row: 39125001, item: 12403}
-  FELDIP: {row: 39125005, item: 12404}
-  LUNAR: {row: 39125009, item: 12405}
-  MORT: {row: 39125013, item: 12406}
-  PEST: {row: 39125017, item: 12407}
-  PISC: {row: 39125021, item: 12408}
-  TAI BWO: {row: 39125025, item: 12409}
-  IORW: {row: 39125029, item: 12410}
-  MOS LE: {row: 39125033, item: 12411}
-  LUMBER: {row: 39125037, item: 12642}
-  ZUL: {row: 39125041, item: 12938}
-  KEY: {row: 39125048, item: 13249}
-  REV: {row: 39125049, item: 21802}
-  WATSON: {row: 39125050, item: 23387}
-  SPID: {row: 39125055, item: 29782}
-
-# Jewellery that is highlighted at every charge
-charged:
-  Ring of dueling: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
-  Games necklace: [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]
-  Amulet of glory: [11978, 11976, 1712, 1710, 1708, 1706]
-  Skills necklace: [11968, 11970, 11105, 11107, 11109, 11111]
-  Combat bracelet: [11972, 11974, 11118, 11120, 11122, 11124]
-  Ring of wealth: [11980, 11982, 11984, 11986, 11988]
-  Necklace of passage: [21146, 21149, 21151, 21153, 21155]
-  Burning amulet: [21166, 21169, 21171, 21173, 21175]
-  Digsite pendant: [11194, 11193, 11192, 11191, 11190]
-  Pharaoh's sceptre: [9044, 26948, 26950]
-  Abyssal bracelet: [11095, 11097, 11099, 11101, 11103]
-  Ring of returning: [21129, 21132, 21134, 21136, 21138]
-
-# Numbered teleports, in the wiki's menu order. Each needs a hotkey swap.
-swaps:
-  GLORY: {item: "Amulet of *glory*", options: [Edgeville, Karamja, Draynor village, Al kharid]}
-  DUEL: {item: "ring of dueling*", options: [Emir's Arena, Castle wars, Ferox enclave, Fortis colosseum]}
-  COMB: {item: "combat bracelet*", options: [Warriors' guild, Champions' guild, Monastery, Ranging guild]}
-  SKIL: {item: "Skills necklace*", options: [Fishing guild, Mining guild, Crafting guild, Cooking guild, Woodcutting guild, Farming guild]}
-  GAME: {item: "Games necklace*", options: [Burthorpe, Barbarian outpost, Corporeal beast, Tears of guthix, Wintertodt camp]}
-  PASS: {item: "necklace of passage*", options: [Wizards' tower, The outpost, Eagles' eyrie, Wyrmscraig]}
-  ROW: {item: "ring of wealth*", options: [Miscellania, Grand exchange, Falador, Dondakan]}
-  SLAY: {item: "slayer ring*", options: ["*Stronghold*", Slayer tower, Fremennik dungeon, Tarn's lair, Dark Beasts, Wyrmscraig Cavern]}
-  BURN: {item: "Burning amulet*", options: [Chaos temple, Bandit camp, Lava maze]}
-  DIGS: {item: "Digsite pendant*", options: [Digsite, Fossil Island, "Lithkren*"]}
-  XER: {item: "Xeric's talisman", options: [Xeric's lookout, Xeric's glade, Xeric's inferno, Xeric's heart, Xeric's honour]}
-  BOTD: {item: "Book of the Dead", options: ["Lunch by*", "The fisher's*", "History and*", "Jewellery of*", "A dark*"]}
-  ROTE: {item: "Ring of the elements", options: [Air altar, Water altar, Earth altar, Fire altar]}
-  ATES: {item: "Pendant of Ates", options: [Darkfrost, "Twilight*", Ralos' Rise, North Aldarin, "*Kastori", Nemus Retreat]}
-  PHAR: {item: "Pharaoh's sceptre", options: [Jalsavrah, Jaleustrophos, Jaldraocht, Jaltevas]}
-  DRAK: {item: "Drakan's medallion", options: [Ver Sinhaza, Darkmeyer, Slepe, Castle Drakan]}
-  LYRE: {item: "Enchanted lyre*", options: [Rellekka, Waterbirth island, Neitiznot, "Jati*"]}
-  ETC: {item: "Eternal teleport crystal", options: [Lletya, "Prif*"]}
-  GSA: {item: "Giantsoul amulet", options: ["Bryo*", "Obor*", "Branda and Eldric*"]}
-  REV: {item: "*Revenant cave teleport*", options: [Northern entrance, Middle entrance, Southern entrance]}
-  RADA: {item: "Rada's blessing*", options: [Kourend Woodland, Mount Karuulm]}
-  CLOAK: {item: "Ardougne*", options: ["*Monastery*", "*Farm*"]}
-  ROS: {item: "Ring of shadows", options: [The Ancient Vault, Ghorrock dungeon, The scar, Lassar undercity, The stranglewood]}
-  SAIL: {item: "Sailors' amulet", options: [The Pandemonium, Port Roberts, Red Rock, Deepfin Point]}
-  HUNT: {item: "Hunter cape*", options: ["Carnivorous*", "Black*", "*Hunter guild*"]}
-  CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
-  MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
-  DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
-
-# Tablets for spells that need Spellbook Swap. They're only suggested on steps
-# that bank anyway, as grabbing one is free there and irons can ignore it.
-# Each lists the names of the teleports to the same place.
-swap_tablets:
-  8007: [VARR]
-  8008: [LUMB]
-  8009: [FALLY]
-  8010: [SEER, CAMELOT]
-  8011: [ARDY]
-  8012: [WATCH, YANIL]
-  28824: [CIV]
-  12776: [CARR]
-  12779: [KHAR]
-  12780: [LASS]
-  12782: [SENN]
-  19613: [A LIB]
-  19619: [SALVE]
-  19621: [FENK]
-  19623: [W ARDY]
-  19627: [CEME]
-  19629: [BARRO]
-  22949: [BATTL]
-  19631: [APE ATOLL]
-
-# Different versions of the same item. One of them in the bank tag is enough.
-versions:
-  Zamorak godsword: [11808, 20374]
-  Vampyre flail: [24699, 33718]
-  Slayer helmet: [11865, 25177, 26674]
-  Shadow Dungeon ring: [4657, 28327]
-
-# The bank tag item for each name on a setup page. Charges don't matter, so there's one of each.
-setup_items:
-  Achievement diary cape (t): 13069
-  Aether rune: 30843
-  Amulet of eternal glory: 19707
-  Amulet of glory(6): 11978
-  Amulet of rancour: 29801
-  Ancestral hat: 21018
-  Ancestral robe bottom: 21024
-  Ancestral robe top: 21021
-  Anglerfish: 13441
-  Ardougne cloak 4: 13124
-  Astral rune: 9075
-  Avernic treads (max): 31097
-  Barrows gloves: 7462
-  Blood rune: 565
-  Book of the Dead: 25818
-  Bronze axe: 1351
-  Burning amulet: 21166
-  Camulet: 6707
-  Catherby teleport (tablet): 24961
-  Chef's hat: 1949
-  Chronicle: 13660
-  Clue scroll (beginner): 23182
-  Clue scroll (easy): 10218
-  Clue scroll (elite): 23146
-  Clue scroll (hard): 21527
-  Clue scroll (master): 19835
-  Clue scroll (medium): 10274
-  Combat bracelet: 11972
-  Confliction gauntlets: 31106
-  Construct. cape(t): 9790
-  Crafting cape(t): 9781
-  Crimson kisten: 33631
-  Death rune: 560
-  Desert amulet 4: 13136
-  Digsite pendant: 11194
-  Disk of Returning: 981
-  Divine rune pouch: 27509
-  Divine super combat potion(4): 23685
-  Dragon boots: 11840
-  Drakan's medallion: 22400
-  Draynor manor teleport (tablet): 19615
-  Dust rune: 4696
-  Enchanted lyre(i): 23458
-  Eternal teleport crystal: 23946
-  Explorer's ring 4: 13128
-  Extended stamina potion(4): 31638
-  Ferocious gloves: 22981
-  Fighter torso: 24175
-  Fremennik sea boots 4: 13132
-  Games necklace: 3853
-  Ghommal's avernic defender 6: 27553
-  Ghommal's hilt 6: 25936
-  Giantsoul amulet: 30638
-  Gold necklace: 1654
-  Gold ring: 1635
-  Graceful boots: 11860
-  Graceful gloves: 11858
-  Graceful legs: 11856
-  Graceful top: 11854
-  Holy blessing: 20220
-  Hunter cape(t): 9949
-  Imbued Saradomin cape: 21791
-  Infernal cape: 24224
-  Inquisitor's great helm: 24419
-  Inquisitor's hauberk: 24420
-  Inquisitor's mace: 24417
-  Inquisitor's plateskirt: 24421
-  Iron dagger: 1203
-  Iron ore: 440
-  Kandarin headgear 4: 13140
-  Karamja gloves 4: 13103
-  Kharyrll teleport (tablet): 12779
-  Khazard teleport (tablet): 24957
-  Lassar teleport (tablet): 12780
-  Law rune: 563
-  Leather body: 1129
-  Leather boots: 1061
-  Leather chaps: 1095
-  Magus ring: 28313
-  Master scroll book: 21389
-  Max cape: 13280
-  Morytania legs 4: 13115
-  Music cape(t): 13222
-  Necklace of passage: 21146
-  Occult necklace: 12002
-  Pendant of Ates: 29893
-  Perfected quetzal whistle(i): 33120
-  Pharaoh's sceptre: 26948
-  Pike: 351
-  Quest point cape (t): 13068
-  Rada's blessing 4: 22947
-  Raw herring: 345
-  Raw trout: 335
-  Red cape: 1007
-  Reward casket (beginner): 23245
-  Reward casket (easy): 20546
-  Reward casket (medium): 20545
-  Ring of dueling: 2552
-  Ring of endurance: 24736
-  Ring of shadows: 28327
-  Ring of the elements: 26818
-  Ring of wealth: 11980
-  Royal seed pod: 19564
-  Sailors' amulet: 32399
-  Saturated heart: 27641
-  Senntisten teleport (tablet): 12782
-  Skills necklace: 11968
-  Skull sceptre (i): 21276
-  Slayer ring (eternal): 21268
-  Sled: 4084
-  Spade: 952
-  Steam rune: 4694
-  Steel key ring: 4446
-  Strange device: 19939
-  Strange device (beginner): 23183
-  Strength cape(t): 9751
-  Torva full helm: 26382
-  Torva platebody: 26384
-  Trout: 333
-  Tumeken's shadow: 27275
-  Ultor ring: 28307
-  Voidwaker: 27690
-  Watson teleport: 23387
-  Western banner 4: 13144
-  Xeric's talisman: 13393
-  Zorya's tome: 34725
-
-# Items next to the setup in a bank tag, that aren't carried
-next_to_setup:
-  beginner:
-    11240: Young impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  easy:
-    11242: Gourmet impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  medium:
-    11248: Eclectic impling jar, to loot between clues
-
-# Hard steps that give a puzzle box. The box's item id is always one more than the step.
-puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
-  12587, 19886, 19890, 19894, 19896, 19902, 19910, 23170, 23172, 24493, 28916]
+# Steps whose items don't have to be in the bank tag. Ranges are allowed.
+optional_steps:
+  elite:
+    400-424: Sherlock steps. Chivalry needs no items, so the others aren't banked for
+  master:
+    543-575: Cryptic steps. Most are skipped with a saved triple step
 
 # Optional items for a different teleport to the one in the tag. They're only
 # faster if you're already at a bank, so they don't make a tag need a +. Only use
@@ -505,13 +45,6 @@ optional_items:
   8940: {steps: [519, 724], reason: "Red rum, for Trouble Brewing"}
   8941: {steps: [12086], reason: "Blue rum, for Trouble Brewing"}
 
-# Steps whose items don't have to be in the bank tag. Ranges are allowed.
-optional_steps:
-  elite:
-    400-424: Sherlock steps. Chivalry needs no items, so the others aren't banked for
-  master:
-    543-575: Cryptic steps. Most are skipped with a saved triple step
-
 # Banked items that no tag highlights, by tier
 never_highlighted:
   elite:
@@ -519,6 +52,47 @@ never_highlighted:
   master:
     12926: Toxic blowpipe, for the KBD lair step (584)
     30843: Aether rune, for spells
+
+# Items next to the setup in a bank tag, that aren't carried
+next_to_setup:
+  beginner:
+    11240: Young impling jar, to loot between clues
+    25139: Bone fragments, to recharge the Skull sceptre
+  easy:
+    11242: Gourmet impling jar, to loot between clues
+    25139: Bone fragments, to recharge the Skull sceptre
+  medium:
+    11248: Eclectic impling jar, to loot between clues
+
+# Items that can't be in their usual inventory spot, and the tiers where they aren't
+moved_items:
+  Combat bracelet:
+    master: The teleport crystal is in this spot, to match elite
+  Hunter cape(t):
+    hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
+  Kandarin headgear 4:
+    master: The Strange device is in this spot, to match beginner
+
+# Teleport names that are clear without the FAQ
+plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
+
+# Digs that Clue Details calls something else. The Clue Scroll plugin agrees with the tags
+also_digs:
+  7236: Clue Details calls it a search
+  31272: Clue Details calls it a talk step
+
+# ---------------------------------------------------------------------------
+# Tags. How a tag is written, and what each step needs.
+# ---------------------------------------------------------------------------
+
+# Steps in each tier. Update this when a clue step is added to the game.
+steps: {beginner: 39, easy: 166, medium: 222, hard: 209, elite: 164, master: 283}
+
+# What a choice between two teleports costs, in ticks. The methodology page explains each
+costs:
+  bank_trip: 10
+  put_away: 1  # Putting a teleport item back later, if you only banked for that
+  spellbook_swap: 4
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
 # and nothing else. Different versions of an item are all listed. The spade isn't
@@ -665,6 +239,297 @@ step_buttons:
   10270: 30736397  # BTN_CAST
   12190: 30736401  # BTN_TAV
 
+# Emote names used in tags. Some are shortened, see the FAQ.
+emotes: [Angry, Bang, Beckon, Bow, Cheer, Clap, Crab, Cry, Dance, Flap, Goblin, Jig, Jump, Kiss, Laugh, Panic, Rasp, Salute, Shrug, Slap, Spin, Stamp, Swing, Think, Wave, Yawn]
+
+# Emote steps where the tag has no room for the emote, or doesn't need it
+emote_steps:
+  10256: "3 FENK: bridge"
+  10258: "SKULL: bridge"
+  12021: "ROTE 2: cave"
+  12027: "CATH: shore"
+  12029: "DIA 9: sword"
+  19776: "RADA 1: cart B w"
+  19780: "GLORY 3: jail"
+
+# Items go in the order you use them. First these, then the teleport, then items for the step with the spade last, then the suicide kit
+start_items: [19939, 23183, 13140]  # Strange devices, Kandarin headgear 4
+
+# The suicide kit, in order. Each line is one item, and the versions of it you can use
+suicide_kit:
+  - [21800]  # Enchanted symbol
+  - [27652]  # Webweaver bow (u)
+  - [21820]  # Revenant ether
+  - [13280, 13069]  # Max cape, Achievement diary cape
+  - [23742, 24644]  # Divine ranging and bastion potion(1)
+  - [24621]  # Blighted vengeance sack
+  - [10016]  # Snowy knight
+
+# Suicide steps where a cape is the teleport, so it goes there and not with the kit
+cape_teleports:
+  DIA: [13069]
+  HUNT: [9949]
+  MAX: [13280]
+  OBEL: [13280, 9790]
+
+# What the Webweaver bow always goes with on suicide steps: a name, then any of these items
+bow_kit:
+  symbol: [Enchanted symbol, 21800]
+  ether: [Revenant ether, 21820]
+  potion: [Divine ranging or bastion potion, 23742, 24644]
+
+# Highlights go in the order you click them. Any other button is the destination (3)
+widget_order:
+  equipment_tab: 0
+  prayer_tab: 0
+  magic_tab: 0
+  chat_tab: 0
+  music_tab: 0
+  spellbook_swap: 1
+  grouping_tab: 1
+  swap_menu: 2
+  emote_tab: 4
+
+# Colours used in each tier. Hard's second is for Uri, and elite's is for Sherlock.
+colours:
+  beginner: ["#FFC8C8C8"]
+  easy: ["#FF4CCA27"]
+  medium: ["#FF4BB7FF"]
+  hard: ["#FFC15FFF", "#FFFF00AF"]
+  elite: ["#FFB7FF00", "#FF00FF00"]
+  master: ["#FFFF5A00"]
+
+# The colour of a Wilderness step
+wilderness_colour: "#FFFF0000"
+
+# The spellbook each tier is on. Tags with no number use this one.
+spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
+
+# The most steps in a tier that can use a minigame teleport
+minigame_limit: 3
+
+# Steps that use the Max cape's Hunter teleports, which share 5 a day
+hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
+
+# Steps where you go up a floor after landing, so the tag says up, top or climb
+upstairs: [
+  12, 2677, 2678, 2680, 2687, 2691, 2694, 2703, 2708, 2710, 2711, 3494, 3495, 3497, 3502, 3507,
+  3508, 10206, 12169, 12182, 12191, 19828, 23163, 28913, 2819, 2834, 2836, 2840, 2855, 3606,
+  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584,
+  19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
+  511, 531, 546, 561
+]
+
+# Hot Cold digs, which highlight the Strange device. First and last step of each range.
+hot_cold: [[645, 777], [780, 780], [782, 783]]
+
+# Elite Sherlock tasks, which highlight the Kandarin headgear to go back to him. First and last step.
+sherlock_tasks: [400, 424]
+
+# Hard steps that give a puzzle box. The box's item id is always one more than the step.
+puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
+  12587, 19886, 19890, 19894, 19896, 19902, 19910, 23170, 23172, 24493, 28916]
+
+# ---------------------------------------------------------------------------
+# Setups and bank tags. What each tier carries, and where it goes.
+# ---------------------------------------------------------------------------
+
+# Inventory slots each setup leaves free
+free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
+
+# Bank tag slots that hold the worn and carried items
+carried_slots:
+  beginner: {below: 48, also: []}
+  easy: {below: 48, also: []}
+  medium: {below: 48, also: []}
+  hard: {below: 32, also: [39, 55]}
+  elite: {below: 32, also: [39, 47]}
+  master: {below: 32, also: [39, 47]}
+
+# The clue that starts the last section of the longer bank tags
+last_section: {elite: 23146, master: 19835}
+
+# The clue or item that is each bank tag's icon
+clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
+
+# ---------------------------------------------------------------------------
+# Teleports, items and buttons. Names and ids are from RuneLite's InterfaceID and ItemID.
+# ---------------------------------------------------------------------------
+
+# Items that the scripts treat differently: a name from setup_items, or an id if it isn't on a setup page
+items:
+  spade: 952
+  strange_device: 19939
+  scroll_book: 21389
+  max_cape: 13280
+  construction_cape: 9790
+  diary_cape: 13069
+  webweaver_bow: 27652
+
+# Buttons that the scripts treat differently. The other tables use these names
+widgets:
+  equipment_tab: 10747960
+  prayer_tab: 10747961
+  magic_tab: 10747962
+  chat_tab: 10747942
+  music_tab: 10747947
+  spellbook_swap: 14286997
+  grouping_tab: 46333957
+  swap_menu: 14352385
+  minigame_menu: 4980758
+  emote_tab: 10747946
+
+# The bank tag item for each name on a setup page. Charges don't matter, so there's one of each.
+setup_items:
+  Achievement diary cape (t): 13069
+  Aether rune: 30843
+  Amulet of eternal glory: 19707
+  Amulet of glory(6): 11978
+  Amulet of rancour: 29801
+  Ancestral hat: 21018
+  Ancestral robe bottom: 21024
+  Ancestral robe top: 21021
+  Anglerfish: 13441
+  Ardougne cloak 4: 13124
+  Astral rune: 9075
+  Avernic treads (max): 31097
+  Barrows gloves: 7462
+  Blood rune: 565
+  Book of the Dead: 25818
+  Bronze axe: 1351
+  Burning amulet: 21166
+  Camulet: 6707
+  Catherby teleport (tablet): 24961
+  Chef's hat: 1949
+  Chronicle: 13660
+  Clue scroll (beginner): 23182
+  Clue scroll (easy): 10218
+  Clue scroll (elite): 23146
+  Clue scroll (hard): 21527
+  Clue scroll (master): 19835
+  Clue scroll (medium): 10274
+  Combat bracelet: 11972
+  Confliction gauntlets: 31106
+  Construct. cape(t): 9790
+  Crafting cape(t): 9781
+  Crimson kisten: 33631
+  Death rune: 560
+  Desert amulet 4: 13136
+  Digsite pendant: 11194
+  Disk of Returning: 981
+  Divine rune pouch: 27509
+  Divine super combat potion(4): 23685
+  Dragon boots: 11840
+  Drakan's medallion: 22400
+  Draynor manor teleport (tablet): 19615
+  Dust rune: 4696
+  Enchanted lyre(i): 23458
+  Eternal teleport crystal: 23946
+  Explorer's ring 4: 13128
+  Extended stamina potion(4): 31638
+  Ferocious gloves: 22981
+  Fighter torso: 24175
+  Fremennik sea boots 4: 13132
+  Games necklace: 3853
+  Ghommal's avernic defender 6: 27553
+  Ghommal's hilt 6: 25936
+  Giantsoul amulet: 30638
+  Gold necklace: 1654
+  Gold ring: 1635
+  Graceful boots: 11860
+  Graceful gloves: 11858
+  Graceful legs: 11856
+  Graceful top: 11854
+  Holy blessing: 20220
+  Hunter cape(t): 9949
+  Imbued Saradomin cape: 21791
+  Infernal cape: 24224
+  Inquisitor's great helm: 24419
+  Inquisitor's hauberk: 24420
+  Inquisitor's mace: 24417
+  Inquisitor's plateskirt: 24421
+  Iron dagger: 1203
+  Iron ore: 440
+  Kandarin headgear 4: 13140
+  Karamja gloves 4: 13103
+  Kharyrll teleport (tablet): 12779
+  Khazard teleport (tablet): 24957
+  Lassar teleport (tablet): 12780
+  Law rune: 563
+  Leather body: 1129
+  Leather boots: 1061
+  Leather chaps: 1095
+  Magus ring: 28313
+  Master scroll book: 21389
+  Max cape: 13280
+  Morytania legs 4: 13115
+  Music cape(t): 13222
+  Necklace of passage: 21146
+  Occult necklace: 12002
+  Pendant of Ates: 29893
+  Perfected quetzal whistle(i): 33120
+  Pharaoh's sceptre: 26948
+  Pike: 351
+  Quest point cape (t): 13068
+  Rada's blessing 4: 22947
+  Raw herring: 345
+  Raw trout: 335
+  Red cape: 1007
+  Reward casket (beginner): 23245
+  Reward casket (easy): 20546
+  Reward casket (medium): 20545
+  Ring of dueling: 2552
+  Ring of endurance: 24736
+  Ring of shadows: 28327
+  Ring of the elements: 26818
+  Ring of wealth: 11980
+  Royal seed pod: 19564
+  Sailors' amulet: 32399
+  Saturated heart: 27641
+  Senntisten teleport (tablet): 12782
+  Skills necklace: 11968
+  Skull sceptre (i): 21276
+  Slayer ring (eternal): 21268
+  Sled: 4084
+  Spade: 952
+  Steam rune: 4694
+  Steel key ring: 4446
+  Strange device: 19939
+  Strange device (beginner): 23183
+  Strength cape(t): 9751
+  Torva full helm: 26382
+  Torva platebody: 26384
+  Trout: 333
+  Tumeken's shadow: 27275
+  Ultor ring: 28307
+  Voidwaker: 27690
+  Watson teleport: 23387
+  Western banner 4: 13144
+  Xeric's talisman: 13393
+  Zorya's tome: 34725
+
+# Different versions of the same item. One of them in the bank tag is enough.
+versions:
+  Zamorak godsword: [11808, 20374]
+  Vampyre flail: [24699, 33718]
+  Slayer helmet: [11865, 25177, 26674]
+  Shadow Dungeon ring: [4657, 28327]
+
+# Jewellery that is highlighted at every charge
+charged:
+  Ring of dueling: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
+  Games necklace: [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]
+  Amulet of glory: [11978, 11976, 1712, 1710, 1708, 1706]
+  Skills necklace: [11968, 11970, 11105, 11107, 11109, 11111]
+  Combat bracelet: [11972, 11974, 11118, 11120, 11122, 11124]
+  Ring of wealth: [11980, 11982, 11984, 11986, 11988]
+  Necklace of passage: [21146, 21149, 21151, 21153, 21155]
+  Burning amulet: [21166, 21169, 21171, 21173, 21175]
+  Digsite pendant: [11194, 11193, 11192, 11191, 11190]
+  Pharaoh's sceptre: [9044, 26948, 26950]
+  Abyssal bracelet: [11095, 11097, 11099, 11101, 11103]
+  Ring of returning: [21129, 21132, 21134, 21136, 21138]
+
 # The item each teleport uses. Any one of them is enough, as "charged" covers the rest.
 teleport_items:
   ATES: [29893]
@@ -724,32 +589,174 @@ teleport_items:
   VM: [21541]
   W CRAB: [24251]
   XER: [13393]
+
 # Teleports you can mount in your house. If the setup doesn't have the item, the tag means that one
 mounted: [DIGS, XER]
 
-# Colours used in each tier. Hard's second is for Uri, and elite's is for Sherlock.
-colours:
-  beginner: ["#FFC8C8C8"]
-  easy: ["#FF4CCA27"]
-  medium: ["#FF4BB7FF"]
-  hard: ["#FFC15FFF", "#FFFF00AF"]
-  elite: ["#FFB7FF00", "#FF00FF00"]
-  master: ["#FFFF5A00"]
+# Numbered teleports, in the wiki's menu order. Each needs a hotkey swap.
+swaps:
+  GLORY: {item: "Amulet of *glory*", options: [Edgeville, Karamja, Draynor village, Al kharid]}
+  DUEL: {item: "ring of dueling*", options: [Emir's Arena, Castle wars, Ferox enclave, Fortis colosseum]}
+  COMB: {item: "combat bracelet*", options: [Warriors' guild, Champions' guild, Monastery, Ranging guild]}
+  SKIL: {item: "Skills necklace*", options: [Fishing guild, Mining guild, Crafting guild, Cooking guild, Woodcutting guild, Farming guild]}
+  GAME: {item: "Games necklace*", options: [Burthorpe, Barbarian outpost, Corporeal beast, Tears of guthix, Wintertodt camp]}
+  PASS: {item: "necklace of passage*", options: [Wizards' tower, The outpost, Eagles' eyrie, Wyrmscraig]}
+  ROW: {item: "ring of wealth*", options: [Miscellania, Grand exchange, Falador, Dondakan]}
+  SLAY: {item: "slayer ring*", options: ["*Stronghold*", Slayer tower, Fremennik dungeon, Tarn's lair, Dark Beasts, Wyrmscraig Cavern]}
+  BURN: {item: "Burning amulet*", options: [Chaos temple, Bandit camp, Lava maze]}
+  DIGS: {item: "Digsite pendant*", options: [Digsite, Fossil Island, "Lithkren*"]}
+  XER: {item: "Xeric's talisman", options: [Xeric's lookout, Xeric's glade, Xeric's inferno, Xeric's heart, Xeric's honour]}
+  BOTD: {item: "Book of the Dead", options: ["Lunch by*", "The fisher's*", "History and*", "Jewellery of*", "A dark*"]}
+  ROTE: {item: "Ring of the elements", options: [Air altar, Water altar, Earth altar, Fire altar]}
+  ATES: {item: "Pendant of Ates", options: [Darkfrost, "Twilight*", Ralos' Rise, North Aldarin, "*Kastori", Nemus Retreat]}
+  PHAR: {item: "Pharaoh's sceptre", options: [Jalsavrah, Jaleustrophos, Jaldraocht, Jaltevas]}
+  DRAK: {item: "Drakan's medallion", options: [Ver Sinhaza, Darkmeyer, Slepe, Castle Drakan]}
+  LYRE: {item: "Enchanted lyre*", options: [Rellekka, Waterbirth island, Neitiznot, "Jati*"]}
+  ETC: {item: "Eternal teleport crystal", options: [Lletya, "Prif*"]}
+  GSA: {item: "Giantsoul amulet", options: ["Bryo*", "Obor*", "Branda and Eldric*"]}
+  REV: {item: "*Revenant cave teleport*", options: [Northern entrance, Middle entrance, Southern entrance]}
+  RADA: {item: "Rada's blessing*", options: [Kourend Woodland, Mount Karuulm]}
+  CLOAK: {item: "Ardougne*", options: ["*Monastery*", "*Farm*"]}
+  ROS: {item: "Ring of shadows", options: [The Ancient Vault, Ghorrock dungeon, The scar, Lassar undercity, The stranglewood]}
+  SAIL: {item: "Sailors' amulet", options: [The Pandemonium, Port Roberts, Red Rock, Deepfin Point]}
+  HUNT: {item: "Hunter cape*", options: ["Carnivorous*", "Black*", "*Hunter guild*"]}
+  CON: {item: "construct*", options: [Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*"]}
+  MAX: {item: "Max cape", options: ["Warrior*", "Fishing*", "Crafting*", "Farming*", "Otto*", "Feldip*", "Black*", "Hunter*", The Pandemonium, Home, Rimmington, Taverley, "Poll*", Hosidius, Aldarin, Rellekka, Brimhaven, Yanille, "Prif*", Boat]}
+  DIA: {item: "Achievement*", options: ["Ardougne*", "Desert*", "Falador*", "Fremennik*", "Kandarin*", "Karamja", "Karamja*Shilo*", "Karamja*Jungle*", "Karamja*Mor*", "Kourend*", "Lumbridge*", "Morytania*", "Varrock*", "Wilderness*", "Western*", "Twiggy O'Korn"]}
 
-# Items that can't be in their usual inventory spot, and the tiers where they aren't
-moved_items:
-  Combat bracelet:
-    master: The teleport crystal is in this spot, to match elite
-  Hunter cape(t):
-    hard: It's in the 5th slot. In medium it's in the Steel key ring's spot
-  Kandarin headgear 4:
-    master: The Strange device is in this spot, to match beginner
+# The button for each place on the quetzal and glider maps
+maps:
+  QUET:
+    Aldarin: [62193676, 8]
+    Aubur: [62193676, 12]
+    Cam: [62193676, 4]
+    Civ: [62193676, 0]
+    Gorge: [62193676, 9]
+    Guild: [62193676, 3]
+    Kast: [62193676, 13]
+    Out: [62193676, 6]
+    Over: [62193676, 10]
+    Sunset: [62193676, 2]
+    Tal: [62193676, 11]
+  GLIDE:
+    Gand: [9043984, ~]
+    Sind: [9043975, ~]
 
-# Inventory slots each setup leaves free
-free_slots: {easy: 4, medium: 4, hard: 5, elite: 4, master: 4}
+# Each spell's button
+spells:
+  VARR: 14286874       # Varrock Teleport
+  GE: 14286874
+  LUMB: 14286877       # Lumbridge Teleport
+  FALLY: 14286880      # Falador Teleport
+  CAMELOT: 14286885    # Camelot Teleport
+  SEER: 14286885
+  KOUR: 14286887       # Kourend Castle Teleport
+  ARDY: 14286892       # Ardougne Teleport
+  CIV: 14286894        # Civitas illa Fortis Teleport
+  WATCH: 14286898      # Watchtower Teleport
+  YANIL: 14286898
+  TROL: 14286905       # Trollheim Teleport
+  BOAT: 14286931       # Teleport to Boat
+  SENN: 14286949       # Senntisten Teleport
+  KHAR: 14286950       # Kharyrll Teleport
+  LASS: 14286951       # Lassar Teleport
+  CARR: 14286953       # Carrallanger Teleport
+  ANNA: 14286954       # Annakarl Teleport
+  MOON: 14286964       # Moonclan Teleport
+  W BIRTH: 14286968    # Waterbirth Teleport
+  BARB: 14286972       # Barbarian Teleport
+  KHAZ: 14286976       # Khazard Teleport
+  FISH: 14286984       # Fishing Guild Teleport
+  CATH: 14286987       # Catherby Teleport
+  OURAN: 14287000      # Ourania Teleport
+  ARC HT: 14287001     # Arceuus Home Teleport
+  A LIB: 14287003      # Arceuus Library Teleport
+  RESP: 14287010       # Respawn Teleport
+  SALVE: 14287011      # Salve Graveyard Teleport
+  FENK: 14287012       # Fenkenstrain's Castle Teleport
+  W ARDY: 14287013     # West Ardougne Teleport
+  CEME: 14287015       # Cemetery Teleport
+  BARRO: 14287017      # Barrows Teleport
+  APE ATOLL: 14287018  # Ape Atoll Teleport (Arceuus)
+  BATTL: 14287019      # Battlefront Teleport
 
-# The clue or item that is each bank tag's icon
-clue_icons: {beginner: 23182, easy: 2677, medium: 2801, hard: 2722, elite: 12073, master: 19835, mimic: 23184}
+# First and last component of each spellbook: 1 Standard, 2 Ancient, 3 Arceuus, 4 Lunar
+spellbooks:
+  1: [14286860, 14286930]
+  2: [14286932, 14286960]
+  4: [14286961, 14287000]
+  3: [14287001, 14287030]
+
+# Items that go to the same place as a spell, so the spell isn't highlighted
+spell_items:
+  12780: [LASS]  # Lassar teleport tablet
+  9799: [FISH]  # Fishing cape
+  12775: [ANNA]  # Annakarl teleport tablet
+  12776: [CARR]  # Carrallanger teleport tablet
+  12779: [KHAR]  # Kharyrll teleport tablet
+  12782: [SENN]  # Senntisten teleport tablet
+  19627: [CEME]  # Cemetery teleport tablet
+  24957: [KHAZ]  # Khazard teleport tablet
+  24961: [CATH]  # Catherby teleport tablet
+
+# Tablets for spells that need Spellbook Swap. They're only suggested on steps
+# that bank anyway, as grabbing one is free there and irons can ignore it.
+# Each lists the names of the teleports to the same place.
+swap_tablets:
+  8007: [VARR]
+  8008: [LUMB]
+  8009: [FALLY]
+  8010: [SEER, CAMELOT]
+  8011: [ARDY]
+  8012: [WATCH, YANIL]
+  28824: [CIV]
+  12776: [CARR]
+  12779: [KHAR]
+  12780: [LASS]
+  12782: [SENN]
+  19613: [A LIB]
+  19619: [SALVE]
+  19621: [FENK]
+  19623: [W ARDY]
+  19627: [CEME]
+  19629: [BARRO]
+  22949: [BATTL]
+  19631: [APE ATOLL]
+
+# Minigame teleports share a 20 minute cooldown, so each tier only uses a few
+# The number is the minigame's place in the grouping menu.
+minigames: {MTA: 13, NMZ: 15, RATS: 18, SOUL: 24, TB: 28}
+
+# What a minigame teleport highlights, in order
+grouping: [chat_tab, grouping_tab, minigame_menu]
+
+# House jewellery box: each section's component, and the keys it lists
+jewellery_box:
+  38666242: "1234"     # Ring of dueling
+  38666243: "56789"    # Games necklace
+  38666244: "ABCD"     # Combat bracelet
+  38666245: "EFGHIJ"   # Skills necklace
+  38666246: "KLMN"     # Ring of wealth
+  38666247: "OPQR"     # Amulet of glory
+
+# Master scroll book: the row in the book, and the loose scroll
+scrolls:
+  NARDAH: {row: 39124997, item: 12402}
+  DIGS: {row: 39125001, item: 12403}
+  FELDIP: {row: 39125005, item: 12404}
+  LUNAR: {row: 39125009, item: 12405}
+  MORT: {row: 39125013, item: 12406}
+  PEST: {row: 39125017, item: 12407}
+  PISC: {row: 39125021, item: 12408}
+  TAI BWO: {row: 39125025, item: 12409}
+  IORW: {row: 39125029, item: 12410}
+  MOS LE: {row: 39125033, item: 12411}
+  LUMBER: {row: 39125037, item: 12642}
+  ZUL: {row: 39125041, item: 12938}
+  KEY: {row: 39125048, item: 13249}
+  REV: {row: 39125049, item: 21802}
+  WATSON: {row: 39125050, item: 23387}
+  SPID: {row: 39125055, item: 29782}
 
 # RuneLite's name for every button the tags highlight. check_game_data.py uses it to
 # find buttons that moved in a game update.
@@ -829,9 +836,24 @@ buttons:
   62193676: QuetzalwhistleMenu.ICONS
 
 # ---------------------------------------------------------------------------
-# Versions. Everything above is for maxed, which is the baseline. Each version here only
-# lists what it changes, so a new one, such as ironman, gets its own block.
+# Other versions. Everything above is for maxed, which is the baseline.
 # ---------------------------------------------------------------------------
+
+# How a tag is rewritten when its teleport isn't available. See scripts/generator/README.md
+rewriting:
+  # Words about the way there, which go when the teleport changes. Everything else is about the step
+  route_words: [balloon, exit, gate, portal, around, gp, row, cart]
+  # A tag without a direction gets one if you used to land within close_by tiles, and now land further than far_away
+  close_by: 10
+  far_away: 20
+  # Steps whose routes go back to Sherlock, not to where his task is
+  sherlock_routes: [[400, 424], [619, 644], [12113, 12127]]
+  # These tiers always suicide in the Wilderness, as their setups cost more to lose
+  always_suicide: [elite, master]
+  # A - that isn't for the Wilderness
+  not_wilderness: [entrana, naked]
+
+# Each version only lists what it changes, so a new one, such as ironman, gets its own block
 versions_change:
   unmaxed:
     # Unmaxed has the Hunter cape in the 5th slot. The gear PR (#168) fills it in maxed too, so remove this then
