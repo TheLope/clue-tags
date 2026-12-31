@@ -692,7 +692,7 @@ step_needs:
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
-  580: [11232, 314]  # Dragon dart tip, Feather
+  580: [11232, 314, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Dragon dart tip, Feather, Ring of dueling to leave with
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
