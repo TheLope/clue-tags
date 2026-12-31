@@ -576,8 +576,8 @@
     "CATH tablet": [82, "nw", 141]
   },
   "2856": {
-    "SKIL 2": [19, "ne", null],
-    "BOX F": [19, "ne", null],
+    "SKIL 2": [20, "ne", null],
+    "BOX F": [20, "ne", null],
     "ROW 3": [31, "se", 52],
     "BOX M": [31, "se", 52],
     "FALLY": [43, "e", 83],
@@ -1548,8 +1548,8 @@
     "COMB 2": [73, "nw", 73],
     "BOX O": [64, "s", 117],
     "BOX C": [67, "s", 126],
-    "SKIL 2": [77, "ne", null],
     "BOX L": [68, "sw", 103],
+    "SKIL 2": [78, "ne", null],
     "DIA E": [78, "s", 132],
     "BOX Q": [69, "n", 134],
     "LASS tablet": [78, "e", 145],
@@ -2350,48 +2350,48 @@
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23139": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23140": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23141": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23142": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23143": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "25783": {
     "BOTD 1": [30, "sw", 16],

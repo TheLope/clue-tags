@@ -493,10 +493,10 @@
   },
   "2712": {
     "ROW 3": [21, "se", 39],
-    "SKIL 2": [28, "ne", null],
+    "SKIL 2": [29, "ne", null],
     "BOX M": [21, "se", 39],
     "FALLY": [33, "e", 69],
-    "BOX F": [28, "ne", null],
+    "BOX F": [29, "ne", null],
     "DIA 3": [47, "sw", 52],
     "SKULL": [47, "sw", 84],
     "ROTE 1": [49, "ne", 92],
@@ -536,10 +536,10 @@
   },
   "2719": {
     "SKULL": [34, "sw", 44],
-    "SKIL 2": [49, "ne", null],
     "FALLY": [49, "ne", 81],
+    "SKIL 2": [50, "ne", null],
     "ROW 3": [50, "se", 53],
-    "BOX F": [49, "ne", null],
+    "BOX F": [50, "ne", null],
     "BOX M": [50, "se", 53],
     "COMB 3": [66, "s", 92],
     "SKIL 4": [67, "w", 109],
@@ -673,9 +673,9 @@
     "BOTD 2": [71, "s", null]
   },
   "3497": {
-    "SKIL 2": [26, "ne", null],
+    "SKIL 2": [27, "ne", null],
     "ROW 3": [28, "se", 47],
-    "BOX F": [26, "ne", null],
+    "BOX F": [27, "ne", null],
     "BOX M": [28, "se", 47],
     "FALLY": [40, "e", 78],
     "SKULL": [49, "sw", 70],
@@ -687,9 +687,9 @@
     "BOX G": [65, "ne", 128]
   },
   "3498": {
-    "SKIL 2": [28, "ne", null],
+    "SKIL 2": [29, "ne", null],
     "ROW 3": [29, "se", 55],
-    "BOX F": [28, "ne", null],
+    "BOX F": [29, "ne", null],
     "BOX M": [29, "se", 55],
     "FALLY": [41, "se", 83],
     "ROTE 1": [50, "ne", 88],
@@ -923,9 +923,9 @@
     "GVS": [49, "s", 91],
     "COMB 3": [57, "s", 111],
     "SKULL": [58, "w", 111],
-    "SKIL 2": [63, "ne", null],
     "SKIL 3": [63, "n", 126],
-    "NEX MIND": [53, "s", 95]
+    "NEX MIND": [53, "s", 95],
+    "SKIL 2": [64, "ne", null]
   },
   "7238": {
     "KHAR tablet": [14, "n", 28],
@@ -1134,8 +1134,8 @@
     "BLR": [58, "w", 110]
   },
   "10208": {
-    "SKIL 2": [19, "ne", null],
-    "BOX F": [19, "ne", null],
+    "SKIL 2": [20, "ne", null],
+    "BOX F": [20, "ne", null],
     "ROW 3": [31, "se", 50],
     "BOX M": [31, "se", 50],
     "FALLY": [43, "e", 81],
@@ -1348,8 +1348,8 @@
     "MAX K Port Piscarilius": [57, "w", null]
   },
   "12169": {
-    "SKIL 2": [23, "ne", null],
-    "BOX F": [23, "ne", null],
+    "SKIL 2": [24, "ne", null],
+    "BOX F": [24, "ne", null],
     "ROW 3": [35, "se", 51],
     "BOX M": [35, "se", 51],
     "FALLY": [47, "e", 82],
@@ -1360,10 +1360,10 @@
   },
   "12170": {
     "SKULL": [32, "sw", 47],
-    "SKIL 2": [47, "ne", null],
     "FALLY": [47, "ne", 79],
+    "SKIL 2": [48, "ne", null],
     "ROW 3": [48, "se", 51],
-    "BOX F": [47, "ne", null],
+    "BOX F": [48, "ne", null],
     "BOX M": [48, "se", 51],
     "COMB 3": [64, "s", 92],
     "SKIL 4": [65, "w", 111],
@@ -1565,8 +1565,8 @@
     "MAX C": [59, "se", 90],
     "CON 3": [59, "se", 90],
     "BOX C": [51, "s", 91],
-    "SKIL 2": [61, "ne", null],
-    "BOX F": [61, "ne", null],
+    "SKIL 2": [62, "ne", null],
+    "BOX F": [62, "ne", null],
     "SKIL 3": [73, "n", 147]
   },
   "12188": {
@@ -1756,8 +1756,8 @@
     "ROTE 1": [67, "e", 134],
     "BOX Q": [58, "n", 107],
     "DIA G": [68, "n", 130],
-    "SKIL 2": [69, "ne", null],
     "MAX K Land's End": [67, "w", null],
+    "SKIL 2": [70, "ne", null],
     "CHRON": [70, "sw", 112],
     "ROW 3": [71, "se", 95]
   },
@@ -1968,48 +1968,48 @@
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23156": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23157": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23158": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23159": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23160": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23161": {
     "MAX K Land's End": [10, "w", null],

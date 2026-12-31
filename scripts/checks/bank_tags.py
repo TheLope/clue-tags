@@ -5,7 +5,8 @@ from collections import Counter, defaultdict
 
 import yaml
 
-from checks.common import CAPES, RULES, SPADE, STRANGE_DEVICE, TIERS, carried_items, changes, load_bank, optional_items, read, report, step_range
+from shared import RULES, TIERS
+from checks.common import CAPES, SPADE, STRANGE_DEVICE, carried_items, changes, load_bank, optional_items, read, report, step_range
 
 
 def check_layout(where, tier, bank):

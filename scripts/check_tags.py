@@ -14,7 +14,8 @@ import sys
 from collections import defaultdict
 
 import generate_unmaxed
-from checks.common import ROOT, RULES, TIERS, VARIANTS, carried_items, load_bank, load_tags, problems, used_exceptions, worn_items
+from shared import RULES, TIERS
+from checks.common import ROOT, VARIANTS, carried_items, load_bank, load_tags, problems, used_exceptions, worn_items
 from checks.clue_details import (
     check_colours, check_file_format, check_format, check_highlights, check_limits, check_step_needs, check_style, check_teleports,
     check_variants,

@@ -21,9 +21,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-import yaml
+from shared import ROOT, RULES, git
 
-ROOT = Path(__file__).resolve().parent.parent
 FOLDER = "variants/unmaxed/tags"
 # What the generated files depend on
 SOURCES = ("scripts", "tags", "variants")
@@ -34,8 +33,7 @@ def run(script, *options):
     node = shutil.which("node")
     if not node:
         sys.exit("The unmaxed files are generated with Node.js, so install it first: https://nodejs.org")
-    rules = yaml.safe_load((ROOT / "scripts/tag_rules.yml").read_text(encoding="utf-8"))
-    result = subprocess.run([node, ROOT / "scripts/generator" / script, *options], input=json.dumps(rules), capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([node, ROOT / "scripts/generator" / script, *options], input=json.dumps(RULES), capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
         sys.exit(f"The unmaxed files have a problem:\n{result.stdout}{result.stderr}")
     return result.stdout
@@ -48,10 +46,6 @@ def generate():
 def read_tags(folder):
     """The text of each tier's Clue Details."""
     return {path.parent.name: path.read_text(encoding="utf-8") for path in sorted(Path(folder, FOLDER).glob("*/details.json"))}
-
-
-def git(*arguments):
-    return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, check=True).stdout
 
 
 @functools.lru_cache(maxsize=None)

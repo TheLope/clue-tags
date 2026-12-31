@@ -3,7 +3,8 @@
 import re
 from collections import defaultdict
 
-from checks.common import ROOT, RULES, TIERS, report
+from shared import RULES, TIERS
+from checks.common import ROOT, report
 
 
 def check_methodology(all_tags):

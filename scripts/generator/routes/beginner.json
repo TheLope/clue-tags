@@ -320,10 +320,10 @@
   },
   "24": {
     "SKULL": [34, "sw", 44],
-    "SKIL 2": [49, "ne", null],
     "FALLY": [49, "ne", 81],
+    "SKIL 2": [50, "ne", null],
     "ROW 3": [50, "se", 53],
-    "BOX F": [49, "ne", null],
+    "BOX F": [50, "ne", null],
     "BOX M": [50, "se", 53],
     "COMB 3": [66, "s", 92],
     "SKIL 4": [67, "w", 109],
@@ -476,7 +476,7 @@
     "ROTE 1": [79, "e", 154],
     "DIA G": [79, "n", 152],
     "MAX K Land's End": [78, "w", null],
-    "SKIL 2": [81, "ne", null],
+    "SKIL 2": [82, "ne", null],
     "ROW 3": [82, "se", 101],
     "CHRON": [82, "sw", 107]
   },

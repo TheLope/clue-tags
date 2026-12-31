@@ -144,10 +144,10 @@
     "ECTO": [81, "ne", 206]
   },
   "523": {
-    "ETC 2": [38, "n", null],
-    "MAX J": [48, "e", null],
-    "CON A": [48, "e", null],
-    "TREE 6": [41, "s", null],
+    "ETC 2": [39, "n", null],
+    "MAX J": [49, "e", null],
+    "CON A": [49, "e", null],
+    "TREE 6": [42, "s", null],
     "MAX K Prifddinas": [80, "e", 145]
   },
   "524": {
@@ -429,10 +429,10 @@
     "CJR": [35, "s", 31]
   },
   "555": {
-    "ETC 2": [36, "n", null],
-    "MAX J": [46, "e", null],
-    "CON A": [46, "e", null],
-    "TREE 6": [39, "s", null],
+    "ETC 2": [37, "n", null],
+    "MAX J": [47, "e", null],
+    "CON A": [47, "e", null],
+    "TREE 6": [40, "s", null],
     "MAX K Prifddinas": [78, "e", 141]
   },
   "556": {
@@ -637,10 +637,10 @@
   },
   "576": {
     "MAX K Ynys": [17, "nw", 41],
-    "TREE 6": [46, "nw", null],
-    "ETC 2": [73, "n", null],
-    "MAX J": [74, "e", null],
-    "CON A": [74, "e", null]
+    "TREE 6": [47, "nw", null],
+    "ETC 2": [74, "n", null],
+    "MAX J": [75, "e", null],
+    "CON A": [75, "e", null]
   },
   "577": {
     "HILT": [63, "s", null],
@@ -660,13 +660,24 @@
   },
   "580": {
     "MAX K Entrana": [22, "w", 32],
+    "LUMBER": [35, "s", null],
     "ENTRANA": [25, "e", 43],
+    "SKIL 3": [37, "nw", 101],
+    "ROTE 3": [40, "ne", null],
+    "CRAFT": [42, "ne", 105],
+    "BOX G": [37, "nw", 101],
+    "DIGS 1": [60, "nw", null],
+    "ROTE 1": [62, "nw", 152],
     "DIA E": [62, "w", 315],
     "MAX K Land's End": [61, "w", null],
     "TREE 7": [57, "sw", 229],
     "EXPL": [70, "s", 211],
     "GLORY 1": [72, "nw", 275],
-    "ROTE 1": [75, "e", 152],
+    "DIGS 1 house": [60, "nw", null],
+    "DIGS": [74, "n", null],
+    "MAX B": [77, "n", 166],
+    "CON 2": [77, "n", 166],
+    "FALLY": [79, "s", 116],
     "GLORY 3": [80, "w", 274],
     "COMB 3": [80, "nw", 243],
     "DIA G": [81, "nw", 276],
@@ -674,8 +685,6 @@
     "DKR": [73, "n", 312],
     "RESP": [86, "n", 270],
     "ROR": [86, "n", 270],
-    "MAX B": [87, "e", 166],
-    "CON 2": [87, "e", 166],
     "GE": [87, "nw", 338],
     "ROW 2": [88, "nw", 336],
     "BOX C": [80, "nw", 243],
@@ -685,7 +694,6 @@
     "BOTD 2": [97, "s", null],
     "BOX L": [88, "nw", 336],
     "PEST": [96, "n", null],
-    "SKIL 3": [98, "e", 101],
     "TREE 4": [92, "sw", 368]
   },
   "581": {
@@ -716,12 +724,12 @@
     "BOX P": [53, "sw", null]
   },
   "583": {
-    "ETC 2": [109, "s", null],
+    "ETC 2": [110, "s", null],
     "ETC 1": [115, "w", null],
     "IORW": [114, "e", null],
-    "MAX J": [120, "se", null],
-    "CON A": [120, "se", null],
-    "TREE 6": [140, "s", null],
+    "MAX J": [121, "se", null],
+    "CON A": [121, "se", null],
+    "TREE 6": [141, "s", null],
     "MAX K Prifddinas": [149, "e", null]
   },
   "584": {
@@ -1534,7 +1542,7 @@
     "DIA 3": [68, "w", 106],
     "BOX H": [59, "w", 111],
     "NEX MIND": [59, "se", 90],
-    "SKIL 2": [70, "ne", null]
+    "SKIL 2": [71, "ne", null]
   },
   "648": {
     "NEX MIND": [12, "s", 25],
@@ -1568,10 +1576,10 @@
   },
   "650": {
     "ROW 3": [21, "se", 37],
-    "SKIL 2": [25, "ne", null],
+    "SKIL 2": [26, "ne", null],
     "BOX M": [21, "se", 37],
     "FALLY": [33, "e", 67],
-    "BOX F": [25, "ne", null],
+    "BOX F": [26, "ne", null],
     "SKULL": [42, "sw", 76],
     "DIA 3": [48, "sw", 55],
     "ROTE 1": [51, "ne", 101],
@@ -2450,11 +2458,11 @@
     "TREE 2": [91, "sw", 155]
   },
   "738": {
-    "ETC 2": [49, "s", null],
+    "ETC 2": [50, "s", null],
     "IORW": [54, "e", 76],
-    "MAX J": [60, "se", null],
-    "CON A": [60, "se", null],
-    "TREE 6": [80, "s", null],
+    "MAX J": [61, "se", null],
+    "CON A": [61, "se", null],
+    "TREE 6": [81, "s", null],
     "MAX K Prifddinas": [89, "e", 138]
   },
   "739": {
