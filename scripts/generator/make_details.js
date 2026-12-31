@@ -97,7 +97,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     const buttons = tag.widgetIds ?? [];
 
     if (boat) {
-      const cast = [widgets.magic_tab, widgets.spellbook_swap, [widgets.swap_menu, 1], widgets.teleport_to_boat];
+      const cast = [widgets.magic_tab, widgets.spellbook_swap, [widgets.swap_menu, 1], rules.spells.BOAT];
       return write(tag, { ...parts, teleport: `${other} ${boat}` }, rest, [...cast.map(button), ...buttons]);
     }
     if (parts.teleport !== "CRAFT") return write(tag, { ...parts, teleport: other }, inOrder([items.construction_cape], rest), buttons);

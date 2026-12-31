@@ -84,6 +84,7 @@ pip install pyyaml
 python scripts/check_tags.py
 ```
 
+The checks are in `scripts/checks`, in a file for the tags, the bank tags and setups, and the site.
 The rules, lookup tables and exceptions are in `scripts/tag_rules.yml`, which the generator uses too. If something it reports is deliberate, add an
 exception there with a reason. It will tell you when an exception isn't needed any more.
 
