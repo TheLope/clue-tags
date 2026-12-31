@@ -1,5 +1,5 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere: teleports.json and routes.json in that folder.
+# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere: teleports.json and routes in that folder.
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
@@ -127,7 +127,7 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task
+# Sherlock's steps, as the first and last of each range. Their routes are for going to him, not to where a task
 # is, so the check for faster teleports leaves these steps out
 sherlock:
   # What he asks for in elite. These highlight the Kandarin headgear to go back to him
