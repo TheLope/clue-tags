@@ -76,6 +76,8 @@ The tags that lose on the map because of this are listed under [Tags that look s
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
 - **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
+- **`-` steps start next to a bank**, as you degear there first. So there's no bank trip to count, and anything in the bank is free to use. That's why the Entrana steps use the balloon from the Lumberyard, which is 6 to 7 ticks faster than from the Crafting Guild teleport.
+- **Entrana steps go last.** Capes aren't allowed there, so you leave with a Ring of dueling to the bank at Castle Wars, which takes 8 ticks. If you still have other clues at the Crafting Guild to get to, you need another 9 ticks to go there. A Skills necklace and an apron take 12 to its bank, so the ring is only better if you need the Crafting Guild next less than 4 times in 9. Straight after your last `-` step that's about 1 in 5, when it also finishes the clue. With more `-` steps left it's about 9 in 10 for hard.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
@@ -452,7 +454,6 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
-| Medium | 7303  | `BIQ: camp` | 59 | Max cape, Pollnivneach portal | 58 | It was faster when timed in game |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
@@ -501,7 +502,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Tags quoted on the site that have changed
 - Differences between the maxed and unmaxed tags or bank tags that aren't because of the Max cape
 
-Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), which has a guide at the top. The script doesn't compare routes, so slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
+Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Sherlock's steps are left out, as those routes go to him and not to the task. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
 
 It also builds the site, to catch broken pages and links.
 

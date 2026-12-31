@@ -40,6 +40,17 @@ for (const [tier, items] of Object.entries(rules.ranking.not_worth_adding)) {
   for (const item of Object.keys(items)) if (!swaps.some(({ add }) => add === item)) report("is in not_worth_adding, but wouldn't save anything", `${tier}: ${item}`);
 }
 
+// Every maxed tag should use the fastest teleport, unless slower_on_purpose says why not
+for (const tier of tiers) {
+  const { betterTeleport } = detailsFor(tier, { has: ["Max cape"] }, readBank(data.bankTags[tier], rules.carried_slots[tier]), data);
+  for (const tag of tags[tier]) {
+    const better = betterTeleport(tag);
+    const isListed = tag.id in rules.slower_on_purpose;
+    if (better && !isListed) report("another teleport looks faster", `${tier} ${tag.id}: ${tag.text} takes ${better.now.ticks} ticks, and ${better.best.key} takes ${better.best.ticks}`);
+    if (!better && isListed) report("is in slower_on_purpose, but nothing looks faster", `${tier} ${tag.id}: ${tag.text}`);
+  }
+}
+
 // A skill cape that isn't in a bank tag shouldn't give a faster route
 const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
 for (const tier of tiers) {
@@ -94,7 +105,7 @@ for (const [name, base] of Object.entries(versions)) {
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
         const reachable = before.text.includes(": ") && !parse(before.text).unobtainable;
-        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
+        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id) && !rules.step_needs[tag.id]?.includes(id))) report("highlights an item that was taken away", where);
         if (same(tag, before)) return;
         changed += 1;
         check(tag, before, tier, version, where);

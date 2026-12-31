@@ -1706,10 +1706,16 @@
     },
     {
         "id": 30932,
-        "text": "ATES 5: nagua",
+        "text": "QUET Kast: nagua",
         "color": "#FFB7FF00",
         "itemIds": [
-            29893
+            33120
+        ],
+        "widgetIds": [
+            {
+                "componentId": 62193676,
+                "childIndex": 13
+            }
         ]
     },
     {

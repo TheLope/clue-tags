@@ -255,7 +255,7 @@
     },
     {
         "id": 2698,
-        "text": "MAX C: e Doric",
+        "text": "MAX C: se Doric",
         "color": "#FF4CCA27",
         "itemIds": [
             13280
@@ -549,14 +549,15 @@
     },
     {
         "id": 3497,
-        "text": "ROW 3: house n up",
+        "text": "SKIL 2: house n up",
         "color": "#FF4CCA27",
         "itemIds": [
-            11980,
-            11982,
-            11984,
-            11986,
-            11988
+            11968,
+            11970,
+            11105,
+            11107,
+            11109,
+            11111
         ]
     },
     {

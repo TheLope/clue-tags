@@ -5,7 +5,8 @@
 # A variant is an overlay: it holds full copies of the files that differ from the
 # maxed setup, at their normal repository paths. Everything not present in the
 # overlay is shared, so it only ever has to be edited once. The unmaxed Clue Details
-# aren't in the repository, so they're generated from the maxed ones first.
+# aren't in the repository, so they're generated from the maxed ones first. A shared page
+# can still say something else in a variant, with {% if variant == "unmaxed" %}.
 
 set -euo pipefail
 
@@ -40,7 +41,7 @@ for overlay in variants/*/; do
     cp -a "${sources[@]}" "$build"
     cp -a "$overlay." "$build"
 
-    (cd "$build" && mkdocs build ${MKDOCS_FLAGS:-} --site-dir "$root/$site/$variant")
+    (cd "$build" && VARIANT="$variant" mkdocs build ${MKDOCS_FLAGS:-} --site-dir "$root/$site/$variant")
 done
 
 rm -rf "$work"

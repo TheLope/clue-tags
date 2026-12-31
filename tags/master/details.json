@@ -565,8 +565,18 @@
     },
     {
         "id": 545,
-        "text": "DEATH: +Thorgel",
-        "color": "#FFFF5A00"
+        "text": "DIA E: -death Thorgel",
+        "color": "#FFFF0000",
+        "itemIds": [
+            13069,
+            11095,
+            11097,
+            11099,
+            11101,
+            11103,
+            1273,
+            13280
+        ]
     },
     {
         "id": 546,
@@ -618,9 +628,10 @@
     },
     {
         "id": 550,
-        "text": "VIGGORA: +ring",
+        "text": "+SLAY 2: ring",
         "color": "#FFFF5A00",
         "itemIds": [
+            21268,
             4657,
             28327
         ]
@@ -978,13 +989,26 @@
     },
     {
         "id": 580,
-        "text": "ENTRANA: -Cheer",
+        "text": "LUMBER: -entrana Cheer",
         "color": "#FFFF5A00",
         "itemIds": [
+            21389,
+            12642,
             11232,
-            314
+            314,
+            2552,
+            2554,
+            2556,
+            2558,
+            2560,
+            2562,
+            2564,
+            2566
         ],
         "widgetIds": [
+            {
+                "componentId": 39125037
+            },
             {
                 "componentId": 30736400
             },
@@ -1033,7 +1057,7 @@
     },
     {
         "id": 583,
-        "text": "ETC 1: Dance",
+        "text": "ETC 2: s Dance",
         "color": "#FFFF5A00",
         "itemIds": [
             23946

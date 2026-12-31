@@ -299,10 +299,10 @@
   },
   "24": {
     "SKULL": [34, "sw", 44],
-    "SKIL 2": [49, "ne", null],
+    "SKIL 2": [50, "ne", null],
     "FALLY": [49, "ne", 81],
     "ROW 3": [50, "se", 53],
-    "BOX F": [49, "ne", null],
+    "BOX F": [50, "ne", null],
     "BOX M": [50, "se", 53],
     "COMB 3": [66, "s", 92],
     "SKIL 4": [67, "w", 109],
@@ -446,7 +446,7 @@
     "BOX Q": [69, "n", 128],
     "ROTE 1": [79, "e", 154],
     "DIA G": [79, "n", 152],
-    "SKIL 2": [81, "ne", null],
+    "SKIL 2": [82, "ne", null],
     "ROW 3": [82, "se", 101],
     "CHRON": [82, "sw", 107]
   },
@@ -966,10 +966,10 @@
     "ECTO": [81, "ne", 206]
   },
   "523": {
-    "ETC 2": [38, "n", null],
-    "MAX J": [48, "e", null],
-    "CON A": [48, "e", null],
-    "TREE 6": [41, "s", null]
+    "ETC 2": [39, "n", null],
+    "MAX J": [49, "e", null],
+    "CON A": [49, "e", null],
+    "TREE 6": [42, "s", null]
   },
   "524": {
     "BKR": [78, "sw", 104],
@@ -1229,10 +1229,10 @@
     "CJR": [35, "s", 31]
   },
   "555": {
-    "ETC 2": [36, "n", null],
-    "MAX J": [46, "e", null],
-    "CON A": [46, "e", null],
-    "TREE 6": [39, "s", null]
+    "ETC 2": [37, "n", null],
+    "MAX J": [47, "e", null],
+    "CON A": [47, "e", null],
+    "TREE 6": [40, "s", null]
   },
   "556": {
     "GAME 1": [13, "se", 17],
@@ -1426,10 +1426,10 @@
     "SKIL 4": [67, "se", 126]
   },
   "576": {
-    "TREE 6": [46, "nw", null],
-    "ETC 2": [73, "n", null],
-    "MAX J": [74, "e", null],
-    "CON A": [74, "e", null],
+    "TREE 6": [47, "nw", null],
+    "ETC 2": [74, "n", null],
+    "MAX J": [75, "e", null],
+    "CON A": [75, "e", null],
     "MAX K Ynys": [17, "nw", 41]
   },
   "577": {
@@ -1452,15 +1452,15 @@
     "TREE 7": [57, "sw", 229],
     "EXPL": [70, "s", 211],
     "GLORY 1": [72, "nw", 275],
-    "ROTE 1": [75, "e", 152],
+    "ROTE 1": [62, "nw", 152],
     "GLORY 3": [80, "w", 274],
     "COMB 3": [80, "nw", 243],
     "DIA G": [81, "nw", 276],
     "BOX O": [72, "nw", 275],
     "DKR": [73, "n", 312],
     "RESP": [86, "n", 270],
-    "MAX B": [87, "e", 166],
-    "CON 2": [87, "e", 166],
+    "MAX B": [77, "n", 166],
+    "CON 2": [77, "n", 166],
     "GE": [87, "nw", 338],
     "ROW 2": [88, "nw", 336],
     "BOX C": [80, "nw", 243],
@@ -1471,9 +1471,17 @@
     "BOTD 2": [97, "s", null],
     "BOX L": [88, "nw", 336],
     "TREE 4": [92, "sw", 368],
-    "SKIL 3": [98, "e", 101],
+    "SKIL 3": [37, "nw", 101],
     "ROR": [86, "n", 270],
-    "ENTRANA": [25, "e", 43]
+    "ENTRANA": [25, "e", 43],
+    "LUMBER": [35, "s", null],
+    "BOX G": [37, "nw", 101],
+    "ROTE 3": [40, "ne", null],
+    "CRAFT": [42, "ne", 105],
+    "DIGS 1 house": [60, "nw", null],
+    "DIGS 1": [60, "nw", null],
+    "DIGS": [74, "n", null],
+    "FALLY": [79, "s", 116]
   },
   "581": {
     "ANNA": [60, "nw", 121, "suicide"],
@@ -1502,12 +1510,12 @@
     "BOX P": [53, "sw", null]
   },
   "583": {
-    "ETC 2": [109, "s", null],
+    "ETC 2": [110, "s", null],
     "IORW": [114, "e", null],
     "ETC 1": [115, "w", null],
-    "MAX J": [120, "se", null],
-    "CON A": [120, "se", null],
-    "TREE 6": [140, "s", null]
+    "MAX J": [121, "se", null],
+    "CON A": [121, "se", null],
+    "TREE 6": [141, "s", null]
   },
   "584": {
     "BURN 3": [37, "sw", null, "suicide"],
@@ -2310,7 +2318,7 @@
     "BOX M": [55, "nw", 74],
     "DIA 3": [68, "w", 106],
     "BOX H": [59, "w", 111],
-    "SKIL 2": [70, "ne", null],
+    "SKIL 2": [71, "ne", null],
     "NEX MIND": [59, "se", 90],
     "ROR": [54, "n", 69]
   },
@@ -2343,9 +2351,9 @@
   },
   "650": {
     "ROW 3": [21, "se", 37],
-    "SKIL 2": [25, "ne", null],
+    "SKIL 2": [26, "ne", null],
     "BOX M": [21, "se", 37],
-    "BOX F": [25, "ne", null],
+    "BOX F": [26, "ne", null],
     "FALLY": [33, "e", 67],
     "SKULL": [42, "sw", 76],
     "DIA 3": [48, "sw", 55],
@@ -3134,11 +3142,11 @@
     "TREE 2": [91, "sw", 155]
   },
   "738": {
-    "ETC 2": [49, "s", null],
+    "ETC 2": [50, "s", null],
     "IORW": [54, "e", 76],
-    "MAX J": [60, "se", null],
-    "CON A": [60, "se", null],
-    "TREE 6": [80, "s", null]
+    "MAX J": [61, "se", null],
+    "CON A": [61, "se", null],
+    "TREE 6": [81, "s", null]
   },
   "739": {
     "IORW": [20, "w", 29]
@@ -3971,10 +3979,10 @@
   },
   "2712": {
     "ROW 3": [21, "se", 39],
-    "SKIL 2": [28, "ne", null],
+    "SKIL 2": [29, "ne", null],
     "BOX M": [21, "se", 39],
     "FALLY": [33, "e", 69],
-    "BOX F": [28, "ne", null],
+    "BOX F": [29, "ne", null],
     "DIA 3": [47, "sw", 52],
     "SKULL": [47, "sw", 84],
     "ROTE 1": [49, "ne", 92],
@@ -4013,10 +4021,10 @@
   },
   "2719": {
     "SKULL": [34, "sw", 44],
-    "SKIL 2": [49, "ne", null],
+    "SKIL 2": [50, "ne", null],
     "FALLY": [49, "ne", 81],
     "ROW 3": [50, "se", 53],
-    "BOX F": [49, "ne", null],
+    "BOX F": [50, "ne", null],
     "BOX M": [50, "se", 53],
     "COMB 3": [66, "s", 92],
     "SKIL 4": [67, "w", 109],
@@ -4908,8 +4916,8 @@
     "CATH tablet": [82, "nw", 141]
   },
   "2856": {
-    "SKIL 2": [19, "ne", null],
-    "BOX F": [19, "ne", null],
+    "SKIL 2": [20, "ne", null],
+    "BOX F": [20, "ne", null],
     "ROW 3": [31, "se", 52],
     "BOX M": [31, "se", 52],
     "FALLY": [43, "e", 83],
@@ -5022,9 +5030,9 @@
     "RATS 4": [11, "s", 17]
   },
   "3497": {
-    "SKIL 2": [26, "ne", null],
+    "SKIL 2": [27, "ne", null],
     "ROW 3": [28, "se", 47],
-    "BOX F": [26, "ne", null],
+    "BOX F": [27, "ne", null],
     "BOX M": [28, "se", 47],
     "FALLY": [40, "e", 78],
     "SKULL": [49, "sw", 70],
@@ -5036,9 +5044,9 @@
     "BOX G": [65, "ne", 128]
   },
   "3498": {
-    "SKIL 2": [28, "ne", null],
+    "SKIL 2": [29, "ne", null],
     "ROW 3": [29, "se", 55],
-    "BOX F": [28, "ne", null],
+    "BOX F": [29, "ne", null],
     "BOX M": [29, "se", 55],
     "FALLY": [41, "se", 83],
     "ROTE 1": [50, "ne", 88],
@@ -5563,18 +5571,23 @@
     "PASS 2": [50, "ne", 94]
   },
   "3579": {
-    "SKIL 3": [5, "nw", 12],
-    "CRAFT": [10, "ne", 18],
-    "BOX G": [5, "nw", 12],
-    "ROTE 1": [30, "nw", 64],
-    "MAX B": [45, "n", 84],
-    "CON 2": [45, "n", 84],
-    "FALLY": [47, "s", 86],
-    "DIA 3": [57, "sw", 71],
-    "ROW 3": [58, "sw", 103],
-    "BOX M": [58, "sw", 103],
-    "EXPL": [70, "s", 129],
-    "TREE 7": [69, "w", 142]
+    "SKIL 3": [26, "nw", 128],
+    "CRAFT": [31, "ne", 130],
+    "BOX G": [26, "nw", 128],
+    "ROTE 1": [50, "nw", 179],
+    "MAX B": [65, "n", 186],
+    "CON 2": [65, "n", 186],
+    "FALLY": [67, "s", 148],
+    "DIA 3": [77, "sw", 160],
+    "ROW 3": [79, "sw", 179],
+    "BOX M": [79, "sw", 179],
+    "EXPL": [65, "s", 242],
+    "TREE 7": [51, "sw", 258],
+    "LUMBER": [23, "s", null],
+    "ROTE 3": [28, "ne", null],
+    "DIGS 1": [48, "nw", null],
+    "DIGS 1 house": [48, "nw", null],
+    "DIGS": [63, "n", null]
   },
   "3580": {
     "DIA 9": [39, "ne", null],
@@ -5844,7 +5857,7 @@
     "GVS": [49, "s", 91],
     "COMB 3": [57, "s", 111],
     "SKULL": [58, "w", 111],
-    "SKIL 2": [63, "ne", null],
+    "SKIL 2": [64, "ne", null],
     "SKIL 3": [63, "n", 126],
     "NEX MIND": [53, "s", 95]
   },
@@ -5981,10 +5994,10 @@
   },
   "7256": {
     "PASS 2": [62, "w", 99],
-    "ETC 2": [88, "n", null],
-    "MAX J": [98, "e", null],
-    "CON A": [98, "e", null],
-    "TREE 6": [91, "s", null]
+    "ETC 2": [89, "n", null],
+    "MAX J": [99, "e", null],
+    "CON A": [99, "e", null],
+    "TREE 6": [92, "s", null]
   },
   "7258": {
     "CAMU 2": [51, "ne", 70],
@@ -6616,8 +6629,8 @@
     "BLR": [58, "w", 110]
   },
   "10208": {
-    "SKIL 2": [19, "ne", null],
-    "BOX F": [19, "ne", null],
+    "SKIL 2": [20, "ne", null],
+    "BOX F": [20, "ne", null],
     "ROW 3": [31, "se", 50],
     "BOX M": [31, "se", 50],
     "FALLY": [43, "e", 81],
@@ -7123,7 +7136,7 @@
     "EXPL": [70, "n", 116],
     "COMB 2": [73, "nw", 73],
     "BOX O": [64, "s", 117],
-    "SKIL 2": [77, "ne", null],
+    "SKIL 2": [78, "ne", null],
     "BOX C": [67, "s", 126],
     "BOX L": [68, "sw", 103],
     "DIA E": [78, "s", 132],
@@ -8145,8 +8158,8 @@
     "BOX M": [16, "e", 31],
     "FALLY": [32, "e", 62],
     "DIA 3": [46, "w", 57],
-    "SKIL 2": [61, "ne", null],
-    "BOX F": [61, "ne", null]
+    "SKIL 2": [62, "ne", null],
+    "BOX F": [62, "ne", null]
   },
   "12162": {
     "VARR": [20, "n", 39],
@@ -8204,8 +8217,8 @@
     "MANOR": [52, "s", 93]
   },
   "12169": {
-    "SKIL 2": [23, "ne", null],
-    "BOX F": [23, "ne", null],
+    "SKIL 2": [24, "ne", null],
+    "BOX F": [24, "ne", null],
     "ROW 3": [35, "se", 51],
     "BOX M": [35, "se", 51],
     "FALLY": [47, "e", 82],
@@ -8216,10 +8229,10 @@
   },
   "12170": {
     "SKULL": [32, "sw", 47],
-    "SKIL 2": [47, "ne", null],
+    "SKIL 2": [48, "ne", null],
     "FALLY": [47, "ne", 79],
     "ROW 3": [48, "se", 51],
-    "BOX F": [47, "ne", null],
+    "BOX F": [48, "ne", null],
     "BOX M": [48, "se", 51],
     "COMB 3": [64, "s", 92],
     "SKIL 4": [65, "w", 111],
@@ -8413,9 +8426,9 @@
     "GVS": [57, "s", 74],
     "MAX C": [59, "se", 90],
     "CON 3": [59, "se", 90],
-    "SKIL 2": [61, "ne", null],
+    "SKIL 2": [62, "ne", null],
     "BOX C": [51, "s", 91],
-    "BOX F": [61, "ne", null],
+    "BOX F": [62, "ne", null],
     "SKIL 3": [73, "n", 147]
   },
   "12188": {
@@ -8585,16 +8598,16 @@
     "HUNT 2": [79, "se", 175, "risk"]
   },
   "12566": {
-    "SKIL 2": [8, "ne", null],
-    "BOX F": [8, "ne", null],
+    "SKIL 2": [9, "ne", null],
+    "BOX F": [9, "ne", null],
     "ROW 3": [39, "se", 66],
     "BOX M": [39, "se", 66],
     "FALLY": [51, "e", 97],
     "SKULL": [52, "sw", 48]
   },
   "12567": {
-    "SKIL 2": [8, "ne", null],
-    "BOX F": [8, "ne", null],
+    "SKIL 2": [9, "ne", null],
+    "BOX F": [9, "ne", null],
     "ROW 3": [39, "se", 66],
     "BOX M": [39, "se", 66],
     "FALLY": [51, "e", 97],
@@ -9524,7 +9537,7 @@
     "SKIL 4": [63, "sw", 98],
     "ROTE 1": [67, "e", 134],
     "BOX Q": [58, "n", 107],
-    "SKIL 2": [69, "ne", null],
+    "SKIL 2": [70, "ne", null],
     "DIA G": [68, "n", 130],
     "CHRON": [70, "sw", 112],
     "ROW 3": [71, "se", 95]
@@ -10102,48 +10115,48 @@
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23139": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23140": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23141": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23142": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23143": {
     "ROW 3": [5, "nw", 10],
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23144": {
     "ANNA": [63, "nw", 118, "suicide"],
@@ -10266,48 +10279,48 @@
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23156": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23157": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23158": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23159": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23160": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23161": {
     "TREE 7": [15, "sw", null],
@@ -10417,64 +10430,64 @@
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23175": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23176": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23177": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23178": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23179": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23180": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23181": {
     "ROW 3": [4, "nw", 9],
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "23770": {
     "MAX J": [7, "e", 10],
@@ -10506,8 +10519,8 @@
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "25498": {
     "BJP": [110, "sw", 191],
@@ -10617,8 +10630,8 @@
     "BOX M": [4, "nw", 9],
     "FALLY": [16, "ne", 26],
     "DIA 3": [35, "w", 38],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "26566": {
     "BLQ": [0, null, 0]
@@ -10628,8 +10641,8 @@
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "26944": {
     "PHAR 4": [8, "s", 13],
@@ -10711,8 +10724,8 @@
     "BOX M": [5, "nw", 10],
     "FALLY": [16, "ne", 27],
     "DIA 3": [36, "w", 39],
-    "SKIL 2": [50, "ne", null],
-    "BOX F": [50, "ne", null]
+    "SKIL 2": [51, "ne", null],
+    "BOX F": [51, "ne", null]
   },
   "29853": {
     "QUET Aldarin": [17, "n", 25],

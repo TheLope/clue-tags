@@ -3,6 +3,7 @@
 #
 # Where to find what's different on purpose:
 #   exceptions          Tags that break a rule. These are temporary, until a pull request fixes them
+#   slower_on_purpose   Tags that don't use the teleport that looks fastest
 #   optional_steps      Steps whose items aren't in the bank tag: Sherlock tasks and master cryptics
 #   never_highlighted   Items in a bank tag that no tag uses
 #   moved_items         Items in a different inventory spot in some tiers
@@ -128,7 +129,8 @@ also_digs:
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task is
+# Sherlock's steps, as the first and last of each range. The routes in routes.json are for going to him, not to where a task
+# is, so the check for faster teleports leaves these steps out
 sherlock:
   # What he asks for in elite. These highlight the Kandarin headgear to go back to him
   tasks: [400, 424]
@@ -308,6 +310,17 @@ upstairs: [
   19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
   511, 531, 546, 561
 ]
+
+# Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
+# test compares every other step
+slower_on_purpose:
+  591: It passes the house pool
+  592: Faster when timed in game, through the shortcut
+  660: "Until #170, which uses CAMU 2"
+  713: It passes the house pool
+  3575: Heckel Funch is upstairs, which the map doesn't count
+  3618: MAX 6 shares 5 teleports a day with steps that save more
+  12581: Faster when timed in game
 
 # Teleport names that are clear without the FAQ
 plain_names: [ARDY, CAMELOT, FALLY, GE, LUMB, VARR]
@@ -557,23 +570,15 @@ setup_items:
   Zorya's tome: 34725
 
 # Items next to the setup in a bank tag, that aren't carried
-next_to_setup:
-  beginner:
-    11240: Young impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  easy:
-    11242: Gourmet impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  medium:
-    11248: Eclectic impling jar, to loot between clues
+next_to_setup: {}
 
 # Hard steps that give a puzzle box. The box's item id is always one more than the step.
 puzzle_steps: [2794, 2797, 2799, 3564, 3566, 3568, 3570, 3575, 3577, 12578, 12581, 12584,
   12587, 19886, 19890, 19894, 19896, 19902, 19910, 23170, 23172, 24493, 28916]
 
-# Optional items for a different teleport to the one in the tag. They're only
-# faster if you're already at a bank, so they don't make a tag need a +. Only use
-# items that are used up or dropped, as anything else holds a slot until you bank.
+# Optional items for a different teleport to the one in the tag. They save time if you
+# grab them from the bank while you pick up the clue, so they don't make a tag need a +.
+# Only use items that are used up or dropped, as anything else holds a slot until you bank.
 optional_items:
   558: {steps: [648], reason: "Mind rune, for Mind Altar Teleport"}
   561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
@@ -629,6 +634,7 @@ step_needs:
   3532: [1351, 6313]  # Bronze axe, Opal machete
   3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
+  3579: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Ring of dueling, to leave with, as capes aren't allowed on Entrana
   12566: [1273]  # Mithril pickaxe
   19888: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Elite
@@ -677,12 +683,13 @@ step_needs:
   540: [13111]  # Wilderness sword 4
   543: [10595]  # Clockwork suit
   547: [4675]  # Ancient staff
+  545: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet and a pickaxe, for the Abyss
   550: [4657, 28327]  # Ring of visibility, Ring of shadows
   561: [6617, 6625]  # White platebody, White platelegs
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
-  580: [11232, 314]  # Dragon dart tip, Feather
+  580: [11232, 314, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Dragon dart tip, Feather, Ring of dueling to leave with
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
