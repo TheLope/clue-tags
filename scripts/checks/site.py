@@ -3,7 +3,7 @@
 import re
 from collections import defaultdict
 
-from shared import RULES, TIERS
+from lib.shared import RULES, TIERS
 from checks.common import ROOT, load_inventory, load_setup, report
 
 # A whole tag, quoted on a page

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Measures how far each step is from where each teleport lands, for the files in generator/routes.
+"""Measures how far each step is from where each teleport lands, for the files in data/routes.
 
     python scripts/measure_routes.py          lists what would change
     python scripts/measure_routes.py --write  also saves it
     python scripts/measure_routes.py --networks  lists the steps where a glider, quetzal, mushtree, minecart or portal is faster
 
 It downloads the newest maps and step locations, and takes a few minutes. What the maps get wrong or don't have is in
-generator/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection.
+data/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection.
 """
 
 import argparse
@@ -18,11 +18,11 @@ from concurrent.futures import ProcessPoolExecutor
 import yaml
 
 from check_game_data import clue_details, step_number
-from game_map import Map, World
 from generate_unmaxed import run
-from shared import ROOT, RULES, TIERS, download
+from lib.game_map import Map, World
+from lib.shared import ROOT, RULES, TIERS, download
 
-GENERATOR = ROOT / "scripts/generator"
+DATA = ROOT / "scripts/data"
 GPS = "https://raw.githubusercontent.com/PauloAguiar/runelite-gps-plugin/HEAD/src/main/resources"
 SHORTEST_PATH = "https://raw.githubusercontent.com/Skretzo/shortest-path/HEAD/src/main/resources"
 HOT_COLD = "https://raw.githubusercontent.com/runelite/runelite/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdLocation.java"
@@ -197,17 +197,21 @@ def new_routes(measured, before, by_hand, teleports, own):
     return result, lost
 
 
+def read_routes_by_tier():
+    files = [json.loads((DATA / f"routes/{tier}.json").read_text(encoding="utf-8")) for tier in TIERS]
+    return {tier: {int(step): routes for step, routes in file.items()} for tier, file in zip(TIERS, files)}
+
+
 def read_routes():
     """Every tier's routes together, by step."""
-    files = [json.loads((GENERATOR / f"routes/{tier}.json").read_text(encoding="utf-8")) for tier in TIERS]
-    return {int(step): routes for file in files for step, routes in file.items()}
+    return {step: routes for tier in read_routes_by_tier().values() for step, routes in tier.items()}
 
 
 def write_routes(routes):
     for tier in TIERS:
         steps = sorted(tag["id"] for tag in json.loads((ROOT / f"tags/{tier}/details.json").read_text(encoding="utf-8")))
         text = json.dumps({step: routes[step] for step in steps if step in routes})
-        (GENERATOR / f"routes/{tier}.json").write_text(text, encoding="utf-8", newline="\n")
+        (DATA / f"routes/{tier}.json").write_text(text, encoding="utf-8", newline="\n")
     # This also puts each route on its own line
     run("sort_routes.mjs")
 
@@ -243,18 +247,34 @@ def report(before, after, lost, tags):
     return timed
 
 
-def report_networks(before, measured, own, teleports, tags):
+def takes(name, run, teleport, tier):
+    """How long a teleport and its run take, with the Spellbook Swap if the tier isn't on that spellbook. None if it can't be cast."""
+    ticks = run + teleport["ticks"]
+    if teleport["uses"] != "Spell":
+        return ticks
+    book = next(book for book, (first, last) in RULES["spellbooks"].items() if first <= RULES["spells"][name] <= last)
+    if book == RULES["spellbook"][tier]:
+        return ticks
+    # Spellbook Swap is on the Lunar spellbook
+    return None if RULES["spellbook"][tier] == 1 else ticks + RULES["costs"]["spellbook_swap"]
+
+
+def report_networks(before, measured, fixed, own, teleports, tags):
     """Lists where a network makes a teleport faster than what the tag uses now. You might not have the teleport in that tier."""
+    tier_of = {step: tier for tier, steps in read_routes_by_tier().items() for step in steps}
     for step, routes in measured.items():
-        now = before.get(step, {}).get(own.get(step))
-        if not now:
+        if own.get(step) not in before.get(step, {}):
             continue
-        total = {name: route[0] + teleports[name]["ticks"] for name, route in routes.items() if teleports[name]["uses"] not in LIMITED}
-        usual = {name: route[0] + teleports[name]["ticks"] for name, route in before[step].items()}
-        faster = {name: ticks for name, ticks in total.items() if ticks < min(usual[own[step]], usual.get(name, ticks + 1))}
+        # The ones set by hand always win
+        total, usual = ({name: ticks for name, route in found.items() if (ticks := takes(name, route[0], teleports[name], tier_of[step])) is not None}
+                        for found in ({**routes, **fixed.get(step, {})}, before[step]))
+        total = {name: ticks for name, ticks in total.items() if teleports[name]["uses"] not in LIMITED}
+        # A tag says the same for a tablet as for its spell
+        now = usual.get(own[step]) or usual[f"{own[step]} tablet"]
+        faster = {name: ticks for name, ticks in total.items() if ticks < min(now, usual.get(name, ticks + 1))}
         if faster:
             best = ", ".join(f"{name} {faster[name]}" for name in sorted(faster, key=faster.get)[:5])
-            print(f"{step} {tags[step]} takes {usual[own[step]]} ticks | with a network: {best}")
+            print(f"{step} {tags[step]} takes {now} ticks | with a network: {best}")
 
 
 def main():
@@ -264,8 +284,8 @@ def main():
     parser.add_argument("--networks", action="store_true", help="list the steps where a glider, quetzal, mushtree, minecart or portal is faster")
     options = parser.parse_args()
 
-    by_hand = yaml.safe_load((GENERATOR / "set_by_hand.yml").read_text(encoding="utf-8"))
-    teleports = json.loads((GENERATOR / "teleports.json").read_text(encoding="utf-8"))
+    by_hand = yaml.safe_load((DATA / "set_by_hand.yml").read_text(encoding="utf-8"))
+    teleports = json.loads((DATA / "teleports.json").read_text(encoding="utf-8"))
     before = read_routes()
     tags = read_tags()
 
@@ -286,12 +306,12 @@ def main():
     with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings, networks)) as pool:
         measured = dict(pool.map(measure, jobs, chunksize=8))
 
-    if options.networks:
-        return report_networks(before, measured, own, teleports, tags)
     fixed = {}
     for entry in by_hand["routes"]:
         for step, routes in entry["steps"].items():
             fixed.setdefault(step, {}).update(routes)
+    if options.networks:
+        return report_networks(before, measured, fixed, own, teleports, tags)
     after, lost = new_routes(measured, before, fixed, teleports, own)
     timed = report(before, after, lost, tags)
     if options.check and timed:
