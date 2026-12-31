@@ -18,10 +18,12 @@ export const tiers = Object.keys(rules.steps);
 export const folder = "variants/unmaxed/tags";
 
 const read = (path) => readFileSync(join(root, path), "utf8");
-export const routes = JSON.parse(read("scripts/generator/routes.json"));
 export const teleports = describe(JSON.parse(read("scripts/generator/teleports.json")), rules);
 
 const byTier = (load) => Object.fromEntries(tiers.map((tier) => [tier, load(tier)]));
+export const routesPath = (tier) => `scripts/generator/routes/${tier}.json`;
+export const routesByTier = byTier((tier) => JSON.parse(read(routesPath(tier))));
+export const routes = Object.assign({}, ...Object.values(routesByTier));
 const banksIn = (path) => byTier((tier) => readBank(read(`${path}/${tier}/bank.txt`), rules.carried_slots[tier]));
 export const tags = byTier((tier) => JSON.parse(read(`tags/${tier}/details.json`)));
 export const banks = { maxed: banksIn("tags"), unmaxed: banksIn(folder) };

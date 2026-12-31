@@ -4,6 +4,7 @@
     python scripts/generate_unmaxed.py                    writes them
     python scripts/generate_unmaxed.py --routes           also shows each new teleport, and the next best one
     python scripts/generate_unmaxed.py --test             takes away one teleport item at a time, and looks for broken tags
+    python scripts/generate_unmaxed.py --sort-routes      puts the routes in order, after changing one
     python scripts/generate_unmaxed.py --changes <commit> lists the unmaxed tags that are different from that commit
 
 The generator is in JavaScript, so a browser can run it too. This passes it tag_rules.yml. Needs Node.js and PyYAML.
@@ -93,8 +94,12 @@ def main():
     parser = argparse.ArgumentParser(description="Generates the unmaxed Clue Details.")
     parser.add_argument("--routes", action="store_true", help="show each new teleport")
     parser.add_argument("--test", action="store_true", help="look for edge cases")
+    parser.add_argument("--sort-routes", action="store_true", help="put the routes in order, after changing one")
     parser.add_argument("--changes", metavar="COMMIT", help="list what's different from a commit")
     options = parser.parse_args()
+    if options.sort_routes:
+        print(run("sort_routes.mjs"), end="")
+        return
     if options.test:
         print(run("test.mjs"), end="")
         return
