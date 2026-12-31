@@ -38,7 +38,8 @@ It needs [Node.js](https://nodejs.org) 20 or later and PyYAML.
 The `.js` files only work on the data they're given, so a browser can run them too. The `.mjs` files need Node.js.
 
 The files in `routes` have one route per line, under the step it goes to. The fastest is first, counting the teleport and the run, so
-it's normally the one the maxed tag uses. Teleports that land in the same place, such as `SKIL 5` and `BOX I`, each have their own
+it's normally the one the maxed tag uses. Minigames and boats are listed for every step too, but they're limited, so the generator
+only uses one if the maxed tag does. Teleports that land in the same place, such as `SKIL 5` and `BOX I`, each have their own
 line. `--test` fails if those are different, or if the order is wrong.
 
 Each route is `[run in ticks, way to start running, tiles away]`. Wilderness routes also say `risk` or `suicide`. In hard, `risk`
