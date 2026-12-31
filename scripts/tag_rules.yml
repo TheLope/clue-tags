@@ -1,5 +1,6 @@
 # Every rule, id and exception for the tags. check_tags.py checks them, and scripts/generator uses them to
-# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere: teleports.json and routes in that folder.
+# work out the unmaxed Clue Details and bank tags. Only measurements are kept elsewhere, in that folder: teleports.json, routes and
+# set_by_hand.yml.
 #
 # The parts of this file:
 #   Exceptions                    What's different on purpose, with a reason for each
@@ -378,7 +379,7 @@ free_slots: {easy: 4, medium: 4, hard: 4, elite: 4, master: 4}
 # What unmaxed carries instead of maxed's items. The least used item goes, for the one that saves the most ticks per clue.
 # scripts/generator/choose_setups.js does this, and groups decides where the new item goes
 ranking:
-  # How often each step comes up. In master, each type of step is as likely as the others. Its cryptics aren't
+  # How often each step comes up. In master, each type of step is as likely as the others, which Mod Ash confirmed. Its cryptics aren't
   # listed, as you do them with a saved triple step
   clues:
     easy: {steps: 3, out_of: 166}
