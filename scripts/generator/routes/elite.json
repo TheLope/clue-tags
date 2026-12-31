@@ -171,6 +171,9 @@
     "MAX 6": [17, "sw", 38],
     "FELDIP": [16, "sw", 34],
     "HUNT 1": [17, "sw", 38],
+    "MAX K Anglers' Retreat": [34, "ne", 184],
+    "MAX K Corsair Cove": [35, "nw", 73],
+    "MAX K Rimmington": [44, "e", null],
     "AKS": [35, "sw", 77],
     "GLIDE L Undri": [38, "s", 80],
     "TREE 5": [49, "ne", 58],
@@ -348,12 +351,15 @@
     "TREE 3": [39, "n", 44],
     "GLORY 1": [49, "s", null],
     "PADD": [51, "s", null],
+    "RATS 1": [34, "se", 41],
     "BOX O": [49, "s", null],
     "DIA E": [61, "sw", null]
   },
   "12074": {
     "LYRE 3": [36, "nw", 62],
+    "MAX K Neitiznot": [46, "ne", 94],
     "LYRE 4": [72, "n", 53],
+    "MAX K Jatizso": [76, "e", 78],
     "BOOT": [83, "n", 320]
   },
   "12075": {
@@ -382,7 +388,9 @@
     "SLAY 1": [76, "e", 112],
     "BOX D": [69, "w", 111],
     "RESP": [79, "nw", null],
+    "BA": [62, "s", 152],
     "ROR": [79, "nw", null],
+    "RATS 1": [63, "ne", 108],
     "GLORY 1": [86, "s", null],
     "ARDY": [86, "nw", 169],
     "PADD": [88, "s", null]
@@ -393,7 +401,8 @@
     "COMB 1": [21, "w", 38],
     "BOX A": [21, "w", 38],
     "GAME 1": [32, "sw", 56],
-    "BOX 5": [32, "sw", 56]
+    "BOX 5": [32, "sw", 56],
+    "BURTH": [32, "sw", 56]
   },
   "12078": {
     "COMB 3": [7, "e", 7],
@@ -407,8 +416,10 @@
     "RESP": [53, "n", 42]
   },
   "12079": {
+    "MAX K Witch": [20, "w", 27],
     "QPC": [23, "s", 45],
     "ARDY": [29, "e", 57],
+    "MAX K Ardougne": [31, "ne", 61],
     "CLOAK 2": [38, "se", 88],
     "BLR": [25, "sw", 51],
     "HEAD": [59, "s", 117],
@@ -434,6 +445,7 @@
     "STR": [47, "e", null],
     "BOX A": [38, "se", null],
     "BOX 5": [39, "s", null],
+    "BURTH": [39, "s", null],
     "NEX MIND": [67, "nw", null],
     "GVS": [77, "s", null]
   },
@@ -445,11 +457,13 @@
     "BOX 6": [38, "se", null],
     "POD": [47, null, null],
     "DIA F": [59, "n", null],
+    "BA": [46, "s", null],
     "TREE 2": [67, "n", null],
     "SLAY 1": [78, "ne", null]
   },
   "12085": {
     "SAIL 4": [38, "n", null],
+    "MAX K Deepfin Point": [49, "e", null],
     "ECTO": [57, "se", 167],
     "MOS LE": [73, "w", null]
   },
@@ -459,6 +473,7 @@
   },
   "12087": {
     "DKS": [55, "nw", 99],
+    "MAX K Weiss": [71, "w", 229],
     "BOOT": [85, "ne", 145],
     "NEX WEISS": [77, "s", 195],
     "LYRE 1": [90, "n", 168],
@@ -466,6 +481,11 @@
     "CON 7": [94, "ne", 179],
     "ROS 2": [97, "w", null],
     "DIA 4": [98, "n", 186],
+    "RATS 3": [81, "n", null],
+    "MAX K Jatizso": [97, "e", 289],
+    "MAX K Neitiznot": [97, "s", 391],
+    "MAX K Rellekka": [99, "s", 125],
+    "BLAST": [90, "w", null],
     "AJR": [100, "n", 211]
   },
   "12088": {
@@ -487,7 +507,8 @@
   },
   "12092": {
     "MOON": [34, "n", 49],
-    "LUNAR": [42, "e", 31]
+    "LUNAR": [42, "e", 31],
+    "MAX K Lunar Isle": [66, "nw", 96]
   },
   "12093": {
     "OBEL 6": [49, "se", 87, "suicide"],
@@ -496,7 +517,8 @@
     "W CRAB": [94, "n", 183, "suicide"]
   },
   "12094": {
-    "LYRE 3": [12, "e", 23]
+    "LYRE 3": [12, "e", 23],
+    "MAX K Neitiznot": [32, "ne", 52]
   },
   "12095": {
     "RESP": [50, "nw", null, "suicide"],
@@ -507,6 +529,7 @@
     "BOX O": [57, "s", null, "suicide"],
     "ANNA": [67, "nw", 110, "suicide"],
     "DIA E": [69, "sw", null, "suicide"],
+    "RATS 1": [56, "e", null, "suicide"],
     "OBEL 6": [69, "w", 120, "suicide"],
     "TREE 3": [73, "ne", null, "suicide"],
     "REV 1": [85, "ne", 117, "suicide"],
@@ -534,6 +557,8 @@
     "MAX I": [77, "s", 120],
     "CON 9": [77, "s", 120],
     "DUEL 2": [78, "e", 131],
+    "MAX K Anglers' Retreat": [77, "ne", 264],
+    "MAX K Corsair Cove": [78, "nw", 152],
     "TREE 5": [72, "n", 132],
     "YANIL": [81, "sw", 138],
     "MYTH": [82, "n", 141],
@@ -542,6 +567,7 @@
   },
   "12099": {
     "CAMU 2": [43, "s", 92],
+    "MAX K Ruins of Unkah": [43, "e", 81],
     "PHAR 1": [48, "s", null],
     "PHAR 3": [60, null, 59],
     "GLORY 4": [65, "se", 332],
@@ -566,7 +592,8 @@
     "BLR": [19, "w", 22],
     "CLOAK 2": [46, "e", 67],
     "HEAD": [51, "s", 48],
-    "ARDY": [53, "e", 97]
+    "ARDY": [53, "e", 97],
+    "MAX K Witch": [56, "w", 68]
   },
   "12103": {
     "BKR": [78, "sw", 104],
@@ -581,8 +608,10 @@
   "12105": {
     "MAX K Bucc": [13, "se", 163],
     "W BIRTH": [42, "nw", 356],
+    "MAX K Waterbirth Island": [40, "sw", 353],
     "LYRE 2": [42, "w", 361],
     "BOOT": [45, "w", null],
+    "MAX K Rellekka": [49, "s", null],
     "LUNAR": [53, "ne", 146],
     "MOON": [57, "s", 135],
     "LYRE 1": [58, "n", null],
@@ -601,6 +630,7 @@
     "DIA 7": [7, "e", 8],
     "GEM": [24, "n", null],
     "DURA": [27, "s", 15],
+    "MAX K Brimhaven": [46, "se", 258],
     "TREE 9": [44, "w", 218],
     "DIA E": [54, "nw", null],
     "MAX H": [55, "n", 213],
@@ -843,6 +873,7 @@
     "ROW 2": [83, "nw", null],
     "OURAN": [83, "se", 118],
     "GE": [84, "nw", null],
+    "CWARS": [68, "e", 38],
     "TREE 3": [78, "sw", 167],
     "BOX L": [83, "nw", null],
     "WATCH": [93, "nw", 102],
@@ -850,6 +881,7 @@
     "SKIL 4": [99, "ne", null]
   },
   "12132": {
+    "MAX K Lunar Isle": [28, "w", 15],
     "MOON": [36, "s", 61],
     "LUNAR": [44, "e", 73]
   },
@@ -865,6 +897,7 @@
     "BOX O": [48, "s", null, "suicide"],
     "DIA E": [60, "sw", null, "suicide"],
     "ANNA": [61, "nw", 121, "suicide"],
+    "RATS 1": [47, "e", null, "suicide"],
     "TREE 3": [64, "ne", null, "suicide"],
     "OBEL 6": [63, "w", 129, "suicide"],
     "REV 1": [78, "ne", 126, "suicide"],
@@ -894,10 +927,14 @@
     "CON 7": [11, "nw", 24],
     "BOOT": [11, "se", 27],
     "DIA 4": [14, "n", 27],
+    "MAX K Rellekka": [27, "s", 58],
     "W BIRTH": [32, "n", 152],
     "LUNAR": [31, "ne", null],
+    "MAX K Waterbirth Island": [30, "se", 160],
     "LYRE 2": [32, "w", 149],
     "MOON": [35, "w", null],
+    "MAX K Jatizso": [48, "e", 279],
+    "MAX K Neitiznot": [48, "s", 373],
     "CJR": [51, "ne", 90],
     "DKS": [53, "nw", 106]
   },
@@ -923,18 +960,22 @@
   },
   "12142": {
     "W BIRTH": [36, "nw", 28],
+    "MAX K Waterbirth Island": [34, "w", 34],
     "LYRE 2": [38, "w", 32],
     "BOOT": [55, "nw", 136],
+    "MAX K Rellekka": [59, "s", 113],
     "LUNAR": [63, "ne", null],
     "MOON": [67, "w", null],
     "LYRE 1": [68, "nw", 168],
     "MAX G": [74, "nw", 182],
     "CON 7": [74, "nw", 182],
-    "DIA 4": [77, "nw", 176]
+    "DIA 4": [77, "nw", 176],
+    "MAX K Bucc": [78, "s", null]
   },
   "12143": {
     "BANN": [6, "e", 11],
     "PISC": [16, "ne", 28],
+    "MAX K Piscatoris": [20, "e", 39],
     "AKQ": [31, "ne", 62]
   },
   "12144": {
@@ -943,7 +984,8 @@
     "COMB 1": [21, "w", 38],
     "BOX A": [21, "w", 38],
     "GAME 1": [32, "sw", 56],
-    "BOX 5": [32, "sw", 56]
+    "BOX 5": [32, "sw", 56],
+    "BURTH": [32, "sw", 56]
   },
   "12145": {
     "SEER": [10, "w", 19],
@@ -975,7 +1017,8 @@
     "COMB 1": [8, "w", 15],
     "BOX A": [8, "w", 15],
     "GAME 1": [19, "sw", 33],
-    "BOX 5": [19, "sw", 33]
+    "BOX 5": [19, "sw", 33],
+    "BURTH": [19, "sw", 33]
   },
   "12149": {
     "VARR": [5, "w", 10],
@@ -988,6 +1031,7 @@
     "BOX B": [34, "ne", 57],
     "BOX L": [34, "se", 67],
     "BOX H": [39, "se", 61],
+    "RATS 2": [31, "nw", 62],
     "TREE 4": [45, "s", 86]
   },
   "12150": {
@@ -1020,6 +1064,7 @@
   "12152": {
     "CATH": [13, "s", 11],
     "CATH tablet": [13, "s", 11],
+    "MAX K Catherby": [18, "ne", 25],
     "DIA 5": [28, "e", 55],
     "CAMELOT": [30, "se", 59],
     "HEAD": [35, "e", 71],
@@ -1038,6 +1083,7 @@
   },
   "12154": {
     "ARDY": [15, "w", 27],
+    "MAX K Ardougne": [30, "n", 57],
     "DIA 1": [39, "e", 62],
     "CLOAK 1": [50, "n", 93],
     "FISH": [51, "s", 84],
@@ -1073,6 +1119,7 @@
     "BOX A": [35, "se", 75],
     "BOX 5": [36, "s", 73],
     "GVS": [50, "s", 40],
+    "BURTH": [36, "s", 73],
     "FALLY": [58, "n", 114],
     "NEX MIND": [58, "nw", 63]
   },
@@ -1085,6 +1132,8 @@
     "CON 9": [40, "e", 68],
     "WATCH": [42, "nw", 60],
     "CLOAK 1": [58, "se", 105],
+    "MAX K Port Khazard": [60, "w", 89],
+    "TRAWL": [46, "w", 64],
     "CLS": [61, "n", 81],
     "DJP": [63, "sw", 124],
     "CIQ": [64, "s", 82]
@@ -1107,11 +1156,14 @@
   "19782": {
     "KHAZ": [14, "e", 16],
     "KHAZ tablet": [14, "e", 16],
+    "MAX K Port Khazard": [18, "w", 34],
+    "TRAWL": [5, "nw", 9],
     "CLOAK 1": [48, "se", 74]
   },
   "19783": {
     "ZUL": [4, "ne", 8],
-    "BJS": [30, null, 53]
+    "BJS": [30, null, 53],
+    "MAX K Tyras": [46, "e", 83]
   },
   "19784": {
     "DIA E": [46, "nw", null],
@@ -1158,11 +1210,14 @@
     "BLR": [20, "w", 29],
     "CLOAK 2": [48, "e", 63],
     "HEAD": [53, "s", 43],
-    "ARDY": [54, "e", 98]
+    "ARDY": [54, "e", 98],
+    "MAX K Witch": [58, "w", 74]
   },
   "19790": {
     "ARDY": [2, null, 4],
+    "MAX K Ardougne": [20, "n", 38],
     "QPC": [38, "sw", 77],
+    "MAX K Witch": [43, "w", 80],
     "CLOAK 2": [48, "s", 70],
     "FISH": [48, "se", 102],
     "SKIL 1": [49, "se", 102],
@@ -1178,7 +1233,10 @@
     "CLOAK 1": [41, "sw", 82],
     "KHAZ": [41, "w", 70],
     "KHAZ tablet": [41, "w", 70],
+    "NMZ": [29, "nw", 54],
     "TREE 3": [58, "s", 111],
+    "MAX K Port Khazard": [66, "w", 118],
+    "TRAWL": [53, "w", 90],
     "DJP": [58, "sw", 121],
     "CIQ": [59, "s", 46]
   },
@@ -1210,13 +1268,19 @@
     "XER 4 house": [72, "w", 144]
   },
   "19795": {
-    "LYRE 3": [8, "e", 15]
+    "LYRE 3": [8, "e", 15],
+    "MAX K Neitiznot": [28, "ne", 45]
   },
   "19796": {
     "W BIRTH": [2, null, 3],
+    "MAX K Waterbirth Island": [3, null, 6],
     "LYRE 2": [4, "w", 8],
     "BOOT": [20, "ne", 46],
+    "MAX K Weiss": [23, "w", 282],
     "DKS": [13, "nw", 25],
+    "MAX K Jatizso": [26, "e", 93],
+    "MAX K Neitiznot": [26, "s", 193],
+    "MAX K Rellekka": [27, "s", 35],
     "LUNAR": [31, "ne", null],
     "MOON": [35, "w", null],
     "LYRE 1": [35, "n", 70],
@@ -1225,16 +1289,21 @@
     "MAX G": [41, "n", 81],
     "CON 7": [41, "n", 81],
     "DIA 4": [43, "n", 88],
-    "LYRE 4": [43, "se", 107]
+    "LYRE 4": [43, "se", 107],
+    "MAX K Bucc": [45, "s", null]
   },
   "19797": {
     "KEY": [13, "s", null],
     "KOUR": [21, "n", null],
     "XER 4": [22, "nw", null],
     "DIA A": [24, "nw", null],
+    "MAX K Bucc": [24, "sw", null],
     "XER 4 house": [22, "nw", null],
     "BOTD 4": [44, "ne", null],
+    "MAX K Ardougne": [43, "n", null],
+    "MAX K Charred Island": [43, "w", null],
     "ARDY": [48, "e", null],
+    "MAX K Witch": [51, "w", null],
     "MAX C": [55, "s", null],
     "CON 3": [55, "s", null],
     "XER 3": [58, "se", null],
@@ -1247,6 +1316,8 @@
     "PISC": [46, "sw", null],
     "AKQ": [38, "w", null],
     "BANN": [63, "s", null],
+    "MAX K Prifddinas": [65, "e", null],
+    "MAX K Piscatoris": [76, "e", null],
     "TREE 6": [72, "s", null]
   },
   "19799": {
@@ -1273,16 +1344,21 @@
   "19800": {
     "SLAY 3": [40, "w", 56],
     "W BIRTH": [40, "n", null],
+    "MAX K Waterbirth Island": [39, "s", null],
     "BOOT": [43, "w", null],
     "LYRE 2": [41, "nw", null],
+    "MAX K Rellekka": [48, "s", null],
     "LUNAR": [52, "ne", null],
     "MOON": [56, "w", null],
     "LYRE 1": [57, "n", null],
+    "MAX K Bucc": [58, "s", null],
     "MAX G": [63, "n", null],
     "CON 7": [63, "n", null],
     "DIA 4": [65, "n", null],
     "AJR": [52, "e", null],
     "ROW 1": [75, "e", null],
+    "MAX K Jatizso": [76, "e", null],
+    "MAX K Neitiznot": [76, "s", null],
     "BOX K": [75, "e", null]
   },
   "19801": {
@@ -1294,8 +1370,10 @@
     "CON A": [28, "w", null],
     "ETC 2": [30, "w", null],
     "XER 4 house": [18, "nw", null],
+    "MAX K Bucc": [39, "sw", null],
     "DJR": [35, "se", null],
     "DIA C": [50, "nw", 88],
+    "MAX K Prifddinas": [50, "e", null],
     "TREE A": [47, "nw", null],
     "SALVE": [59, "n", 96],
     "SKIL 5": [62, "n", null],
@@ -1317,6 +1395,7 @@
   },
   "19804": {
     "PHAR 1": [17, "s", null],
+    "MAX K Ruins of Unkah": [25, "e", 43],
     "NARDAH": [28, "w", 59],
     "PHAR 2": [32, "se", 55],
     "PHAR 3": [38, null, 34],
@@ -1351,6 +1430,7 @@
     "BOX 6": [27, "s", 55],
     "POD": [33, null, 47],
     "DIA F": [45, "n", 71],
+    "BA": [35, "sw", 64],
     "TREE 2": [53, "ne", 87],
     "SLAY 1": [64, "ne", 122]
   },
@@ -1368,26 +1448,34 @@
   },
   "19809": {
     "W BIRTH": [32, "nw", 22],
+    "MAX K Waterbirth Island": [30, "w", 27],
     "LYRE 2": [34, "w", 26],
     "BOOT": [51, "nw", 135],
+    "MAX K Rellekka": [55, "s", 110],
     "LUNAR": [59, "ne", null],
     "MOON": [63, "w", null],
     "LYRE 1": [64, "nw", 168],
     "MAX G": [70, "nw", 182],
     "CON 7": [70, "nw", 182],
-    "DIA 4": [73, "nw", 176]
+    "DIA 4": [73, "nw", 176],
+    "MAX K Bucc": [74, "s", null]
   },
   "19810": {
     "LEGS": [78, "sw", null],
     "SLAY 4": [91, "s", 66]
   },
   "19811": {
-    "PEST": [21, "sw", 20]
+    "PEST": [21, "sw", 20],
+    "MAX K Void Knights' Outpost": [31, "se", 25],
+    "PESTC": [23, "sw", 21],
+    "MAX K Port Sarim": [63, "w", null]
   },
   "19813": {
     "MAX E": [16, "e", 30],
     "CON 5": [16, "e", 30],
+    "TITHE": [14, "nw", 21],
     "XER 2": [33, "e", 60],
+    "MAX K Hosidius": [36, "ne", 74],
     "AKR": [32, "sw", 61],
     "XER 2 house": [33, "e", 60],
     "TREE A": [47, "e", 85],
@@ -1423,6 +1511,7 @@
     "BOX O": [53, "s", null, "suicide"],
     "ANNA": [63, "nw", 118, "suicide"],
     "DIA E": [65, "sw", null, "suicide"],
+    "RATS 1": [52, "e", null, "suicide"],
     "OBEL 6": [65, "w", 126, "suicide"],
     "TREE 3": [69, "ne", null, "suicide"],
     "REV 1": [81, "ne", 122, "suicide"],
@@ -1449,31 +1538,40 @@
     "REV 1": [57, "sw", 123, "suicide"]
   },
   "23147": {
+    "MAX K Weiss": [12, "w", 34],
     "ROS 2": [23, "w", null],
     "NEX WEISS": [15, "se", 26],
     "DKS": [49, "nw", 253]
   },
   "23148": {
     "LYRE 3": [10, "nw", 23],
+    "MAX K Neitiznot": [17, "n", 33],
+    "MAX K Jatizso": [47, "e", 102],
     "BOOT": [54, "n", 355]
   },
   "23770": {
     "MAX J": [7, "e", 10],
     "CON A": [7, "e", 10],
     "ETC 2": [13, "nw", 25],
-    "TREE 6": [27, "s", 49]
+    "TREE 6": [27, "s", 49],
+    "MAX K Prifddinas": [36, "e", null]
   },
   "24253": {
     "W BIRTH": [35, "n", 268],
+    "MAX K Waterbirth Island": [33, "se", 259],
     "LYRE 2": [35, "nw", 269],
     "BOOT": [38, "nw", 376],
+    "MAX K Rellekka": [42, "s", 344],
     "LUNAR": [46, "ne", null],
     "MOON": [50, "sw", 385],
     "LYRE 1": [51, "n", null],
+    "MAX K Bucc": [53, "s", null],
     "MAX G": [57, "n", null],
     "CON 7": [57, "n", null],
     "DIA 4": [60, "n", null],
     "ROW 1": [69, "e", 162],
+    "MAX K Jatizso": [71, "e", 246],
+    "MAX K Neitiznot": [71, "n", 292],
     "BOX K": [69, "e", 162],
     "TREE 8": [76, "nw", 206]
   },
@@ -1487,12 +1585,16 @@
   },
   "25498": {
     "SOUL": [90, "sw", 120],
-    "BJP": [110, "sw", 191]
+    "MAX K Isle of Souls": [110, "w", 199],
+    "BJP": [110, "sw", 191],
+    "MAX K Tear": [122, "nw", 254]
   },
   "25499": {
-    "BJP": [27, "se", 58]
+    "BJP": [27, "se", 58],
+    "MAX K Isle of Souls": [74, "n", 136]
   },
   "25786": {
+    "MAX K Hosidius": [10, "n", 18],
     "MAX E": [34, "sw", 58],
     "CON 5": [34, "sw", 58],
     "TREE A": [47, "se", 76],
@@ -1526,6 +1628,7 @@
     "QUET Out": [33, "n", 50],
     "QUET Civ": [39, "sw", 53],
     "DUEL 4": [51, "w", 96],
+    "MAX K Civitas illa Fortis": [55, "s", 95],
     "BOX 4": [51, "w", 96],
     "AJP": [47, "ne", 91],
     "QUET Guild": [64, "e", 119],
@@ -1565,7 +1668,8 @@
     "MAX K Wint": [12, "se", 9]
   },
   "31270": {
-    "CJQ": [16, "n", 30]
+    "CJQ": [16, "n", 30],
+    "MAX K The Summer Shore": [61, "e", 109]
   },
   "31271": {
     "MAX K Lled": [10, "sw", 15]

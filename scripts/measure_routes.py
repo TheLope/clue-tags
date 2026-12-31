@@ -36,7 +36,7 @@ NETWORK_TICKS = 6
 FURTHEST, LAST_RESORT = 200, 320
 # A step lists the teleports within this many ticks of its fastest one, up to MOST of them
 WITHIN, MOST = 45, 24
-# These are limited, so they're only measured for the steps that already list them
+# These are limited, so --networks doesn't suggest them
 LIMITED = ("Minigame", "Boat", "Balloon")
 
 
@@ -177,7 +177,7 @@ def measure_to(step, spots, before, furthest):
 
 def choose(measured, before, teleports, own):
     """The teleports a step lists: the ones it had, the tag's own, and any others that are fast enough."""
-    total = {name: route[0] + teleports[name]["ticks"] for name, route in measured.items() if name in before or teleports[name]["uses"] not in LIMITED}
+    total = {name: route[0] + teleports[name]["ticks"] for name, route in measured.items()}
     ranked = sorted(total, key=total.get)
     fast = [name for name in ranked if total[name] <= total[ranked[0]] + WITHIN][:MOST]
     return {*before, *fast, *({own} & set(measured))}
