@@ -9,7 +9,6 @@ tags highlight. This runs once a month, or from anywhere with:
 Exits with 1 if anything needs fixing. Needs PyYAML and an internet connection.
 """
 
-import json
 import re
 import sys
 import time
@@ -19,7 +18,7 @@ from collections import defaultdict
 
 import yaml
 
-from check_tags import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
+from checks.common import EMOTE_TAB, MUSIC_TAB, RULES, SPADE, TIERS, VARIANTS, load_bank, load_tags, read
 
 RUNELITE = "https://raw.githubusercontent.com/runelite/runelite/master"
 GAMEVAL = f"{RUNELITE}/runelite-api/src/main/java/net/runelite/api/gameval"
