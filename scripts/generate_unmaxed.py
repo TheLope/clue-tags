@@ -21,7 +21,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from shared import ROOT, RULES, git
+from lib.shared import ROOT, RULES, git
 
 FOLDER = "variants/unmaxed/tags"
 # What the generated files depend on

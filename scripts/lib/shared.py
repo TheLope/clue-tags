@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
-RULES = yaml.safe_load((ROOT / "scripts/tag_rules.yml").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[2]
+RULES = yaml.safe_load((ROOT / "scripts/data/tag_rules.yml").read_text(encoding="utf-8"))
 TIERS = tuple(RULES["steps"])
 
 

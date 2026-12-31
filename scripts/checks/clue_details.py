@@ -5,7 +5,7 @@ import re
 from collections import Counter, defaultdict
 from itertools import zip_longest
 
-from shared import RULES
+from lib.shared import RULES
 from checks.common import (
     CAPES, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR, MAGIC_TAB, MUSIC_TAB,
     SCROLL_BOOK, SCROLL_BOOK_ITEM, SPADE, SPELLBOOK, SPELLBOOK_SWAP, STRANGE_DEVICE, SWAP_MENU, WEBWEAVER_BOW, WIDGET_ORDER, WILDERNESS_SWORD,

@@ -77,6 +77,10 @@ pip install -r requirements.txt
 scripts/build.sh
 ```
 
+## Scripts
+
+What each script does, and which file to change, is in [the scripts' README](scripts/README.md).
+
 ## Checks
 
 Every pull request runs `scripts/check_tags.py`, which looks for mistakes in the Clue Details, bank tags, setups and
@@ -89,7 +93,7 @@ python scripts/check_tags.py
 ```
 
 The checks are in `scripts/checks`, in a file for the tags, the bank tags and setups, and the site.
-The rules, lookup tables and exceptions are in `scripts/tag_rules.yml`, which the generator uses too. If something it reports is deliberate, add an
+The rules, lookup tables and exceptions are in `scripts/data/tag_rules.yml`, which the generator uses too. If something it reports is deliberate, add an
 exception there with a reason. It will tell you when an exception isn't needed any more.
 
 `scripts/changelog.py` writes the site's changelog, including which tiers each change needs importing again. The site
