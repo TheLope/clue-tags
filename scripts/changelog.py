@@ -64,14 +64,17 @@ def in_game(text):
 
 
 def generated_at(files, commit):
-    """The unmaxed files at a commit, or None if it's from before any were generated."""
-    return generate_unmaxed.at(commit) if files.read(commit, "scripts/generate_unmaxed.py") else None
+    """The unmaxed files at a commit, None if it's from before any were generated, or nothing if that commit can't generate them."""
+    return generate_unmaxed.at(commit) or {} if files.read(commit, "scripts/generate_unmaxed.py") else None
 
 
 def labels(files, commit, parent, paths):
     """Returns the lines that say what to import again."""
     update, optional, keys = defaultdict(set), defaultdict(set), set()
     generated = generated_at(files, commit)
+    before = generate_unmaxed.at(parent) if generated else None
+    if generated and before is None:
+        generated = {}  # With nothing to compare, unmaxed goes by the maxed files that changed
     has_unmaxed = generated is not None or files.read(commit, f"{OVERLAY}tags/easy/details.json") is not None
     for path in paths:
         if swap := re.fullmatch(r"docs/swaps/hotkeys/(\w+)\.txt", path):
@@ -93,7 +96,6 @@ def labels(files, commit, parent, paths):
 
     if generated:
         # They aren't in the repository, so any change to what they're made from can change them
-        before = generate_unmaxed.at(parent)
         for path, text in generated.items():
             tag = re.fullmatch(r"tags/(\w+)/(details\.json|bank\.txt)", path)
             if tag and path in before and before[path].strip() != text.strip():
