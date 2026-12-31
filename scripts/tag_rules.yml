@@ -321,8 +321,7 @@ slower_on_purpose:
   592: Faster when timed in game, through the shortcut
   660: "Until #170, which uses CAMU 2"
   713: It passes the house pool
-  3497: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
-  3498: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
+  3497: SKIL 2 is less than a tick faster on average, and it starts underground
   3575: Heckel Funch is upstairs, which the map doesn't count
   3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
   3618: MAX 6 shares 5 teleports a day with steps that save more
