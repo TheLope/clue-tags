@@ -16,7 +16,7 @@ const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 // ---- What to swap ----------------------------------------------------------------------------------------------------
 
 /** How likely a step is to come up in one clue, and whether you can do it anywhere. In master, each type of step is as likely as the others. */
-function howCommon(id, { steps, out_of, types }) {
+export function howCommon(id, { steps, out_of, types }) {
   if (!types) return { chance: steps / out_of };
   const type = types.find(({ ids }) => within(id, ids));
   return type ? { chance: 1 / type.steps, anywhere: type.anywhere } : { chance: 0 };
