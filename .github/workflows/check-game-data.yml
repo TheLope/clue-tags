@@ -11,7 +11,7 @@ on:
       - scripts/generate_unmaxed.py
       - scripts/measure_routes.py
       - scripts/game_map.py
-      - scripts/generator/routes.json
+      - scripts/generator/routes/**
       - scripts/generator/set_by_hand.yml
       - scripts/generator/teleports.json
   workflow_dispatch:

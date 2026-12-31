@@ -4,6 +4,7 @@
     python scripts/generate_unmaxed.py                    writes them
     python scripts/generate_unmaxed.py --routes           also shows each new teleport, and the next best one
     python scripts/generate_unmaxed.py --test             takes away one teleport item at a time, and looks for broken tags
+    python scripts/generate_unmaxed.py --sort-routes      puts the routes in order, after changing one
 
 The generator is in JavaScript, so a browser can run it too. This passes it tag_rules.yml. Needs Node.js and PyYAML.
 """
@@ -79,8 +80,9 @@ def main():
     parser = argparse.ArgumentParser(description="Generates the unmaxed files.")
     parser.add_argument("--routes", action="store_true", help="show each new teleport")
     parser.add_argument("--test", action="store_true", help="look for edge cases")
+    parser.add_argument("--sort-routes", action="store_true", help="put the routes in order, after changing one")
     options = parser.parse_args()
-    print(run("test.mjs") if options.test else run("build.mjs", *(["--routes"] if options.routes else [])), end="")
+    print(run("sort_routes.mjs") if options.sort_routes else run("test.mjs") if options.test else run("build.mjs", *(["--routes"] if options.routes else [])), end="")
 
 
 if __name__ == "__main__":

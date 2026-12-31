@@ -144,7 +144,7 @@ class World:
         return min(good, key=lambda way: (apart(way), lost[way]))
 
     def route(self, landing, spots, distances, before=None):
-        """[ticks, way to start running, tiles away], like in routes.json. before is the way it had until now."""
+        """[ticks, way to start running, tiles away], like in generator/routes. before is the way it had until now."""
         start, extra = landing, 0
         if self.map.is_solid(landing):
             # You land on something solid, such as a fairy ring, so step off it first

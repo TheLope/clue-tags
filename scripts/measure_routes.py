@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measures how far each step is from where each teleport lands, for generator/routes.json.
+"""Measures how far each step is from where each teleport lands, for the files in generator/routes.
 
     python scripts/measure_routes.py          lists what would change
     python scripts/measure_routes.py --write  also saves it
@@ -19,6 +19,7 @@ import yaml
 
 from check_game_data import clue_details, step_number
 from game_map import Map, World
+from generate_unmaxed import run
 from shared import ROOT, RULES, TIERS, download
 
 GENERATOR = ROOT / "scripts/generator"
@@ -183,7 +184,7 @@ def choose(measured, before, teleports, own):
 
 
 def new_routes(measured, before, by_hand, teleports, own):
-    """routes.json with the new measurements, and the routes that couldn't be measured."""
+    """The routes with the new measurements, and the routes that couldn't be measured."""
     result, lost = {}, []
     for step in sorted({*before, *measured, *by_hand}):
         old, new, fixed = before.get(step, {}), measured.get(step, {}), by_hand.get(step, {})
@@ -192,15 +193,23 @@ def new_routes(measured, before, by_hand, teleports, own):
             if name not in fixed and name not in new:
                 lost.append((step, name))
             routes[name] = fixed.get(name) or new.get(name) or old[name]
-        # Keep the order, so only the lines that changed are different
-        order = {name: place for place, name in enumerate(old)}
-        result[step] = dict(sorted(routes.items(), key=lambda route: (order.get(route[0], len(order)), route[1][0])))
+        result[step] = routes
     return result, lost
 
 
+def read_routes():
+    """Every tier's routes together, by step."""
+    files = [json.loads((GENERATOR / f"routes/{tier}.json").read_text(encoding="utf-8")) for tier in TIERS]
+    return {int(step): routes for file in files for step, routes in file.items()}
+
+
 def write_routes(routes):
-    steps = (f"  {json.dumps(str(step))}: {{\n" + ",\n".join(f"    {json.dumps(name)}: {json.dumps(route)}" for name, route in listed.items()) + "\n  }" for step, listed in routes.items())
-    (GENERATOR / "routes.json").write_text("{\n" + ",\n".join(steps) + "\n}\n", encoding="utf-8", newline="\n")
+    for tier in TIERS:
+        steps = sorted(tag["id"] for tag in json.loads((ROOT / f"tags/{tier}/details.json").read_text(encoding="utf-8")))
+        text = json.dumps({step: routes[step] for step in steps if step in routes})
+        (GENERATOR / f"routes/{tier}.json").write_text(text, encoding="utf-8", newline="\n")
+    # This also puts each route on its own line
+    run("sort_routes.mjs")
 
 
 # ---- The report --------------------------------------------------------------------------------------------------------
@@ -257,7 +266,7 @@ def main():
 
     by_hand = yaml.safe_load((GENERATOR / "set_by_hand.yml").read_text(encoding="utf-8"))
     teleports = json.loads((GENERATOR / "teleports.json").read_text(encoding="utf-8"))
-    before = {int(step): routes for step, routes in json.loads((GENERATOR / "routes.json").read_text(encoding="utf-8")).items()}
+    before = read_routes()
     tags = read_tags()
 
     spots = read_spots(clue_details(), download(HOT_COLD))
@@ -286,7 +295,7 @@ def main():
     after, lost = new_routes(measured, before, fixed, teleports, own)
     timed = report(before, after, lost, tags)
     if options.check and timed:
-        return "The map or a location changed. Run python scripts/measure_routes.py --write to update routes.json, and check if a tag should change."
+        return "The map or a location changed. Run python scripts/measure_routes.py --write to update them, and check if a tag should change."
     if options.write:
         write_routes(after)
         print("Saved. Run python scripts/compare_unmaxed.py HEAD to see which unmaxed files change.")

@@ -170,7 +170,7 @@ spots:
       19806: [[2506, 3518, 0]]
       19807: [[2288, 4702, 0]]
 
-# Routes, like in routes.json: [run in ticks, way to start running, tiles away]. Wilderness routes also say risk or suicide
+# Routes, like in the routes folder: [run in ticks, way to start running, tiles away]. Wilderness routes also say risk or suicide
 routes:
   - why: The way goes past aberrant spectres, so it needs a bank trip for a Slayer helmet
     steps:
