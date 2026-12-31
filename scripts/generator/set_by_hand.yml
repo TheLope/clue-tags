@@ -3,6 +3,7 @@
 # Crossings that take longer than the map says, in ticks. They were timed in game, or worked out from a whole route that was. The names
 # are from the GPS plugin's tables
 crossings:
+  - {ticks: 2, names: [Climb-up Staircase 23969]}
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}
   - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}
@@ -33,6 +34,8 @@ links:
   - {from: [1255, 3548, 0], to: [1761, 3710, 0], ticks: 6, only: [770]}  # Minecart
   - {from: [3299, 3482, 0], to: [2941, 3420, 0], ticks: 7, only: [12190, 2821]}  # Balloon to Taverley
   - {from: [3299, 3482, 0], to: [2459, 3110, 0], ticks: 7, only: [10270]}  # Balloon to Castle Wars
+  - {from: [3299, 3482, 0], to: [2808, 3354, 0], ticks: 7, only: [3579]}  # Balloon to Entrana
+  - {from: [2923, 3302, 0], to: [2808, 3354, 0], ticks: 7, only: [3579]}  # Balloon to Entrana
   - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 5, only: [21524]}  # Magic mushtree
   - {from: [2337, 3088, 0], to: [2333, 3076, 0], ticks: 13}  # Grapple at the Poison Waste
   - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 7}  # Ditch at Pollnivneach
@@ -85,9 +88,6 @@ spots:
   - why: The closest tile you can walk to
     steps:
       2811: [[2520, 3475, 0]]
-  - why: Entrana's boats and balloon land here, and the rest of the way is the same
-    steps:
-      3579: [[2923, 3302, 0]]
   - why: The way into the gryphons' cave, as the plugin has another spot
     steps:
       31270: [[3176, 2477, 0]]
