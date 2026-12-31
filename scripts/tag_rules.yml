@@ -323,7 +323,6 @@ slower_on_purpose:
   3497: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
   3498: SKIL 2 looks faster on the map, but the Mining Guild's stairs haven't been timed
   3575: Heckel Funch is upstairs, which the map doesn't count
-  3579: The Crafting Guild teleport is also your bank trip, so SKIL 3 would come on top of it
   3582: You can land on different tiles, and it's faster on average
   3618: MAX 6 shares 5 teleports a day with steps that save more
   12581: Faster when timed in game
@@ -639,6 +638,7 @@ step_needs:
   3532: [1351, 6313]  # Bronze axe, Opal machete
   3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
+  3579: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Ring of dueling, to leave with, as capes aren't allowed on Entrana
   12566: [1273]  # Mithril pickaxe
   19888: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Elite

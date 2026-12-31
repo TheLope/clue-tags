@@ -186,7 +186,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
       // You keep four items on suicide steps, so the house, spells and the scroll book are out
       if (suicide && (!needsItem || teleport.uses === "Master scroll book")) return [];
 
-      const banks = needsItem && !suicide && !itemIds.some((item) => bank.carried.has(item));
+      // You degear at a bank, so you can take anything from it
+      const banks = needsItem && !suicide && !parts.degear && !itemIds.some((item) => bank.carried.has(item));
       // If the step needs something from the bank anyway, getting the teleport too costs nothing extra
       const extraTrip = banks && !forStep;
       const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0);

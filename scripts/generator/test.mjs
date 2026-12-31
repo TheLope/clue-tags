@@ -105,7 +105,7 @@ for (const [name, base] of Object.entries(versions)) {
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
         const reachable = before.text.includes(": ") && !parse(before.text).unobtainable;
-        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
+        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id) && !rules.step_needs[tag.id]?.includes(id))) report("highlights an item that was taken away", where);
         if (same(tag, before)) return;
         changed += 1;
         check(tag, before, tier, version, where);

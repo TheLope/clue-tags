@@ -888,12 +888,24 @@
     },
     {
         "id": 3579,
-        "text": "CRAFT: -entrana",
+        "text": "LUMBER: -entrana",
         "color": "#FFC15FFF",
         "itemIds": [
-            13280
+            21389,
+            12642,
+            2552,
+            2554,
+            2556,
+            2558,
+            2560,
+            2562,
+            2564,
+            2566
         ],
         "widgetIds": [
+            {
+                "componentId": 39125037
+            },
             {
                 "componentId": 30736400
             }
