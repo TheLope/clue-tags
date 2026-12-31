@@ -67,7 +67,7 @@ function stepsOf(tags, tier, version, data) {
       const usesItem = (teleport?.items ?? []).flat().some((id) => tag.itemIds?.includes(id));
       if (usesItem && canHave(teleport.uses, version, rules)) steps.push({ chance, trip, withoutItem: Infinity, withItem: { [teleport.uses]: teleport.ticks } });
     }
-    // What the step itself needs. Master banks for Sherlock's tasks anyway
+    // What the step itself needs. Most of Sherlock's tasks in master need a bank anyway, and counting the few that don't changes no setup
     steps.push({ chance, trip, needs: atBank || (visits && tier === "master") ? [] : (tag.itemIds ?? []).map((id) => nameOf(id, rules)) });
     return steps;
   });
