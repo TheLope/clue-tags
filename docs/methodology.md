@@ -49,12 +49,12 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **You could be anywhere** when a step starts, so travel from the last one isn't counted. Medium keys are the exception: they're the second half of a step, so they're measured from where you got the key, and running there can be the fastest.
 - **Only the trip counts.** Time at the step, such as a puzzle or an emote, is the same whichever way you got there.
 - **Time only:** clicks and attention aren't counted, so a slightly slower route you know well can be just as good.
-- **Balloons, gliders and minecarts** were compared for every step, outside the automatic comparison. **Mushtrees and charter ships** are only compared by hand, where they looked useful.
+- **Gliders, quetzals, mushtrees, minecarts and portals** are compared for every step, but a tag only uses one if it can say which stop to pick. **Balloons and charter ships** are compared by hand, as they need logs or coins.
 
 ### Picking a winner
 
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
-- **Exact ties** go to an item in the inventory over a spell or worn item, as it needs no tab change.
+- **Exact ties** go to the one that's faster on average, if a teleport can land you on different tiles. If that's even too, they go to an item in the inventory over a spell or worn item, as it needs no tab change.
 - **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool, as Special Attack and Hitpoints run down more there.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 
@@ -127,11 +127,11 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
 - Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
-- Doors are open, unless a closed one would make the chosen route slower. Opening a normal one costs about 1 tick, which doesn't change any choice. The Ardougne wall door takes 5, and that's counted
+- Doors are open, apart from a few that are usually closed. Opening one takes 1 or 2 ticks, and the Ardougne wall door 5
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
-- Dungeons, islands and locked rooms are measured to the entrance, as the rest of the way is usually the same. Teleports that land inside are compared separately. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
-- A few places can't be measured on the map, such as Dragontooth Island and the Isle of Souls mine. Wilderness routes through webs are rough estimates
+- Dungeons and islands are measured all the way where the map allows it. Otherwise it's to the entrance, as the rest of the way is usually the same. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
+- What the map gets wrong or doesn't have, such as slow shortcuts and missing ladders, is [set by hand](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml) with the reason
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport. Clue Details only has where Sherlock stands, so the spots for his tasks come from the OSRS Wiki and [lists of the game's objects and NPCs](https://github.com/mejrs/data_osrs)
 
 ### Suicide steps
@@ -164,7 +164,7 @@ A step that comes up more often is worth more, so savings are given per clue or 
 
 **Beginner** clues have 1 to 3 steps, counted as 2 on average. Each step is equally likely, 1 in 39.
 
-The only assumption here is how likely each step is: that steps are equal within a tier, and that master's types are equal too.
+Master's types are equally likely, however many steps each has. [Mod Ash confirmed that](https://x.com/JagexAsh/status/1791072390098657427) in 2024, and said the other tiers work differently. For those, it's an assumption that every step is equally likely.
 
 ### Pace
 
@@ -345,7 +345,8 @@ Combat gear is chosen by how fast it kills. It's compared by the average ticks t
 - **Risk** matters most in hard, where some Wilderness steps are done in normal gear. Four items are protected, so anything else should be cheap.
 - **Perfect play:** each attack is the best one for the enemy's remaining Hitpoints, and weapon switches don't lose a tick.
 - **Vengeance and thralls** are only counted where a page says so.
-- **Not included:** projectile travel time, the cost of supplies, walking to the target and damage taken.
+- **Projectiles** take [1 to 3 ticks to land](https://oldschool.runescape.wiki/w/Hit_delay), depending on how far away you are, and melee hits land straight away. That isn't counted, but it's the same for weapons of one style. It only matters between styles, where standing close leaves at most 1 tick of difference.
+- **Not included:** the cost of supplies, walking to the target and damage taken.
 
 ## Writing a tag
 
@@ -443,7 +444,7 @@ Scrolls from caskets are treated as free, as each tier's caskets give more of ev
 - **Run times**, as most are measured on a map and not timed
 - **How long a step takes**, as only the travel part comes from the tags' routes. The [pace](#pace) comes from EHC
 - **Run energy**, as it's calculated from the wiki's formulas and not tested in game
-- **Whether steps are equally likely**
+- **Whether steps are equally likely** in the other tiers. Master's types are
 - **Close calls.** Anything within 2 ticks could go either way, and changing it would barely affect your time
 
 ### Tags that look slower
@@ -514,6 +515,8 @@ It also builds the site, to catch broken pages and links.
 - Items, and the buttons for spells and menus
 - The emote in each easy, hard and elite tag
 - Setup pages against their bank tags
+
+**Once a month,** and when the map changes, a [third script](https://github.com/TheLope/clue-tags/blob/master/scripts/measure_routes.py) measures every route in the generator again, and lists the ones that changed. Times taken in game are kept in [their own file](https://github.com/TheLope/clue-tags/blob/master/scripts/generator/set_by_hand.yml), each with the reason.
 
 **When tags or rules change,** these are checked with map data and other sources that aren't in this repository, so they don't run by themselves:
 

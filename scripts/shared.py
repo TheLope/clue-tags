@@ -1,7 +1,10 @@
-"""What several scripts need: the rules, the tiers, and reading bank tags and git."""
+"""What several scripts need: the rules, the tiers, and reading bank tags, git and downloads."""
 
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -26,6 +29,22 @@ TIERS = tuple(RULES["steps"])
 
 def git(*arguments):
     return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+def download(url, binary=False):
+    request = urllib.request.Request(url, headers={"User-Agent": "clue-tags-check/1.0"})
+    # GitHub is sometimes too busy for a moment, so try again before giving up
+    for wait in (5, 15, 30, None):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                content = response.read()
+                return content if binary else content.decode("utf-8")
+        except urllib.error.URLError as error:
+            busy = not isinstance(error, urllib.error.HTTPError) or error.code == 429 or error.code >= 500
+            if wait is None or not busy:
+                raise
+            print(f"{url}: {error}. Trying again in {wait} seconds.")
+            time.sleep(wait)
 
 
 def read_bank(text):
