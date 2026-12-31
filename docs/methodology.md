@@ -31,6 +31,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - A redwood grown in the Farming Guild, for one of Sherlock's tasks in master. Without it, use `RADA 1` to the Woodcutting Guild
 - Every quetzal landing site built, and every Pendant of Ates teleport activated
 - The balloon routes to Taverley, Castle Wars and Entrana, with the logs for them in storage
+- The [Fire of Eternal Light](https://oldschool.runescape.wiki/w/Fire_of_Eternal_Light) built in the Lumbridge Swamp Caves, for medium's emote step there. The Max cape is a light source, but unmaxed doesn't carry one in medium
 - Free boat rides to Dragontooth Island, unlocked by paying the ghost captain 500 ecto-tokens once. One elite and two master steps use it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need

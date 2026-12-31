@@ -684,7 +684,7 @@ step_needs:
   543: [10595]  # Clockwork suit
   547: [4675]  # Ancient staff
   545: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet and a pickaxe, for the Abyss
-  550: [4657, 28327]  # Ring of visibility, Ring of shadows
+  550: [13115, 4657, 28327]  # Morytania legs 4 to talk to ghosts, Ring of visibility, Ring of shadows
   561: [6617, 6625]  # White platebody, White platelegs
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
