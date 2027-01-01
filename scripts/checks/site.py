@@ -4,7 +4,10 @@ import re
 from collections import defaultdict
 
 from lib.shared import RULES, TIERS
-from checks.common import ROOT, report
+from checks.common import ROOT, load_inventory, load_setup, report
+
+# A whole tag, quoted on a page
+QUOTED_TAG = re.compile(r"`(\+?[A-Z0-9][A-Z0-9 ]+: [^`\n]+)`")
 
 
 def check_methodology(all_tags):
@@ -39,10 +42,35 @@ def check_swaps(all_tags):
                 report("swaps", f"docs/swaps/hotkeys/{key}.txt", f"{teleport} {key}", f"no line '{option},{swap['item']}' for {teleport} {key}")
 
 
+def page_text(page, variant):
+    """What a page says in one version. Pages can have {% if variant == "unmaxed" %}, with or without an {% else %}."""
+    text = re.sub(r"\s*{%-", "{%", page.read_text(encoding="utf-8-sig"))
+    only = r'{% if variant == "(\w+)" %}(.*?)(?:{% else %}(.*?))?{% endif %}'
+    return re.sub(only, lambda m: m[2] if m[1] == variant else m[3] or "", text, flags=re.S)
+
+
+def check_notes(all_tags):
+    """The notes on a bank page fit that version: it has the tags they quote, and carries the items they say to drop."""
+    for (variant, tier), tags in all_tags.items():
+        where = f"docs/bank/{tier}.md in {variant}"
+        text = page_text(ROOT / f"docs/bank/{tier}.md", variant)
+        texts = {t.text for t in tags}
+        for quote in QUOTED_TAG.findall(text):
+            if quote not in texts:
+                report("notes", where, quote, f"`{quote}` isn't one of its tags")
+        setup = load_setup(variant, tier)
+        carried = " / ".join(name for name in [*load_inventory(variant, tier), *setup["equipment"].values()] if name).lower()
+        drops = re.search(r"^- To reduce inventory space.*\n((?:    - .*\n?)+)", text, re.M)
+        for line in drops[1].splitlines() if drops else []:
+            for name in re.findall(r"\*\*(.+?)\*\*", line.partition(":")[0]):
+                if name.lower().removesuffix("s") not in carried:
+                    report("notes", where, name, f"says to drop the {name}, which isn't in the setup")
+
+
 def check_quotes(all_tags):
     """Tags quoted on the site still exist."""
     texts = {t.text for tags in all_tags.values() for t in tags}
     for page in sorted((ROOT / "docs").rglob("*.md")):
-        for quote in re.findall(r"`(\+?[A-Z0-9][A-Z0-9 ]+: [^`\n]+)`", page.read_text(encoding="utf-8-sig")):
+        for quote in QUOTED_TAG.findall(page.read_text(encoding="utf-8-sig")):
             if quote not in texts:
                 report("quoted-tags", page.relative_to(ROOT).as_posix(), quote, f"`{quote}` isn't a tag any more")

@@ -493,6 +493,9 @@ def define_env(env):
     Hook function
     """
 
+    # Which version of the site this is, for pages that say something else in one. build.sh sets it
+    env.variables['variant'] = os.environ.get('VARIANT', 'maxed')
+
     bank_item_ids = collect_bank_item_ids()
     diagram_item_names = collect_diagram_item_names()
     infobox_items = {}
