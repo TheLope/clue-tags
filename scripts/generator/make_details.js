@@ -72,11 +72,9 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
   // ---- Writing a tag -------------------------------------------------------------------------------------------------
 
   function write(tag, parts, itemIds, widgetIds, color = tag.color) {
-    const made = { id: tag.id, text: format(parts), color };
     const shown = [...new Set(itemIds)].filter((item) => !hidden.includes(item));
-    if (shown.length) made.itemIds = shown;
-    if (widgetIds.length) made.widgetIds = widgetIds;
-    return made;
+    // An empty list stays, as it clears the old highlights when you import
+    return { id: tag.id, text: format(parts), color, itemIds: shown, widgetIds };
   }
 
   /** Items in the order you use them: to start the step, to teleport, for the step, then the spade. */

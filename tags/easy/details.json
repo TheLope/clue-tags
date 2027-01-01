@@ -3,6 +3,7 @@
         "id": 2677,
         "text": "LUMB: up duke chest",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -16,6 +17,7 @@
         "id": 2678,
         "text": "LUMB: se tower up crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -31,7 +33,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2680,
@@ -50,6 +53,7 @@
         "id": 2681,
         "text": "LUMB: Hans",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -72,7 +76,8 @@
             2562,
             2564,
             2566
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2683,
@@ -124,7 +129,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2687,
@@ -132,7 +138,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2688,
@@ -140,7 +147,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2689,
@@ -153,7 +161,8 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2690,
@@ -172,6 +181,7 @@
         "id": 2691,
         "text": "FALLY: ne up drawer",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -185,6 +195,7 @@
         "id": 2692,
         "text": "FALLY: nw crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -200,7 +211,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2694,
@@ -213,12 +225,14 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2695,
         "text": "RATS 4: sw fish crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747942
@@ -238,7 +252,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2697,
@@ -259,7 +274,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2699,
@@ -267,7 +283,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2700,
@@ -275,7 +292,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             24961
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2701,
@@ -283,12 +301,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             24961
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2702,
         "text": "CAMELOT: court Kay",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -302,6 +322,7 @@
         "id": 2703,
         "text": "CAMELOT: up chest",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -315,6 +336,7 @@
         "id": 2704,
         "text": "ARDY: nw crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -328,6 +350,7 @@
         "id": 2705,
         "text": "ARDY: box",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -341,6 +364,7 @@
         "id": 2706,
         "text": "ARDY: general crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -361,12 +385,14 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2708,
         "text": "VARR: clothes up",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -380,6 +406,7 @@
         "id": 2709,
         "text": "VARR: court crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -395,12 +422,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2711,
         "text": "ARDY: church up",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -420,7 +449,8 @@
             11984,
             11986,
             11988
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2713,
@@ -448,7 +478,8 @@
         "itemIds": [
             12782,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2719,
@@ -477,12 +508,14 @@
             3863,
             3865,
             3867
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3491,
         "text": "YANIL: ne crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -498,7 +531,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3493,
@@ -512,7 +546,8 @@
             11109,
             11111,
             981
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3494,
@@ -520,7 +555,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3495,
@@ -528,12 +564,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3496,
         "text": "RATS 4: se Tobias",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747942
@@ -558,7 +596,8 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3498,
@@ -570,7 +609,8 @@
             11984,
             11986,
             11988
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3499,
@@ -578,7 +618,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3500,
@@ -586,7 +627,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3501,
@@ -601,7 +643,8 @@
             2562,
             2564,
             2566
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3502,
@@ -609,7 +652,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             19615
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3503,
@@ -635,12 +679,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             24957
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3505,
         "text": "ARDY: n drawer",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -674,12 +720,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             24961
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3508,
         "text": "SEER: sw up drawer",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -693,6 +741,7 @@
         "id": 3509,
         "text": "SEER: w crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -709,7 +758,8 @@
         "itemIds": [
             13069,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3512,
@@ -730,7 +780,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13222
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3514,
@@ -745,12 +796,14 @@
             2562,
             2564,
             2566
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 3515,
         "text": "GE: castle crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -786,7 +839,8 @@
         "itemIds": [
             13280,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 7236,
@@ -810,7 +864,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             12779
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 10180,
@@ -992,6 +1047,7 @@
         "id": 10204,
         "text": "VARR: lib Yawn",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1226,6 +1282,7 @@
         "id": 12162,
         "text": "VARR: court Spin",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1242,6 +1299,7 @@
         "id": 12164,
         "text": "FALLY: sw Wave",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1260,7 +1318,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             26818
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12167,
@@ -1272,7 +1331,8 @@
             21151,
             21153,
             21155
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12168,
@@ -1298,7 +1358,8 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12170,
@@ -1371,6 +1432,7 @@
         "id": 12176,
         "text": "VARR: w down",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1423,12 +1485,14 @@
         "itemIds": [
             26818,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12181,
         "text": "FALLY: ne Cassie",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1444,12 +1508,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12183,
         "text": "FALLY: w Hairdress",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1465,7 +1531,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12185,
@@ -1480,7 +1547,8 @@
             3863,
             3865,
             3867
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12186,
@@ -1499,6 +1567,7 @@
         "id": 12187,
         "text": "FALLY: n Rusty",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1527,7 +1596,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12190,
@@ -1552,7 +1622,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 12192,
@@ -1560,7 +1631,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19814,
@@ -1584,12 +1656,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             30638
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19817,
         "text": "VARR: sw Apoth",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1605,12 +1679,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19819,
         "text": "FALLY: sw Herquin",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1626,7 +1702,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13393
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19821,
@@ -1647,7 +1724,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19823,
@@ -1655,12 +1733,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             19615
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19824,
         "text": "RATS 4: Face",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747942
@@ -1680,7 +1760,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19826,
@@ -1704,7 +1785,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19829,
@@ -1725,7 +1807,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 19831,
@@ -1764,7 +1847,8 @@
         "itemIds": [
             13280,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23149,
@@ -1772,7 +1856,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23150,
@@ -1780,7 +1865,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             26818
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23151,
@@ -1788,7 +1874,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23152,
@@ -1796,7 +1883,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23153,
@@ -1804,12 +1892,14 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23154,
         "text": "FALLY: nw crate",
         "color": "#FF4CCA27",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -1927,7 +2017,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23162,
@@ -1953,7 +2044,8 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23164,
@@ -1961,7 +2053,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             12782
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23165,
@@ -1976,7 +2069,8 @@
             3863,
             3865,
             3867
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23166,
@@ -1984,7 +2078,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 25788,
@@ -2006,7 +2101,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13393
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 28913,
@@ -2014,7 +2110,8 @@
         "color": "#FF4CCA27",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 28914,
