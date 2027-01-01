@@ -5,7 +5,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             19707
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 1,
@@ -17,12 +18,14 @@
             21151,
             21153,
             21155
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 2,
         "text": "VARR: Apoth",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -38,7 +41,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 4,
@@ -46,7 +50,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             13280
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 5,
@@ -54,7 +59,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             19615
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 6,
@@ -67,12 +73,14 @@
             11107,
             11109,
             11111
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 7,
         "text": "FALLY: w Hairdress",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -88,12 +96,14 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             19707
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 9,
         "text": "LUMB: Hans",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -109,12 +119,14 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             23183
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 11,
         "text": "LUMB: Cook",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -130,7 +142,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             21276
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 13,
@@ -143,7 +156,8 @@
             11120,
             11122,
             11124
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 14,
@@ -151,7 +165,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             13069
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 15,
@@ -177,6 +192,7 @@
         "id": 16,
         "text": "GE: Bow",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -193,6 +209,7 @@
         "id": 17,
         "text": "VARR: iffie Cheer",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -235,6 +252,7 @@
         "id": 20,
         "text": "FALLY: mace Spin",
         "color": "#FFC8C8C8",
+        "itemIds": [],
         "widgetIds": [
             {
                 "componentId": 10747962
@@ -259,7 +277,8 @@
             11122,
             11124,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 22,
@@ -268,7 +287,8 @@
         "itemIds": [
             12782,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 23,
@@ -277,7 +297,8 @@
         "itemIds": [
             13069,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 24,
@@ -286,7 +307,8 @@
         "itemIds": [
             21276,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 25,
@@ -295,7 +317,8 @@
         "itemIds": [
             13280,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 26,
@@ -303,7 +326,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             333
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 27,
@@ -311,7 +335,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             351
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 28,
@@ -319,7 +344,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             345
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 29,
@@ -327,7 +353,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             335
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 30,
@@ -335,7 +362,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             440
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 31,
@@ -343,7 +371,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             1203
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 32,
@@ -351,7 +380,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             1129
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 33,
@@ -359,7 +389,8 @@
         "color": "#FFC8C8C8",
         "itemIds": [
             1095
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 34,
@@ -369,7 +400,8 @@
             23183,
             19615,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 35,
@@ -379,7 +411,8 @@
             23183,
             19707,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 36,
@@ -389,7 +422,8 @@
             23183,
             12780,
             952
-        ]
+        ],
+        "widgetIds": []
     },
     {
         "id": 37,
@@ -414,6 +448,7 @@
             23183,
             26818,
             952
-        ]
+        ],
+        "widgetIds": []
     }
 ]

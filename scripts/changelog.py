@@ -14,6 +14,7 @@ from collections import defaultdict
 
 import generate_unmaxed
 from lib.shared import ROOT, TIERS, git, read_bank
+from lib.tag_file import LISTS
 
 REPOSITORY = "https://github.com/TheLope/clue-tags"
 TAGS = (*TIERS, "mimic")
@@ -56,8 +57,9 @@ def in_game(text):
         header, slots = read_bank(text)
         return set(header), dict(slots)
     try:
-        return {tag["id"]: (tag.get("text"), tag.get("color"), sorted(tag.get("itemIds") or []),
-                            sorted(json.dumps(w, sort_keys=True) for w in tag.get("widgetIds") or []))
+        # An empty list clears old highlights, and a missing one leaves them
+        return {tag["id"]: (tag.get("text"), tag.get("color"), *(
+                    field in tag and sorted(json.dumps(entry, sort_keys=True) for entry in tag[field]) for field in LISTS))
                 for tag in json.loads(text)}
     except (TypeError, ValueError, KeyError):
         return text
