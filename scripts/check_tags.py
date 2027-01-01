@@ -20,7 +20,9 @@ from checks.clue_details import (
     check_colours, check_file_format, check_format, check_highlights, check_limits, check_step_needs, check_style, check_teleports,
     check_variants,
 )
-from checks.bank_tags import check_bank_variants, check_banking, check_layout, check_setup_items, check_setups
+from checks.bank_tags import (
+    check_banking, check_gaps, check_groups, check_item_lists, check_setup_items, check_setups, check_wilderness_items, check_withdraw_order,
+)
 from checks.site import check_methodology, check_quotes, check_swaps
 
 
@@ -41,16 +43,22 @@ def main():
         check_teleports(where, tags, bank, worn_items(variant, tier))
         if tier != "beginner":
             check_banking(where, tier, tags, bank)
-            check_layout(where, tier, bank)
+            if RULES["carried_slots"][tier]["below"] < 48 and tier not in RULES["skip_layout_checks"]:
+                check_wilderness_items(variant, tier, tags, bank)
     for tier in TIERS:
         banks = {variant: load_bank(variant, tier) for variant in VARIANTS}
         carried = {variant: carried_items(tier, bank) for variant, bank in banks.items()}
         check_variants(tier, all_tags["maxed", tier], all_tags["unmaxed", tier], carried)
-        check_bank_variants(tier, banks["maxed"], banks["unmaxed"])
+        check_item_lists(tier, banks["maxed"])
+        if tier in RULES["bank_tag_parts"] and tier not in RULES["skip_layout_checks"]:
+            check_gaps(tier, banks)
     for variant in VARIANTS:
         check_setups(variant)
         for tier in (*TIERS, "mimic"):
             check_setup_items(variant, tier)
+            if tier in RULES["withdraw_order"] and tier not in RULES["skip_layout_checks"]:
+                check_withdraw_order(variant, tier)
+                check_groups(variant, tier)
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_quotes(all_tags)

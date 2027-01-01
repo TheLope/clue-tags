@@ -7,9 +7,9 @@ from itertools import zip_longest
 
 from lib.shared import RULES
 from checks.common import (
-    CAPES, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR, MAGIC_TAB, MUSIC_TAB,
-    SCROLL_BOOK, SCROLL_BOOK_ITEM, SPADE, SPELLBOOK, SPELLBOOK_SWAP, STRANGE_DEVICE, SWAP_MENU, WEBWEAVER_BOW, WIDGET_ORDER, WILDERNESS_SWORD,
-    WORN_MAX_CAPE, changes, optional_items, own_items, read, report, step_range, teleport_items,
+    CAPES, CONSTRUCTION_CAPE, DIARY_CAPE, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR,
+    MAGIC_TAB, MAX_CAPE, MUSIC_TAB, SCROLL_BOOK, SCROLL_BOOK_ITEM, SPADE, SPELLBOOK, SPELLBOOK_SWAP, STRANGE_DEVICE, SWAP_MENU, WEBWEAVER_BOW,
+    WIDGET_ORDER, WILDERNESS_SWORD, WORN_MAX_CAPE, changes, optional_items, own_items, read, report, step_range, teleport_items,
 )
 
 FIELDS = ["id", "text", "color", "itemIds", "widgetIds"]
@@ -181,7 +181,7 @@ def check_highlights(where, variant, tags):
             report("spade", where, t.id, f"'{t.text}' is a dig, but doesn't highlight the spade")
         if SPADE in t.items and not says_dig and not name.startswith("Unobtainable"):
             report("dig", where, t.id, f"'{t.text}' highlights the spade, but doesn't say dig")
-        first, last = RULES["sherlock_tasks"]
+        first, last = RULES["sherlock"]["tasks"]
         if first <= t.id <= last and not t.degear and KANDARIN_HEADGEAR not in t.items:
             report("sherlock", where, t.id, f"'{t.text}' is a Sherlock task, but doesn't highlight the Kandarin headgear to go back to him")
         if t.teleport == "ROR" and WILDERNESS_SWORD not in t.items:
@@ -196,14 +196,14 @@ def check_highlights(where, variant, tags):
             report("strange-device", where, t.id, f"'{t.text}' is a Hot Cold step, but doesn't highlight the Strange device")
 
         # House and cape teleports highlight this version's cape
-        other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {13069}
+        other = CAPES["unmaxed" if variant == "maxed" else "maxed"] - {DIARY_CAPE}
         if other & set(t.items):
             report("cape", where, t.id, f"'{t.text}' highlights the other version's cape")
         if re.match(r"(MAX|CON|TREE|BOX|NEX) |(CRAFT|BANK|ZANA|[ABCD][IJKL][PQRS])$", name) and not CAPES[variant] & set(t.items):
             report("cape", where, t.id, f"'{t.text}' doesn't highlight a cape to teleport with")
 
         if WORN_MAX_CAPE in t.items:
-            report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use 13280")
+            report("cape", where, t.id, f"'{t.text}' highlights the worn Max cape, but no setup wears it. Use {MAX_CAPE}")
         if t.suicide and not (CAPES[variant] | {HUNTER_CAPE}) & set(t.items):
             report("cape", where, t.id, f"'{t.text}' is a suicide step, but doesn't highlight a cape")
 
@@ -232,7 +232,7 @@ def check_teleports(where, tags, bank, worn):
             wanted = set(RULES["teleport_items"][name])
             # Without the item, you use the one mounted in your house
             if name in RULES["mounted"] and not t.banks_first and not wanted & set(bank.values()):
-                wanted = {13280, 9790}
+                wanted = {MAX_CAPE, CONSTRUCTION_CAPE}
             if not wanted & set(t.items):
                 report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
         for item in t.items:
@@ -360,7 +360,9 @@ def check_variants(tier, maxed, unmaxed, carried):
         elif m.text.replace("+", "") != u.text.replace("+", "") and not re.match(r"(MAX|CRAFT|Unobtainable)\b", m.teleport):
             uses = set(RULES["teleport_items"].get(m.teleport.split(" ")[0], []))
             uses |= {item for item, names in RULES["spell_items"].items() if m.teleport in names and item in m.items}
-            if not uses & carried["maxed"] or uses & carried["unmaxed"]:
+            # Unmaxed can also carry something faster that maxed doesn't
+            new = set(RULES["teleport_items"].get(u.teleport.split(" ")[0], [])) & carried["unmaxed"] - carried["maxed"]
+            if not new and (not uses & carried["maxed"] or uses & carried["unmaxed"]):
                 report("variants", where, m.id, f"'{m.text}' and '{u.text}' differ, but unmaxed has everything maxed uses for it")
         same_teleport = m.teleport == u.teleport and not m.teleport.startswith("Unobtainable")
         if same_teleport and bool(set(m.items) & capes) != bool(set(u.items) & (capes | {GRACEFUL_CAPE})):

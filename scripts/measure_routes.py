@@ -289,7 +289,7 @@ def main():
     moved = {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
     spots |= moved
     # Sherlock's tasks have no location of their own, only his, apart from the ones in set_by_hand.yml
-    sherlock = [range(first, last + 1) for first, last in RULES["rewriting"]["sherlock_routes"]]
+    sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
     own = {step: teleport_in(text) for step, text in tags.items() if step in moved or not any(step in steps for steps in sherlock)}
     jobs = [(step, places, before.get(step, {}), own.get(step), None) for step, places in sorted(spots.items()) if places and (step in before or step in own)]
 
@@ -319,7 +319,7 @@ def main():
         return "The map or a location changed. Run python scripts/measure_routes.py --write to update them, and check if a tag should change."
     if options.write:
         write_routes(after)
-        print("Saved. Run python scripts/generate_unmaxed.py --changes HEAD to see which unmaxed tags change.")
+        print("Saved. Run python scripts/compare_unmaxed.py HEAD to see which unmaxed files change.")
 
 
 if __name__ == "__main__":

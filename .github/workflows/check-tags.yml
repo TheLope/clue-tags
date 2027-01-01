@@ -38,7 +38,7 @@ jobs:
 
       - name: List what changes in unmaxed
         if: github.event_name == 'pull_request'
-        run: python scripts/generate_unmaxed.py --changes HEAD^1 >> "$GITHUB_STEP_SUMMARY"
+        run: python scripts/compare_unmaxed.py HEAD^1 >> "$GITHUB_STEP_SUMMARY"
 
   build-site:
     runs-on: ubuntu-latest

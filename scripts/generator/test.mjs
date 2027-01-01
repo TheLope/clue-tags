@@ -5,10 +5,15 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { banks, make, root, routesByTier, routesPath, rules, tags, teleports, tiers } from "./load.mjs";
-import { format, parse, serialise, serialiseRoutes } from "./file_formats.js";
+import { format, parse, readBank, readSetup, serialise, serialiseRoutes } from "./file_formats.js";
+import { data, makeUnmaxed, root, routesByTier, routesPath, rules, tiers, unmaxed } from "./load.mjs";
+import { betterSwaps, makeVersion, detailsFor } from "./make_version.js";
+import { canCast, nameOf } from "./rules.js";
+import { keyOf } from "./teleports.js";
 
-const versions = { maxed: {}, unmaxed: rules.versions_change.unmaxed };
+const { tags, teleports } = data;
+const versions = { maxed: {}, unmaxed };
+const files = { maxed: data, unmaxed: makeUnmaxed() };
 const problems = new Map();
 const report = (problem, where) => problems.set(problem, [...(problems.get(problem) ?? []), where]);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -34,9 +39,49 @@ for (const tier of tiers) {
 }
 
 // Taking nothing away shouldn't change anything
+const nothingChanged = makeVersion({}, data);
 for (const tier of tiers) {
   for (const tag of tags[tier]) if (format(parse(tag.text)) !== tag.text) report("can't be read and written back", tag.text);
-  if (serialise(make(tier, {}, banks.maxed[tier]).tags) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+  if (serialise(nothingChanged.tags[tier]) !== serialise(tags[tier])) report("nothing was taken away, but tags change", tier);
+  if (nothingChanged.bankTags[tier] !== data.bankTags[tier].trim()) report("nothing was taken away, but the bank tag changes", tier);
+  if (nothingChanged.setups[tier] !== data.setups[tier]) report("nothing was taken away, but the setup changes", tier);
+}
+
+// Both setups should carry the items that save the most
+for (const [name, version] of Object.entries({ maxed: { has: ["Max cape"] }, unmaxed })) {
+  for (const tier of Object.keys(rules.ranking.clues)) {
+    if (version.keep_setup?.[tier]) continue;
+    const [swap] = betterSwaps(tier, version, readSetup(files[name].setups[tier]), data);
+    if (swap) report("another item would save more", `${name} ${tier}: ${swap.add} instead of ${swap.drop} saves ${swap.saves.toFixed(2)} ticks per clue`);
+  }
+}
+for (const [tier, items] of Object.entries(rules.ranking.not_worth_adding)) {
+  // Each item that's left out as it saves too little should still save something
+  const without = { ...data, rules: { ...rules, ranking: { ...rules.ranking, not_worth_adding: {} } } };
+  const swaps = Object.entries({ maxed: { has: ["Max cape"] }, unmaxed }).flatMap(([name, version]) => betterSwaps(tier, version, readSetup(files[name].setups[tier]), without));
+  for (const item of Object.keys(items)) if (!swaps.some(({ add }) => add === item)) report("is in not_worth_adding, but wouldn't save anything", `${tier}: ${item}`);
+}
+
+// Every spell a tag uses should have its runes in the setup
+for (const [name, { tags: made, setups }] of Object.entries({ maxed: data, unmaxed: files.unmaxed })) {
+  for (const tier of tiers) {
+    const { inventory } = readSetup(setups[tier]);
+    for (const tag of made[tier]) {
+      const key = keyOf(tag, parse(tag.text).teleport ?? "", teleports);
+      if (teleports[key] && !canCast(key, teleports[key], (rune) => inventory.includes(rune), rules)) report("uses a spell without its runes", `${name} ${tier} ${tag.id}: ${tag.text}`);
+    }
+  }
+}
+
+// A skill cape that isn't in a bank tag shouldn't give a faster route
+const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
+for (const tier of tiers) {
+  const { all, carried } = readBank(files.unmaxed.bankTags[tier], rules.carried_slots[tier]);
+  if (unmaxed.missing_capes?.includes(tier)) continue;
+  for (const cape of [...capes].filter((item) => !all.has(item))) {
+    const better = detailsFor(tier, unmaxed, { all: new Set(all).add(cape), carried }, data).tags.filter((tag) => tag.itemIds?.includes(cape));
+    for (const tag of better) report("a cape should be in also_banks", `${tier} ${tag.id}: ${tag.text} with the ${nameOf(cape, rules)}`);
+  }
 }
 
 const isKnown = (name, version) => {
@@ -73,8 +118,8 @@ for (const [name, base] of Object.entries(versions)) {
     const gone = new Set(Object.values(teleports).filter((teleport) => teleport.uses === item).flatMap((teleport) => (teleport.items ?? []).flat()));
     const left = (items) => new Set([...items].filter((id) => !gone.has(id)));
     for (const tier of tiers) {
-      const { all, carried } = banks[name][tier];
-      const made = make(tier, version, { all: left(all), carried: left(carried) });
+      const { all, carried } = readBank(files[name].bankTags[tier], rules.carried_slots[tier]);
+      const made = detailsFor(tier, version, { all: left(all), carried: left(carried) }, data);
       for (const note of made.notes.filter((each) => each.noDirection)) noDirection.set(note.id, `${tier} ${note.id}: ${note.from}  ->  ${note.to}`);
       made.tags.forEach((tag, i) => {
         const before = tags[tier][i];

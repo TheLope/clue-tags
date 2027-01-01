@@ -1,4 +1,25 @@
-// Works out what each teleport highlights, from its name and tag_rules.yml. teleports.json only has the times.
+// What each teleport highlights and how long it takes, from its name, teleports.json and tag_rules.yml.
+
+const STANDARD = 1;
+
+/** The key of a tag's teleport in teleports.json. A tablet says the same as its spell, the
+ * pendant and talisman in the house the same as the ones you carry, and 1 to 4 in front is for Spellbook Swap. */
+export function keyOf(tag, teleport, teleports) {
+  const name = teleport.replace(/^[1-4] /, "");
+  const other = ["tablet", "house"].map((kind) => `${name} ${kind}`).find((key) => (teleports[key]?.items ?? []).flat().some((item) => tag.itemIds?.includes(item)));
+  return other ?? name;
+}
+
+/** Revenant cave teleports are in the Master scroll book, unless it's a suicide step. */
+export const inBook = (teleport, suicide) => (teleport?.inBook && !suicide ? { ...teleport, ...teleport.inBook } : teleport);
+
+/** Whether it's a spell from another spellbook, and the ticks to the step. Returns nothing if this spellbook can't cast it. */
+export function timeOf(teleport, run, spellbook, costs) {
+  const swapped = teleport.uses === "Spell" && teleport.book !== spellbook;
+  // Spellbook Swap is on the Lunar spellbook
+  if (swapped && spellbook === STANDARD) return undefined;
+  return { swapped, ticks: run + teleport.ticks + (swapped ? costs.spellbook_swap : 0) };
+}
 
 /**
  * Adds to each teleport:
