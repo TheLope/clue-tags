@@ -1,24 +1,23 @@
 # What measure_routes.py can't get from the maps, or what they get wrong. This always wins, so measuring again can't undo it.
 
-# Crossings that take longer than the map says, in ticks. They were timed in game, or worked out from a whole route that was. The names
-# are from the GPS plugin's tables
+# Crossings that take longer than the map says, in ticks, and how we know. The names are from the GPS plugin's tables
 crossings:
-  - {ticks: 5, names: [Enter City Gate 36518, Enter City Gate 36519, Exit City Gate 36522, Exit City Gate 36523]}
-  - {ticks: 2, names: [Climb-up Staircase 23969]}
-  - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}
-  - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}
-  - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}
-  - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}
-  - {ticks: 1, names: [Enter Cave exit 11836]}
-  - {ticks: 4, names: [Climb-up Slope 62414, Climb-down Slope 62415]}
-  - {ticks: 5, names: [Climb-down Ladder 16680]}
-  - {ticks: 6, names: [Jump-over Strange floor 16544]}
-  - {ticks: 4, names: [Cross Stepping stone 13504]}
-  - {ticks: 15, names: [Open Pyramid entrance 6545, Open Pyramid entrance 6547]}
-  - {ticks: 11, names: [Jump-to Stepping stone 62401]}
-  - {ticks: 2, names: [Leave Tomb Tomb Door 20932]}
-  - {ticks: 4, names: [Climb-under Castle wall 16519, Climb-under Castle wall 16520]}
-  - {ticks: 6, names: [Exit Cave exit 679]}
+  - {ticks: 5, names: [Enter City Gate 36518, Enter City Gate 36519, Exit City Gate 36522, Exit City Gate 36523]}  # Timed in game. A dialogue interrupts you
+  - {ticks: 2, names: [Climb-up Staircase 23969]}  # Timed in game
+  - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}  # Timed in game
+  - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}  # Timed in game
+  - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}  # Timed in game. The map has 11
+  - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}  # Timed in game
+  - {ticks: 1, names: [Enter Cave exit 11836]}  # Timed in game
+  - {ticks: 4, names: [Climb-up Slope 62414, Climb-down Slope 62415]}  # Timed in game
+  - {ticks: 5, names: [Climb-down Ladder 16680]}  # 528 took 3 ticks longer in game than on the map
+  - {ticks: 6, names: [Jump-over Strange floor 16544]}  # Both floors on 19800 took 13 in game, with the run between them
+  - {ticks: 4, names: [Cross Stepping stone 13504]}  # 721 took 3 ticks longer in game than on the map
+  - {ticks: 15, names: [Open Pyramid entrance 6545, Open Pyramid entrance 6547]}  # 12099 with PHAR 3 took 14 ticks longer in game than on the map
+  - {ticks: 11, names: [Jump-to Stepping stone 62401]}  # Timed in game
+  - {ticks: 2, names: [Leave Tomb Tomb Door 20932]}  # Timed in game
+  - {ticks: 4, names: [Climb-under Castle wall 16519, Climb-under Castle wall 16520]}  # Timed in game
+  - {ticks: 6, names: [Exit Cave exit 679]}  # 746 with GAME 3 took 4 ticks longer in game than on the map
 
 # Doors that are usually closed, and the ticks to open one, timed in game. The map counts every other door as open
 closed_doors:
@@ -27,28 +26,28 @@ closed_doors:
 
 # Crossings the plugin doesn't have. The ones with "only" are just for steps whose tag says to use them, as the tag has to explain them
 links:
-  - {from: [1572, 3466, 0], to: [1590, 3620, 0], ticks: 6, only: [762, 19776]}  # Minecart
-  - {from: [1255, 3548, 0], to: [1590, 3620, 0], ticks: 6, only: [762, 19776]}  # Minecart
-  - {from: [1572, 3466, 0], to: [1415, 3577, 0], ticks: 6, only: [25788]}  # Minecart
-  - {from: [1255, 3548, 0], to: [1415, 3577, 0], ticks: 6, only: [25788]}  # Minecart
-  - {from: [1572, 3466, 0], to: [1761, 3710, 0], ticks: 6, only: [770]}  # Minecart
-  - {from: [1255, 3548, 0], to: [1761, 3710, 0], ticks: 6, only: [770]}  # Minecart
-  - {from: [3299, 3482, 0], to: [2941, 3420, 0], ticks: 7, only: [12190, 2821]}  # Balloon to Taverley
+  - {from: [1572, 3466, 0], to: [1590, 3620, 0], ticks: 6, only: [762, 19776]}  # Minecart, timed in game
+  - {from: [1255, 3548, 0], to: [1590, 3620, 0], ticks: 6, only: [762, 19776]}  # Minecart, timed in game
+  - {from: [1572, 3466, 0], to: [1415, 3577, 0], ticks: 6, only: [25788]}  # Minecart, timed in game
+  - {from: [1255, 3548, 0], to: [1415, 3577, 0], ticks: 6, only: [25788]}  # Minecart, timed in game
+  - {from: [1572, 3466, 0], to: [1761, 3710, 0], ticks: 6, only: [770]}  # Minecart, timed in game
+  - {from: [1255, 3548, 0], to: [1761, 3710, 0], ticks: 6, only: [770]}  # Minecart, timed in game
+  - {from: [3299, 3482, 0], to: [2941, 3420, 0], ticks: 7, only: [12190, 2821]}  # Balloon to Taverley. From the Lumberyard, a balloon took 15 in game with the teleport and the run
   - {from: [3299, 3482, 0], to: [2459, 3110, 0], ticks: 7, only: [10270]}  # Balloon to Castle Wars
   - {from: [3299, 3482, 0], to: [2808, 3354, 0], ticks: 7, only: [580, 3579]}  # Balloon to Entrana
   - {from: [2923, 3302, 0], to: [2808, 3354, 0], ticks: 7, only: [580, 3579]}  # Balloon to Entrana
-  - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 5, only: [21524]}  # Magic mushtree
-  - {from: [2337, 3088, 0], to: [2333, 3076, 0], ticks: 13}  # Grapple at the Poison Waste
-  - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 7}  # Ditch at Pollnivneach
-  - {from: [2902, 10337, 0], to: [2867, 3938, 0], ticks: 15}  # Ghorrock Dungeon to Weiss, past the basalt mine. Worked out from the whole route
-  - {from: [2764, 9103, 0], to: [2764, 2703, 0], ticks: 3}  # Ladder out of the Ape Atoll dungeon
-  - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 5}  # Lift to Neypotzli
-  - {from: [2637, 4011, 1], to: [2658, 10371, 0], ticks: 1, only: [543]}  # Avalanche to the penguins, which hasn't been timed
-  - {from: [1943, 2757, 0], to: [3001, 3032, 0], ticks: 6, only: [3538]}  # Charter ship to the Shipyard
-  - {from: [1943, 2757, 0], to: [2142, 3122, 0], ticks: 6, only: [741]}  # Charter ship to Port Tyras
-  - {from: [1943, 2757, 0], to: [3702, 3503, 0], ticks: 6, only: [726, 727, 12085]}  # Charter ship to Port Phasmatys
-  - {from: [3703, 3487, 0], to: [3792, 3560, 0], ticks: 6, only: [726, 727, 12085]}  # Boat to Dragontooth Island
-  - {from: [2709, 3209, 0], to: [2703, 3209, 0], ticks: 5}  # Rope swing to Moss Giant Island
+  - {from: [3764, 3879, 1], to: [3676, 3871, 0], ticks: 6, only: [21524]}  # Magic mushtree, as the map plugin has it
+  - {from: [2337, 3088, 0], to: [2333, 3076, 0], ticks: 13}  # Grapple at the Poison Waste, timed in game
+  - {from: [3336, 2983, 0], to: [3329, 2983, 0], ticks: 7}  # Ditch at Pollnivneach, timed in game
+  - {from: [2902, 10337, 0], to: [2867, 3938, 0], ticks: 15}  # Ghorrock Dungeon to Weiss, past the basalt mine. 23147 took 29 in game with the teleport, which leaves 15 for this
+  - {from: [2764, 9103, 0], to: [2764, 2703, 0], ticks: 3}  # Ladder out of the Ape Atoll dungeon, as the Shortest Path plugin has it
+  - {from: [1642, 3222, 0], to: [1631, 9632, 0], ticks: 5}  # Lift to Neypotzli, timed in game
+  - {from: [2637, 4011, 1], to: [2658, 10371, 0], ticks: 1, only: [543]}  # Avalanche to the penguins. Not timed, but it's the only way in, so it can't change the tag
+  - {from: [1943, 2757, 0], to: [3001, 3032, 0], ticks: 6, only: [3538]}  # Charter ship to the Shipyard, timed in game
+  - {from: [1943, 2757, 0], to: [2142, 3122, 0], ticks: 6, only: [741]}  # Charter ship to Port Tyras, timed in game
+  - {from: [1943, 2757, 0], to: [3702, 3503, 0], ticks: 6, only: [726, 727, 12085]}  # Charter ship to Port Phasmatys, timed in game
+  - {from: [3703, 3487, 0], to: [3792, 3560, 0], ticks: 6, only: [726, 727, 12085]}  # Boat to Dragontooth Island, as the map plugin has it
+  - {from: [2709, 3209, 0], to: [2703, 3209, 0], ticks: 5}  # Rope swing to Moss Giant Island, as the map plugin has it
   - {from: [2816, 3083, 0], to: [2817, 3083, 0], ticks: 1}  # Hardwood Grove, which is free after the elite Karamja diary
   - {from: [2816, 3084, 0], to: [2817, 3084, 0], ticks: 1}
 
