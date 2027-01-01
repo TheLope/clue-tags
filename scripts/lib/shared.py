@@ -25,6 +25,8 @@ def load_rules():
 
 RULES = load_rules()
 TIERS = tuple(RULES["steps"])
+# Sent with every download, so the sites we use can see who is asking and reach us if something goes wrong
+HEADERS = {"User-Agent": "clue-tags (https://github.com/TheLope/clue-tags)"}
 
 
 def git(*arguments):
@@ -32,7 +34,7 @@ def git(*arguments):
 
 
 def download(url, binary=False):
-    request = urllib.request.Request(url, headers={"User-Agent": "clue-tags-check/1.0"})
+    request = urllib.request.Request(url, headers=HEADERS)
     # GitHub is sometimes too busy for a moment, so try again before giving up
     for wait in (5, 15, 30, None):
         try:
