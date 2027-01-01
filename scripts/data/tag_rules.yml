@@ -10,7 +10,7 @@
 #   Other versions                What each version changes from maxed, which is the baseline
 #
 # check_tags.py doesn't compare routes, so these are on the methodology page instead:
-#   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
+#   "When the faster one isn't used" and "Tags that look slower": the minigame cooldown, the
 #   house pool in master, and the house obelisk staying on 6
 
 # ---------------------------------------------------------------------------
@@ -337,8 +337,10 @@ spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 # These teleports are limited, so they only count for the steps whose tags use them
 limited_teleports: [Minigame, Boat, Balloon]
 
-# The most steps in a tier that can use a minigame teleport
-minigame_limit: 3
+# Minigame teleports share a cooldown, so one is only used if it saves more than the others lose while you wait. That depends
+# on how fast you go. The pace is in ticks per step, from EHC
+minigame_cooldown: 2000
+pace: {beginner: 50, easy: 33, medium: 47, hard: 55, elite: 67, master: 86}
 
 # Steps that use the Max cape's Hunter teleports, which share 5 a day
 hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
@@ -688,6 +690,7 @@ teleport_items:
   ROS: [28327]
   ROTE: [26818]
   ROW: [11980]
+  RUM: [8940, 8941]
   SAIL: [32399]
   SKIL: [11968]
   SKULL: [21276]
@@ -837,7 +840,6 @@ swap_tablets:
   22949: [BATTL]
   19631: [APE ATOLL]
 
-# Minigame teleports share a 20 minute cooldown, so each tier only uses a few
 # The number is the minigame's place in the grouping menu.
 minigames: {MTA: 13, NMZ: 15, RATS: 18, SOUL: 24, TB: 28}
 
