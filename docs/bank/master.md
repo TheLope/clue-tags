@@ -25,7 +25,7 @@ icon: clue/master
     | `+SAIL 4: gp 6 dtooth n dig`<br>`+SAIL 4: gp 6 dtooth s dig` | Wear the Morytania legs to talk to the ghost captain. A Ghostspeak amulet also works |
     | `DKS: +penguin dig` | Take off your weapon, shield and cape, or you can't wear the Clockwork suit |
     | `DIA 9: Cry` | Turn off Auto Retaliate before the emote, or you throw your Toktz-xil-ul at the Double agent |
-    | `+SLAY 2: ring` | Viggora is in one of three places, which is always the same for your account. The tag is for the Slayer Tower, and the others aren't worth doing |
+    | `+SLAY 2: up ring` | Viggora is in one of three places, which is always the same for your account. The tag is for the Slayer Tower, and the others aren't worth doing |
     | `1 ARDY: +Wizard`<br>`1 VARR: +ZGS Angry` | Mains can grab an Ardougne or Varrock teleport tablet along with the items, to skip the Spellbook Swap |
     | Sherlock: anti-venom | Needs 20 of Zulrah's scales for a 4 dose Antidote++ |
 

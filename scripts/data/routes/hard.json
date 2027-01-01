@@ -138,8 +138,8 @@
   "2747": {
     "W CRAB": [21, "w", 43, "suicide"],
     "ANNA": [61, "sw", 121, "suicide"],
-    "GAME 3": [69, null, null, "suicide"],
-    "BOX 7": [69, null, null, "suicide"]
+    "GAME 3": [69, null, null, "risk"],
+    "BOX 7": [69, null, null, "risk"]
   },
   "2773": {
     "LUMB": [22, "w", null],

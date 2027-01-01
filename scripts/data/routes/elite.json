@@ -452,16 +452,16 @@
     "GVS": [77, "s", null]
   },
   "12083": {
-    "MAX 5": [34, "n", null],
-    "FISH cape": [34, "n", null],
-    "GAME 2": [38, "se", null],
-    "BARB": [42, "s", null],
-    "BOX 6": [38, "se", null],
-    "POD": [47, null, null],
-    "DIA F": [59, "n", null],
-    "BA": [46, "s", null],
-    "TREE 2": [67, "n", null],
-    "SLAY 1": [78, "ne", null]
+    "MAX 5": [29, "n", null],
+    "FISH cape": [29, "n", null],
+    "GAME 2": [33, "se", null],
+    "BARB": [37, "s", null],
+    "BOX 6": [33, "se", null],
+    "POD": [42, null, null],
+    "DIA F": [54, "n", null],
+    "BA": [41, "s", null],
+    "TREE 2": [62, "n", null],
+    "SLAY 1": [73, "ne", null]
   },
   "12085": {
     "SAIL 4": [38, "n", null],
@@ -1305,9 +1305,9 @@
     "MAX K Ardougne": [43, "n", null],
     "MAX K Charred Island": [43, "w", null],
     "ARDY": [48, "e", null],
+    "MAX C": [52, "s", null],
+    "CON 3": [52, "s", null],
     "MAX K Witch": [51, "w", null],
-    "MAX C": [56, "s", null],
-    "CON 3": [56, "s", null],
     "XER 3": [58, "se", null],
     "QPC": [59, "s", null]
   },

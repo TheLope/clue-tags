@@ -170,8 +170,8 @@
   },
   "526": {
     "KEY": [32, "s", null],
-    "MAX C": [76, "s", 68],
-    "CON 3": [76, "s", 68]
+    "MAX C": [72, "s", 68],
+    "CON 3": [72, "s", 68]
   },
   "527": {
     "FENK": [55, "ne", 66],
@@ -400,12 +400,12 @@
     "SLAY 1": [48, "s", 76]
   },
   "550": {
-    "SLAY 2": [23, "e", 30],
-    "DIA C": [45, "nw", 74],
-    "SALVE": [54, "n", 90],
-    "CKS": [49, "n", 80],
-    "KHAR tablet": [63, "nw", 90],
-    "KHAR": [63, "nw", 90]
+    "SLAY 2": [33, "e", 30],
+    "DIA C": [56, "nw", 74],
+    "SALVE": [64, "n", 90],
+    "CKS": [59, "n", 80],
+    "KHAR tablet": [73, "nw", 90],
+    "KHAR": [73, "nw", 90]
   },
   "551": {
     "A LIB": [30, "s", 14],
@@ -2563,9 +2563,9 @@
   "748": {
     "W CRAB": [19, "w", 42, "suicide"],
     "ANNA": [58, "sw", 117, "suicide"],
-    "GAME 3": [66, null, null, "suicide"],
+    "GAME 3": [66, null, null, "risk"],
     "SWORD": [66, "sw", 134, "suicide"],
-    "BOX 7": [66, null, null, "suicide"]
+    "BOX 7": [66, null, null, "risk"]
   },
   "749": {
     "MAX 7": [10, "n", 25, "suicide"],

@@ -1,10 +1,11 @@
 # What measure_routes.py can't get from the maps, or what they get wrong. This always wins, so measuring again can't undo it.
 
-# Crossings that take longer than the map says, in ticks, and how we know. The names are from the GPS plugin's tables
+# Crossings that take longer or shorter than the map says, in ticks, and how we know. The names are from the GPS plugin's tables.
+# "near" is for a name that's also used in other places, where nobody timed it
 crossings:
   - {ticks: 5, names: [Enter City Gate 36518, Enter City Gate 36519, Exit City Gate 36522, Exit City Gate 36523]}  # Timed in game. A dialogue interrupts you
   - {ticks: 2, names: [Climb-up Staircase 23969]}  # Timed in game
-  - {ticks: 2, names: ["Climb-up Ship's ladder 16111"]}  # Timed in game
+  - {ticks: 2, names: ["Climb-up Ship's ladder 16111"], near: [3612, 3542]}  # Timed in game
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}  # Timed in game
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}  # Timed in game
   - {ticks: 6, names: [Walk-across Log balance 23274]}  # Timed in game
@@ -12,7 +13,7 @@ crossings:
   - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}  # Timed in game
   - {ticks: 1, names: [Enter Cave exit 11836]}  # Timed in game
   - {ticks: 4, names: [Climb-up Slope 62414, Climb-down Slope 62415]}  # Timed in game
-  - {ticks: 5, names: [Climb-down Ladder 16680]}  # 528 took 3 ticks longer in game than on the map
+  - {ticks: 5, names: [Climb-down Ladder 16680], near: [3088, 9971]}  # 528 took 3 ticks longer in game than on the map
   - {ticks: 6, names: [Jump-over Strange floor 16544]}  # Both floors on 19800 took 13 in game, with the run between them
   - {ticks: 4, names: [Cross Stepping stone 13504]}  # 721 took 3 ticks longer in game than on the map
   - {ticks: 4, names: [Cross Stepping stone 14918]}  # Timed in game. The map has 3
@@ -25,8 +26,9 @@ crossings:
 
 # Doors that are usually closed, and the ticks to open one, timed in game. The map counts every other door as open
 closed_doors:
-  - {ticks: 1, doors: [[3061, 3374, 0], [3038, 3361, 0], [3047, 3357, 0], [3037, 3347, 0]]}
-  - {ticks: 2, doors: [[3284, 2809, 0]]}
+  - {ticks: 1, doors: [[3061, 3374, 0]]}  # Falador, the building with the Mining Guild's stairs
+  - {ticks: 1, doors: [[3038, 3361, 0], [3047, 3357, 0], [3037, 3347, 0]]}  # Falador, the houses for 3497 and 3498
+  - {ticks: 2, doors: [[3284, 2809, 0]]}  # Sophanem's city door
 
 # Crossings the plugin doesn't have. The ones with "only" are just for steps whose tag says to use them, as the tag has to explain them
 links:
@@ -75,10 +77,6 @@ items:
   12141: "4084"
   19787: "4084"
 
-# Where players go to fight in the Wilderness. A step within 30 tiles of one is a suicide step from level 20
-busy_places:
-  [[3292, 3847], [3220, 3785], [3320, 3796], [3260, 3924], [2950, 3821], [3200, 3830], [3128, 3832], [3076, 3652], [3106, 3934], [3184, 3944], [3017, 3849], [2977, 3702], [3233, 3945]]
-
 # Where a step is, if the Clue Details plugin's location isn't the best one to measure to
 spots:
   - why: The plugin has where Sherlock stands, but this is where the task is
@@ -124,9 +122,12 @@ spots:
   - why: The bookcase with the workshop key. The rest of the way is the same from anywhere
     steps:
       7250: [[2716, 3481, 0]]
-  - why: Your Viggora is in one of three places. It's only worth doing if it's this one, in the Slayer Tower
+  - why: Your Viggora is in one of three places. It's only worth doing if it's this one, up a floor in the Slayer Tower
     steps:
-      550: [[3448, 3550, 0]]
+      550: [[3448, 3550, 1]]
+  - why: You land on the upper floor of the Ancient Cavern and emote there, as RuneLite has it. The plugin has the lower floor
+    steps:
+      12083: [[1768, 5366, 1]]
   - why: Inside, as the plugin has the entrance
     steps:
       24493: [[3821, 9778, 2]]
