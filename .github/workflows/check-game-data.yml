@@ -16,6 +16,11 @@ on:
       - scripts/data/teleports.json
   workflow_dispatch:
 
+# A new push replaces the run before it, and several runs for the same push become one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
