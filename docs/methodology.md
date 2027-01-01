@@ -330,7 +330,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.14 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
-| Hard   | 0.2 | 0.54 | No |
+| Hard   | 0.2 | 0.49 | No |
 | Elite  | 0.3 | 0.48 | No |
 | Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
 
