@@ -58,6 +58,10 @@ How to read the tags
 
 Why each teleport, setup and tag was chosen
 
+## [Credit](docs/index.md#credit)
+
+Whose data and work the tags are built on. Add any new source there
+
 ## Site Variants
 
 Only the maxed files are in the repository. The unmaxed ones are generated from them when the site is built, see
