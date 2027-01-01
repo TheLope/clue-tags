@@ -121,6 +121,7 @@ costs:
   bank_trip: 10
   put_away: 1  # Putting a teleport item back later, if you only banked for that
   spellbook_swap: 4
+  new_item: 2  # What an item has to save on a step to be added to a tier's bank tag
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
 # and nothing else. Different versions of an item are all listed. The spade isn't

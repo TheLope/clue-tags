@@ -315,7 +315,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     const found = options(tag, parts).filter((option) => parts.degear || !option.suicide);
     const now = found.find(({ key }) => key === keyOf(tag, parts));
     const best = fastest(found);
-    return now && compare(best, now) < 0 ? { now, best } : undefined;
+    return now && compare(best, now) < 0 ? { now, best, saves: cost(now) - cost(best) } : undefined;
   }
 
   /** How many ticks each minigame or boat saves on a step, against the best teleport of any other kind. It's Infinity if there isn't one. */
