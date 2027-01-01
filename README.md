@@ -69,7 +69,7 @@ second one with those files in place of the maxed ones, published at `/clue-tags
 Build the whole site locally with [Node.js](https://nodejs.org) installed, and:
 
 ```
-pip install mkdocs-material mkdocs-macros-plugin
+pip install -r requirements.txt
 scripts/build.sh
 ```
 

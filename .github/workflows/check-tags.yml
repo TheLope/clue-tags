@@ -56,13 +56,13 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: 3.x
+          python-version: "3.15" # fixed too, see requirements.txt
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - run: pip install mkdocs-material mkdocs-macros-plugin
+      - run: pip install -r requirements.txt
 
       - name: Generate the changelog
         run: python scripts/changelog.py
