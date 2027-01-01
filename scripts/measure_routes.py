@@ -11,6 +11,7 @@ data/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection
 
 import argparse
 import json
+import math
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -65,6 +66,9 @@ def crossings(tables, by_hand, step=None):
             continue
         name = next(value for column, value in row.items() if column.startswith("menuOption"))
         ticks = next((entry["ticks"] for entry in by_hand["crossings"] if name in entry["names"]), int(row["Duration"] or 1))
+        # A shortcut with no time takes at least as long as running that far
+        if "Agility" in row.get("Skills", "") and not row["Duration"] and start[2] == end[2] and math.dist(start[:2], end[:2]) < 20:
+            ticks = max(ticks, math.ceil(max(abs(start[0] - end[0]), abs(start[1] - end[1])) / 2))
         found.append((start, end, 2 * ticks))
     return found
 

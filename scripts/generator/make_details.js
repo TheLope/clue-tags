@@ -191,7 +191,9 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
       const banks = needsItem && !suicide && !parts.degear && !itemIds.some((item) => bank.carried.has(item));
       // If the step needs something from the bank anyway, getting the teleport too costs nothing extra
       const extraTrip = banks && !forStep;
-      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0);
+      // The same goes for a tablet, which skips the Spellbook Swap
+      const tablet = time.swapped && forStep && Object.values(rules.swap_tablets).some((spells) => spells.includes(key));
+      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0) - (tablet ? costs.spellbook_swap : 0);
       const needsTab = teleport.uses === "Spell" || teleport.uses === "Minigame" || itemIds.some((item) => worn.has(item));
       return [{ key, teleport, itemIds, direction, distance, suicide, swapped: time.swapped, banks, extraTrip, needsTab, ticks }];
     }).sort((a, b) => a.ticks - b.ticks);
@@ -205,9 +207,11 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
   }
 
   const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
+  /** What passing the house pool is worth. In most tiers, nothing. */
+  const pool = (option) => (option.teleport.uses === "House" && costs.house_pool[tier]) || 0;
   /** The faster one wins, even by a tick. On an exact tie, use something in the inventory, as it needs no tab change. */
   function compare(a, b) {
-    return cost(a) - cost(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab;
+    return cost(a) - pool(a) - (cost(b) - pool(b)) || pool(b) - pool(a) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab;
   }
   const fastest = (found) => [...found].sort(compare)[0];
 

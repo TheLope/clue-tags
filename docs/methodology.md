@@ -68,13 +68,13 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
 - **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
 - **It would mean moving the house obelisk** off 6.
-- **It lost when timed in game**, or has a door or climb the map doesn't count.
 
 The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear, or won't take you, aren't in it.
 
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
+- **A teleport tablet is free on a step that banks anyway**, and skips the Spellbook Swap. That's why `1 VARR: +ZGS Angry` beats the diary cape by 4 ticks. With the spell, they tie.
 - **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
 - **`-` steps start next to a bank**, as you degear there first. So there's no bank trip to count, and anything in the bank is free to use. That's why the Entrana steps use the balloon from the Lumberyard, which is 6 to 7 ticks faster than from the Crafting Guild teleport.
@@ -127,7 +127,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
 - Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
-- Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
+- Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as running the same distance, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
 - Doors are open, apart from a few that are usually closed. Opening one takes 1 or 2 ticks, and the Ardougne wall door 5
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
@@ -460,7 +460,7 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
-| Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
+| Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
 
