@@ -1027,22 +1027,10 @@
     },
     {
         "id": 7252,
-        "text": "1 YANIL: dungeon",
+        "text": "MAX I: climb dungeon",
         "color": "#FFC15FFF",
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286997
-            },
-            {
-                "componentId": 14352385,
-                "childIndex": 1
-            },
-            {
-                "componentId": 14286898
-            }
+        "itemIds": [
+            13280
         ]
     },
     {

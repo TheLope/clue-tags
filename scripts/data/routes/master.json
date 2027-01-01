@@ -572,17 +572,17 @@
     "BARB": [61, "s", 148],
     "DIA 1": [62, "ne", 102],
     "BOX 6": [57, "s", 152],
-    "COMB 4": [73, "w", 108],
     "CLOAK 2": [75, "nw", 127],
     "POD": [66, null, 110],
     "PASS 2": [76, "ne", 137],
+    "COMB 4": [77, "w", 108],
     "SLAY 1": [78, "e", 116],
     "DIA F": [78, "n", 89],
-    "BOX D": [73, "w", 108],
     "RESP": [82, "nw", null],
     "BA": [65, "s", 157],
     "RATS 1": [65, "ne", 103],
     "ROR": [82, "nw", null],
+    "BOX D": [77, "w", 108],
     "GLORY 1": [89, "s", null],
     "ARDY": [89, "nw", 163],
     "PADD": [90, "s", null]
@@ -776,16 +776,16 @@
     "MAX K Tyras": [47, "e", 86]
   },
   "590": {
-    "MAX 7": [49, "e", 104, "suicide"],
-    "HUNT 2": [49, "e", 104, "suicide"],
-    "REV 1": [57, "e", 101, "suicide"],
-    "ANNA": [73, "sw", 81, "suicide"],
-    "GAME 3": [86, null, null, "suicide"],
-    "REV 2": [88, "ne", 187, "suicide"],
-    "CARR tablet": [90, "nw", 181, "suicide"],
-    "CARR": [90, "nw", 181, "suicide"],
-    "W CRAB": [94, "w", 133, "suicide"],
-    "BOX 7": [86, null, null, "suicide"]
+    "MAX 7": [50, "e", 104, "suicide"],
+    "HUNT 2": [50, "e", 104, "suicide"],
+    "REV 1": [58, "e", 101, "suicide"],
+    "ANNA": [74, "sw", 81, "suicide"],
+    "GAME 3": [87, null, null, "suicide"],
+    "REV 2": [89, "ne", 187, "suicide"],
+    "CARR tablet": [91, "nw", 181, "suicide"],
+    "CARR": [91, "nw", 181, "suicide"],
+    "W CRAB": [95, "w", 133, "suicide"],
+    "BOX 7": [87, null, null, "suicide"]
   },
   "591": {
     "GLORY 3": [6, "w", 11],
@@ -850,11 +850,11 @@
   },
   "596": {
     "WATCH": [8, "w", 1],
-    "MAX I": [19, "n", 17],
-    "CON 9": [19, "n", 17],
-    "YANIL": [21, "nw", 39],
+    "MAX I": [18, "n", 17],
+    "CON 9": [18, "n", 17],
+    "YANIL": [20, "nw", 39],
     "NMZ": [35, "nw", 61],
-    "CIQ": [43, "s", 25]
+    "CIQ": [42, "s", 25]
   },
   "597": {
     "SPID": [96, "se", 99]
@@ -2085,14 +2085,14 @@
   },
   "695": {
     "YANIL": [19, "nw", 38],
-    "MAX I": [27, "ne", 59],
-    "CON 9": [27, "ne", 59],
+    "MAX I": [26, "ne", 59],
+    "CON 9": [26, "ne", 59],
     "WATCH": [27, "nw", 44],
     "NMZ": [14, "nw", 30],
     "KHAZ": [38, "w", 59],
     "KHAZ tablet": [38, "w", 59],
     "CLOAK 1": [48, "sw", 88],
-    "CIQ": [51, "s", 60]
+    "CIQ": [50, "s", 60]
   },
   "696": {
     "TREE 1": [5, "sw", 13],
@@ -2155,13 +2155,13 @@
     "BOX 6": [46, "s", 95],
     "SKIL 1": [62, "w", 119],
     "FISH": [63, "w", 120],
-    "COMB 4": [65, "w", 129],
+    "COMB 4": [69, "w", 129],
     "MAX 2": [69, "e", 106],
     "POD": [61, null, 67],
     "BOX E": [62, "w", 119],
     "BA": [54, "s", 100],
     "DIA F": [73, "n", 66],
-    "BOX D": [65, "w", 129],
+    "BOX D": [69, "w", 129],
     "DIA 1": [89, "ne", 160],
     "CLOAK 2": [90, "nw", 170],
     "TREE 2": [81, "ne", 76]

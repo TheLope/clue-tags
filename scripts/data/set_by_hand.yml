@@ -7,6 +7,7 @@ crossings:
   - {ticks: 2, names: ["Climb-up Ship's ladder 16111"]}  # Timed in game
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}  # Timed in game
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}  # Timed in game
+  - {ticks: 6, names: [Walk-across Log balance 23274]}  # Timed in game
   - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}  # Timed in game. The map has 11
   - {ticks: 8, names: [Squeeze-through Obstacle pipe 16511]}  # Timed in game
   - {ticks: 1, names: [Enter Cave exit 11836]}  # Timed in game
@@ -14,10 +15,12 @@ crossings:
   - {ticks: 5, names: [Climb-down Ladder 16680]}  # 528 took 3 ticks longer in game than on the map
   - {ticks: 6, names: [Jump-over Strange floor 16544]}  # Both floors on 19800 took 13 in game, with the run between them
   - {ticks: 4, names: [Cross Stepping stone 13504]}  # 721 took 3 ticks longer in game than on the map
+  - {ticks: 4, names: [Cross Stepping stone 14918]}  # Timed in game. The map has 3
   - {ticks: 15, names: [Open Pyramid entrance 6545, Open Pyramid entrance 6547]}  # 12099 with PHAR 3 took 14 ticks longer in game than on the map
   - {ticks: 11, names: [Jump-to Stepping stone 62401]}  # Timed in game
   - {ticks: 2, names: [Leave Tomb Tomb Door 20932]}  # Timed in game
   - {ticks: 4, names: [Climb-under Castle wall 16519, Climb-under Castle wall 16520]}  # Timed in game
+  - {ticks: 1, names: [Climb-up Climbing rocks 23543]}  # Timed in game. The map has 2
   - {ticks: 6, names: [Exit Cave exit 679]}  # 746 with GAME 3 took 4 ticks longer in game than on the map
 
 # Doors that are usually closed, and the ticks to open one, timed in game. The map counts every other door as open

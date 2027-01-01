@@ -118,7 +118,7 @@ Measured in game, including any menus:
 - **Another layout** can be a few ticks slower, if something is further from the portal.
 - **The combined spirit tree and fairy ring** has no favourites menu. With a separate fairy ring, a favourite with a hotkey should take 15 ticks, the same as the last destination.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
-- **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick either way would change 4 tags.
+- **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick less would change 4 tags, and 1 tick more would change 3.
 
 ### Running
 
