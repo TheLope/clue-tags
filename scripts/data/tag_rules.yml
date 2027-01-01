@@ -26,12 +26,8 @@ exceptions:
 # Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
 # test compares every other step
 slower_on_purpose:
-  591: It passes the house pool
-  592: It ties with DIA D on the map, but takes a shortcut in game that the map doesn't have
   660: "Until #170, which uses CAMU 2"
-  713: It passes the house pool
   3618: MAX 6 shares 5 teleports a day with steps that save more
-  12581: It ties with MAX C on the map, which only counts 1 tick for climbing the rocks west of Taverley. CATH won when timed in game
 
 # Steps whose items don't have to be in the bank tag. Ranges are allowed.
 optional_steps:
@@ -120,6 +116,7 @@ costs:
   bank_trip: 10
   put_away: 1  # Putting a teleport item back later, if you only banked for that
   spellbook_swap: 4
+  house_pool: {master: 1}  # What passing the house pool is worth, as Special Attack and Hitpoints run down more there. It wins a tie too
   new_item: 2  # What an item has to save on a step to be added to a tier's bank tag
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,

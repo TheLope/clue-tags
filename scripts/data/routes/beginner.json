@@ -9,7 +9,7 @@
     "BOX 1": [38, "sw", 72],
     "MAX K Ruins of Unkah": [48, "ne", 379],
     "DIA B": [51, "ne", 96],
-    "PASS 3": [55, "w", 89],
+    "PASS 3": [57, "w", 89],
     "ROTE 4": [58, "s", 116],
     "LUMB": [58, "e", 110],
     "BIQ": [57, "ne", 94]
@@ -64,10 +64,10 @@
     "MAX K Port Sarim": [37, "w", 61],
     "MAX B": [40, "e", 77],
     "CON 2": [40, "e", 77],
-    "GLORY 3": [41, "w", 78],
-    "DIA G": [42, "nw", 72],
-    "BOX Q": [41, "w", 78],
+    "GLORY 3": [42, "w", 78],
+    "DIA G": [43, "nw", 72],
     "SKIL 3": [51, "e", 105],
+    "BOX Q": [42, "w", 78],
     "MAX K Void Knights' Outpost": [51, "se", null],
     "CRAFT": [54, "ne", 103],
     "PEST": [54, "n", null],
@@ -79,7 +79,7 @@
     "DIA 2": [62, "n", 303],
     "MANOR": [65, "s", 131],
     "MAX K Rimmington": [63, "e", 122],
-    "PASS 1": [67, "n", 112],
+    "PASS 1": [68, "n", 112],
     "ROW 3": [70, "s", 130]
   },
   "5": {
@@ -89,7 +89,7 @@
     "TREE 7": [39, "ne", 90],
     "BOX Q": [40, "n", 79],
     "DIA G": [52, "n", 104],
-    "CHRON": [52, "sw", 93],
+    "CHRON": [55, "sw", 93],
     "MAX K Land's End": [54, "w", null],
     "SKULL": [57, "sw", 96]
   },
@@ -114,23 +114,23 @@
     "ROW 3": [26, "w", 50],
     "DIA 3": [29, "w", 47],
     "BOX M": [26, "w", 50],
-    "SKIL 3": [46, "n", 86],
-    "CRAFT": [51, "ne", 95],
-    "BOX G": [46, "n", 86],
-    "ROTE 1": [56, "nw", 110]
+    "SKIL 3": [47, "n", 86],
+    "CRAFT": [52, "ne", 95],
+    "BOX G": [47, "n", 86],
+    "ROTE 1": [57, "nw", 110]
   },
   "8": {
     "GLORY 3": [11, "w", 20],
     "DIA G": [13, "nw", 27],
     "BOX Q": [11, "w", 20],
-    "TREE 7": [13, "e", 27],
+    "TREE 7": [14, "e", 27],
     "EXPL": [27, "s", 51],
-    "MAX K Land's End": [28, "w", null],
-    "MAX K Port Piscarilius": [36, "w", null],
+    "MAX K Land's End": [29, "w", null],
     "PASS 1": [39, "n", 79],
+    "MAX K Port Piscarilius": [37, "w", null],
     "MANOR": [51, "s", 102],
-    "ROTE 1": [52, "e", 107],
-    "RATS 4": [37, "ne", 70],
+    "ROTE 1": [53, "e", 107],
+    "RATS 4": [38, "ne", 70],
     "ROTE 2": [57, "nw", 129],
     "DIS": [55, "ne", 106]
   },
@@ -251,13 +251,13 @@
   "18": {
     "DIA B": [11, "s", 21],
     "LUMB": [14, "e", 22],
-    "GLORY 4": [43, "nw", 70],
     "DIP": [33, "n", null],
     "ROTE 2": [48, "ne", 77],
+    "GLORY 4": [49, "nw", 70],
     "DUEL 1": [51, "sw", 89],
-    "BOX R": [43, "nw", 70],
-    "DIA 2": [53, "n", 104],
     "ROTE 4": [54, "sw", 113],
+    "BOX R": [49, "nw", 70],
+    "DIA 2": [59, "n", 104],
     "BOX 1": [51, "sw", 89]
   },
   "19": {
@@ -274,9 +274,9 @@
     "ROW 3": [25, "w", 49],
     "DIA 3": [31, "w", 52],
     "BOX M": [25, "w", 49],
-    "SKIL 3": [51, "n", 95],
-    "CRAFT": [55, "ne", 104],
-    "BOX G": [51, "n", 95]
+    "SKIL 3": [52, "n", 95],
+    "CRAFT": [56, "ne", 104],
+    "BOX G": [52, "n", 95]
   },
   "21": {
     "COMB 2": [13, "w", 27],
@@ -312,9 +312,9 @@
     "GLORY 3": [14, "s", 28],
     "BOX Q": [14, "s", 28],
     "PASS 1": [27, "n", 51],
-    "TREE 7": [25, "e", 47],
-    "EXPL": [39, "s", 77],
-    "MAX K Land's End": [39, "w", null],
+    "TREE 7": [26, "e", 47],
+    "EXPL": [40, "s", 77],
+    "MAX K Land's End": [40, "w", null],
     "ROTE 2": [48, "nw", 105],
     "DIS": [43, "ne", 78]
   },
@@ -478,19 +478,19 @@
     "MAX K Land's End": [78, "w", null],
     "SKIL 2": [82, "ne", null],
     "ROW 3": [82, "se", 101],
-    "CHRON": [82, "sw", 107]
+    "CHRON": [85, "sw", 107]
   },
   "35": {
     "GLORY 3": [18, "n", 34],
     "BOX Q": [18, "n", 34],
     "DIA G": [31, "ne", 60],
     "EXPL": [40, "s", 69],
-    "TREE 7": [36, "e", 67],
+    "TREE 7": [37, "e", 67],
     "MANOR": [46, "s", 70],
-    "MAX K Land's End": [51, "w", null],
     "PASS 1": [54, "n", 103],
-    "MAX K Port Piscarilius": [59, "w", null],
-    "CHRON": [65, "sw", 108]
+    "MAX K Land's End": [52, "w", null],
+    "MAX K Port Piscarilius": [60, "w", null],
+    "CHRON": [68, "sw", 108]
   },
   "36": {
     "LASS tablet": [3, null, 6],
@@ -501,16 +501,16 @@
     "SKULL": [48, "nw", 92]
   },
   "37": {
-    "CHRON": [15, "sw", 32],
-    "COMB 2": [23, "sw", 37],
-    "BOX B": [23, "sw", 37],
-    "DIA D": [49, "s", 93],
-    "VARR": [51, "sw", 96],
+    "CHRON": [18, "sw", 32],
+    "COMB 2": [26, "sw", 37],
+    "BOX B": [26, "sw", 37],
+    "DIA D": [52, "s", 93],
+    "VARR": [54, "sw", 96],
     "MANOR": [55, "s", 67],
-    "SKIL 4": [59, "s", 106],
     "GLORY 3": [61, "ne", 109],
-    "BOX H": [59, "s", 106],
-    "BOX Q": [61, "ne", 109]
+    "SKIL 4": [62, "s", 106],
+    "BOX Q": [61, "ne", 109],
+    "BOX H": [62, "s", 106]
   },
   "38": {
     "ROTE 4": [17, "ne", 38],
