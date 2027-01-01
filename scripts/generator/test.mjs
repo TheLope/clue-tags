@@ -101,18 +101,34 @@ for (const tier of tiers) {
   }
 }
 
-// Minigame teleports share a cooldown, so each tier only uses them for the steps where they save the most
+/** What using the cooldown costs: the ticks these steps would save on average while you wait for it. */
+function cooldownCosts(steps, tier) {
+  const wait = rules.minigame_cooldown / rules.pace[tier];
+  const total = (amount) => steps.reduce((sum, step) => sum + amount(step), 0);
+  return (wait * total(({ chance, saves }) => chance * saves)) / (1 + wait * total(({ chance }) => chance));
+}
+
+// Minigame teleports share a cooldown, so a step only uses one if it saves more than that costs
 for (const tier of tiers) {
   const { savings } = detailsForMaxed(tier);
-  const steps = tags[tier].map((tag) => ({ tag, isUsed: kindOf(tag) === "Minigame", saves: Math.max(0, ...savings(tag, "Minigame").map(({ saves }) => saves)) }));
-  const best = steps.filter(({ saves }) => saves > 0).sort((a, b) => b.saves - a.saves).slice(0, rules.minigame_limit);
-  const lowest = best.at(-1)?.saves ?? 1;
-  const isFull = steps.filter(({ isUsed }) => isUsed).length >= best.length;
-  for (const { tag, isUsed, saves } of steps) {
-    const where = `${tier} ${tag.id}: ${tag.text}, which saves ${saves} ticks`;
-    if (isUsed && saves < lowest) report("uses a minigame teleport, but another step would save more", where);
-    if (!isUsed && (saves > lowest || (saves === lowest && !isFull))) report("should use a minigame teleport", where);
+  const clues = rules.ranking.clues[tier] ?? { steps: 2, out_of: rules.steps[tier] };
+  const perClue = clues.types?.length + 1 || clues.steps;  // Master's cryptics aren't one of the types
+  const steps = tags[tier].map((tag) => ({
+    tag,
+    isUsed: kindOf(tag) === "Minigame",
+    saves: Math.max(0, ...savings(tag, "Minigame").map(({ saves }) => saves)),
+    chance: howCommon(tag.id, clues).chance / perClue,
+  })).filter(({ isUsed, saves }) => isUsed || saves > 0).sort((a, b) => b.saves - a.saves);
+  const worthIt = [];
+  for (const step of steps) {
+    const where = `${tier} ${step.tag.id}: ${step.tag.text} saves ${step.saves} ticks`;
+    if (step.saves === Infinity) report("needs another route, to see what its minigame teleport saves", where);
+    const costs = cooldownCosts(worthIt, tier);
+    const isWorthIt = step.saves > costs;
+    if (isWorthIt) worthIt.push(step);
+    if (step.isUsed !== isWorthIt) report(isWorthIt ? "should use a minigame teleport" : "shouldn't use a minigame teleport", `${where}, and the cooldown costs ${costs.toFixed(1)}`);
   }
+  if (process.argv.includes("--list") && steps.length) console.log(`${tier}: the minigame cooldown costs ${cooldownCosts(worthIt, tier).toFixed(1)} ticks. ${steps.map(({ tag, saves, isUsed }) => `${tag.id} saves ${saves}${isUsed ? "" : " (not used)"}`).join(", ")}`);
 }
 
 /** How many ticks per clue each dock saves in these tiers, if you do as many of each. A dock that no tag uses is compared with the tags. */
@@ -193,7 +209,7 @@ for (const [name, base] of Object.entries(versions)) {
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
         const reachable = before.text.includes(": ") && !parse(before.text).unobtainable;
-        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id) && !rules.step_needs[tag.id]?.includes(id))) report("highlights an item that was taken away", where);
+        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id) && !rules.step_needs[tag.id]?.includes(id) && !rules.optional_items[id]?.steps.includes(tag.id))) report("highlights an item that was taken away", where);
         if (same(tag, before)) return;
         changed += 1;
         check(tag, before, tier, version, where);
