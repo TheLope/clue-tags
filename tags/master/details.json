@@ -2396,19 +2396,12 @@
     },
     {
         "id": 688,
-        "text": "CATH: sw rock dig",
+        "text": "DIA 5: e dig",
         "color": "#FFFF5A00",
         "itemIds": [
             19939,
+            13069,
             952
-        ],
-        "widgetIds": [
-            {
-                "componentId": 10747962
-            },
-            {
-                "componentId": 14286987
-            }
         ]
     },
     {
