@@ -27,12 +27,12 @@ exceptions:
 # test compares every other step
 slower_on_purpose:
   591: It passes the house pool
-  592: Faster when timed in game, through the shortcut
+  592: It ties with DIA D on the map, but takes a shortcut in game that the map doesn't have
   660: "Until #170, which uses CAMU 2"
   713: It passes the house pool
   3575: Heckel Funch is upstairs, which the map doesn't count
   3618: MAX 6 shares 5 teleports a day with steps that save more
-  12581: Faster when timed in game
+  12581: It ties with MAX C on the map, which only counts 1 tick for climbing the rocks west of Taverley. CATH won when timed in game
 
 # Steps whose items don't have to be in the bank tag. Ranges are allowed.
 optional_steps:
@@ -150,7 +150,7 @@ step_needs:
   3532: [1351, 6313]  # Bronze axe, Opal machete
   3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
-  3579: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Ring of dueling, to leave with, as capes aren't allowed on Entrana
+  3579: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Ring of dueling, to leave with, as skill and diary capes aren't allowed on Entrana
   12566: [1273]  # Mithril pickaxe
   19888: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Elite
@@ -205,7 +205,9 @@ step_needs:
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
-  580: [11232, 314, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Dragon dart tip, Feather, Ring of dueling to leave with
+  # Dragon dart tip, Feather, then Necklace of rupture, Venator ring and Divine bastion potion(1) for the fight, as jewellery is allowed
+  # on Entrana. Ring of dueling to leave with
+  580: [11232, 314, 33639, 28310, 24644, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
