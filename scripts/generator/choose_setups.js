@@ -1,7 +1,7 @@
 // Decides what a version carries instead of maxed's items, and where it goes. The rules are in ranking and groups in tag_rules.yml.
 //
 //   whatToSwap    leaves out the least used item for the one that saves the most
-//   whereToPut    finds the layout that keeps similar items together, matches the other tiers, and moves the fewest items
+//   whereToPut    finds the layout that keeps similar items together, leaves items where other tiers have them, and moves the fewest
 //
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
@@ -103,8 +103,7 @@ export function whatToSwap({ tags, tier, version, worn, inventory, rules, telepo
   const carried = new Set([...worn, ...inventory].map(useOf).filter(Boolean));
   const stays = [nameOf(homeCape(version, rules), rules), nameOf(items.diary_cape, rules), ...Object.keys(ranking.always_carried[tier] ?? {})];
   const drops = inventory.filter((name) => !stays.includes(name) && (canCarry(useOf(name)) || otherWorth(name) > 0));
-  const notWorthIt = ranking.not_worth_adding[tier] ?? {};
-  const adds = Object.keys(names).filter((uses) => canCarry(uses) && !carried.has(uses) && ![...names[uses]].some((name) => name in notWorthIt));
+  const adds = Object.keys(names).filter((uses) => canCarry(uses) && !carried.has(uses));
 
   const before = ticksWith(carried, steps);
   const swaps = adds.flatMap((uses) => drops.map((drop) => {
@@ -144,20 +143,22 @@ export function whereToPut({ inventory, swaps, others, tier, rules }) {
   const away = rules.away_from_group[tier] ?? {};
   const groups = Object.values(rules.groups).map((names) => names.filter((name) => !(name in away)));
   const spots = {};
-  for (const other of others) other.forEach((name, slot) => name && (spots[name] ??= new Set()).add(slot));
+  for (const other of others) other.forEach((name, slot) => name && (spots[name] ??= []).push(slot));
+  const tiersWith = (name, slot) => (spots[name] ?? []).filter((spot) => spot === slot).length;
   const canMove = inventory.filter((name) => name && name !== "Spade" && !name.startsWith("Clue scroll"));
 
   /** How good a layout is. The first number counts most, and lower is better. */
   const scoreOf = (chain) => {
     const made = [...inventory];
     chain.slice(1).forEach((name, i) => (made[inventory.indexOf(chain[i])] = name));
-    const moved = chain.slice(1).map((name) => ({ slot: made.indexOf(name), usual: spots[name] }));
+    // How many other tiers have each item in its old and new slot
+    const moved = chain.slice(1).map((name) => ({ before: tiersWith(name, inventory.indexOf(name)), after: tiersWith(name, made.indexOf(name)) }));
     const slotsOf = (names) => made.flatMap((name, slot) => (names.includes(name) ? [slot] : []));
     return [
       groups.filter((names) => !isTogether(slotsOf(names))).length,
-      moved.filter(({ slot, usual }) => usual && !usual.has(slot)).length,
-      -moved.filter(({ slot, usual }) => usual?.has(slot)).length,
+      sum(moved.map(({ before, after }) => Math.max(0, before - after))),
       moved.length,
+      -sum(moved.map(({ after }) => after)),
     ];
   };
   const isLower = (score, other) => {

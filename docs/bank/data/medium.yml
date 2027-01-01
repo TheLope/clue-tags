@@ -1,22 +1,22 @@
 medium:
   equipment:
-    head: Torva full helm
+    head: Graceful hood
     cape: Ardougne cloak 4
     neck: Amulet of eternal glory
     ammo: Rada's blessing 4
     ammo2: ~
     weapon: Voidwaker
-    torso: Torva platebody
+    torso: Graceful top
     legs: Morytania legs 4
     shield: Book of the Dead
     gloves: Combat bracelet
     boots: Fremennik sea boots 4
     ring: Slayer ring (eternal)
   inventory:
-  - [Clue scroll (medium), Achievement diary cape (t), Quest point cape (t), Steel key ring]
+  - [Clue scroll (medium), Achievement diary cape (t), Quest point cape (t), Skull sceptre (i)]
   - [Spade, Max cape, Music cape(t), Master scroll book]
   - [Games necklace, Necklace of passage, Skills necklace, Xeric's talisman]
-  - [Ring of dueling, Ring of wealth, Giantsoul amulet, Skull sceptre (i)]
+  - [Ring of dueling, Ring of wealth, Giantsoul amulet, Digsite pendant]
   - [Extended stamina potion(4), Ring of the elements, Divine rune pouch, Kharyrll teleport (tablet)]
   - [~, ~, Perfected quetzal whistle(i), Aether rune]
   - [~, ~, Reward casket (medium), Pendant of Ates]
