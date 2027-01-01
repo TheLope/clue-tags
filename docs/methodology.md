@@ -38,7 +38,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 
 This is for maxed, which is the baseline for the whole page. What changes in unmaxed is under [Other versions](#other-versions).
 
-`XER 3: sw dig` in hard, and `DIGS 2: zip dig` in medium and hard, use the teleports mounted in the house, as those setups don't carry the item.
+`XER 3: sw dig` and `DIGS 2: zip dig` in hard use the teleports mounted in the house, as that setup doesn't carry the items.
 
 ## Choosing a teleport
 
@@ -82,7 +82,7 @@ The tags that lose on the map because of this are listed under [Tags that look s
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **A teleport item that isn't in a tier's bank tag yet** has to save at least 2 ticks on a step to be added. For 1 tick, it isn't worth another item to own, withdraw and make room for. That's why hard uses the Xeric's talisman and Digsite pendant in the house for `XER 3: sw dig` and `DIGS 2: zip dig`.
 - **Dropping items off** takes 7 ticks, for when banked items take up slots you need afterwards. That's the Crafting Guild teleport and the deposit box 2 tiles away, timed in game. Banking for several items has to win by more than that.
-- **Banking instead of using a STASH unit** has to save 2 ticks for each item you bring. Three steps come close: medium's `BARB: agi stash` and `DIGS: stash`, and easy's `QUET Civ: ne Yawn`. Banking saves 1 or 2 ticks there, but takes 3 items. That counts the run to the unit and back, 1 tick to use it, and 7 to drop the items off.
+- **Banking instead of using a STASH unit** has to save 2 ticks for each item you bring. Two steps come close: medium's `BARB: agi stash` and easy's `QUET Civ: ne Yawn`. Banking saves 2 ticks there, but takes 3 items. That counts the run to the unit and back, 1 tick to use it, and 7 to drop the items off.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 
 ### Teleport times
@@ -248,7 +248,7 @@ You can have 5 boats, so the 5 that save the most are used. That's one set for e
 ## Choosing a setup
 
 - **Similar items go together**, such as runes, potions, capes, rings and neck items.
-- **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
+- **Same spot in every tier** where that allows it, so you don't have to relearn where things are. An item isn't moved away from a spot it has in more tiers than the new one.
 - **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Runes in the pouch** aren't in the bank tag, as the setup on the page shows them.
@@ -266,12 +266,12 @@ The 28 slots are filled in this order:
 | ----- | ---- | ------ | ---- | ----- | ------ |
 | 1. Left free | 4 | 4 | 5 | 4 | 4 |
 | 2. Fixed items | 5 | 6 | 7 | 7 | 8 |
-| 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
-| 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
+| 3. Items a step needs | 1 | 0 | 0 | 1 | 1 |
+| 4. Teleport items | 18 | 18 | 16 | 16 | 15 |
 
 1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
-3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
+3. **Items a step needs** are the Disk of Returning in easy, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
 Combat gear is chosen separately, by its kill times. See [Fights](#fights).
@@ -329,7 +329,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | ------ | ------------ | ------------------ | ------- |
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.14 | Yes, but it's the first to drop |
-| Medium | 0.7 | 0.29 | Yes |
+| Medium | 0.3 | 0.29 | Yes |
 | Hard   | 0.2 | 0.49 | No |
 | Elite  | 0.3 | 0.48 | No |
 | Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
@@ -419,7 +419,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | Tier   | Maxed carries | Unmaxed carries | Why |
 | ------ | ------------- | --------------- | --- |
 | Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
-| Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
+| Medium | The same | The same | The Hunter cape ties with the Digsite pendant, so nothing changes |
 | Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
 | Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
 
@@ -480,7 +480,6 @@ These don't follow the rules yet. Each one is fixed by a gear change that's stil
 
 | Tier | What's different | Fixed in |
 | ---- | ---------------- | -------- |
-| Medium | The Steel key ring is carried, and a Digsite pendant would save about 0.1 ticks per clue more | [#177](https://github.com/TheLope/clue-tags/pull/177) |
 | Hard | Unmaxed puts the Hunter cape in the 5th free slot, and nothing else is compared | [#168](https://github.com/TheLope/clue-tags/pull/168) |
 | Master | `+PHAR 3: smoke dig` takes 56 ticks, and `CAMU 2` would take 51. The Camulet isn't in the bank tag yet | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 | Master | Unmaxed keeps the same setup as maxed, without comparing the items | [#170](https://github.com/TheLope/clue-tags/pull/170) |

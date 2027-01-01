@@ -1111,7 +1111,7 @@
     },
     {
         "id": 7303,
-        "text": "MAX D: camp",
+        "text": "MAX D: +camp",
         "color": "#FF4BB7FF",
         "itemIds": [
             13280,
@@ -1400,16 +1400,16 @@
     },
     {
         "id": 10274,
-        "text": "DIGS: stash",
+        "text": "DIGS 1: stash",
         "color": "#FF4BB7FF",
         "itemIds": [
-            21389,
-            12403
+            11194,
+            11193,
+            11192,
+            11191,
+            11190
         ],
         "widgetIds": [
-            {
-                "componentId": 39125001
-            },
             {
                 "componentId": 10747946
             }
@@ -2440,7 +2440,11 @@
         "text": "DIGS 2: zip dig",
         "color": "#FF4BB7FF",
         "itemIds": [
-            13280,
+            11194,
+            11193,
+            11192,
+            11191,
+            11190,
             952
         ],
         "widgetIds": []
