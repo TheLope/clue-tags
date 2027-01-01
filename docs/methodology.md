@@ -126,7 +126,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
-- Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
+- Hot Cold digs work up to 4 tiles from the centre in master and 3 in beginner, [according to RuneLite](https://github.com/runelite/runelite/blob/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdTemperature.java), so the run ends at the edge of that area
 - Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as running the same distance, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
 - Doors are open, apart from a few that are usually closed. Opening one takes 1 or 2 ticks, and the Ardougne wall door 5
 - NPCs are averaged over where they wander, and monsters use the closest spawn
@@ -359,7 +359,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **`dig`** ends every dig tag. If the line is too long, it's the word that gets covered, and nothing useful is lost.
 - **`-`** means you degear at a bank first. That's for the Wilderness, for Entrana, where weapons aren't allowed, or for a `naked` emote, as a setup has too few free slots to take everything off. These are best left until you've done the steps that need your gear.
 - **`up`, `top` or `climb`** is always there if you go up a floor after landing.
-- **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
+- **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `far`.
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
