@@ -380,17 +380,17 @@
     "BARB": [58, "s", 144],
     "DIA 1": [60, "ne", 107],
     "BOX 6": [54, "s", 148],
-    "COMB 4": [71, "w", 111],
     "CLOAK 2": [72, "nw", 132],
     "POD": [63, null, 105],
+    "COMB 4": [74, "w", 111],
     "PASS 2": [74, "ne", 136],
     "DIA F": [75, "n", 83],
     "SLAY 1": [76, "e", 112],
     "RESP": [79, "nw", null],
     "BA": [62, "s", 152],
     "ROR": [79, "nw", null],
-    "BOX D": [71, "w", 111],
     "RATS 1": [63, "ne", 108],
+    "BOX D": [74, "w", 111],
     "GLORY 1": [86, "s", null],
     "ARDY": [86, "nw", 169],
     "PADD": [88, "s", null]
@@ -647,17 +647,17 @@
     "KHAR": [94, "n", 142]
   },
   "12109": {
-    "MAX 7": [48, "e", 95, "suicide"],
-    "HUNT 2": [48, "e", 95, "suicide"],
+    "MAX 7": [49, "e", 95, "suicide"],
     "REV 1": [49, "ne", 87, "suicide"],
+    "HUNT 2": [49, "e", 95, "suicide"],
     "ANNA": [55, "sw", 90, "suicide"],
-    "GAME 3": [85, null, null, "suicide"],
+    "GAME 3": [86, null, null, "suicide"],
     "OBEL 6": [76, "sw", 123, "suicide"],
-    "REV 2": [87, "ne", 176, "suicide"],
-    "CARR tablet": [89, "nw", 178, "suicide"],
-    "CARR": [89, "nw", 178, "suicide"],
+    "REV 2": [88, "ne", 176, "suicide"],
+    "CARR tablet": [90, "nw", 178, "suicide"],
     "W CRAB": [90, "w", 147, "suicide"],
-    "BOX 7": [85, null, null, "suicide"]
+    "CARR": [90, "nw", 178, "suicide"],
+    "BOX 7": [86, null, null, "suicide"]
   },
   "12110": {
     "TAI BWO": [20, "e", 33],
@@ -1130,15 +1130,15 @@
     "YANIL": [22, "ne", 31],
     "KHAZ": [34, "w", 58],
     "KHAZ tablet": [34, "w", 58],
-    "MAX I": [40, "e", 68],
-    "CON 9": [40, "e", 68],
+    "MAX I": [39, "e", 68],
+    "CON 9": [39, "e", 68],
     "WATCH": [42, "nw", 60],
     "CLOAK 1": [58, "se", 105],
     "MAX K Port Khazard": [60, "w", 89],
     "TRAWL": [46, "w", 64],
     "CLS": [61, "n", 81],
-    "DJP": [63, "sw", 124],
-    "CIQ": [64, "s", 82]
+    "CIQ": [63, "s", 82],
+    "DJP": [63, "sw", 124]
   },
   "12158": {
     "D AMU Cave": [6, "n", null],
@@ -1230,8 +1230,8 @@
   "19791": {
     "YANIL": [31, "nw", 54],
     "WATCH": [32, "nw", 42],
-    "MAX I": [35, "ne", 59],
-    "CON 9": [35, "ne", 59],
+    "MAX I": [34, "ne", 59],
+    "CON 9": [34, "ne", 59],
     "CLOAK 1": [41, "sw", 82],
     "KHAZ": [41, "w", 70],
     "KHAZ tablet": [41, "w", 70],
@@ -1239,8 +1239,8 @@
     "TREE 3": [58, "s", 111],
     "MAX K Port Khazard": [66, "w", 118],
     "TRAWL": [53, "w", 90],
-    "DJP": [58, "sw", 121],
-    "CIQ": [59, "s", 46]
+    "CIQ": [58, "s", 46],
+    "DJP": [58, "sw", 121]
   },
   "19792": {
     "SLAY 1": [9, "e", 16],
