@@ -177,7 +177,7 @@
     "AKS": [35, "sw", 77],
     "GLIDE L Undri": [38, "s", 80],
     "TREE 5": [49, "ne", 58],
-    "MYTH": [59, "n", 82]
+    "MYTH": [60, "n", 82]
   },
   "413": {
     "HEAD": [3, null, 6],
@@ -350,8 +350,8 @@
     "ROR": [42, "nw", null],
     "TREE 3": [39, "n", 44],
     "GLORY 1": [49, "s", null],
-    "PADD": [51, "s", null],
     "RATS 1": [34, "se", 41],
+    "PADD": [51, "s", null],
     "BOX O": [49, "s", null],
     "DIA E": [61, "sw", null]
   },
@@ -380,17 +380,17 @@
     "BARB": [58, "s", 144],
     "DIA 1": [60, "ne", 107],
     "BOX 6": [54, "s", 148],
-    "COMB 4": [69, "w", 111],
     "CLOAK 2": [72, "nw", 132],
     "POD": [63, null, 105],
+    "COMB 4": [74, "w", 111],
     "PASS 2": [74, "ne", 136],
     "DIA F": [75, "n", 83],
     "SLAY 1": [76, "e", 112],
-    "BOX D": [69, "w", 111],
     "RESP": [79, "nw", null],
     "BA": [62, "s", 152],
     "ROR": [79, "nw", null],
     "RATS 1": [63, "ne", 108],
+    "BOX D": [74, "w", 111],
     "GLORY 1": [86, "s", null],
     "ARDY": [86, "nw", 169],
     "PADD": [88, "s", null]
@@ -405,15 +405,15 @@
     "BURTH": [32, "sw", 56]
   },
   "12078": {
-    "COMB 3": [7, "e", 7],
-    "BOX C": [7, "e", 7],
-    "GLORY 1": [39, "nw", 33],
-    "LASS tablet": [39, "e", 54],
-    "LASS": [39, "e", 54],
-    "SKULL": [44, "nw", 68],
-    "BOX O": [39, "nw", 33],
-    "DIA E": [50, "sw", 72],
-    "RESP": [53, "n", 42]
+    "COMB 3": [9, "e", 7],
+    "BOX C": [9, "e", 7],
+    "GLORY 1": [41, "nw", 33],
+    "LASS": [41, "e", 54],
+    "LASS tablet": [41, "e", 54],
+    "SKULL": [46, "nw", 68],
+    "BOX O": [41, "nw", 33],
+    "DIA E": [52, "sw", 72],
+    "RESP": [55, "n", 42]
   },
   "12079": {
     "MAX K Witch": [20, "w", 27],
@@ -427,10 +427,12 @@
     "SKIL 1": [66, "se", 138]
   },
   "12080": {
-    "SLAY 2": [0, null, 0],
-    "DIA C": [34, "nw", 74],
-    "SALVE": [42, "n", 77],
-    "CKS": [37, "n", 72]
+    "SLAY 2": [18, "e", 0],
+    "DIA C": [41, "nw", 74],
+    "SALVE": [49, "n", 77],
+    "CKS": [44, "n", 72],
+    "KHAR": [58, "nw", 97],
+    "KHAR tablet": [58, "nw", 97]
   },
   "12081": {
     "TROL": [2, null, 4],
@@ -450,16 +452,16 @@
     "GVS": [77, "s", null]
   },
   "12083": {
-    "MAX 5": [34, "n", null],
-    "FISH cape": [34, "n", null],
-    "GAME 2": [38, "se", null],
-    "BARB": [42, "s", null],
-    "BOX 6": [38, "se", null],
-    "POD": [47, null, null],
-    "DIA F": [59, "n", null],
-    "BA": [46, "s", null],
-    "TREE 2": [67, "n", null],
-    "SLAY 1": [78, "ne", null]
+    "MAX 5": [29, "n", null],
+    "FISH cape": [29, "n", null],
+    "GAME 2": [33, "se", null],
+    "BARB": [37, "s", null],
+    "BOX 6": [33, "se", null],
+    "POD": [42, null, null],
+    "DIA F": [54, "n", null],
+    "BA": [41, "s", null],
+    "TREE 2": [62, "n", null],
+    "SLAY 1": [73, "ne", null]
   },
   "12085": {
     "SAIL 4": [38, "n", null],
@@ -468,23 +470,24 @@
     "MOS LE": [73, "w", null]
   },
   "12086": {
-    "TB": [20, "n", 46],
-    "MOS LE": [88, "w", 127]
+    "RUM": [23, "n", 46],
+    "TB": [23, "n", 46],
+    "MOS LE": [91, "w", 127]
   },
   "12087": {
     "DKS": [55, "nw", 99],
     "MAX K Weiss": [71, "w", 229],
-    "BOOT": [85, "ne", 145],
+    "BOOT": [86, "ne", 145],
     "NEX WEISS": [77, "s", 195],
-    "LYRE 1": [90, "n", 168],
+    "LYRE 1": [91, "n", 168],
     "MAX G": [94, "ne", 179],
     "CON 7": [94, "ne", 179],
     "ROS 2": [97, "w", null],
-    "DIA 4": [98, "n", 186],
     "RATS 3": [81, "n", null],
-    "MAX K Jatizso": [97, "e", 289],
-    "MAX K Neitiznot": [97, "s", 391],
-    "MAX K Rellekka": [99, "s", 125],
+    "DIA 4": [99, "n", 186],
+    "MAX K Jatizso": [98, "e", 289],
+    "MAX K Neitiznot": [98, "s", 391],
+    "MAX K Rellekka": [100, "s", 125],
     "BLAST": [90, "w", null],
     "AJR": [100, "n", 211]
   },
@@ -559,9 +562,9 @@
     "DUEL 2": [78, "e", 131],
     "MAX K Anglers' Retreat": [77, "ne", 264],
     "MAX K Corsair Cove": [78, "nw", 152],
-    "TREE 5": [72, "n", 132],
     "YANIL": [81, "sw", 138],
-    "MYTH": [82, "n", 141],
+    "TREE 5": [73, "n", 132],
+    "MYTH": [83, "n", 141],
     "BOX 2": [78, "e", 131],
     "BKP": [76, "e", 137]
   },
@@ -577,12 +580,12 @@
     "BOX R": [65, "se", 332]
   },
   "12100": {
-    "MAX D": [47, "e", 41],
-    "CON 4": [47, "e", 41],
+    "MAX D": [48, "e", 41],
+    "CON 4": [48, "e", 41],
     "CAMU 2": [59, "ne", 128],
-    "NARDAH": [68, "nw", 137],
+    "NARDAH": [69, "nw", 137],
     "PHAR 3": [81, null, 115],
-    "DLQ": [77, "sw", 124]
+    "DLQ": [78, "sw", 124]
   },
   "12101": {
     "SWORD": [6, "w", 9, "suicide"]
@@ -638,24 +641,24 @@
     "CKR": [44, "e", 69]
   },
   "12108": {
-    "FENK": [54, "ne", 65],
-    "ECTO": [58, "nw", 71],
-    "ALQ": [49, "n", 69],
-    "KHAR tablet": [93, "n", 142],
-    "KHAR": [93, "n", 142]
+    "FENK": [55, "ne", 65],
+    "ECTO": [59, "nw", 71],
+    "ALQ": [50, "n", 69],
+    "KHAR": [94, "n", 142],
+    "KHAR tablet": [94, "n", 142]
   },
   "12109": {
-    "MAX 7": [48, "e", 95, "suicide"],
-    "HUNT 2": [48, "e", 95, "suicide"],
+    "MAX 7": [49, "e", 95, "suicide"],
     "REV 1": [49, "ne", 87, "suicide"],
+    "HUNT 2": [49, "e", 95, "suicide"],
     "ANNA": [55, "sw", 90, "suicide"],
-    "GAME 3": [85, null, null, "suicide"],
+    "GAME 3": [86, null, null, "suicide"],
     "OBEL 6": [76, "sw", 123, "suicide"],
-    "REV 2": [87, "ne", 176, "suicide"],
-    "CARR tablet": [89, "nw", 178, "suicide"],
-    "CARR": [89, "nw", 178, "suicide"],
+    "REV 2": [88, "ne", 176, "suicide"],
+    "CARR": [90, "nw", 178, "suicide"],
+    "CARR tablet": [90, "nw", 178, "suicide"],
     "W CRAB": [90, "w", 147, "suicide"],
-    "BOX 7": [85, null, null, "suicide"]
+    "BOX 7": [86, null, null, "suicide"]
   },
   "12110": {
     "TAI BWO": [20, "e", 33],
@@ -876,7 +879,7 @@
     "CWARS": [68, "e", 38],
     "TREE 3": [78, "sw", 167],
     "BOX L": [83, "nw", null],
-    "WATCH": [93, "nw", 102],
+    "WATCH": [95, "nw", 102],
     "CLOAK 1": [96, "sw", 182],
     "SKIL 4": [99, "ne", null]
   },
@@ -886,7 +889,7 @@
     "LUNAR": [44, "e", 73]
   },
   "12133": {
-    "DORG": [18, "e", 33]
+    "DORG": [21, "e", 33]
   },
   "12134": {
     "RESP": [41, "nw", null, "suicide"],
@@ -936,15 +939,15 @@
     "MAX K Jatizso": [48, "e", 279],
     "MAX K Neitiznot": [48, "s", 373],
     "CJR": [51, "ne", 90],
-    "DKS": [53, "nw", 106]
+    "DKS": [54, "nw", 106]
   },
   "12138": {
     "SLAY 2": [39, "e", 46],
     "DIA C": [40, "n", 79],
     "FENK": [48, "w", 90],
     "SALVE": [49, "n", 100],
-    "KHAR tablet": [55, "n", 90],
     "KHAR": [55, "n", 90],
+    "KHAR tablet": [55, "n", 90],
     "CKS": [44, "n", 88],
     "BKR": [71, "nw", 126],
     "ALQ": [74, "nw", 149],
@@ -979,24 +982,24 @@
     "AKQ": [31, "ne", 62]
   },
   "12144": {
-    "MAX 1": [13, "w", 21],
-    "STR": [13, "w", 21],
-    "COMB 1": [21, "w", 38],
-    "BOX A": [21, "w", 38],
-    "GAME 1": [32, "sw", 56],
-    "BOX 5": [32, "sw", 56],
-    "BURTH": [32, "sw", 56]
+    "MAX 1": [19, "w", 21],
+    "STR": [19, "w", 21],
+    "COMB 1": [28, "w", 38],
+    "BOX A": [28, "w", 38],
+    "GAME 1": [39, "sw", 56],
+    "BOX 5": [39, "sw", 56],
+    "BURTH": [39, "sw", 56]
   },
   "12145": {
-    "SEER": [10, "w", 19],
-    "CAMELOT": [25, "w", 51],
-    "DIA 5": [30, "w", 58],
-    "COMB 4": [34, "ne", 73],
-    "HEAD": [37, "n", 72],
-    "MUSIC": [39, "s", 62],
-    "BOX D": [34, "ne", 73],
-    "CATH": [50, "nw", 102],
-    "CATH tablet": [50, "nw", 102]
+    "SEER": [20, "ne", 19],
+    "CAMELOT": [32, "w", 51],
+    "DIA 5": [44, "w", 58],
+    "HEAD": [52, "n", 72],
+    "CATH": [57, "nw", 102],
+    "CATH tablet": [57, "nw", 102],
+    "MUSIC": [58, "s", 62],
+    "COMB 4": [60, "ne", 73],
+    "BOX D": [60, "ne", 73]
   },
   "12146": {
     "BIP": [1, null, 0]
@@ -1054,12 +1057,12 @@
     "DIA B": [7, "s", 13],
     "LUMB": [12, "e", 24],
     "DIP": [31, "n", null],
-    "GLORY 4": [48, "nw", 67],
     "DUEL 1": [48, "w", 78],
     "ROTE 4": [51, "sw", 102],
     "ROTE 2": [53, "ne", 89],
+    "GLORY 4": [54, "nw", 67],
     "BOX 1": [48, "w", 78],
-    "BOX R": [48, "nw", 67]
+    "BOX R": [54, "nw", 67]
   },
   "12152": {
     "CATH": [13, "s", 11],
@@ -1070,7 +1073,7 @@
     "HEAD": [35, "e", 71],
     "SEER": [42, "se", 88],
     "QPC": [58, "ne", 114],
-    "KEY": [59, "s", null],
+    "KEY": [61, "s", null],
     "BLR": [55, "ne", 105]
   },
   "12153": {
@@ -1098,8 +1101,8 @@
     "TREE 3": [52, "ne", 95]
   },
   "12155": {
-    "KHAR tablet": [16, "n", 30],
     "KHAR": [16, "n", 30],
+    "KHAR tablet": [16, "n", 30],
     "DIA C": [23, "e", 42],
     "FENK": [31, "sw", 55],
     "SALVE": [39, "ne", 78],
@@ -1128,15 +1131,15 @@
     "YANIL": [22, "ne", 31],
     "KHAZ": [34, "w", 58],
     "KHAZ tablet": [34, "w", 58],
-    "MAX I": [40, "e", 68],
-    "CON 9": [40, "e", 68],
+    "MAX I": [39, "e", 68],
+    "CON 9": [39, "e", 68],
     "WATCH": [42, "nw", 60],
     "CLOAK 1": [58, "se", 105],
     "MAX K Port Khazard": [60, "w", 89],
     "TRAWL": [46, "w", 64],
     "CLS": [61, "n", 81],
-    "DJP": [63, "sw", 124],
-    "CIQ": [64, "s", 82]
+    "CIQ": [63, "s", 82],
+    "DJP": [63, "sw", 124]
   },
   "12158": {
     "D AMU Cave": [6, "n", null],
@@ -1198,12 +1201,12 @@
   "19788": {
     "BOTD 3": [40, "ne", 60],
     "DJR": [31, "se", 39],
-    "KOUR": [69, "w", 159],
-    "XER 4": [70, "w", 162],
-    "DIA A": [72, "nw", 164],
+    "KOUR": [73, "w", 159],
+    "XER 4": [74, "w", 162],
     "XER 1": [75, "nw", 140],
+    "DIA A": [76, "nw", 164],
     "BOTD 4": [82, "sw", 138],
-    "XER 4 house": [70, "w", 162]
+    "XER 4 house": [74, "w", 162]
   },
   "19789": {
     "QPC": [15, "ne", 29],
@@ -1228,8 +1231,8 @@
   "19791": {
     "YANIL": [31, "nw", 54],
     "WATCH": [32, "nw", 42],
-    "MAX I": [35, "ne", 59],
-    "CON 9": [35, "ne", 59],
+    "MAX I": [34, "ne", 59],
+    "CON 9": [34, "ne", 59],
     "CLOAK 1": [41, "sw", 82],
     "KHAZ": [41, "w", 70],
     "KHAZ tablet": [41, "w", 70],
@@ -1237,13 +1240,13 @@
     "TREE 3": [58, "s", 111],
     "MAX K Port Khazard": [66, "w", 118],
     "TRAWL": [53, "w", 90],
-    "DJP": [58, "sw", 121],
-    "CIQ": [59, "s", 46]
+    "CIQ": [58, "s", 46],
+    "DJP": [58, "sw", 121]
   },
   "19792": {
-    "SLAY 1": [8, "e", 16],
-    "DIA F": [21, "sw", 46],
-    "TREE 2": [15, "sw", 30],
+    "SLAY 1": [9, "e", 16],
+    "DIA F": [23, "sw", 46],
+    "TREE 2": [18, "sw", 30],
     "PASS 2": [41, "ne", 71],
     "POD": [39, null, 79]
   },
@@ -1303,9 +1306,9 @@
     "MAX K Ardougne": [43, "n", null],
     "MAX K Charred Island": [43, "w", null],
     "ARDY": [48, "e", null],
+    "MAX C": [52, "s", null],
+    "CON 3": [52, "s", null],
     "MAX K Witch": [51, "w", null],
-    "MAX C": [55, "s", null],
-    "CON 3": [55, "s", null],
     "XER 3": [58, "se", null],
     "QPC": [59, "s", null]
   },
@@ -1322,8 +1325,8 @@
   },
   "19799": {
     "REV 1": [6, "sw", 16, "suicide"],
-    "CARR tablet": [16, "nw", 30, "suicide"],
     "CARR": [16, "nw", 30, "suicide"],
+    "CARR tablet": [16, "nw", 30, "suicide"],
     "MAX 7": [24, "nw", 54, "suicide"],
     "HUNT 2": [24, "nw", 54, "suicide"],
     "BURN 3": [27, "se", 59, "suicide"],
@@ -1382,12 +1385,12 @@
   "19802": {
     "SLAY 2": [9, "w", 1],
     "DJR": [10, "se", null],
-    "KOUR": [40, "n", null],
-    "XER 4": [42, "nw", null],
     "DIA C": [43, "nw", 70],
-    "DIA A": [44, "nw", null],
+    "KOUR": [44, "n", null],
+    "XER 4": [46, "nw", null],
+    "DIA A": [48, "nw", null],
     "SALVE": [51, "n", 76],
-    "XER 4 house": [42, "nw", null]
+    "XER 4 house": [46, "nw", null]
   },
   "19803": {
     "HILT": [22, "s", null],
@@ -1410,15 +1413,15 @@
   "19805": {
     "CEME": [4, "s", 3, "risk"],
     "CEME tablet": [4, "s", 3, "risk"],
-    "KOUR": [28, "n", null, "risk"],
-    "XER 4": [29, "nw", null, "risk"],
-    "DIA A": [31, "nw", null, "risk"],
+    "KOUR": [32, "n", null, "risk"],
+    "XER 4": [33, "nw", null, "risk"],
     "BURN 1": [33, "ne", 267, "risk"],
+    "DIA A": [35, "nw", null, "risk"],
     "DJR": [24, "se", null, "risk"],
     "BURN 3": [39, "sw", 87, "suicide"],
     "REV 2": [40, "nw", 77, "risk"],
-    "XER 4 house": [29, "nw", null, "risk"],
     "HILT": [42, "s", 70, "risk"],
+    "XER 4 house": [33, "nw", null, "risk"],
     "GAME 3": [49, null, null, "risk"],
     "BURN 2": [48, "w", 104, "risk"]
   },
@@ -1484,16 +1487,16 @@
     "BOX I": [62, "e", 111]
   },
   "21524": {
-    "DIGS 2": [28, "n", 104],
+    "DIGS 2": [29, "n", 104],
     "DIGS 3": [39, "s", null],
-    "DIGS 2 house": [28, "n", 104],
+    "DIGS 2 house": [29, "n", 104],
     "DIGS 3 house": [39, "s", null],
     "DIGS 1": [56, "e", null],
     "DIGS 1 house": [56, "e", null],
     "DIGS": [74, "n", null],
     "LUMBER": [82, "s", null],
-    "VM": [83, "nw", 154],
-    "ROTE 3": [84, "se", null]
+    "ROTE 3": [84, "se", null],
+    "VM": [83, "nw", 154]
   },
   "21525": {
     "VM": [3, null, 6]
@@ -1533,8 +1536,8 @@
     "MAX 7": [47, "w", 100, "risk"],
     "HUNT 2": [47, "w", 100, "risk"],
     "BURN 2": [47, "e", 86, "risk"],
-    "CARR tablet": [54, "nw", 128, "risk"],
     "CARR": [54, "nw", 128, "risk"],
+    "CARR tablet": [54, "nw", 128, "risk"],
     "REV 1": [57, "sw", 123, "suicide"]
   },
   "23147": {
@@ -1621,7 +1624,7 @@
   },
   "26944": {
     "PHAR 4": [8, "s", 13],
-    "AKP": [20, null, 34]
+    "AKP": [23, null, 34]
   },
   "28910": {
     "CIV": [32, "s", 49],
@@ -1650,10 +1653,10 @@
     "CIV": [86, "s", 134]
   },
   "29855": {
-    "ATES 2": [57, "nw", 98],
-    "QUET Over": [74, "se", 69],
-    "QUET Gorge": [76, "ne", 65],
-    "ATES 1": [90, "n", 89]
+    "ATES 2": [59, "nw", 98],
+    "QUET Over": [76, "se", 69],
+    "QUET Gorge": [78, "ne", 65],
+    "ATES 1": [92, "n", 89]
   },
   "29856": {
     "ATES 2": [22, "w", null]

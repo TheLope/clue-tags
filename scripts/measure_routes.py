@@ -11,6 +11,7 @@ data/set_by_hand.yml, which always wins. Needs PyYAML and an internet connection
 
 import argparse
 import json
+import math
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -18,7 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 import yaml
 
 from generate_unmaxed import run
-from lib.game_map import Map, World
+from lib.game_map import Map, World, around
 from lib.plugin import clue_details, step_number
 from lib.shared import ROOT, RULES, TIERS, download
 
@@ -29,13 +30,15 @@ HOT_COLD = "https://raw.githubusercontent.com/runelite/runelite/master/runelite-
 CROSSINGS = ("transports", "agility_shortcuts", "boats", "ships", "magic_carpets", "teleportation_levers")
 # You can go from any stop to any other. Only used with --networks, as a tag has to say which stop to pick
 NETWORKS = ("gnome_gliders", "quetzals", "magic_mushtrees", "minecarts", "teleportation_portals", "mountain_guides")
-# Choosing a stop, if the plugin has no time for the whole trip
+# Choosing a stop, if the plugin has no time for the whole trip. Minecarts and charter ships both took this long in game
 NETWORK_TICKS = 6
 
 # How far to look, and again if nothing reaches a step. You run 2 tiles a tick
 FURTHEST, LAST_RESORT = 200, 320
 # A step lists the teleports within this many ticks of its fastest one, up to MOST of them
 WITHIN, MOST = 45, 24
+# How far from the middle of a Hot Cold spot you can dig, in beginner and master. RuneLite's HotColdTemperature has the same numbers
+DIG_AREA = {"BEGINNER": 3, "MASTER": 4}
 
 
 # ---- Reading the sources -----------------------------------------------------------------------------------------------
@@ -52,6 +55,14 @@ def place(text):
     return tuple(map(int, text.split())) if re.fullmatch(r"\d+ \d+ \d+", text.strip()) else None
 
 
+def timed_in_game(name, start, by_hand):
+    """The ticks set by hand for a crossing, if there are any. Some names are used in more than one place, and only one was timed."""
+    for entry in by_hand["crossings"]:
+        if name in entry["names"] and ("near" not in entry or math.dist(start[:2], entry["near"]) < 15):
+            return entry["ticks"]
+    return None
+
+
 def crossings(tables, by_hand, step=None):
     """Doors, shortcuts, boats and so on: where from, where to, and how long in tiles. Not the ones that need an item, unless
     this step has it."""
@@ -64,7 +75,10 @@ def crossings(tables, by_hand, step=None):
         if not start or not end or (needs and "SHANTAY" not in needs and not (item and item in needs and "COINS" not in needs)):
             continue
         name = next(value for column, value in row.items() if column.startswith("menuOption"))
-        ticks = next((entry["ticks"] for entry in by_hand["crossings"] if name in entry["names"]), int(row["Duration"] or 1))
+        ticks = timed_in_game(name, start, by_hand) or int(row["Duration"] or 1)
+        # A shortcut with no time takes at least as long as running that far
+        if "Agility" in row.get("Skills", "") and not row["Duration"] and start[2] == end[2] and math.dist(start[:2], end[:2]) < 20:
+            ticks = max(ticks, math.ceil(max(abs(start[0] - end[0]), abs(start[1] - end[1])) / 2))
         found.append((start, end, 2 * ticks))
     return found
 
@@ -79,22 +93,29 @@ def network_crossings(rows):
 
 
 def read_spots(clues, hot_cold):
-    """Where each step is, from the Clue Details plugin."""
-    digs = {name: tuple(map(int, spot)) for name, *spot in re.findall(r"^\s*(\w+)\([^\n]*?new WorldPoint\((\d+), (\d+), (\d+)\)", hot_cold, re.M)}
-    spots = {}
+    """Where each step is, from the Clue Details plugin, and how far away you can dig if it's a Hot Cold one."""
+    digs = {name: (tuple(map(int, spot)), DIG_AREA["BEGINNER" if "BEGINNER" in start else "MASTER"])
+            for name, start, *spot in re.findall(r"^\s*(\w+)\(([^\n]*?)new WorldPoint\((\d+), (\d+), (\d+)\)", hot_cold, re.M)}
+    spots, areas = {}, {}
     for entry in re.split(r"new Clues\(", clues)[1:]:
         found = re.match(r'\s*(?:(\d+),\s*)?"(?:[^"\\]|\\.)*",\s*\w+\.(\w+)', entry)
         if not found:
             continue
         step = step_number(*found.groups())
         places = [tuple(map(int, spot)) for spot in re.findall(r"WorldPoint\(\s*(\d+),\s*(\d+),\s*(\d+)\)", entry)]
-        places += [digs[name] for name in sorted(set(re.findall(r"HotColdLocation\.(\w+)\.getWorldPoint", entry))) if name in digs]
+        found_digs = [digs[name] for name in sorted(set(re.findall(r"HotColdLocation\.(\w+)\.getWorldPoint", entry))) if name in digs]
+        places += [spot for spot, _ in found_digs]
         if step and places:
             spots[int(step)] = places
-    return spots
+        if step and found_digs:
+            areas[int(step)] = found_digs[0][1]
+    return spots, areas
 
 
 # ---- The Wilderness ----------------------------------------------------------------------------------------------------
+
+# The last tile of level 30, and how long most teleports take
+LEVEL_30, TELEPORT_TICKS = 3767, 4
 
 
 def wilderness_level(spot):
@@ -107,15 +128,15 @@ def wilderness_level(spot):
     return 0
 
 
-def risk(landing, spots, busy):
+def risk(landing, spots):
     """Nothing outside the Wilderness. "risk" keeps your gear on, and "suicide" is too dangerous for that."""
 
     def is_calm(spot):
         if wilderness_level(spot) < 20:
             return True
-        x, y = spot[0], spot[1] - (6400 if spot[1] > 9000 else 0)
-        # Up to 10 tiles above level 30, where you can still teleport, and not close to where players go to fight
-        return y - 3767 <= 10 and all((x - a) ** 2 + (y - b) ** 2 > 30**2 for a, b in busy)
+        # Close enough to level 30, where you can still teleport, to be back there in the time one takes
+        y = spot[1] - (6400 if spot[1] > 9000 else 0)
+        return y - LEVEL_30 <= 2 * TELEPORT_TICKS
 
     step = max(spots, key=wilderness_level)
     if not wilderness_level(step) and not wilderness_level(landing):
@@ -128,14 +149,13 @@ def risk(landing, spots, busy):
 
 def prepare(*arguments):
     """Each process keeps the maps, as they're too big to send along with every step."""
-    global WORLDS, LANDINGS, BUSY
-    maps, tables, by_hand, LANDINGS, networks = arguments
+    global WORLDS, LANDINGS, AREAS
+    maps, tables, by_hand, LANDINGS, networks, AREAS = arguments
     walkable, walls = Map(maps[0], bits=2), Map(maps[1], bits=4)
     slow = {tuple(door): 2 * entry["ticks"] for entry in by_hand["closed_doors"] for door in entry["doors"]}
     # Most steps share a world. The ones with an item or a link of their own get another
     special = {*by_hand["items"], *(step for link in by_hand["links"] for step in link.get("only", []))}
     WORLDS = {step: World(walkable, walls, crossings(tables, by_hand, step) + networks, slow) for step in [None, *special]}
-    BUSY = by_hand["busy_places"]
 
 
 def measure(job):
@@ -158,6 +178,9 @@ def measure(job):
 def measure_to(step, spots, before, furthest):
     world = WORLDS.get(step, WORLDS[None])
     distances = world.distances(spots, furthest)
+    # You can dig before you get to the middle, but it's still the way to run
+    area = [tile for spot in spots for tile in around(spot, AREAS.get(step, 0)) if not world.map.is_solid(tile)] if step in AREAS else []
+    to_dig = world.distances(area, furthest) if area else distances
     routes = {}
     for teleport, landings in LANDINGS.items():
         for landing in landings:
@@ -165,8 +188,10 @@ def measure_to(step, spots, before, furthest):
             if wilderness_level(landing) and not any(map(wilderness_level, spots)) and teleport not in before:
                 continue
             route = world.route(landing, spots, distances, before.get(teleport, [None, None])[1])
+            if route and area:
+                route[0] = world.route(landing, spots, to_dig)[0]
             if route and (teleport not in routes or route[0] < routes[teleport][0]):
-                routes[teleport] = route + risk(landing, spots, BUSY)
+                routes[teleport] = route + risk(landing, spots)
     return routes
 
 
@@ -285,9 +310,10 @@ def main():
     before = read_routes()
     tags = read_tags()
 
-    spots = read_spots(clue_details(), download(HOT_COLD))
+    spots, areas = read_spots(clue_details(), download(HOT_COLD))
     moved = {step: [tuple(spot) for spot in places] for entry in by_hand["spots"] for step, places in entry["steps"].items()}
     spots |= moved
+    areas = {step: area for step, area in areas.items() if step not in moved}
     # Sherlock's tasks have no location of their own, only his, apart from the ones in set_by_hand.yml
     sherlock = [range(first, last + 1) for first, last in [RULES["sherlock"]["tasks"], *(trip["ids"] for trip in RULES["sherlock"]["trips"])]]
     own = {step: teleport_in(text) for step, text in tags.items() if step in moved or not any(step in steps for steps in sherlock)}
@@ -304,7 +330,7 @@ def main():
         quickest = min(teleport["ticks"] for teleport in teleports.values())
         jobs = [(step, *job, 2 * (now[step] - quickest)) for step, *job, _ in jobs if step in now]
         networks = [trip for name in NETWORKS for trip in network_crossings(read_table(download(f"{GPS}/transports/{name}.tsv")))]
-    with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings, networks)) as pool:
+    with ProcessPoolExecutor(initializer=prepare, initargs=(maps, tables, by_hand, landings, networks, areas)) as pool:
         measured = dict(pool.map(measure, jobs, chunksize=8))
 
     fixed = {}

@@ -73,5 +73,12 @@ Beginner only gets the Construction cape, as it has slots to spare.
 
 - **A tag would break without an item.** It takes away one teleport item at a time and looks for mistakes, such as a tag that still
   highlights it. That finds problems before a setup changes.
+- **Another teleport looks faster** than the one a maxed tag uses, or just as fast without a tab change. If the tag is right, add the
+  step to `slower_on_purpose` in `tag_rules.yml` with the reason. A step with no measured
+  route can't be compared. **Sherlock's steps are left out,** as the Clue Details plugin only has where he stands
+  and not where the task is, so their routes go to him.
+- **A minigame teleport saves less than its cooldown costs,** or a step without one would save more than that. With `--list`, it shows
+  the numbers for each tier. They depend on `pace` in `tag_rules.yml`. It also says if another
+  dock would save more than one of the boats, but that doesn't fail, as it depends on which tiers you do and moving a boat takes time.
 - **A setup could be better,** maxed or unmaxed, because another item would save more.
 - **A skill cape would give a faster route,** but isn't in the bank tag.

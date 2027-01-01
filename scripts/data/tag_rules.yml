@@ -10,7 +10,7 @@
 #   Other versions                What each version changes from maxed, which is the baseline
 #
 # check_tags.py doesn't compare routes, so these are on the methodology page instead:
-#   "When the faster one isn't used" and "Tags that look slower": the minigame limit, the
+#   "When the faster one isn't used" and "Tags that look slower": the minigame cooldown, the
 #   house pool in master, and the house obelisk staying on 6
 
 # ---------------------------------------------------------------------------
@@ -23,6 +23,12 @@ exceptions:
     586: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
     594: Not a suicide step, so no symbol. The gear PR (#170) stops using the bow here, so remove this then
 
+# Steps where another teleport looks faster, or just as fast without a tab change, and why the tag doesn't use it. The generator's
+# test compares every other step
+slower_on_purpose:
+  660: "Until #170, which uses CAMU 2"
+  3618: MAX 6 shares 5 teleports a day with steps that save more
+
 # Steps whose items don't have to be in the bank tag. Ranges are allowed.
 optional_steps:
   elite:
@@ -30,9 +36,9 @@ optional_steps:
   master:
     543-575: Cryptic steps. Most are skipped with a saved triple step
 
-# Optional items for a different teleport to the one in the tag. They're only
-# faster if you're already at a bank, so they don't make a tag need a +. Only use
-# items that are used up or dropped, as anything else holds a slot until you bank.
+# Optional items for a different teleport to the one in the tag. They save time if you
+# grab them from the bank while you pick up the clue, so they don't make a tag need a +.
+# Only use items that are used up or dropped, as anything else holds a slot until you bank.
 optional_items:
   558: {steps: [648], reason: "Mind rune, for Mind Altar Teleport"}
   561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
@@ -110,6 +116,9 @@ costs:
   bank_trip: 10
   put_away: 1  # Putting a teleport item back later, if you only banked for that
   spellbook_swap: 4
+  tablet: 5  # A teleport tablet, for when it replaces a Spellbook Swap
+  house_pool: {master: 1}  # What passing the house pool is worth, as Special Attack and Hitpoints run down more there. It wins a tie too
+  new_item: 2  # What an item has to save on a step to be added to a tier's bank tag
 
 # What each step needs, including anything special to kill with, but not the teleport or the suicide kit. The tags have to highlight all of it,
 # and nothing else. Different versions of an item are all listed. The spade isn't
@@ -139,6 +148,7 @@ step_needs:
   3532: [1351, 6313]  # Bronze axe, Opal machete
   3534: [1351, 6313]  # Bronze axe, Opal machete
   3538: [995]  # Coins
+  3579: [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]  # Ring of dueling, to leave with, as skill and diary capes aren't allowed on Entrana
   12566: [1273]  # Mithril pickaxe
   19888: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   # Elite
@@ -164,7 +174,7 @@ step_needs:
   423: [2347, 13354]  # Hammer, Lovakite bar
   424: [23680]  # Crystal pickaxe
   12076: [4657, 28327]  # Ring of visibility, Ring of shadows
-  12085: [995]  # Coins
+  12085: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
   12095: [13111]  # Wilderness sword 4
   12101: [13111]  # Wilderness sword 4
   12134: [13111]  # Wilderness sword 4
@@ -187,12 +197,15 @@ step_needs:
   540: [13111]  # Wilderness sword 4
   543: [10595]  # Clockwork suit
   547: [4675]  # Ancient staff
-  550: [4657, 28327]  # Ring of visibility, Ring of shadows
+  545: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet and a pickaxe, for the Abyss
+  550: [13115, 4657, 28327]  # Morytania legs 4 to talk to ghosts, Ring of visibility, Ring of shadows
   561: [6617, 6625]  # White platebody, White platelegs
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
-  580: [11232, 314]  # Dragon dart tip, Feather
+  # Dragon dart tip, Feather, then Necklace of rupture, Venator ring, Book of Law and Divine bastion potion(1) for the fight, as jewellery and god books are allowed
+  # on Entrana. Ring of dueling to leave with
+  580: [11232, 314, 33639, 28310, 12610, 24644, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
@@ -239,8 +252,8 @@ step_needs:
   639: [5952, 12934]  # Antidote++(4), Zulrah's scales
   642: [2363, 25644]  # Runite bar, Imcando hammer
   709: [1351, 6313]  # Bronze axe, Opal machete
-  726: [995]  # Coins
-  727: [995]  # Coins
+  726: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
+  727: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
   741: [995]  # Coins
   752: [13111]  # Wilderness sword 4
   779: [32017]  # Dragon keel parts
@@ -325,8 +338,10 @@ spellbook: {beginner: 1, easy: 1, medium: 4, hard: 4, elite: 4, master: 4}
 # These teleports are limited, so they only count for the steps whose tags use them
 limited_teleports: [Minigame, Boat, Balloon]
 
-# The most steps in a tier that can use a minigame teleport
-minigame_limit: 3
+# Minigame teleports share a cooldown, so one is only used if it saves more than the others lose while you wait. That depends
+# on how fast you go. The pace is in ticks per step, from EHC
+minigame_cooldown: 2000
+pace: {beginner: 50, easy: 33, medium: 47, hard: 55, elite: 67, master: 86}
 
 # Steps that use the Max cape's Hunter teleports, which share 5 a day
 hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
@@ -335,15 +350,16 @@ hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
 upstairs: [
   12, 2677, 2678, 2680, 2687, 2691, 2694, 2703, 2708, 2710, 2711, 3494, 3495, 3497, 3502, 3507,
   3508, 10206, 12169, 12182, 12191, 19828, 23163, 28913, 2819, 2834, 2836, 2840, 2855, 3606,
-  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584,
+  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584, 28916,
   19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
-  511, 531, 546, 561
+  511, 531, 546, 550, 561
 ]
 
 # Hot Cold digs, which highlight the Strange device. First and last step of each range.
 hot_cold: [[645, 777], [780, 780], [782, 783]]
 
-# Sherlock's steps, as the first and last of each range. Their routes are for going to him, not to where a task is
+# Sherlock's steps, as the first and last of each range. Their routes are for going to him, not to where a task
+# is, so the check for faster teleports leaves these steps out
 sherlock:
   # What he asks for in elite. These highlight the Kandarin headgear to go back to him
   tasks: [400, 424]
@@ -381,7 +397,7 @@ ranking:
         - {steps: 20, ids: [[600, 618], [779, 779]], anywhere: true}  # Falo
         - {steps: 26, ids: [[619, 644]]}  # Sherlock
         - {steps: 135, ids: [[645, 777], [780, 783]]}  # Hot Cold
-  # Ticks to grab one more item when you're already at a bank
+  # Ticks to grab an item when you're already at a bank. It's free if the step has you taking something out anyway
   grab: 2
   # Items that stay whatever they save
   always_carried:
@@ -672,6 +688,7 @@ teleport_items:
   ROS: [28327]
   ROTE: [26818]
   ROW: [11980]
+  RUM: [8940, 8941]
   SAIL: [32399]
   SKIL: [11968]
   SKULL: [21276]
@@ -821,7 +838,6 @@ swap_tablets:
   22949: [BATTL]
   19631: [APE ATOLL]
 
-# Minigame teleports share a 20 minute cooldown, so each tier only uses a few
 # The number is the minigame's place in the grouping menu.
 minigames: {MTA: 13, NMZ: 15, RATS: 18, SOUL: 24, TB: 28}
 

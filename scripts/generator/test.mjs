@@ -5,6 +5,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { howCommon } from "./choose_setups.js";
 import { format, parse, readBank, readSetup, serialise, serialiseRoutes } from "./file_formats.js";
 import { data, makeUnmaxed, root, routesByTier, routesPath, rules, tiers, unmaxed } from "./load.mjs";
 import { betterSwaps, makeVersion, detailsFor } from "./make_version.js";
@@ -73,6 +74,88 @@ for (const [name, { tags: made, setups }] of Object.entries({ maxed: data, unmax
   }
 }
 
+const detailsForMaxed = (tier) => detailsFor(tier, { has: ["Max cape"] }, readBank(data.bankTags[tier], rules.carried_slots[tier]), data);
+const kindOf = (tag) => teleports[parse(tag.text).teleport]?.uses;
+
+// Every maxed tag should use the fastest teleport, unless slower_on_purpose says why not
+for (const tier of tiers) {
+  const { betterTeleport } = detailsForMaxed(tier);
+  for (const tag of tags[tier]) {
+    const better = betterTeleport(tag);
+    const isListed = tag.id in rules.slower_on_purpose;
+    if (better && !isListed) report("another teleport looks faster", `${tier} ${tag.id}: ${tag.text} takes ${better.now.ticks} ticks, and ${better.best.key} takes ${better.best.ticks}`);
+    if (!better && isListed) report("is in slower_on_purpose, but nothing looks faster", `${tier} ${tag.id}: ${tag.text}`);
+  }
+}
+
+// The same with items that aren't in the tier's bank tag yet. They have to save a bit more to be added
+for (const tier of tiers) {
+  const { all, carried } = readBank(data.bankTags[tier], rules.carried_slots[tier]);
+  const isNew = ({ items = [] }) => !items.flat().some((item) => all.has(item));
+  const newItems = new Set(Object.values(teleports).filter(isNew).flatMap(({ items = [] }) => items.flat()));
+  const { betterTeleport } = detailsFor(tier, { has: ["Max cape"] }, { all: new Set([...all, ...newItems]), carried }, data);
+  for (const tag of tags[tier]) {
+    const better = betterTeleport(tag);
+    if (!better || tag.id in rules.slower_on_purpose || better.saves < rules.costs.new_item) continue;
+    if (better.best.itemIds.some((item) => newItems.has(item))) report("an item that isn't in the bank tag looks faster", `${tier} ${tag.id}: ${tag.text} would save ${better.saves} ticks with ${better.best.key}`);
+  }
+}
+
+/** What using the cooldown costs: the ticks these steps would save on average while you wait for it. */
+function cooldownCosts(steps, tier) {
+  const wait = rules.minigame_cooldown / rules.pace[tier];
+  const total = (amount) => steps.reduce((sum, step) => sum + amount(step), 0);
+  return (wait * total(({ chance, saves }) => chance * saves)) / (1 + wait * total(({ chance }) => chance));
+}
+
+// Minigame teleports share a cooldown, so a step only uses one if it saves more than that costs
+for (const tier of tiers) {
+  const { savings } = detailsForMaxed(tier);
+  const clues = rules.ranking.clues[tier] ?? { steps: 2, out_of: rules.steps[tier] };
+  const perClue = clues.types?.length + 1 || clues.steps;  // Master's cryptics aren't one of the types
+  const steps = tags[tier].map((tag) => ({
+    tag,
+    isUsed: kindOf(tag) === "Minigame",
+    saves: Math.max(0, ...savings(tag, "Minigame").map(({ saves }) => saves)),
+    chance: howCommon(tag.id, clues).chance / perClue,
+  })).filter(({ isUsed, saves }) => isUsed || saves > 0).sort((a, b) => b.saves - a.saves);
+  const worthIt = [];
+  for (const step of steps) {
+    const where = `${tier} ${step.tag.id}: ${step.tag.text} saves ${step.saves} ticks`;
+    if (step.saves === Infinity) report("needs another route, to see what its minigame teleport saves", where);
+    const costs = cooldownCosts(worthIt, tier);
+    const isWorthIt = step.saves > costs;
+    if (isWorthIt) worthIt.push(step);
+    if (step.isUsed !== isWorthIt) report(isWorthIt ? "should use a minigame teleport" : "shouldn't use a minigame teleport", `${where}, and the cooldown costs ${costs.toFixed(1)}`);
+  }
+  if (process.argv.includes("--list") && steps.length) console.log(`${tier}: the minigame cooldown costs ${cooldownCosts(worthIt, tier).toFixed(1)} ticks. ${steps.map(({ tag, saves, isUsed }) => `${tag.id} saves ${saves}${isUsed ? "" : " (not used)"}`).join(", ")}`);
+}
+
+/** How many ticks per clue each dock saves in these tiers, if you do as many of each. A dock that no tag uses is compared with the tags. */
+function docksFor(group) {
+  const [used, others] = [{}, {}];
+  for (const tier of group) {
+    const { savings } = detailsForMaxed(tier);
+    for (const tag of tags[tier]) {
+      const { chance } = howCommon(tag.id, rules.ranking.clues[tier]);
+      const own = parse(tag.text).teleport;
+      const found = savings(tag, "Boat");
+      const now = found.find(({ key }) => key === own)?.saves ?? 0;
+      if (now) used[own] = (used[own] ?? 0) + chance * now;
+      for (const { key, saves } of found) if (saves > now) others[key] = (others[key] ?? 0) + chance * (saves - now);
+    }
+  }
+  return { used, others };
+}
+
+// Master has its own five boats. This doesn't fail, as it depends on how many clues of each tier you do, and moving a boat takes time
+const betterDocks = [["easy", "medium", "hard", "elite"], ["master"]].flatMap((group) => {
+  const { used, others } = docksFor(group);
+  const [worst, least] = Object.entries(used).sort(([, a], [, b]) => a - b)[0];
+  const better = Object.entries(others).filter(([key, saves]) => !(key in used) && saves > least);
+  return better.map(([key, saves]) => `${key} would save ${saves.toFixed(2)} ticks per clue, and ${worst} saves ${least.toFixed(2)}`);
+});
+
 // A skill cape that isn't in a bank tag shouldn't give a faster route
 const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
 for (const tier of tiers) {
@@ -126,7 +209,7 @@ for (const [name, base] of Object.entries(versions)) {
         const where = `${name} without ${item}, ${tier} ${tag.id}: ${before.text}  ->  ${tag.text}`;
         if (tag.text.startsWith("No route")) return onlyWay.set(tag.id, `${tier} ${tag.id}: ${before.text}`);
         const reachable = before.text.includes(": ") && !parse(before.text).unobtainable;
-        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id))) report("highlights an item that was taken away", where);
+        if (reachable && !alsoForSteps.includes(item) && tag.itemIds?.some((id) => gone.has(id) && !rules.step_needs[tag.id]?.includes(id) && !rules.optional_items[id]?.steps.includes(tag.id))) report("highlights an item that was taken away", where);
         if (same(tag, before)) return;
         changed += 1;
         check(tag, before, tier, version, where);
@@ -142,5 +225,6 @@ for (const [problem, list] of problems) {
 console.log(`Took away ${uses.length} items one at a time, which changed ${changed} tags: ${problems.size ? `${problems.size} kinds of problem` : "no problems"}.`);
 console.log(`${onlyWay.size} steps have no other measured route when their item is gone.`);
 console.log(`${noDirection.size} steps would need a direction that their routes don't have when their item is gone.`);
+console.log(betterDocks.length ? `Better docks: ${betterDocks.join(". ")}.` : "No other dock would save more than the boats in the tags.");
 if (process.argv.includes("--list")) for (const step of [...onlyWay.values(), ...noDirection.values()]) console.log(`    ${step}`);
 process.exit(problems.size ? 1 : 0);

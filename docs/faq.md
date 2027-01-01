@@ -223,6 +223,7 @@ Click a group to open it.
     | up, down, climb | Take the stairs, ladder or climbing spot                      |
     | dig             | Use your spade                                                |
     | balloon         | Take the hot air balloon                                      |
+    | entrana         | Take the hot air balloon to Entrana                           |
     | cart            | Take the minecart. The letter after it is the hotkey          |
     | gp              | Take the charter ship. The number after it is the hotkey      |
     | l, r            | The left or right one of two things next to each other        |
@@ -256,11 +257,8 @@ Click a group to open it.
     | An item, then Charlie | The item Charlie the Tramp asks for      |
     | Challenge             | Elite challenge scroll                   |
     | Chivalry              | Turn on the Chivalry prayer              |
-    | DEATH                 | Go to the Death Altar                    |
-    | ENTRANA               | Take a balloon to Entrana                |
     | HOTNCOLD              | Hot Cold step, so use the Strange device |
     | Unobtainable          | Step you can't be given                  |
-    | VIGGORA               | Your Viggora is in 1 of 3 fixed places   |
 
 ## 3. Suicide Steps
 When using the Enchanted symbol to suicide in the wildy, kill two of the MA2 bosses and hand in the hearts. This allows you to spam click and damage yourself without delay.
@@ -285,7 +283,7 @@ Recommended prioritization of boats with greater teleport focus. Related tier ta
 ### Target farming boats
 If you only do one tier, these extra boats are also worth using. For elite, keep the elite boats above and use these in place of the hard ones.
 
-The tags don't include these boats, so the steps they help are listed here. Ticks saved are estimates for the Max cape, in the same order as the steps. A boat is only worth moving if the trip takes less time than it saves.
+The tags don't include these boats, so the steps they help are listed here. Ticks saved are for the Max cape, measured on the map like the other routes, and in the same order as the steps. A boat is only worth moving if the trip takes less time than it saves.
 
 Time saved is for an average green log without 3rd age or gilded: about 7,900 easy, 2,100 medium or 8,100 elite clues.
 
@@ -294,7 +292,8 @@ Time saved is for an average green log without 3rd age or gilded: about 7,900 ea
 | Easy   | Port Sarim       | 3495, 3496   | 12, 6                            | 26 min              |
 | Easy   | Port Khazard     | 10224        | 15                               | 21 min              |
 | Easy   | Anglers' Retreat | 22001        | 13                               | 19 min              |
-| Easy   | Land's End       | 23161, 10192 | 10-12, 0-2 (depends on the ship) | 14-20 min           |
-| Medium | Vatrachos Island | 28907        | 15                               | 7 min               |
+| Easy   | Land's End       | 23161, 10192 | 12, 3                            | 21 min              |
+| Medium | Vatrachos Island | 28907        | 15                               | 8 min               |
 | Elite  | Hosidius         | 25786        | 22                               | 77 min              |
+| Elite  | Weiss            | 23147        | 9                                | 32 min              |
 | Elite  | Lunar Isle       | 12132        | 6                                | 21 min              |

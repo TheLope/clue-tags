@@ -16,7 +16,7 @@ const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 // ---- What to swap ----------------------------------------------------------------------------------------------------
 
 /** How likely a step is to come up in one clue, and whether you can do it anywhere. In master, each type of step is as likely as the others. */
-function howCommon(id, { steps, out_of, types }) {
+export function howCommon(id, { steps, out_of, types }) {
   if (!types) return { chance: steps / out_of };
   const type = types.find(({ ids }) => within(id, ids));
   return type ? { chance: 1 / type.steps, anywhere: type.anywhere } : { chance: 0 };
@@ -54,8 +54,12 @@ function stepsOf(tags, tier, version, data) {
     const { chance, anywhere } = howCommon(tag.id, ranking.clues[tier]);
     if (!parts.hasDirections || parts.degear || parts.unobtainable || !chance || within(tag.id, [sherlock.tasks])) return [];
     const own = keyOf(tag, parts.teleport, teleports);
-    const atBank = parts.banks || parts.words.some((word) => word.startsWith("+")) || ["CRAFT", "BANK"].includes(parts.teleport);
-    const trip = atBank ? ranking.grab : costs.bank_trip + costs.put_away;
+    // If you're taking something out for the step anyway, more items come along for free. That doesn't help with Falo, as you
+    // only find out what he wants once you're there
+    const banksForStep = parts.banks || parts.words.some((word) => word.startsWith("+"));
+    const atBank = ["CRAFT", "BANK"].includes(parts.teleport);
+    const fullTrip = costs.bank_trip + costs.put_away;
+    const trip = banksForStep ? (anywhere ? fullTrip : 0) : atBank ? ranking.grab : fullTrip;
     const visits = sherlock.trips.find(({ ids }) => within(tag.id, [ids]))?.times;
 
     const steps = [];
@@ -68,7 +72,7 @@ function stepsOf(tags, tier, version, data) {
       if (usesItem && canHave(teleport.uses, version, rules)) steps.push({ chance, trip, withoutItem: Infinity, withItem: { [teleport.uses]: teleport.ticks } });
     }
     // What the step itself needs. Most of Sherlock's tasks in master need a bank anyway, and counting the few that don't changes no setup
-    steps.push({ chance, trip, needs: atBank || (visits && tier === "master") ? [] : (tag.itemIds ?? []).map((id) => nameOf(id, rules)) });
+    steps.push({ chance, trip, needs: banksForStep || atBank || (visits && tier === "master") ? [] : (tag.itemIds ?? []).map((id) => nameOf(id, rules)) });
     return steps;
   });
 }

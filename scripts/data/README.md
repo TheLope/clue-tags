@@ -22,7 +22,7 @@ means you keep your normal gear on, and `suicide` means you degear first. Elite 
 `null` means there's no direction or distance, such as when you land next to the step, or need a boat. The time is always there.
 
 Runs are measured on a map, and some only to the entrance of a dungeon, island or locked room. The ones that were timed in game or
-estimated are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
+needed another source are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
 
 ## Updating the times and routes
 
@@ -65,5 +65,5 @@ adds a comment if that issue is still open. Nothing on the site changes until so
 | A new or removed clue step | Add or remove its tag, and change the number in `steps` in `tag_rules.yml` |
 | A button with another id | Change it in `tag_rules.yml`, and in the tags that highlight it |
 | An item, emote, dig or setup that doesn't match | Fix the tag, bank tag or setup page it names |
-| A route with a new time | Run `measure_routes.py --write`. Unmaxed updates itself, but check if a maxed tag should change |
+| A route with a new time | Run `measure_routes.py --write`. Unmaxed updates itself. `generate_unmaxed.py --test` says if a maxed tag should change |
 | It couldn't download something, or stopped with an error | Run it again. If it still fails, a source has moved or changed |
