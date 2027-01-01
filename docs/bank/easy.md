@@ -13,7 +13,7 @@ icon: clue/easy
 {%- if variant == "unmaxed" %}
     - **Sailors' amulet**: Saves about 0.2 ticks per clue
 {%- else %}
-    - **Kharyrll teleport**: Saves about 0.16 ticks per clue
+    - **Kharyrll teleport**: Saves about 0.14 ticks per clue
 {%- endif %}
     - **Music cape**: Saves about 0.2 ticks per clue
     - **Disk of Returning**: Only used for the Dwarven Mine chest step (`SKIL 2: disk chest`), so bank for it instead

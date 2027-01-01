@@ -50,7 +50,8 @@ icon: clue/hard
 - Book of the Dead is only used for 1 step, so drop it as needed if you don't use thralls
 - To reduce inventory space, remove items in this order:
 {%- if variant == "maxed" %}
-    - **Ring of dueling** or **Skills necklace**: Each saves about 0.54 ticks per clue
+    - **Skills necklace**: Saves about 0.49 ticks per clue
+    - **Ring of dueling**: Saves about 0.54 ticks per clue
 {%- endif %}
     - **Death runes**: Used for Vengeance, which saves about 0.6 ticks per clue
 {%- if variant == "unmaxed" %}
