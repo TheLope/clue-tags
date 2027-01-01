@@ -77,21 +77,21 @@ img {
     font-family: 'RuneScape';
     font-style: normal;
     font-weight: normal;
-    src: local("RuneScape Plain 12"),url(https://oldschool.runescape.wiki/images/RuneScape.woff2?17907) format('woff2')
+    src: local("RuneScape Plain 12"),url(../fonts/RuneScape.woff2) format('woff2')
 }
 
 @font-face {
     font-family: 'RuneScape';
     font-style: normal;
     font-weight: bold;
-    src: local("RuneScape Bold"),local("RuneScape Bold 12"),local("RuneScape Chat 2"),local("RuneScape Chat"),url(https://oldschool.runescape.wiki/images/RuneScape_Bold.woff2?514fd) format('woff2')
+    src: local("RuneScape Bold"),local("RuneScape Bold 12"),local("RuneScape Chat 2"),local("RuneScape Chat"),url(../fonts/RuneScape_Bold.woff2) format('woff2')
 }
 
 @font-face {
     font-family: 'RuneScape Small';
     font-style: normal;
     font-weight: normal;
-    src: local("RuneScape Plain 12"),url(https://oldschool.runescape.wiki/images/RuneScape_Small.woff2?1ee0e) format('woff2')
+    src: local("RuneScape Plain 12"),url(../fonts/RuneScape_Small.woff2) format('woff2')
 }
 
 .inventorytable .inv-quantity-text,.runepouchtable .inv-quantity-text,.spellstable .inv-quantity-text,.equipment .inv-quantity-text {
@@ -144,7 +144,7 @@ table {
 .equipment {
     background: #3e3529;
     border: 9px solid transparent;
-    border-image-source: url(https://oldschool.runescape.wiki/images/Interface_border.png);
+    border-image-source: url(../images/Interface_border.png);
     border-image-slice: 9;
     border-image-width: 9px;
     border-image-outset: 0;
@@ -162,13 +162,13 @@ table {
 }
 
 .equipment-div {
-    background-image: url(https://oldschool.runescape.wiki/images/Worn_equipment_tab_%28no_buttons%29.png);
+    background-image: url(../images/Worn_equipment_tab_no_buttons.png);
     height: 222px;
     margin: 15px 0 14px
 }
 
 .equipment-blank {
-    background-image: url(https://oldschool.runescape.wiki/images/Blank_slot.png);
+    background-image: url(../images/Blank_slot.png);
     width: 36px;
     height: 36px
 }
@@ -268,7 +268,7 @@ table {
 }
 
 .inventorytable {
-    background-image: url(https://oldschool.runescape.wiki/images/Inventory_tab.png);
+    background-image: url(../images/Inventory_tab.png);
     width: 204px;
     padding: 13px 16px 10px
 }
@@ -279,7 +279,7 @@ table {
 }
 
 .runepouchtable {
-    background-image: url(https://oldschool.runescape.wiki/images/Rune_pouch_background.png);
+    background-image: url(../images/Rune_pouch_background.png);
     width: 158px;
     padding: 24px 7px
 }
@@ -294,7 +294,7 @@ table {
 }
 
 .spellstable {
-    background-image: url("https://oldschool.runescape.wiki/images/Spellstable.png");
+    background-image: url(../images/Spellstable.png);
     width: 197px;
     height: 62px;
     padding: 27px 7px 7px
