@@ -32,6 +32,7 @@ icon: clue/master
     - **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
         - **Death Charge** works the same way and restores 15% Special Attack on the kill, but a thrall saves more time. Each Spellbook Swap only gives you one spell
     - **Suicide steps**: Don't use the Webweaver bow's special attack. Dying doesn't restore Special Attack, so save it for your next normal fight
+        - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
     - **Surge potion**: Optional. You have to make them yourself, so it's only worth it if you don't drop a teleport item for it. Drink it at 75% Special Attack or less while travelling
     - **Chugging barrel** (mains): Holds the Divine super combat, Extended stamina and Surge potions in one slot. It only works next to a bank, so drink it whenever you bank and one of them is running out
 
