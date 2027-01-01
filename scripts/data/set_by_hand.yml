@@ -4,6 +4,7 @@
 crossings:
   - {ticks: 5, names: [Enter City Gate 36518, Enter City Gate 36519, Exit City Gate 36522, Exit City Gate 36523]}  # Timed in game. A dialogue interrupts you
   - {ticks: 2, names: [Climb-up Staircase 23969]}  # Timed in game
+  - {ticks: 2, names: ["Climb-up Ship's ladder 16111"]}  # Timed in game
   - {ticks: 5, names: [Open Ardougne Wall Door 8738, Open Ardougne Wall Door 8739]}  # Timed in game
   - {ticks: 6, names: [Walk-across Log balance 16546, Walk-across Log balance 16548]}  # Timed in game
   - {ticks: 16, names: [Travel Squire 1769, Travel Squire 1770]}  # Timed in game. The map has 11
