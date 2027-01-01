@@ -3,6 +3,7 @@
 import re
 from collections import defaultdict
 
+from lib.item_data import missing_items
 from lib.shared import RULES, TIERS
 from checks.common import ROOT, load_inventory, load_setup, report
 
@@ -19,6 +20,12 @@ def check_methodology(all_tags):
         used = {t.id for t in all_tags["maxed", tier] if t.teleport.split(" ")[0] in RULES["minigames"]}
         for step in sorted(shown ^ used):
             report("methodology", "docs/methodology.md", step, f"the minigame table and the {tier} tags don't agree on step {step}")
+
+
+def check_item_data():
+    """Every item on the bank tag pages has a saved name and icon, so building the site doesn't have to download any."""
+    for missing in missing_items():
+        report("item-data", "docs/bank/data", "items", f"{missing}. Run python scripts/update_item_data.py, and commit what it changes")
 
 
 def check_swaps(all_tags):
