@@ -77,7 +77,8 @@ The tags that lose on the map because of this are listed under [Tags that look s
 - **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
-- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
+- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. That's 4 for the Crafting Guild teleport, which lands 2 tiles from a deposit box, and 2 to use the box. Banking for several items has to win by more than that.
+- **Still to be timed:** dropping items off, and using a STASH unit. They decide three steps: medium's `BARB: agi stash` and `DIGS: stash`, and easy's `QUET Civ: ne Yawn`. Before counting those times, bringing the items from a bank is 7 to 8 ticks faster than going past the unit and refilling it
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 
 ### Teleport times
@@ -112,8 +113,9 @@ Measured in game, including any menus:
 | West  | Jewellery box |
 
 - **Another layout** can be a few ticks slower, if something is further from the portal.
-- **The combined spirit tree and fairy ring** has no favourites menu. With a separate fairy ring, a favourite with a hotkey should take 15 ticks, the same as the last destination.
+- **The combined spirit tree and fairy ring** has no favourites menu. A separate fairy ring does, but that hasn't been timed, so it isn't counted.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
+- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. The Master scroll book and Burning amulet take 1 tick longer in game than the plugins say. For Ancient tablets, one plugin has 4 ticks and the other 5. This page uses 4, which hasn't been timed yet.
 
 ### Running
 
@@ -122,8 +124,8 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - 2 tiles per tick, rounded up, and energy never runs out. Keeping it up is counted separately, as part of the [setups](#run-energy)
 - A run starts from one landing tile, though some teleports land you a few tiles either way
 - It ends next to the dig, object or person, or where the emote is done
-- Hot Cold digs work up to 4 tiles from the centre, but are measured to the centre. That makes them about 2 ticks too long, and doesn't change any choice by more than 1 tick
-- Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as almost nothing, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
+- Hot Cold digs work up to 4 tiles from the centre in master and 3 in beginner, [according to RuneLite](https://github.com/runelite/runelite/blob/master/runelite-client/src/main/java/net/runelite/client/plugins/cluescrolls/clues/hotcold/HotColdTemperature.java), so the run ends at the edge of that area
+- Shortcuts add very different delays, and about a quarter of those in the map data have no time listed. Those are counted as running the same distance, so routes through them can take longer than shown. Jagex has proposed making shortcuts more consistent, so tags that use one will need rechecking if that's released
 - Doors are open, apart from a few that are usually closed. Opening one takes 1 or 2 ticks, and the Ardougne wall door 5
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
@@ -140,7 +142,9 @@ The Master scroll book stays behind, so these steps use loose scrolls.
 Elite and master suicide on almost every Wilderness step, as their setups cost more to lose. Hard keeps its normal gear if both the landing spot and the step are:
 
 - under level 20, where any teleport works, or
-- no more than about 10 tiles past level 30, and over 30 tiles from places PKers visit, such as bosses and the Revenant caves
+- close enough to level 30 to be back there within 4 ticks, which is as long as a teleport takes. Dragonstone jewellery still works at level 30. That's 8 tiles
+
+Only `MAX 7: dig` depends on that distance, as it's 7 tiles past level 30.
 
 ## How steps are weighted
 
@@ -451,14 +455,13 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-| Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
+| Easy   | 3495  | `MAX B: e up chest` | 43 | Rat Pits minigame | 39 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
 | Medium | 7303  | `BIQ: camp` | 59 | Max cape, Pollnivneach portal | 58 | It was faster when timed in game |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
-| Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
-| Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
+| Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
 
