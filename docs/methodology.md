@@ -241,6 +241,7 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 - **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
 - **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
+- **Runes in the pouch** aren't in the bank tag, as the setup on the page shows them.
 - **Items for the same step** go one above the other in the bank tag, or in a block if there are more.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
 - **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks, or as free if the step has you taking something out anyway. That doesn't help with Falo, as you only find out what he wants once you're there.
@@ -454,13 +455,12 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-| Easy   | 3495  | `MAX B: e up chest` | 38 | Rat Pits minigame | 34 | Easy already has 3 minigame steps, and they save more |
+| Easy   | 3495  | `MAX B: e up chest` | 43 | Rat Pits minigame | 39 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 37 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
-| Hard   | 3575  | `POD: up e Heckel` | 27 | Achievement diary cape, Western Provinces | 25 | Heckel is upstairs, which the map doesn't count |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
 

@@ -177,10 +177,9 @@ def check_setup_items(variant, tier):
     setup = load_setup(variant, tier)
     bank = load_bank(variant, tier)
     carried = [*setup["equipment"].values(), *(item for row in setup["inventory"] for item in row)]
-    # The runes in the pouch are optional in a bank tag, but it has all of them or none
-    pouch = setup.get("rune_pouch") or []
-    if any(RULES["setup_items"].get(rune) in bank.values() for rune in pouch):
-        carried += pouch
+    for rune in setup.get("rune_pouch") or []:
+        if rune not in carried and RULES["setup_items"].get(rune) in bank.values():
+            report("pouch-runes", where, rune, f"{rune} goes in the rune pouch, which the setup page shows, so leave it out of the bank tag")
     known = set(RULES["never_highlighted"].get(tier, {}))
     for name in carried:
         # Blood rune/1025 is an amount. The Mimic is a casket
