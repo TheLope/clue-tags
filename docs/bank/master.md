@@ -21,7 +21,11 @@ icon: clue/master
 - **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 {%- endif %}
 - **Entrana** (`LUMBER: -entrana Cheer`): Do it after your other `-` steps. You leave with the Ring of dueling to the bank at Castle Wars, as skill and diary capes aren't allowed there{% if variant == "maxed" %}. If you still have other clues at the Crafting Guild, a Skills necklace and a brown or golden apron are faster{% endif %}
-    - Jewellery is allowed, so wear the Necklace of rupture and Venator ring for the Double agent, and make the Dragon darts there. Bring at least 30 dart tips and feathers. The necklace and ring make the fight about 13 ticks faster
+    - Jewellery is allowed, so wear the Necklace of rupture and Venator ring with the black dragonhide for the Double agent, and make the Dragon darts there. Bring at least 30 dart tips and feathers. The necklace and ring make the fight about 6 ticks faster
+- **Dragontooth Island** (`+SAIL 4: gp 6 dtooth n dig` and `s dig`): Wear the Morytania legs to talk to the ghost captain. A Ghostspeak amulet also works
+- **Iceberg** (`DKS: +penguin dig`): Take off your weapon, shield and cape, or you can't wear the Clockwork suit
+- **Tzhaar gem store** (`DIA 9: Cry`): Turn off Auto Retaliate before the emote, or you throw your Toktz-xil-ul at the Double agent
+- **Anti-venom for Sherlock**: Needs 20 of Zulrah's scales for a 4 dose Antidote++
 - **Mains**: For the Wizard Cromperty (`1 ARDY: +Wizard`) and Ellamaria's garden (`1 VARR: +ZGS Angry`) steps, grab an Ardougne or Varrock teleport tablet along with the items to skip the Spellbook Swap
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items as needed:
