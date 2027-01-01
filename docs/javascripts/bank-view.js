@@ -8,13 +8,11 @@
  * since that's just a normal same-origin navigation).
  *
  * The loadout string only carries item IDs, so names/icons come from small
- * same-origin files main.py generates at build time (see
- * generate_bank_item_names()/generate_bank_item_icons()) instead of every
+ * same-origin files, which scripts/update_item_data.py saves, instead of every
  * visitor's browser hitting the OSRS Wiki / chisel.weirdgloop.org live -
  * same approach github.com/JZomDev/BankLayoutViewer takes for its whole
  * catalogue.
- *  - Icons: data/icons/<id>.png, falling back to chisel's live sprite URL
- *    if the local one 404s. ID-keyed rather than name-keyed: a name-based
+ *  - Icons: data/icons/<id>.png. ID-keyed rather than name-keyed: a name-based
  *    URL 404s for charge-count variants and stackable-currency pile icons,
  *    and misses untradeable items entirely.
  *  - Names (hover title): data/item-names.json. Links point at the wiki -
@@ -35,12 +33,11 @@
  * textarea. No per-tier JS needed.
  */
 (function () {
-  const WIKI = "https://oldschool.runescape.wiki";
+  const WIKI_PAGE = "https://oldschool.runescape.wiki/w/";
   // Relative: only ever used from a /bank/<tier>/ page, so this always
   // resolves to <site-root>/bank/data/... regardless of where the site is hosted.
   const NAMES_URL = "../data/item-names.json";
   const ICONS_URL = "../data/icons";
-  const LIVE_SPRITE_URL = "https://chisel.weirdgloop.org/static/img/osrs-sprite";
   const COLS = 8;
 
   let mappingPromise = null;
@@ -49,12 +46,12 @@
       mappingPromise = fetch(NAMES_URL)
         .then((r) => r.json())
         .then((obj) => ({
-          names: new Map(Object.entries(obj.names || {}).map(([id, name]) => [Number(id), name])),
+          names: new Map(Object.entries(obj).map(([id, { name }]) => [Number(id), name])),
           // A dedicated, unsigned placeholder item ID - not the real item's
           // ID negated the way RuneLite's internal layout storage does it
           // (this clipboard format doesn't), so can't be recognized from
           // the number's sign alone (see the check below).
-          placeholderIds: new Set(Object.keys(obj.placeholders || {}).map(Number)),
+          placeholderIds: new Set(Object.keys(obj).filter((id) => "placeholder" in obj[id]).map(Number)),
         }))
         .catch(() => ({ names: new Map(), placeholderIds: new Set() }));
     }
@@ -64,14 +61,11 @@
   function iconUrl(id) {
     return `${ICONS_URL}/${id}.png`;
   }
-  function liveIconUrl(id) {
-    return `${LIVE_SPRITE_URL}/${id}.png`;
-  }
   function pageUrl(name) {
-    return `${WIKI}/w/${name.replace(/ /g, "_")}`;
+    return `${WIKI_PAGE}${name.replace(/ /g, "_")}`;
   }
   function lookupUrl(id) {
-    return `${WIKI}/w/Special:Lookup?type=item&id=${id}`;
+    return `${WIKI_PAGE}Special:Lookup?type=item&id=${id}`;
   }
 
   // One or more "banktags,1,NAME,item,item,...,layout,slot,id,slot,id,..." lines.
@@ -130,13 +124,9 @@
         img.src = iconUrl(id);
         img.alt = name || "Item #" + id;
         img.onerror = () => {
-          // Local icon missing - try the live sprite once before giving up.
-          img.onerror = () => {
-            a.remove();
-            cell.textContent = id;
-            cell.title = "Item #" + id;
-          };
-          img.src = liveIconUrl(id);
+          a.remove();
+          cell.textContent = id;
+          cell.title = "Item #" + id;
         };
         a.appendChild(img);
         cell.appendChild(a);
