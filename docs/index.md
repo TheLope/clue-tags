@@ -38,6 +38,6 @@ Thank you to everyone whose work these tags are built on:
 | [BankLayoutViewer](https://github.com/JZomDev/BankLayoutViewer) | The idea for the bank view |
 | [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | The site itself |
 
-The [Methodology](methodology.md) page explains how each is used, and what was timed in game instead.
+- The [Methodology](methodology.md) page explains how each is used, and what was timed in game instead.
 
 Old School RuneScape and its pictures belong to Jagex. This is a fan site, and isn't made or endorsed by them.
