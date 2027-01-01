@@ -22,7 +22,7 @@ means you keep your normal gear on, and `suicide` means you degear first. Elite 
 `null` means there's no direction or distance, such as when you land next to the step, or need a boat. The time is always there.
 
 Runs are measured on a map, and some only to the entrance of a dungeon, island or locked room. The ones that were timed in game or
-estimated are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
+needed another source are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
 
 ## Updating the times and routes
 
