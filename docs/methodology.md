@@ -91,7 +91,7 @@ Measured in game, including any menus:
 
 | Ticks | Teleport |
 | ----- | -------- |
-| 4     | Jewellery, capes, spells |
+| 4     | Jewellery, capes, spells, loose scrolls |
 | 5     | Tablets, Master scroll book, Burning amulet |
 | 6     | Boat with the Max cape |
 | 7     | Enchanted lyre |
@@ -119,7 +119,7 @@ Measured in game, including any menus:
 - **Another layout** can be a few ticks slower, if something is further from the portal.
 - **The combined spirit tree and fairy ring** has no favourites menu. A separate fairy ring does, but that hasn't been timed, so it isn't counted.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
-- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. Tablets, the Master scroll book and the Burning amulet take 1 tick longer in game than the plugins say, except that one of them already has 5 for Ancient tablets. Loose scrolls are counted as 4, like the plugins do, but haven't been timed.
+- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. Tablets, the Master scroll book and the Burning amulet take 1 tick longer in game than the plugins say, except that one of them already has 5 for Ancient tablets.
 - **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick less would change 4 tags, and 1 tick more would change 3.
 
 ### Running
