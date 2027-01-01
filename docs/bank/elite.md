@@ -13,6 +13,7 @@ icon: clue/elite
 {%- else %}
     - **Below 50%**: Restore at Nardah with the Desert amulet before a guard fight
 {%- endif %}
+- **Saturated heart**: Use it before a fight if it isn't active
 - **Master scroll book**: Set Zul-Andra as the default teleport, the same as master. No scroll is used much more than the others in elite
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 
@@ -20,6 +21,7 @@ icon: clue/elite
     - **Lightbearer**: Leave it on for fights too. Only wear the Ring of shadows to enter the Shadow Dungeon
     - **Thrall**: Optional. Cast Spellbook Swap while running to a fight, then Resurrect Greater Ghost. You already carry everything it needs
     - **Suicide steps**: For guard fights at 50% Special Attack or more, bring Zorya's tome instead of the Webweaver bow, and use the Saturated heart before degearing
+        - Cast Vengeance with 1 Blighted vengeance sack before the fight, and don't use a protection prayer until it triggers
 
 ??? info "Steps with special instructions"
     | Tag | What to do |
