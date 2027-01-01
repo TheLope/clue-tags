@@ -8,7 +8,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
-import { canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
+import { canCast, canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
 import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
@@ -180,7 +180,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
       const itemIds = itemsFor(teleport);
       const time = timeOf(teleport, run, spellbook, costs);
 
-      if (!time || !canHave(teleport.uses, version, rules) || (needsItem && !itemIds.some((item) => bank.all.has(item)))) return [];
+      if (!time || !canCast(key, teleport, (name) => bank.carried.has(rules.setup_items[name]), rules)) return [];
+      if (!canHave(teleport.uses, version, rules) || (needsItem && !itemIds.some((item) => bank.all.has(item)))) return [];
       // You keep four items on suicide steps, so the house, spells and the scroll book are out
       if (suicide && (!needsItem || teleport.uses === "Master scroll book")) return [];
 

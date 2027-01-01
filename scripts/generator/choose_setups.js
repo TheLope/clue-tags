@@ -6,7 +6,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { parse } from "./file_formats.js";
-import { canHave, homeCape, isLimited, nameOf, within } from "./rules.js";
+import { canCast, canHave, homeCape, isLimited, nameOf, within } from "./rules.js";
 import { inBook, keyOf, timeOf } from "./teleports.js";
 
 const COLUMNS = 4;
@@ -32,13 +32,13 @@ function namesByUse(teleports, rules) {
 }
 
 /** The time to a step with each teleport item, and the fastest one that doesn't need an item. */
-function timesTo(tag, own, tier, version, { rules, teleports, routes }) {
+function timesTo(tag, own, tier, version, { rules, teleports, routes, inventory }) {
   const times = { withoutItem: Infinity, withItem: {} };
   for (const [key, [run, , , wilderness]] of Object.entries(routes[tag.id])) {
     const teleport = inBook(teleports[key], false);
     const { uses } = teleport;
     const time = timeOf(teleport, run, rules.spellbook[tier], rules.costs);
-    if (wilderness === "suicide" || !time) continue;
+    if (wilderness === "suicide" || !time || !canCast(key, teleport, (name) => inventory.includes(name), rules)) continue;
     if (["House", "Spell"].includes(uses) || (isLimited(uses, rules) && key === own)) times.withoutItem = Math.min(times.withoutItem, time.ticks);
     else if (!isLimited(uses, rules) && canHave(uses, version, rules)) times.withItem[uses] = Math.min(times.withItem[uses] ?? Infinity, time.ticks);
   }
@@ -90,7 +90,7 @@ export function whatToSwap({ tags, tier, version, worn, inventory, rules, telepo
   const names = namesByUse(teleports, rules);
   const useOf = (name) => Object.keys(names).find((uses) => names[uses].has(name));
   const canCarry = (uses) => Boolean(names[uses]?.size) && canHave(uses, version, rules);
-  const steps = stepsOf(tags, tier, version, { rules, teleports, routes });
+  const steps = stepsOf(tags, tier, version, { rules, teleports, routes, inventory });
 
   /** What an item that isn't a teleport saves: a listed amount, or the trips to bank for the steps that need it. */
   const listed = ranking.other_items[tier] ?? {};
