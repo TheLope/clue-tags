@@ -266,12 +266,12 @@ The 28 slots are filled in this order:
 | ----- | ---- | ------ | ---- | ----- | ------ |
 | 1. Left free | 4 | 4 | 5 | 4 | 4 |
 | 2. Fixed items | 5 | 6 | 7 | 7 | 8 |
-| 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
-| 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
+| 3. Items a step needs | 1 | 1 | 0 | 2 | 1 |
+| 4. Teleport items | 18 | 17 | 16 | 15 | 15 |
 
 1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
 2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
-3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
+3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled and Ring of shadows in elite, and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
 Combat gear is chosen separately, by its kill times. See [Fights](#fights).
@@ -421,7 +421,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
-| Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
+| Elite  | Quetzal whistle | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
 
 **Items for a step**
 
