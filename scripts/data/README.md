@@ -24,6 +24,13 @@ means you keep your normal gear on, and `suicide` means you degear first. Elite 
 Runs are measured on a map, and some only to the entrance of a dungeon, island or locked room. The ones that were timed in game or
 needed another source are in `set_by_hand.yml`, each with the reason. The [methodology page](../../docs/methodology.md) explains how.
 
+## Where the data comes from
+
+The maps and crossings are from the [Shortest Path](https://github.com/Skretzo/shortest-path) plugin (Copyright 2021, Runemoro, Skretzo and the
+Shortest Path contributors) and the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) plugin that builds on it, both under the BSD 2-Clause
+licence. Step locations are from [Clue Details](https://github.com/Zoinkwiz/clue-details), and the Hot Cold ones from
+[RuneLite](https://github.com/runelite/runelite). If you add a source, credit it here and on the [home page](../../docs/index.md#credit).
+
 ## Updating the times and routes
 
 ```
