@@ -20,3 +20,7 @@ export const isSkillCape = (uses, rules) => /cape$/.test(uses) && !rules.rewriti
 /** Whether a version can have a teleport item. Skill capes have to be listed. */
 export const canHave = (uses, version, rules) =>
   !version.without?.includes(uses) && (!isSkillCape(uses, rules) || Boolean(version.has?.includes(uses)));
+
+/** Whether you have the runes for a teleport, if it's a spell. hasItem says whether you carry an item with that name. */
+export const canCast = (key, { uses }, hasItem, rules) =>
+  uses !== "Spell" || Object.entries(rules.spell_runes).every(([rune, spells]) => !spells.includes(key) || hasItem(rune));

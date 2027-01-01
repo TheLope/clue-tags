@@ -793,6 +793,12 @@ spellbooks:
   4: [14286961, 14287000]
   3: [14287001, 14287030]
 
+# The loose rune each spell needs, besides the law, astral and elemental ones in the rune pouch. A tier that doesn't carry it can't
+# cast the spell. Aether runes count as soul runes
+spell_runes:
+  Aether rune: [SENN, CARR, RESP, SALVE, FENK, W ARDY, CEME, BARRO, APE ATOLL]
+  Blood rune: [KHAR, ANNA, CEME, BARRO, APE ATOLL]
+
 # Items that go to the same place as a spell, so the spell isn't highlighted
 spell_items:
   12780: [LASS]  # Lassar teleport tablet

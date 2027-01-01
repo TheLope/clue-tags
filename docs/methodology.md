@@ -65,7 +65,7 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **The tier already has 3 [minigame steps](#minigame-teleports)** that save more.
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
 - **The slower one passes the house pool**, in master.
-- **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
+- **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
 - **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
 - **It would mean moving the house obelisk** off 6.
 - **It lost when timed in game**, or has a door or climb the map doesn't count.
