@@ -22,6 +22,7 @@ icon: clue/master
 {%- endif %}
 - **Entrana** (`LUMBER: -entrana Cheer`): Do it after your other `-` steps. You leave with the Ring of dueling to the bank at Castle Wars, as skill and diary capes aren't allowed there{% if variant == "maxed" %}. If you still have other clues at the Crafting Guild, a Skills necklace and a brown or golden apron are faster{% endif %}
     - Jewellery is allowed, so wear the Necklace of rupture and Venator ring with the black dragonhide for the Double agent, and make the Dragon darts there. Bring at least 30 dart tips and feathers. The necklace and ring make the fight about 6 ticks faster
+- **Mos Le'Harmless cave** (`TB: island dig`): Use Protect from Melee, or the Cave horrors hit you for about 10 each time
 - **Dragontooth Island** (`+SAIL 4: gp 6 dtooth n dig` and `s dig`): Wear the Morytania legs to talk to the ghost captain. A Ghostspeak amulet also works
 - **Iceberg** (`DKS: +penguin dig`): Take off your weapon, shield and cape, or you can't wear the Clockwork suit
 - **Tzhaar gem store** (`DIA 9: Cry`): Turn off Auto Retaliate before the emote, or you throw your Toktz-xil-ul at the Double agent
