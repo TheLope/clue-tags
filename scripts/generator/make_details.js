@@ -206,7 +206,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return [...found, ...(teleport.loose ?? [])];
   }
 
-  const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
+  const cost = (option) => option.ticks + (option.extraTrip && !option.teleport.usedUp ? costs.put_away : 0);
   /** What passing the house pool is worth. In most tiers, nothing. */
   const pool = (option) => (option.teleport.uses === "House" && costs.house_pool[tier]) || 0;
   /** The faster one wins, even by a tick. On an exact tie, use something in the inventory, as it needs no tab change. */

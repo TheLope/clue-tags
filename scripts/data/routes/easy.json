@@ -532,7 +532,8 @@
     "BOX B": [49, "ne", 98],
     "VARR": [58, "e", 92],
     "LUMBER": [57, "s", 115],
-    "DIGS 1 house": [54, "w", 88]
+    "DIGS 1 house": [54, "w", 88],
+    "DUEL 1": [72, "nw", 140]
   },
   "2719": {
     "SKULL": [34, "sw", 44],
@@ -1469,6 +1470,7 @@
     "RESP": [79, "n", null],
     "ROR": [79, "n", null],
     "BOX O": [73, "nw", null],
+    "DIA E": [84, "w", null],
     "ROW 3": [86, "s", null]
   },
   "12179": {

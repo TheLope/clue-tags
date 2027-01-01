@@ -60,9 +60,9 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 ### When the faster one isn't used
 
-A route that wins by only 1 tick is still used, including a minigame teleport. These are the only reasons not to:
+A route that wins by only 1 tick is still used. These are the only reasons not to:
 
-- **The tier already has 3 [minigame steps](#minigame-teleports)** that save more.
+- **It's a [minigame teleport](#minigame-teleports)** that saves less than using its cooldown costs.
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
 - **The slower one passes the house pool**, in master.
 - **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
@@ -190,17 +190,21 @@ Cooldowns and run energy depend on how fast you go. These are the clues solved p
 
 ### Minigame teleports
 
-Minigame teleports share a 20 minute cooldown, so using one can block a better one. One is used when it beats the best alternative, even by 1 tick and even one you'd bank for, with at most 3 steps per tier. If more than 3 qualify, the ones that save the most are used.
+Minigame teleports share a 20 minute cooldown, so using one can block a better one. A step uses one if it saves more than that costs: the ticks that the other minigame steps would save on average while you wait. This is for doing one tier back to back, at the [pace](#pace) above:
 
-This is how often the cooldown gets in the way when doing one tier back to back, at the [pace](#pace) above:
+| Tier   | Steps | The cooldown costs | Least that a step saves | Best step left out | Chance of another during the cooldown |
+| ------ | ----- | ------------------ | ----------------------- | ------------------ | ------------------------------------- |
+| Easy   | 3 | 4.4 ticks | 7 ticks | 4 ticks | 67% |
+| Medium | 2 | 2.9 ticks | 8 ticks | None | 40% |
+| Hard   | 3 | 5.2 ticks | 7 ticks | 4 ticks | 45% |
+| Elite  | 3 | 3.7 ticks | 4 ticks | None | 48% |
+| Master | 3 | 2.7 ticks | 4 ticks | None | 16% |
 
-| Tier   | Steps | Chance of another during the cooldown | Clues between blocked steps |
-| ------ | ----- | ------------------------------------- | --------------------------- |
-| Easy   | 3 | 67% | 35 |
-| Medium | 2 | 40% | 62 |
-| Hard   | 3 | 45% | 33 |
-| Elite  | 3 | 48% | 19 |
-| Master | 3 | 16% | 131 |
+**Your pace matters more than how many clues you do in a day.** The slower you go, the fewer steps the cooldown blocks, so the less it costs:
+
+- **Easy:** the Rat Pits are also worth it for 3495 if you do fewer than about 50 clues per hour, or stop after about 10 clues at a time. That saves at most 2 minutes over a green log at the pace above
+- **Hard:** nothing changes unless you do fewer than about 15 clues per hour
+- **Elite:** if you do more than about 17 clues per hour, 12086 isn't worth it any more, by less than a minute over a green log
 
 ??? note "What each step is worth"
 
@@ -216,14 +220,14 @@ This is how often the cooldown gets in the way when doing one tier back to back,
     | Hard   | 19890 | Drunken Dwarf        | 21 | 17 min |
     | Hard   | 3568  | Hamid                | 14 | 9 min |
     | Hard   | 2778  | Gerrant              | 7  | 2 min |
-    | Elite  | 12157 | Dominic              | 8  | 14 min |
-    | Elite  | 12086 | Island               | 4  | 5 min |
-    | Elite  | 25498 | Isle of Souls        | 4  | 5 min |
-    | Master | 519   | Island               | 4  | 9 min |
-    | Master | 686   | Isle of Souls mine   | 4  | 2 min |
-    | Master | 724   | Lakes                | 4  | 2 min |
+    | Elite  | 25498 | Isle of Souls        | 16 | 30 min |
+    | Elite  | 12157 | Dominic              | 8  | 11 min |
+    | Elite  | 12086 | Island               | 4  | 1 min |
+    | Master | 686   | Isle of Souls mine   | 103 | 50 min |
+    | Master | 519   | Island               | 4  | 4 min |
+    | Master | 724   | Lakes                | 4  | 1 min |
 
-    None of them lose time, even if you're 25% faster. The closest are easy's fish crate, Dominic in medium, Gerrant, and master's Isle of Souls mine and Mos Le'Harmless lakes, so skip those if you'd rather keep the cooldown for something else.
+    The alternative for both islands by Mos Le'Harmless is banking for rum, which also takes you to Trouble Brewing. If you'd rather keep the cooldown for something else, skip the ones with the lowest net gain.
 
 ### Max cape Hunter teleports
 
@@ -461,12 +465,12 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 
 | Tier   | ID    | Tag | Ticks | Looks faster | Ticks | Why it's kept |
 | ------ | ----- | --- | ----- | ------------ | ----- | ------------- |
-| Easy   | 3495  | `MAX B: e up chest` | 43 | Rat Pits minigame | 39 | Easy already has 3 minigame steps, and they save more |
-| Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
+| Easy   | 3495  | `MAX B: e up chest` | 43 | Rat Pits minigame | 39 | Using the minigame cooldown costs 4.4 ticks |
+| Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Using the minigame cooldown costs 4.4 ticks |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
-| Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
+| Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Using the minigame cooldown costs 5.2 ticks |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
-| Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
+| Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Using the minigame cooldown costs 5.2 ticks |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
 | Master | 713   | `BOX Q: mill pond dig` | 44 | Achievement diary cape, Twiggy O'Korn | 43 | It passes the house pool |
 
@@ -486,7 +490,6 @@ These don't follow the rules yet. Each one is fixed by a gear change that's stil
 
 These aren't calculated, so they come down to what most people would rather have:
 
-- 3 minigame steps per tier. With 4, easy and hard would gain steps that save 4 ticks each
 - The 2 ticks that a new teleport item has to save on a step, and each item you bring instead of using a STASH unit. With 1, four steps would change: `XER 3: sw dig`, both `DIGS 2: zip dig` and `FISH: +shadow dig`. With 3, none would
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping similar items together, even if one is then in a different spot than in another tier
@@ -515,7 +518,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Setup pages that don't match their bank tag
 - Teleports that don't match the highlighted item or menu
 - A setup that gains or loses a free slot
-- More than 3 minigame steps in a tier, or another step where one would save more
+- Minigame steps that save less than the cooldown costs, or steps that should use one
 - Boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Upstairs steps that don't say `up`, `top` or `climb`

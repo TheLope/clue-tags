@@ -293,6 +293,7 @@
   "DURA": {"name": "Karamja gloves: Duradel", "ticks": 4, "uses": "Karamja gloves", "lands": [[2869, 2982, 1]]},
   "ECTO": {"name": "Ectophial", "ticks": 4, "uses": "Ectophial", "lands": [[3660, 3522, 0]]},
   "MYTH": {"name": "Mythical cape", "ticks": 4, "uses": "Mythical cape", "lands": [[2457, 2850, 0]]},
+  "RUM": {"name": "Rum: Trouble Brewing", "ticks": 15, "uses": "Rum", "usedUp": true, "lands": [[3801, 3015, 0]]},
   "CHRON": {"name": "Chronicle", "ticks": 4, "uses": "Chronicle", "lands": [[3200, 3355, 0]]},
   "GVS": {"name": "Goblin village sphere", "ticks": 4, "uses": "Goblin village sphere", "lands": [[2956, 3505, 0]]},
   "DORG": {"name": "Dorgesh-kaan sphere", "ticks": 4, "uses": "Dorgesh-kaan sphere", "lands": [[2703, 5350, 0]]},
