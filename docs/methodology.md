@@ -55,7 +55,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to the one that's faster on average, if a teleport can land you on different tiles. If that's even too, they go to an item in the inventory over a spell or worn item, as it needs no tab change.
-- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool, as Special Attack and Hitpoints run down more there.
+- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool. Master needs about 1.2 separate trips to the pool per clue, or 1 in every 6 steps, and passing it saves about 6 ticks of such a trip. That makes it worth about 1 tick.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 
 ### When the faster one isn't used
@@ -118,6 +118,7 @@ Measured in game, including any menus:
 - **Another layout** can be a few ticks slower, if something is further from the portal.
 - **The combined spirit tree and fairy ring** has no favourites menu. With a separate fairy ring, a favourite with a hotkey should take 15 ticks, the same as the last destination.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
+- **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick either way would change 4 tags.
 
 ### Running
 
