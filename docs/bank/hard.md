@@ -38,6 +38,7 @@ icon: clue/hard
 
 ### Gear
 - **Crimson kisten** (with Zeal) > Dragon claws
+- **Lightbearer**: Faster, but not worth the risk. Wearing it between fights and swapping to the Ultor ring for them saves about 1.1 ticks per clue, but it would be your 5th most valuable item, so a PKer always takes it
 - **Lower risk options**:
     - **Amulet of strength and Ferocious gloves** instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, which saves the Ferocious gloves instead. The kisten's max hit is the same
     - **Dragon boots** instead of the Aranea boots. They have the same Strength bonus, but you'll need to cut the web in {% if variant == "unmaxed" %}`CON 9: climb dungeon`{% else %}`MAX I: climb dungeon`{% endif %}
