@@ -56,7 +56,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to the one that's faster on average, if a teleport can land you on different tiles. If that's even too, they go to an item in the inventory over a spell or worn item, as it needs no tab change.
 - **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool. Master needs about 1.2 separate trips to the pool per clue, or 1 in every 6 steps, and passing it saves about 6 ticks of such a trip. That makes it worth about 1 tick.
-- **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
+- **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap. With the items each tier carries, that gives the fastest routes in all of them: 2 ticks per clue faster than the next best spellbook in easy, 5 in medium, 4 in hard, 7 in elite and 1 in master.
 
 ### When the faster one isn't used
 
@@ -135,6 +135,7 @@ Most runs are measured on a map, so they can be a few ticks out. Where it was cl
 - NPCs are averaged over where they wander, and monsters use the closest spawn
 - No coins are carried, so routes with a fare aren't used unless the tag says to bank for it
 - Dungeons and islands are measured all the way where the map allows it. Otherwise it's to the entrance, as the rest of the way is usually the same. Minecart rides are timed at 6 ticks, from clicking the cart until you can run
+- Four crossings use a map plugin's time, as nobody has timed them: the mushtree on Fossil Island, the boat to Dragontooth Island, the rope swing to Moss Giant Island and the ladder out of the Ape Atoll dungeon. A few ticks more wouldn't change a tag
 - What the map gets wrong or doesn't have, such as slow shortcuts and missing ladders, is [set by hand](https://github.com/TheLope/clue-tags/blob/master/scripts/data/set_by_hand.yml) with the reason
 - The maps come from the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) and [Shortest Path](https://github.com/Skretzo/shortest-path) plugins, and the step locations from Clue Details. The Clue Scroll plugin has 96% of the easy to elite steps within 3 tiles of those, and using its locations instead doesn't change any teleport. Clue Details only has where Sherlock stands, so the spots for his tasks come from the OSRS Wiki and [lists of the game's objects and NPCs](https://github.com/mejrs/data_osrs)
 
@@ -238,7 +239,7 @@ It's counted as 28 ticks: 24 from the OSRS Wiki, plus 4 for the Spellbook Swap.
 
 ### Boats
 
-You can have 5 boats, so the 5 that save the most are used. A boat for a single tier is only worth moving if the trip takes less time than it saves.
+You can have 5 boats, so the 5 that save the most are used. That's one set for easy to elite, counting as many clues of each tier, and one for master. A boat for a single tier is only worth moving if the trip takes less time than it saves.
 
 ## Choosing a setup
 
@@ -249,7 +250,7 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 - **Runes in the pouch** aren't in the bank tag, as the setup on the page shows them.
 - **Items for the same step** go one above the other in the bank tag, or in a block if there are more.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks, or as free if the step has you taking something out anyway. That doesn't help with Falo, as you only find out what he wants once you're there.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks, which decides nothing, as 1 or 3 gives the same tags and setups. It's free if the step has you taking something out anyway. That doesn't help with Falo, as you only find out what he wants once you're there.
 - **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
 - **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 
@@ -301,7 +302,7 @@ You run out of room when items left over from a bank step take up slots at an em
 
 | Tier   | 5th free slot saves | Weakest teleport item saves |
 | ------ | ------------------- | --------------------------- |
-| Easy   | 0    | 0.16 |
+| Easy   | 0    | 0.14 |
 | Medium | 0    | 0.29 |
 | Hard   | 0.11 | 0.38, for the next item that would go there |
 | Elite  | 0.10 | 0.48 |
@@ -323,7 +324,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Tier   | Potion saves | Weakest item saves | Carried |
 | ------ | ------------ | ------------------ | ------- |
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
-| Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.16 | Yes, but it's the first to drop |
+| Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.14 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.54 | No |
 | Elite  | 0.3 | 0.48 | No |
@@ -467,13 +468,26 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
 | Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
-| Master | 713   | `BOX Q: mill pond dig` | 46 | Achievement diary cape, Twiggy O'Korn | 45 | It passes the house pool |
+| Master | 713   | `BOX Q: mill pond dig` | 44 | Achievement diary cape, Twiggy O'Korn | 43 | It passes the house pool |
+
+### Waiting for a gear change
+
+These don't follow the rules yet. Each one is fixed by a gear change that's still open for feedback:
+
+| Tier | What's different | Fixed in |
+| ---- | ---------------- | -------- |
+| Medium | The Steel key ring is carried, and a Digsite pendant would save about 0.1 ticks per clue more | [#177](https://github.com/TheLope/clue-tags/pull/177) |
+| Hard | Unmaxed puts the Hunter cape in the 5th free slot, and nothing else is compared | [#168](https://github.com/TheLope/clue-tags/pull/168) |
+| Master | `+PHAR 3: smoke dig` takes 56 ticks, and `CAMU 2` would take 51. The Camulet isn't in the bank tag yet | [#170](https://github.com/TheLope/clue-tags/pull/170) |
+| Master | Unmaxed keeps the same setup as maxed, without comparing the items | [#170](https://github.com/TheLope/clue-tags/pull/170) |
+| Master | `DIA E: -death Flap` and `DIA E: -soul Spin` use the Webweaver bow outside the Wilderness, where it loses its bonus | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 
 ### Preferences
 
 These aren't calculated, so they come down to what most people would rather have:
 
-- 3 minigame steps per tier
+- 3 minigame steps per tier. With 4, easy and hard would gain steps that save 4 ticks each
+- The 2 ticks that a new teleport item has to save on a step, and each item you bring instead of using a STASH unit. With 1, four steps would change: `XER 3: sw dig`, both `DIGS 2: zip dig` and `FISH: +shadow dig`. With 3, none would
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
 - Keeping similar items together, even if one is then in a different spot than in another tier
 - Which places are well known enough not to need a direction
