@@ -217,6 +217,6 @@ spots:
 
 # Routes, like in the routes folder: [run in ticks, way to start running, tiles away]. Wilderness routes also say risk or suicide
 routes:
-  - why: The way goes past aberrant spectres, so it needs a bank trip for a Slayer helmet
+  - why: The way goes past aberrant spectres, so it needs a bank trip for a Slayer helmet. 17 ticks on the map, and 10 for the trip
     steps:
       19801: {SLAY 2: [27, nw, 21]}
