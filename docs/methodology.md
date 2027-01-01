@@ -477,7 +477,6 @@ These don't follow the rules yet. Each one is fixed by a gear change that's stil
 | Tier | What's different | Fixed in |
 | ---- | ---------------- | -------- |
 | Medium | The Steel key ring is carried, and a Digsite pendant would save about 0.1 ticks per clue more | [#177](https://github.com/TheLope/clue-tags/pull/177) |
-| Hard | Unmaxed puts the Hunter cape in the 5th free slot, and nothing else is compared | [#168](https://github.com/TheLope/clue-tags/pull/168) |
 | Master | `+PHAR 3: smoke dig` takes 56 ticks, and `CAMU 2` would take 51. The Camulet isn't in the bank tag yet | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 | Master | Unmaxed keeps the same setup as maxed, without comparing the items | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 | Master | `DIA E: -death Flap` and `DIA E: -soul Spin` use the Webweaver bow outside the Wilderness, where it loses its bonus | [#170](https://github.com/TheLope/clue-tags/pull/170) |
