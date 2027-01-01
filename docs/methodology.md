@@ -74,7 +74,7 @@ The tags that lose on the map because of this are listed under [Tags that look s
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
-- **A teleport tablet is free on a step that banks anyway**, and skips the Spellbook Swap. That's why `1 VARR: +ZGS Angry` beats the diary cape by 4 ticks. With the spell, they tie.
+- **A teleport tablet is free on a step that banks anyway**, and skips the Spellbook Swap. That's why `1 VARR: +ZGS Angry` beats the diary cape by 3 ticks. With the spell, they tie.
 - **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
 - **`-` steps start next to a bank**, as you degear there first. So there's no bank trip to count, and anything in the bank is free to use. That's why the Entrana steps use the balloon from the Lumberyard, which is 6 to 7 ticks faster than from the Crafting Guild teleport.

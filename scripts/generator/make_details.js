@@ -193,7 +193,7 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
       const extraTrip = banks && !forStep;
       // The same goes for a tablet, which skips the Spellbook Swap
       const tablet = time.swapped && forStep && Object.values(rules.swap_tablets).some((spells) => spells.includes(key));
-      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0) - (tablet ? costs.spellbook_swap : 0);
+      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0) + (tablet ? costs.tablet - teleport.ticks - costs.spellbook_swap : 0);
       const needsTab = teleport.uses === "Spell" || teleport.uses === "Minigame" || itemIds.some((item) => worn.has(item));
       return [{ key, teleport, itemIds, direction, distance, suicide, swapped: time.swapped, banks, extraTrip, needsTab, ticks }];
     }).sort((a, b) => a.ticks - b.ticks);
