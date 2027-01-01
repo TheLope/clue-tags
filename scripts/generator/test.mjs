@@ -88,6 +88,19 @@ for (const tier of tiers) {
   }
 }
 
+// The same with items that aren't in the tier's bank tag yet. They have to save a bit more to be added
+for (const tier of tiers) {
+  const { all, carried } = readBank(data.bankTags[tier], rules.carried_slots[tier]);
+  const isNew = ({ items = [] }) => !items.flat().some((item) => all.has(item));
+  const newItems = new Set(Object.values(teleports).filter(isNew).flatMap(({ items = [] }) => items.flat()));
+  const { betterTeleport } = detailsFor(tier, { has: ["Max cape"] }, { all: new Set([...all, ...newItems]), carried }, data);
+  for (const tag of tags[tier]) {
+    const better = betterTeleport(tag);
+    if (!better || tag.id in rules.slower_on_purpose || better.saves < rules.costs.new_item) continue;
+    if (better.best.itemIds.some((item) => newItems.has(item))) report("an item that isn't in the bank tag looks faster", `${tier} ${tag.id}: ${tag.text} would save ${better.saves} ticks with ${better.best.key}`);
+  }
+}
+
 // Minigame teleports share a cooldown, so each tier only uses them for the steps where they save the most
 for (const tier of tiers) {
   const { savings } = detailsForMaxed(tier);
