@@ -237,6 +237,7 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 - **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
 - **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
+- **Runes in the pouch** aren't in the bank tag, as the setup on the page shows them.
 - **Items for the same step** go one above the other in the bank tag.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
 - **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
