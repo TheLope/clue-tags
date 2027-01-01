@@ -116,6 +116,7 @@ costs:
   bank_trip: 10
   put_away: 1  # Putting a teleport item back later, if you only banked for that
   spellbook_swap: 4
+  tablet: 5  # A teleport tablet, for when it replaces a Spellbook Swap
   house_pool: {master: 1}  # What passing the house pool is worth, as Special Attack and Hitpoints run down more there. It wins a tie too
   new_item: 2  # What an item has to save on a step to be added to a tier's bank tag
 
