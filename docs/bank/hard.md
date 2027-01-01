@@ -20,7 +20,7 @@ icon: clue/hard
         - 50% Special Attack for Zamorak wizard
 - **Book of the Dead**: Only used for the dig at the Shayziens' Wall (`BOTD 3: sw dig`), drop as needed
 - **Naked emote** (`ALQ: -naked Panic`): Bank what you're wearing first, but bring your fight gear in your inventory, as a Double agent attacks after the emote
-- **Entrana** (`LUMBER: -entrana`): Do it after your other `-` steps. You leave with the Ring of dueling to the bank at Castle Wars, as capes aren't allowed there{% if variant == "maxed" %}. If you still have other clues at the Crafting Guild, a Skills necklace and a brown or golden apron are faster{% endif %}
+- **Entrana** (`LUMBER: -entrana`): Do it after your other `-` steps. You leave with the Ring of dueling to the bank at Castle Wars, as skill and diary capes aren't allowed there{% if variant == "maxed" %}. If you still have other clues at the Crafting Guild, a Skills necklace and a brown or golden apron are faster{% endif %}
 - **Elemental Workshop** (`1 SEER: sw bookcase`): Search the bookcase in the house for a Battered key, then use it on the workshop's wall. It also gives you a Slashed book if you don't have one, so keep 2 slots free
 - **Run energy**: When you're low, cast Vile Vigour with a Spellbook Swap. It turns prayer into run energy, and you can cast it while running
 - To reduce inventory space, remove items in this order:
