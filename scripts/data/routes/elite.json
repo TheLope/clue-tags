@@ -350,8 +350,8 @@
     "ROR": [42, "nw", null],
     "TREE 3": [39, "n", 44],
     "GLORY 1": [49, "s", null],
-    "PADD": [51, "s", null],
     "RATS 1": [34, "se", 41],
+    "PADD": [51, "s", null],
     "BOX O": [49, "s", null],
     "DIA E": [61, "sw", null]
   },
@@ -408,8 +408,8 @@
     "COMB 3": [9, "e", 7],
     "BOX C": [9, "e", 7],
     "GLORY 1": [41, "nw", 33],
-    "LASS tablet": [41, "e", 54],
     "LASS": [41, "e", 54],
+    "LASS tablet": [41, "e", 54],
     "SKULL": [46, "nw", 68],
     "BOX O": [41, "nw", 33],
     "DIA E": [52, "sw", 72],
@@ -431,8 +431,8 @@
     "DIA C": [41, "nw", 74],
     "SALVE": [49, "n", 77],
     "CKS": [44, "n", 72],
-    "KHAR tablet": [58, "nw", 97],
-    "KHAR": [58, "nw", 97]
+    "KHAR": [58, "nw", 97],
+    "KHAR tablet": [58, "nw", 97]
   },
   "12081": {
     "TROL": [2, null, 4],
@@ -643,8 +643,8 @@
     "FENK": [55, "ne", 65],
     "ECTO": [59, "nw", 71],
     "ALQ": [50, "n", 69],
-    "KHAR tablet": [94, "n", 142],
-    "KHAR": [94, "n", 142]
+    "KHAR": [94, "n", 142],
+    "KHAR tablet": [94, "n", 142]
   },
   "12109": {
     "MAX 7": [49, "e", 95, "suicide"],
@@ -654,9 +654,9 @@
     "GAME 3": [86, null, null, "suicide"],
     "OBEL 6": [76, "sw", 123, "suicide"],
     "REV 2": [88, "ne", 176, "suicide"],
+    "CARR": [90, "nw", 178, "suicide"],
     "CARR tablet": [90, "nw", 178, "suicide"],
     "W CRAB": [90, "w", 147, "suicide"],
-    "CARR": [90, "nw", 178, "suicide"],
     "BOX 7": [86, null, null, "suicide"]
   },
   "12110": {
@@ -945,8 +945,8 @@
     "DIA C": [40, "n", 79],
     "FENK": [48, "w", 90],
     "SALVE": [49, "n", 100],
-    "KHAR tablet": [55, "n", 90],
     "KHAR": [55, "n", 90],
+    "KHAR tablet": [55, "n", 90],
     "CKS": [44, "n", 88],
     "BKR": [71, "nw", 126],
     "ALQ": [74, "nw", 149],
@@ -1100,8 +1100,8 @@
     "TREE 3": [52, "ne", 95]
   },
   "12155": {
-    "KHAR tablet": [16, "n", 30],
     "KHAR": [16, "n", 30],
+    "KHAR tablet": [16, "n", 30],
     "DIA C": [23, "e", 42],
     "FENK": [31, "sw", 55],
     "SALVE": [39, "ne", 78],
@@ -1324,8 +1324,8 @@
   },
   "19799": {
     "REV 1": [6, "sw", 16, "suicide"],
-    "CARR tablet": [16, "nw", 30, "suicide"],
     "CARR": [16, "nw", 30, "suicide"],
+    "CARR tablet": [16, "nw", 30, "suicide"],
     "MAX 7": [24, "nw", 54, "suicide"],
     "HUNT 2": [24, "nw", 54, "suicide"],
     "BURN 3": [27, "se", 59, "suicide"],
@@ -1494,8 +1494,8 @@
     "DIGS 1 house": [56, "e", null],
     "DIGS": [74, "n", null],
     "LUMBER": [82, "s", null],
-    "VM": [83, "nw", 154],
-    "ROTE 3": [84, "se", null]
+    "ROTE 3": [84, "se", null],
+    "VM": [83, "nw", 154]
   },
   "21525": {
     "VM": [3, null, 6]
@@ -1535,8 +1535,8 @@
     "MAX 7": [47, "w", 100, "risk"],
     "HUNT 2": [47, "w", 100, "risk"],
     "BURN 2": [47, "e", 86, "risk"],
-    "CARR tablet": [54, "nw", 128, "risk"],
     "CARR": [54, "nw", 128, "risk"],
+    "CARR tablet": [54, "nw", 128, "risk"],
     "REV 1": [57, "sw", 123, "suicide"]
   },
   "23147": {

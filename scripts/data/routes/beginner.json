@@ -77,8 +77,8 @@
     "BOX G": [51, "e", 105],
     "ENTRANA": [50, "se", 243],
     "DIA 2": [62, "n", 303],
-    "MANOR": [65, "s", 131],
     "MAX K Rimmington": [63, "e", 122],
+    "MANOR": [65, "s", 131],
     "PASS 1": [68, "n", 112],
     "ROW 3": [70, "s", 130]
   },
@@ -265,8 +265,8 @@
     "DUEL 1": [31, "nw", 60],
     "BOX 1": [31, "nw", 60],
     "DIA B": [50, "ne", 94],
-    "SENN tablet": [52, "sw", 49],
     "SENN": [52, "sw", 49],
+    "SENN tablet": [52, "sw", 49],
     "LUMB": [57, "e", 107]
   },
   "20": {
@@ -292,8 +292,8 @@
     "BOX L": [59, "s", 117]
   },
   "22": {
-    "SENN tablet": [26, "w", 48],
     "SENN": [26, "w", 48],
+    "SENN tablet": [26, "w", 48],
     "CHRON": [45, "e", 92],
     "DIGS": [45, "w", 52],
     "ROTE 3": [47, "s", 94],
@@ -333,9 +333,9 @@
     "EXPL": [73, "n", 107],
     "BOX C": [66, "s", 92],
     "BOX H": [67, "w", 109],
-    "LASS tablet": [76, "e", 82],
     "LASS": [76, "e", 82],
     "RESP": [77, "n", 88],
+    "LASS tablet": [76, "e", 82],
     "ROR": [77, "n", 88]
   },
   "25": {
@@ -485,16 +485,16 @@
     "BOX Q": [17, "n", 34],
     "DIA G": [29, "ne", 60],
     "EXPL": [39, "s", 69],
-    "MANOR": [44, "s", 70],
     "TREE 7": [36, "e", 67],
+    "MANOR": [44, "s", 70],
     "MAX K Land's End": [50, "w", null],
     "PASS 1": [53, "n", 103],
     "MAX K Port Piscarilius": [59, "w", null],
     "CHRON": [67, "sw", 108]
   },
   "36": {
-    "LASS tablet": [1, null, 6],
     "LASS": [1, null, 6],
+    "LASS tablet": [1, null, 6],
     "COMB 3": [31, "s", 47],
     "NEX MIND": [25, "se", 45],
     "BOX C": [31, "s", 47],
@@ -515,8 +515,8 @@
   "38": {
     "ROTE 4": [16, "ne", 38],
     "DUEL 1": [40, "nw", 80],
-    "SENN tablet": [41, "sw", 27],
     "SENN": [41, "sw", 27],
+    "SENN tablet": [41, "sw", 27],
     "BOX 1": [40, "nw", 80],
     "MTA": [32, "s", 36],
     "DIA B": [59, "ne", 132]
