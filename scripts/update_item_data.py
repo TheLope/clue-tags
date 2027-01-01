@@ -19,8 +19,8 @@ import urllib.request
 
 import generate_unmaxed
 from lib.item_data import ICONS, NAMES_FILE, ICON_IDS_FILE, missing_items, needed_items, read_json
+from lib.shared import HEADERS
 
-HEADERS = {"User-Agent": "clue-tags item data (https://github.com/TheLope/clue-tags)"}
 # The most rows the wiki gives at once
 PAGE = 5000
 PAUSE = 1
