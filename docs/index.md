@@ -36,7 +36,6 @@ Thank you to everyone whose work these tags are built on:
 | Hot Cold areas, emote items, enemies, and the ids of items and buttons | [RuneLite](https://github.com/runelite/runelite) |
 | Where objects and NPCs are, for Sherlock's tasks | [mejrs](https://github.com/mejrs/data_osrs) |
 | Kill times | The [OSRS Wiki DPS calculator](https://github.com/weirdgloop/osrs-dps-calc) |
-| How often master's types of step come up | [Mod Ash](https://x.com/JagexAsh/status/1791072390098657427) |
 | The idea for the bank view | [BankLayoutViewer](https://github.com/JZomDev/BankLayoutViewer) |
 | The site itself | [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) |
 
