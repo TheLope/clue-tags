@@ -10,7 +10,7 @@ hard:
     legs: Morytania legs 4
     shield: Book of the Dead
     gloves: Barrows gloves
-    boots: Dragon boots
+    boots: Aranea boots
     ring: Ultor ring
   inventory:
   - [Clue scroll (hard), Achievement diary cape (t), Ardougne cloak 4, Pharaoh's sceptre]
@@ -19,7 +19,7 @@ hard:
   - [Ring of dueling, Ring of wealth, Combat bracelet, Karamja gloves 4]
   - [Crimson kisten, Divine super combat potion(4), Divine rune pouch, Blood rune/1025]
   - [~, ~, Camulet, Aether rune/1025]
-  - [~, ~, ~, Pendant of Ates]
+  - [~, ~, Pendant of Ates, Death rune/1025]
   spellbook:
   - Lunar spellbook
   - Spellbook Swap

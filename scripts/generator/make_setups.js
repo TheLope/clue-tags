@@ -57,11 +57,6 @@ export function makeBank(text, tier, version, chain, extras, rules) {
     for (const [slot, item] of slots) if (item === items.max_cape) made.set(slot, isCarried(slot, carried) ? homeCape(version, rules) : items.diary_cape);
   }
   for (const [from, to] of swapsIn(chain)) {
-    // Temporary, until #168: with no first item, the new one goes in the last free slot of the setup
-    if (!from) {
-      made.set(carried.also.find((free) => !slots.has(free)), idOf(to));
-      continue;
-    }
     const slot = [...slots.keys()].sort((a, b) => a - b).find((s) => isCarried(s, carried) && slots.get(s) === idOf(from));
     if (slot === undefined) fail(`${from} isn't in the setup, so ${to} can't take its place`);
     made.set(slot, idOf(to));
@@ -84,12 +79,6 @@ export function makeBank(text, tier, version, chain, extras, rules) {
 export function makeSetup(text, tier, version, chain, rules) {
   const swaps = new Map(swapsIn(chain));
   if (!hasMaxCape(version)) swaps.set(nameOf(rules.items.max_cape, rules), nameOf(homeCape(version, rules), rules));
-  // Temporary, until #168
-  const fillsSlot = chain[0] === null;
-  if (fillsSlot) {
-    text = text.replace(/~(?=[^~]*$)/, chain[1]);
-    swaps.delete(null);
-  }
   const { inventory } = readSetup(text);
   const missing = [...swaps.keys()].filter((name) => !inventory.includes(name));
   if (missing.length) throw new RulesError(`${tier} setup page: ${missing.join(" and ")} isn't in the inventory, so nothing can take its place`);

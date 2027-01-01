@@ -264,8 +264,8 @@ The 28 slots are filled in this order:
 
 | Slots | Easy | Medium | Hard | Elite | Master |
 | ----- | ---- | ------ | ---- | ----- | ------ |
-| 1. Left free | 4 | 4 | 5 | 4 | 4 |
-| 2. Fixed items | 5 | 6 | 7 | 7 | 8 |
+| 1. Left free | 4 | 4 | 4 | 4 | 4 |
+| 2. Fixed items | 5 | 6 | 8 | 7 | 8 |
 | 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
 | 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
 
@@ -308,7 +308,7 @@ You run out of room when items left over from a bank step take up slots at an em
 | ------ | ------------------- | --------------------------- |
 | Easy   | 0    | 0.14 |
 | Medium | 0    | 0.29 |
-| Hard   | 0.11 | 0.38, for the next item that would go there |
+| Hard   | 0.11 | 0.49 |
 | Elite  | 0.10 | 0.48 |
 | Master | 0.8  | 0.70 |
 
@@ -330,7 +330,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Beginner | Nothing at 60 clues per hour, or about 0.3 at 100 | 0.31 | Yes, as there are empty slots |
 | Easy   | Nothing until the Explorer's ring runs out, then about 0.5 | 0.14 | Yes, but it's the first to drop |
 | Medium | 0.7 | 0.29 | Yes |
-| Hard   | 0.2 | 0.49 | No |
+| Hard   | 0.3 | 0.49 | No |
 | Elite  | 0.3 | 0.48 | No |
 | Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
 
@@ -342,7 +342,7 @@ It assumes:
 - Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
 - Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
-- Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 1.2 per master, from the [fight](#fights) simulations
+- Separate pool trips for Special Attack refill your energy too. That's about 0.6 per hard clue and 1.2 per master, from the [fight](#fights) simulations
 
 ### Fights
 
@@ -420,7 +420,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | ------ | ------------- | --------------- | --- |
 | Easy   | Kharyrll teleport | Sailors' amulet | It replaces `MAX 9`, which saves 2 ticks more over the 2 steps that change |
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
-| Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
+| Hard   | Ring of dueling | Hunter cape | It saves more, and the ring is the least used item |
 | Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
 
 **Items for a step**
@@ -481,7 +481,6 @@ These don't follow the rules yet. Each one is fixed by a gear change that's stil
 | Tier | What's different | Fixed in |
 | ---- | ---------------- | -------- |
 | Medium | The Steel key ring is carried, and a Digsite pendant would save about 0.1 ticks per clue more | [#177](https://github.com/TheLope/clue-tags/pull/177) |
-| Hard | Unmaxed puts the Hunter cape in the 5th free slot, and nothing else is compared | [#168](https://github.com/TheLope/clue-tags/pull/168) |
 | Master | `+PHAR 3: smoke dig` takes 56 ticks, and `CAMU 2` would take 51. The Camulet isn't in the bank tag yet | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 | Master | Unmaxed keeps the same setup as maxed, without comparing the items | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 | Master | `DIA E: -death Flap` and `DIA E: -soul Spin` use the Webweaver bow outside the Wilderness, where it loses its bonus | [#170](https://github.com/TheLope/clue-tags/pull/170) |
