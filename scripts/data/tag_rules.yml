@@ -177,7 +177,7 @@ step_needs:
   423: [2347, 13354]  # Hammer, Lovakite bar
   424: [23680]  # Crystal pickaxe
   12076: [4657, 28327]  # Ring of visibility, Ring of shadows
-  12085: [995]  # Coins
+  12085: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
   12095: [13111]  # Wilderness sword 4
   12101: [13111]  # Wilderness sword 4
   12134: [13111]  # Wilderness sword 4
@@ -255,8 +255,8 @@ step_needs:
   639: [5952, 12934]  # Antidote++(4), Zulrah's scales
   642: [2363, 25644]  # Runite bar, Imcando hammer
   709: [1351, 6313]  # Bronze axe, Opal machete
-  726: [995]  # Coins
-  727: [995]  # Coins
+  726: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
+  727: [995, 13115]  # Coins, Morytania legs 4 to talk to the ghost captain
   741: [995]  # Coins
   752: [13111]  # Wilderness sword 4
   779: [32017]  # Dragon keel parts
