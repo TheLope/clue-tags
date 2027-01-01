@@ -80,7 +80,7 @@ The tags that lose on the map because of this are listed under [Tags that look s
 - **`-` steps start next to a bank**, as you degear there first. So there's no bank trip to count, and anything in the bank is free to use. That's why the Entrana steps use the balloon from the Lumberyard, which is 6 to 7 ticks faster than from the Crafting Guild teleport.
 - **Entrana steps go last.** Skill and diary capes aren't allowed there, so you leave with a Ring of dueling to the bank at Castle Wars, which takes 8 ticks. If you still have other clues at the Crafting Guild to get to, you need another 9 ticks to go there. A Skills necklace and an apron take 12 to its bank, so the ring is only better if you need the Crafting Guild next less than 4 times in 9. Straight after your last `-` step that's about 1 in 5, when it also finishes the clue. With more `-` steps left it's about 9 in 10 for hard.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
-- **An item that isn't in a tier's bank tag yet** has to save at least 2 ticks on a step to be added. For 1 tick, it isn't worth another item to own, withdraw and make room for. That's why hard uses the Xeric's talisman and Digsite pendant in the house for `XER 3: sw dig` and `DIGS 2: zip dig`.
+- **A teleport item that isn't in a tier's bank tag yet** has to save at least 2 ticks on a step to be added. For 1 tick, it isn't worth another item to own, withdraw and make room for. That's why hard uses the Xeric's talisman and Digsite pendant in the house for `XER 3: sw dig` and `DIGS 2: zip dig`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. The Crafting Guild teleport lands next to a deposit box. Banking for several items has to win by more than that.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 
@@ -241,9 +241,9 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 - **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
 - **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
-- **Items for the same step** go one above the other in the bank tag.
+- **Items for the same step** go one above the other in the bank tag, or in a block if there are more.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks, or as free if the step has you taking something out anyway. That doesn't help with Falo, as you only find out what he wants once you're there.
 - **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
 - **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 

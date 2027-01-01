@@ -205,9 +205,9 @@ step_needs:
   562: [1351, 6313]  # Bronze axe, Opal machete
   565: [13111]  # Wilderness sword 4
   572: [4657, 28327]  # Ring of visibility, Ring of shadows
-  # Dragon dart tip, Feather, then Necklace of rupture, Venator ring and Divine bastion potion(1) for the fight, as jewellery is allowed
+  # Dragon dart tip, Feather, then Necklace of rupture, Venator ring, Book of Law and Divine bastion potion(1) for the fight, as jewellery and god books are allowed
   # on Entrana. Ring of dueling to leave with
-  580: [11232, 314, 33639, 28310, 24644, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
+  580: [11232, 314, 33639, 28310, 12610, 24644, 2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]
   581: [13111, 1523]  # Wilderness sword 4, Lockpick
   584: [12524, 2503, 2491]  # Black dragon mask, Black d'hide body, Black d'hide vambraces
   586: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
@@ -397,7 +397,7 @@ ranking:
         - {steps: 20, ids: [[600, 618], [779, 779]], anywhere: true}  # Falo
         - {steps: 26, ids: [[619, 644]]}  # Sherlock
         - {steps: 135, ids: [[645, 777], [780, 783]]}  # Hot Cold
-  # Ticks to grab one more item when you're already at a bank
+  # Ticks to grab an item when you're already at a bank. It's free if the step has you taking something out anyway
   grab: 2
   # Items that stay whatever they save
   always_carried:
