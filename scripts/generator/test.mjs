@@ -9,7 +9,8 @@ import { howCommon } from "./choose_setups.js";
 import { format, parse, readBank, readSetup, serialise, serialiseRoutes } from "./file_formats.js";
 import { data, makeUnmaxed, root, routesByTier, routesPath, rules, tiers, unmaxed } from "./load.mjs";
 import { betterSwaps, makeVersion, detailsFor } from "./make_version.js";
-import { nameOf } from "./rules.js";
+import { canCast, nameOf } from "./rules.js";
+import { keyOf } from "./teleports.js";
 
 const { tags, teleports } = data;
 const versions = { maxed: {}, unmaxed };
@@ -60,6 +61,17 @@ for (const [tier, items] of Object.entries(rules.ranking.not_worth_adding)) {
   const without = { ...data, rules: { ...rules, ranking: { ...rules.ranking, not_worth_adding: {} } } };
   const swaps = Object.entries({ maxed: { has: ["Max cape"] }, unmaxed }).flatMap(([name, version]) => betterSwaps(tier, version, readSetup(files[name].setups[tier]), without));
   for (const item of Object.keys(items)) if (!swaps.some(({ add }) => add === item)) report("is in not_worth_adding, but wouldn't save anything", `${tier}: ${item}`);
+}
+
+// Every spell a tag uses should have its runes in the setup
+for (const [name, { tags: made, setups }] of Object.entries({ maxed: data, unmaxed: files.unmaxed })) {
+  for (const tier of tiers) {
+    const { inventory } = readSetup(setups[tier]);
+    for (const tag of made[tier]) {
+      const key = keyOf(tag, parse(tag.text).teleport ?? "", teleports);
+      if (teleports[key] && !canCast(key, teleports[key], (rune) => inventory.includes(rune), rules)) report("uses a spell without its runes", `${name} ${tier} ${tag.id}: ${tag.text}`);
+    }
+  }
 }
 
 const detailsForMaxed = (tier) => detailsFor(tier, { has: ["Max cape"] }, readBank(data.bankTags[tier], rules.carried_slots[tier]), data);
