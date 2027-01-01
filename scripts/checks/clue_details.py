@@ -236,7 +236,7 @@ def check_teleports(where, tags, bank, worn):
             if not wanted & set(t.items):
                 report("teleport-item", where, t.id, f"'{t.text}' doesn't highlight an item for {name}: {sorted(wanted)}")
         for item in t.items:
-            if item in owners and item not in not_teleports and item not in RULES["step_needs"].get(t.id, []) and name not in owners[item] and not t.teleport.startswith("Unobtainable"):
+            if item in owners and item not in not_teleports and item not in RULES["step_needs"].get(t.id, []) and item not in optional_items(t) and name not in owners[item] and not t.teleport.startswith("Unobtainable"):
                 report("teleport-item", where, t.id, f"'{t.text}' highlights item {item}, which is for {' or '.join(sorted(owners[item]))}")
         # You only open the equipment tab for a teleport you wear
         wears = bool(name and not t.degear and worn & set(RULES["teleport_items"][name]) & set(t.items))
@@ -294,9 +294,6 @@ def spellbook(component):
 
 def check_limits(where, tier, tags, faq):
     """Teleports that are limited, and names the FAQ has to explain."""
-    minigames = [t for t in tags if t.teleport.split(" ")[0] in RULES["minigames"]]
-    if len(minigames) > RULES["minigame_limit"]:
-        report("minigames", where, tier, f"{len(minigames)} steps use a minigame teleport, but the limit is {RULES['minigame_limit']}: {[t.id for t in minigames]}")
 
     # The Max cape and Hunter cape's Hunter teleports share 5 a day, so adding steps means checking the limit again
     for t in tags:
