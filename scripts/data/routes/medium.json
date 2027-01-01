@@ -179,8 +179,8 @@
     "BOX B": [23, "sw", 27],
     "DIA D": [50, "s", 84],
     "VARR": [52, "sw", 87],
-    "MANOR": [59, "s", 70],
     "SKIL 4": [60, "s", 100],
+    "MANOR": [59, "s", 70],
     "BOX H": [60, "s", 100]
   },
   "2827": {
@@ -297,8 +297,8 @@
     "CLOAK 1": [62, "n", 103],
     "GLORY 1": [65, "s", null],
     "TREE 3": [56, "ne", 86],
-    "PADD": [67, "s", null],
     "COMB 4": [68, "s", 122],
+    "PADD": [67, "s", null],
     "BOX O": [65, "s", null],
     "DIA E": [77, "sw", null],
     "BOX D": [68, "s", 122],
@@ -438,11 +438,11 @@
     "TREE 3": [46, "e", 59],
     "MAX K Ardougne": [53, "n", 58],
     "KHAZ": [57, "nw", 105],
-    "KHAZ tablet": [57, "nw", 105],
     "RATS 1": [40, "se", 72],
+    "KHAZ tablet": [57, "nw", 105],
     "GLORY 1": [60, "s", null],
-    "PADD": [61, "s", null],
     "SKIL 1": [62, "s", 121],
+    "PADD": [61, "s", null],
     "FISH": [63, "s", 122],
     "BOX O": [60, "s", null],
     "MAX 2": [70, "se", 132],
@@ -459,11 +459,11 @@
     "TREE 3": [46, "e", 59],
     "MAX K Ardougne": [53, "n", 58],
     "KHAZ": [57, "nw", 105],
-    "KHAZ tablet": [57, "nw", 105],
     "RATS 1": [40, "se", 72],
+    "KHAZ tablet": [57, "nw", 105],
     "GLORY 1": [60, "s", null],
-    "PADD": [61, "s", null],
     "SKIL 1": [62, "s", 121],
+    "PADD": [61, "s", null],
     "FISH": [63, "s", 122],
     "BOX O": [60, "s", null],
     "MAX 2": [70, "se", 132],
@@ -528,16 +528,16 @@
     "BIQ": [64, "ne", 89]
   },
   "2851": {
-    "LASS tablet": [17, "n", 32],
     "LASS": [17, "n", 32],
+    "LASS tablet": [17, "n", 32],
     "COMB 3": [43, "s", 41],
     "NEX MIND": [35, "se", 35],
     "BOX C": [43, "s", 41],
     "SKULL": [59, "nw", 105]
   },
   "2852": {
-    "LASS tablet": [17, "n", 32],
     "LASS": [17, "n", 32],
+    "LASS tablet": [17, "n", 32],
     "COMB 3": [43, "s", 41],
     "NEX MIND": [35, "se", 35],
     "BOX C": [43, "s", 41],
@@ -600,8 +600,8 @@
     "DIA C": [19, "nw", 43],
     "SALVE": [28, "n", 55],
     "CKS": [23, "n", 45],
-    "KHAR tablet": [37, "nw", 66],
     "KHAR": [37, "nw", 66],
+    "KHAR tablet": [37, "nw", 66],
     "FENK": [53, "w", 106],
     "BKR": [50, "nw", 88],
     "DLS": [55, "w", null]
@@ -612,8 +612,8 @@
     "DIA C": [48, "sw", 97],
     "CKS": [43, "s", 84],
     "BIP": [45, "n", 67],
-    "KHAR tablet": [65, "nw", 106],
     "KHAR": [65, "nw", 106],
+    "KHAR tablet": [65, "nw", 106],
     "SLAY 2": [80, "se", 149]
   },
   "3586": {
@@ -767,8 +767,8 @@
     "NEX MIND": [67, "nw", 89]
   },
   "3609": {
-    "KHAR tablet": [17, "n", 34],
     "KHAR": [17, "n", 34],
+    "KHAR tablet": [17, "n", 34],
     "DIA C": [24, "e", 44],
     "FENK": [32, "sw", 55],
     "SALVE": [40, "ne", 80],
@@ -815,15 +815,15 @@
     "SALVE": [6, "e", 11],
     "DIA C": [11, "sw", 27],
     "CKS": [5, "s", 9],
-    "KHAR tablet": [29, "nw", 51],
     "KHAR": [29, "nw", 51],
+    "KHAR tablet": [29, "nw", 51],
     "BKR": [23, "nw", 39],
     "SLAY 2": [42, "se", 79],
     "DLS": [47, "w", null]
   },
   "3615": {
-    "KHAR tablet": [1, null, 1],
     "KHAR": [1, null, 1],
+    "KHAR tablet": [1, null, 1],
     "DIA C": [18, "e", 29],
     "SALVE": [34, "e", 62],
     "FENK": [39, "sw", 77],
@@ -838,8 +838,8 @@
     "BOX 1": [40, "ne", 60],
     "GLORY 4": [77, "ne", 131],
     "DIA B": [78, "ne", 132],
-    "SENN tablet": [78, "sw", 72],
     "SENN": [78, "sw", 72],
+    "SENN tablet": [78, "sw", 72],
     "DIA 2": [82, "n", 164],
     "LUMB": [85, "e", 150],
     "BOX R": [77, "ne", 131]
@@ -1091,13 +1091,13 @@
     "BOX H": [30, "w", 48],
     "BOX O": [30, "s", 52],
     "DIA E": [43, "sw", 83],
-    "PADD": [44, "s", null],
     "BOX C": [36, "s", 51],
+    "PADD": [44, "s", null],
     "LASS tablet": [47, "e", 75]
   },
   "7297": {
-    "SENN tablet": [21, "e", 33],
     "SENN": [21, "e", 33],
+    "SENN tablet": [21, "e", 33],
     "DIGS": [46, "s", 85],
     "DIGS 1": [65, "sw", 114]
   },
@@ -1195,8 +1195,8 @@
     "DKP": [4, "n", 9]
   },
   "7311": {
-    "LASS tablet": [3, null, 5],
     "LASS": [3, null, 5],
+    "LASS tablet": [3, null, 5],
     "COMB 3": [33, "s", 49],
     "NEX MIND": [27, "se", 44],
     "BOX C": [33, "s", 49],
@@ -1254,8 +1254,8 @@
     "MAX K Brimhaven": [75, "se", 217]
   },
   "10254": {
-    "KHAR tablet": [8, "n", 15],
     "KHAR": [8, "n", 15],
+    "KHAR tablet": [8, "n", 15],
     "DIA C": [15, "e", 29],
     "SALVE": [31, "ne", 65],
     "FENK": [33, "sw", 69],
@@ -1267,8 +1267,8 @@
   },
   "10256": {
     "FENK": [40, "nw", 64],
-    "KHAR tablet": [55, "n", 103],
     "KHAR": [55, "n", 103],
+    "KHAR tablet": [55, "n", 103],
     "DIA C": [60, "n", 105],
     "SLAY 2": [62, "e", 92],
     "SALVE": [69, "ne", 135],
@@ -1390,8 +1390,8 @@
     "DIGS 1 house": [21, "se", 35],
     "LUMBER": [47, "se", 92],
     "ROTE 3": [49, "se", 93],
-    "SENN tablet": [52, "ne", 101],
     "SENN": [52, "ne", 101],
+    "SENN tablet": [52, "ne", 101],
     "DIGS 2": [67, "n", null]
   },
   "10276": {
@@ -1504,8 +1504,8 @@
   },
   "12037": {
     "FENK": [16, "n", 31],
-    "KHAR tablet": [55, "n", 102],
     "KHAR": [55, "n", 102],
+    "KHAR tablet": [55, "n", 102],
     "ALQ": [47, "nw", 81],
     "DIA C": [63, "e", 117]
   },
@@ -1592,9 +1592,9 @@
     "DIA 1": [96, "ne", 182]
   },
   "12051": {
-    "SENN tablet": [19, "n", 39],
     "SENN": [19, "n", 39],
     "DIGS": [19, "s", 39],
+    "SENN tablet": [19, "n", 39],
     "DIGS 1": [38, "sw", 76],
     "ROTE 3": [49, "s", 96],
     "DIGS 1 house": [38, "sw", 76],
@@ -1605,8 +1605,8 @@
     "DIA C": [23, "nw", 58],
     "SALVE": [32, "n", 62],
     "CKS": [27, "n", 56],
-    "KHAR tablet": [41, "nw", 82],
     "KHAR": [41, "nw", 82],
+    "KHAR tablet": [41, "nw", 82],
     "BKR": [54, "nw", 100],
     "DLS": [59, null, null]
   },
@@ -2124,8 +2124,8 @@
     "FOUNDRY": [6, "e", 11],
     "XER 4 house": [12, "w", 204],
     "PASS 3": [31, "w", 26],
-    "PADD": [32, "e", 37],
     "PASS 2": [33, "nw", 74],
+    "PADD": [32, "e", 37],
     "OURAN": [34, "se", 40],
     "DJR": [23, "s", 41],
     "RESP": [39, "nw", null],
@@ -2218,8 +2218,8 @@
     "DIA C": [26, "w", null],
     "CKS": [18, "nw", null],
     "SLAY 2": [40, "e", null],
-    "KHAR tablet": [44, "n", null],
     "KHAR": [44, "n", null],
+    "KHAR tablet": [44, "n", null],
     "BKR": [45, "nw", null],
     "DLS": [62, null, 71]
   },
@@ -2228,8 +2228,8 @@
     "DIA C": [26, "w", null],
     "CKS": [18, "nw", null],
     "SLAY 2": [40, "e", null],
-    "KHAR tablet": [44, "n", null],
     "KHAR": [44, "n", null],
+    "KHAR tablet": [44, "n", null],
     "BKR": [45, "nw", null],
     "DLS": [62, null, 71]
   },
