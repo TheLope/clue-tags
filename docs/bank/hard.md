@@ -12,6 +12,7 @@ icon: clue/hard
     - **Significant items lost in the event of a PK death**:
         - **Master scroll book**: Only keep a small amount of teleport scrolls inside you're comfortable risking (30-50 ea)
         - **Runes in the Divine rune pouch**: Locking protects the pouch, but not the runes in it
+        - **Blood, Aether and Death runes**: The full stacks are worth more than the Aranea boots, so only bring as many as you're comfortable risking
         - **Pharaoh's sceptre** and **Aranea boots**
     - To risk less, see *Gear* below
 - Depends on Special Attack for fights
@@ -47,6 +48,7 @@ icon: clue/hard
 {%- else %}
 - **Need a 5th free slot?** Drop the Ring of dueling. It's cheap, and easy to replace the next time you bank
 {%- endif %}
+- **Steps that need all 4 slots**: `PHAR 1: Dance`, {% if variant == "unmaxed" %}`BOX 2: se Jig`{% else %}`DUEL 2: se Jig`{% endif %}, `WATSON: Salute`, `ALP: up Bow` and `GLORY 2: Salute`. Bank anything left from an earlier step first
 - Book of the Dead is only used for 1 step, so drop it as needed if you don't use thralls
 - To reduce inventory space, remove items in this order:
 {%- if variant == "maxed" %}
