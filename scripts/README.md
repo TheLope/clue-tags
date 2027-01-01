@@ -9,6 +9,7 @@ Everything directly in this folder is a command. Run them from the top of the re
 | `compare_unmaxed.py <commit>` | Lists what's different in unmaxed from a commit | On every pull request, in the `check-tags` summary |
 | `build.sh` | Builds the maxed and unmaxed sites | On every pull request, and when the site is published |
 | `changelog.py` | Writes the site's changelog | When the site is built |
+| `format_tags.py` | Tidies the Clue Details, and adds the empty lists that an export leaves out | By hand, after pasting in an export from the plugin |
 | `update_item_data.py` | Downloads item names and icons from the OSRS Wiki, for the bank tag pages | By hand, after adding an item |
 | `check_game_data.py` | Compares the tags with RuneLite and the Clue Details plugin | Once a month |
 | `measure_routes.py` | Measures how far each step is from each teleport | Once a month |

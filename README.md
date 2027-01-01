@@ -88,6 +88,9 @@ pip install pyyaml
 python scripts/check_tags.py
 ```
 
+Every tag lists its `itemIds` and `widgetIds`, even if they're empty. Importing only clears a step's old highlights if the list
+is there, and Clue Details leaves empty ones out when it exports. After pasting in an export, run `python scripts/format_tags.py`.
+
 The checks are in `scripts/checks`, in a file for the tags, the bank tags and setups, and the site.
 The rules, lookup tables and exceptions are in `scripts/data/tag_rules.yml`, which the generator uses too. If something it reports is deliberate, add an
 exception there with a reason. It will tell you when an exception isn't needed any more.
