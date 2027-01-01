@@ -30,7 +30,6 @@ slower_on_purpose:
   592: It ties with DIA D on the map, but takes a shortcut in game that the map doesn't have
   660: "Until #170, which uses CAMU 2"
   713: It passes the house pool
-  3575: Heckel Funch is upstairs, which the map doesn't count
   3618: MAX 6 shares 5 teleports a day with steps that save more
   12581: It ties with MAX C on the map, which only counts 1 tick for climbing the rocks west of Taverley. CATH won when timed in game
 
@@ -350,7 +349,7 @@ hunter_steps: [12033, 23133, 23168, 12109, 590, 665, 667, 670, 746, 749, 412]
 upstairs: [
   12, 2677, 2678, 2680, 2687, 2691, 2694, 2703, 2708, 2710, 2711, 3494, 3495, 3497, 3502, 3507,
   3508, 10206, 12169, 12182, 12191, 19828, 23163, 28913, 2819, 2834, 2836, 2840, 2855, 3606,
-  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584,
+  7299, 10266, 12071, 19761, 19764, 2782, 2785, 3572, 3573, 3575, 7247, 7270, 10238, 12550, 12584, 28916,
   19857, 19860, 19906, 12078, 12080, 12100, 12133, 12144, 12145, 19791, 19792, 22000, 23147, 28911,
   511, 531, 546, 561
 ]
@@ -441,8 +440,8 @@ carried_slots:
 # The order you withdraw what goes in the inventory. The first 16 items are in slots 16 to 31, one column at a time from the top.
 # These are the slots after that. The 5th and 6th of them fill the last free row, so you drag those two down to the bottom row
 withdraw_order:
-  easy: [35, 43, 36, 44, 37, 45, 38, 46]
-  medium: [35, 43, 36, 44, 37, 45, 38, 46]
+  easy: [36, 44, 37, 45, 38, 46, 39, 47]
+  medium: [36, 44, 37, 45, 38, 46, 39, 47]
   hard: [5, 13, 6, 14, 7, 15, 39, 47]
   elite: [5, 13, 6, 14, 7, 15, 39, 47]
   master: [5, 13, 6, 14, 7, 15, 39, 47]
