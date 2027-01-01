@@ -21,7 +21,7 @@ icon: clue/master
 - **Max cape Hunter teleports**: `MAX 6` and `MAX 7` share 5 teleports per day, so you're unlikely to run out under about 35 masters a day. If you do, use the Feldip hills scroll for `MAX 6` (`AKS` for Rantz) and the Revenant cave scroll for `MAX 7`
 {%- endif %}
 - **Entrana** (`LUMBER: -entrana Cheer`): Do it after your other `-` steps. You leave with the Ring of dueling to the bank at Castle Wars, as skill and diary capes aren't allowed there{% if variant == "maxed" %}. If you still have other clues at the Crafting Guild, a Skills necklace and a brown or golden apron are faster{% endif %}
-    - Jewellery is allowed, so wear the Necklace of rupture and Venator ring with the black dragonhide for the Double agent, and make the Dragon darts there. Bring at least 30 dart tips and feathers. The necklace and ring make the fight about 6 ticks faster
+    - Jewellery and god books are allowed, so wear the Necklace of rupture, Venator ring and Book of Law with the black dragonhide for the Double agent, and make the Dragon darts there. Bring at least 30 dart tips and feathers. The three together make the fight about 6 ticks faster
 - **Mos Le'Harmless cave** (`TB: island dig`): Use Protect from Melee, or the Cave horrors hit you for about 10 each time
 - **Dragontooth Island** (`+SAIL 4: gp 6 dtooth n dig` and `s dig`): Wear the Morytania legs to talk to the ghost captain. A Ghostspeak amulet also works
 - **Iceberg** (`DKS: +penguin dig`): Take off your weapon, shield and cape, or you can't wear the Clockwork suit
