@@ -11,11 +11,12 @@ from pathlib import Path
 
 import generate_unmaxed
 from lib.shared import ROOT, RULES, read_bank
+from lib.tag_file import complete
 
 
 def tags_by_step(files):
-    """Every tag by its tier and step."""
-    return {(path.split("/")[1], tag["id"]): tag for path, text in files.items() if path.endswith("details.json") for tag in json.loads(text)}
+    """Every tag by its tier and step. Older commits leave out empty lists, which highlights the same."""
+    return {(path.split("/")[1], tag["id"]): complete(tag) for path, text in files.items() if path.endswith("details.json") for tag in json.loads(text)}
 
 
 def compare_tags(before, after):

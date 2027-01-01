@@ -1,18 +1,16 @@
 """Checks for the tags themselves: how they are written, and what they highlight."""
 
-import json
 import re
 from collections import Counter, defaultdict
 from itertools import zip_longest
 
 from lib.shared import RULES
+from lib.tag_file import FIELDS, LISTS, serialise
 from checks.common import (
     CAPES, CONSTRUCTION_CAPE, DIARY_CAPE, EMOTE_TAB, EQUIPMENT_TAB, GRACEFUL_CAPE, GROUPING, HUNTER_CAPE, JEWELLERY_BOX, KANDARIN_HEADGEAR,
     MAGIC_TAB, MAX_CAPE, MUSIC_TAB, SCROLL_BOOK, SCROLL_BOOK_ITEM, SPADE, SPELLBOOK, SPELLBOOK_SWAP, STRANGE_DEVICE, SWAP_MENU, WEBWEAVER_BOW,
     WIDGET_ORDER, WILDERNESS_SWORD, WORN_MAX_CAPE, changes, optional_items, own_items, read, report, step_range, teleport_items,
 )
-
-FIELDS = ["id", "text", "color", "itemIds", "widgetIds"]
 
 
 def check_format(where, tags):
@@ -41,9 +39,7 @@ def check_file_format(variant, tier, tags):
     """Every file is laid out the way Clue Details exports it, so changes are easy to compare."""
     where = f"{variant} {tier}"
     text = read(variant, f"tags/{tier}/details.json")
-    expected = json.dumps([t.data for t in tags], indent=4)
-    for character in "'<>&=":
-        expected = expected.replace(character, f"\\u{ord(character):04x}")
+    expected = serialise([t.data for t in tags])
     for number, (line, wanted) in enumerate(zip_longest(text.splitlines(), expected.splitlines()), 1):
         if line != wanted:
             report("style-file", where, f"line {number}", f"should be {wanted!r}, not {line!r}")
@@ -73,9 +69,9 @@ def check_style(where, tags):
     for t in tags:
         if list(t.data) != [f for f in FIELDS if f in t.data]:
             report("style-fields", where, t.id, f"'{t.text}' should list its fields in the order {', '.join(FIELDS)}")
-        for field in ("itemIds", "widgetIds"):
-            if field in t.data and not t.data[field]:
-                report("style-fields", where, t.id, f"'{t.text}' has an empty {field}, so remove it")
+        for field in LISTS:
+            if field not in t.data:
+                report("style-fields", where, t.id, f"'{t.text}' has no {field}. Run python scripts/format_tags.py, as an import only clears old highlights if the list is there")
 
         same_teleport = families[re.sub(r" [0-9A-Z]$", "", t.teleport)]
         kit = {item for group in RULES["suicide_kit"] for item in group}
