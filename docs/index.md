@@ -28,16 +28,15 @@ Recommended Custom Menu Swaps hotkeys
 
 Thank you to everyone whose work these tags are built on:
 
-| What we use | Who it's from |
-| ----------- | ------------- |
-| Item names and icons, game pictures, fonts and [templates](https://oldschool.runescape.wiki/w/Category:Lua-based_templates) | The [OSRS Wiki](https://oldschool.runescape.wiki) team |
-| The maps and crossings that routes are measured on | The [Shortest Path](https://github.com/Skretzo/shortest-path) plugin, and the [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) plugin, which builds on it |
-| Where each step is | The [Clue Details](https://github.com/Zoinkwiz/clue-details) plugin |
-| Hot Cold areas, emote items, enemies, and the ids of items and buttons | [RuneLite](https://github.com/runelite/runelite) |
-| Where objects and NPCs are, for Sherlock's tasks | The [OSRS Wiki](https://oldschool.runescape.wiki), and [mejrs](https://github.com/mejrs/data_osrs) |
-| Kill times | The [OSRS Wiki DPS calculator](https://github.com/weirdgloop/osrs-dps-calc) |
-| The idea for the bank view | [BankLayoutViewer](https://github.com/JZomDev/BankLayoutViewer) |
-| The site itself | [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) |
+| Source | What we use |
+| ------ | ----------- |
+| [OSRS Wiki](https://oldschool.runescape.wiki) | Item names and icons, game pictures, fonts, [templates](https://oldschool.runescape.wiki/w/Category:Lua-based_templates), where Sherlock's tasks are, and kill times from its [DPS calculator](https://github.com/weirdgloop/osrs-dps-calc) |
+| [Shortest Path](https://github.com/Skretzo/shortest-path), and [GPS](https://github.com/PauloAguiar/runelite-gps-plugin) which builds on it | The maps and crossings that routes are measured on |
+| [Clue Details](https://github.com/Zoinkwiz/clue-details) | Where each step is |
+| [RuneLite](https://github.com/runelite/runelite) | Hot Cold areas, emote items, enemies, and the ids of items and buttons |
+| [mejrs](https://github.com/mejrs/data_osrs) | Where objects and NPCs are, for Sherlock's tasks |
+| [BankLayoutViewer](https://github.com/JZomDev/BankLayoutViewer) | The idea for the bank view |
+| [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | The site itself |
 
 The [Methodology](methodology.md) page explains how each is used, and what was timed in game instead.
 
