@@ -39,7 +39,7 @@ export function betterSwaps(tier, version, { worn, inventory }, { tags, rules, t
 
 /** What a version carries instead of maxed's items, as a chain of items that each take the last one's place. Beginner isn't ranked, as it has slots to spare. */
 function chooseSwap(tier, version, data) {
-  // Temporary, until #170
+  // Temporary, until #168
   if (version.keep_setup?.[tier]) return version.keep_setup[tier];
   const { rules } = data;
   const tiers = Object.keys(rules.ranking.clues);

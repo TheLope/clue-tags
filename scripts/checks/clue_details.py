@@ -108,6 +108,8 @@ def check_highlights(where, variant, tags):
             report("spell", where, t.id, f"'{t.text}' highlights a spell that isn't in tag_rules.yml")
         if highlighted and MAGIC_TAB not in t.components:
             report("spell", where, t.id, f"'{t.text}' doesn't highlight the magic tab")
+        if MAGIC_TAB in t.components and not highlighted:
+            report("spell", where, t.id, f"'{t.text}' highlights the magic tab, but no spell")
         if wanted and not swap and not highlighted and not set(t.items) & set(RULES["spell_items"]):
             report("spell", where, t.id, f"'{t.text}' doesn't highlight its spell, or an item that does the same")
         if wanted and highlighted == {wanted}:
