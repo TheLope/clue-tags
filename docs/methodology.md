@@ -81,8 +81,8 @@ The tags that lose on the map because of this are listed under [Tags that look s
 - **Entrana steps go last.** Skill and diary capes aren't allowed there, so you leave with a Ring of dueling to the bank at Castle Wars, which takes 8 ticks. If you still have other clues at the Crafting Guild to get to, you need another 9 ticks to go there. A Skills necklace and an apron take 12 to its bank, so the ring is only better if you need the Crafting Guild next less than 4 times in 9. Straight after your last `-` step that's about 1 in 5, when it also finishes the clue. With more `-` steps left it's about 9 in 10 for hard.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
 - **A teleport item that isn't in a tier's bank tag yet** has to save at least 2 ticks on a step to be added. For 1 tick, it isn't worth another item to own, withdraw and make room for. That's why hard uses the Xeric's talisman and Digsite pendant in the house for `XER 3: sw dig` and `DIGS 2: zip dig`.
-- **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. That's 4 for the Crafting Guild teleport, which lands 2 tiles from a deposit box, and 2 to use the box. Banking for several items has to win by more than that.
-- **Still to be timed:** dropping items off, and using a STASH unit. They decide three steps: medium's `BARB: agi stash` and `DIGS: stash`, and easy's `QUET Civ: ne Yawn`. Before counting those times, bringing the items from a bank is 7 to 8 ticks faster than going past the unit and refilling it
+- **Dropping items off** takes 7 ticks, for when banked items take up slots you need afterwards. That's the Crafting Guild teleport and the deposit box 2 tiles away, timed in game. Banking for several items has to win by more than that.
+- **Banking instead of using a STASH unit** has to save 2 ticks for each item you bring. Three steps come close: medium's `BARB: agi stash` and `DIGS: stash`, and easy's `QUET Civ: ne Yawn`. Banking saves 1 or 2 ticks there, but takes 3 items. That counts the run to the unit and back, 1 tick to use it, and 7 to drop the items off.
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
 
 ### Teleport times
@@ -91,8 +91,8 @@ Measured in game, including any menus:
 
 | Ticks | Teleport |
 | ----- | -------- |
-| 4     | Jewellery, capes, tablets, spells |
-| 5     | Master scroll book, Burning amulet |
+| 4     | Jewellery, capes, spells |
+| 5     | Tablets, Master scroll book, Burning amulet |
 | 6     | Boat with the Max cape |
 | 7     | Enchanted lyre |
 | 8     | Spellbook Swap, then a spell. Ancient spells take 1 more |
@@ -119,7 +119,7 @@ Measured in game, including any menus:
 - **Another layout** can be a few ticks slower, if something is further from the portal.
 - **The combined spirit tree and fairy ring** has no favourites menu. A separate fairy ring does, but that hasn't been timed, so it isn't counted.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
-- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. The Master scroll book and Burning amulet take 1 tick longer in game than the plugins say. For Ancient tablets, one plugin has 4 ticks and the other 5. This page uses 4, which hasn't been timed yet. With 5, hard's `GHOR: -kbd dig` would lose to `BURN 3` by 1 tick.
+- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. Tablets, the Master scroll book and the Burning amulet take 1 tick longer in game than the plugins say, except that one of them already has 5 for Ancient tablets. Loose scrolls are counted as 4, like the plugins do, but haven't been timed.
 - **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick less would change 4 tags, and 1 tick more would change 3.
 
 ### Running
