@@ -7,6 +7,13 @@ from lib.item_data import missing_items
 from lib.shared import RULES, TIERS
 from checks.common import ROOT, load_inventory, load_setup, report
 
+# An address on the OSRS Wiki, or on the site its item database is on
+WIKI_ADDRESS = re.compile(r"(?:https?:)?//(?:[\w-]+\.)*(?:runescape\.wiki|weirdgloop\.org)[^\s\"'`<>)]*", re.I)
+# A page on the wiki, which is fine to link to. These special pages give a file instead
+WIKI_PAGE = re.compile(r"(?:https?:)?//oldschool\.runescape\.wiki/w/(?!Special:(?:Filepath|Redirect))(?!.*[?&]action=)", re.I)
+WIKI_HOME = re.compile(r"https://oldschool\.runescape\.wiki/?$", re.I)
+# What comes before an address that the browser loads, instead of one that's clicked
+LOADS = re.compile(r"(?:!\[[^\]]*\]\(|\bsrc\s*=|\burl\(|\bimport\b\s*\(?|\bfetch\()\s*[\"'`]?$", re.I)
 # A whole tag, quoted on a page
 QUOTED_TAG = re.compile(r"`(\+?[A-Z0-9][A-Z0-9 ]+: [^`\n]+)`")
 
@@ -26,6 +33,20 @@ def check_item_data():
     """Every item on the bank tag pages has a saved name and icon, so building the site doesn't have to download any."""
     for missing in missing_items():
         report("item-data", "docs/bank/data", "items", f"{missing}. Run python scripts/update_item_data.py, and commit what it changes")
+
+
+def check_wiki_files():
+    """Nothing on the site loads from the OSRS Wiki, only links go there. Its files have to be saved in the repository instead."""
+    files = [ROOT / "main.py", ROOT / "mkdocs.yml"]
+    for folder in ("docs", "overrides"):
+        files += [p for p in (ROOT / folder).rglob("*") if p.suffix in (".md", ".html", ".js", ".css", ".yml", ".svg")]
+    for path in files:
+        for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            for address in WIKI_ADDRESS.finditer(line):
+                is_link = WIKI_PAGE.match(address[0]) or path.suffix == ".md" and WIKI_HOME.match(address[0])
+                if not is_link or LOADS.search(line[:address.start()]):
+                    report("wiki-files", path.relative_to(ROOT).as_posix(), f"line {number}",
+                           f"{address[0]} loads from the OSRS Wiki. Save the file in docs/images or docs/fonts, and use that")
 
 
 def check_swaps(all_tags):

@@ -23,7 +23,7 @@ from checks.clue_details import (
 from checks.bank_tags import (
     check_banking, check_gaps, check_groups, check_item_lists, check_setup_items, check_setups, check_wilderness_items, check_withdraw_order,
 )
-from checks.site import check_item_data, check_methodology, check_notes, check_quotes, check_swaps
+from checks.site import check_item_data, check_methodology, check_notes, check_quotes, check_swaps, check_wiki_files
 
 
 def main():
@@ -62,6 +62,7 @@ def main():
     check_methodology(all_tags)
     check_swaps(all_tags)
     check_item_data()
+    check_wiki_files()
     check_quotes(all_tags)
     check_notes(all_tags)
 

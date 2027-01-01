@@ -33,7 +33,7 @@
  * textarea. No per-tier JS needed.
  */
 (function () {
-  const WIKI = "https://oldschool.runescape.wiki";
+  const WIKI_PAGE = "https://oldschool.runescape.wiki/w/";
   // Relative: only ever used from a /bank/<tier>/ page, so this always
   // resolves to <site-root>/bank/data/... regardless of where the site is hosted.
   const NAMES_URL = "../data/item-names.json";
@@ -62,10 +62,10 @@
     return `${ICONS_URL}/${id}.png`;
   }
   function pageUrl(name) {
-    return `${WIKI}/w/${name.replace(/ /g, "_")}`;
+    return `${WIKI_PAGE}${name.replace(/ /g, "_")}`;
   }
   function lookupUrl(id) {
-    return `${WIKI}/w/Special:Lookup?type=item&id=${id}`;
+    return `${WIKI_PAGE}Special:Lookup?type=item&id=${id}`;
   }
 
   // One or more "banktags,1,NAME,item,item,...,layout,slot,id,slot,id,..." lines.

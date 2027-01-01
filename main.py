@@ -31,7 +31,8 @@ def define_env(env):
 
     diagram_item_ids = _read_json('docs/bank/data/diagram-icons.json')
 
-    wiki_url = 'https://oldschool.runescape.wiki'
+    # Only for links. Pictures have to be saved, and check_tags.py looks for any that aren't
+    wiki_page = 'https://oldschool.runescape.wiki/w/'
 
     def picture(name):
         """A picture in docs/images, from whichever page this is on. Brackets aren't in the file names."""
@@ -57,7 +58,7 @@ def define_env(env):
         src = f"../data/icons/{ item_id }.png" if item_id is not None else picture(item)
 
         return f"""
-                <a href="{ wiki_url }/w/{ item.replace(' ', '_') }"
+                <a href="{ wiki_page }{ item.replace(' ', '_') }"
                     title="{ item }">
                     <img src="{ src }">
                 </a>
