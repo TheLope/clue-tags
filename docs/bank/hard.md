@@ -39,7 +39,7 @@ icon: clue/hard
 - **Crimson kisten** (with Zeal) > Dragon claws
 - **Lower risk options**:
     - **Amulet of strength and Ferocious gloves** instead of the Amulet of rancour and Barrows gloves. The Crimson kisten is then kept without Protect Item, which saves the Ferocious gloves instead. The kisten's max hit is the same
-    - **Dragon boots** instead of the Aranea boots. They have the same Strength bonus, but you'll need to cut the web in `1 YANIL: dungeon`
+    - **Dragon boots** instead of the Aranea boots. They have the same Strength bonus, but you'll need to cut the web in {% if variant == "unmaxed" %}`CON 9: climb dungeon`{% else %}`MAX I: climb dungeon`{% endif %}
 
 ### Free slots
 {%- if variant == "unmaxed" %}
