@@ -31,6 +31,7 @@ The aim is to finish clues as fast as possible, with enough free inventory slots
 - A redwood grown in the Farming Guild, for one of Sherlock's tasks in master. Without it, use `RADA 1` to the Woodcutting Guild
 - Every quetzal landing site built, and every Pendant of Ates teleport activated
 - The balloon routes to Taverley, Castle Wars and Entrana, with the logs for them in storage
+- The [Fire of Eternal Light](https://oldschool.runescape.wiki/w/Fire_of_Eternal_Light) built in the Lumbridge Swamp Caves, for medium's emote step there. The Max cape is a light source, but unmaxed doesn't carry one in medium
 - Free boat rides to Dragontooth Island, unlocked by paying the ghost captain 500 ecto-tokens once. One elite and two master steps use it
 - Teleports set to the places in the [FAQ](faq.md#2-item-tag-hints): Camelot to Seers' Village, Watchtower to Yanille, Respawn to Edgeville, and the house obelisk to 6
 - One saved step for the types you can choose: a good triple step for master cryptics, and Chivalry for elite Sherlock. The bank tags don't include everything the other elite Sherlock steps and master cryptics need
@@ -54,7 +55,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to the one that's faster on average, if a teleport can land you on different tiles. If that's even too, they go to an item in the inventory over a spell or worn item, as it needs no tab change.
-- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool, as Special Attack and Hitpoints run down more there.
+- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool. Master needs about 1.2 separate trips to the pool per clue, or 1 in every 6 steps, and passing it saves about 6 ticks of such a trip. That makes it worth about 1 tick.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap.
 
 ### When the faster one isn't used
@@ -67,16 +68,19 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
 - **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
 - **It would mean moving the house obelisk** off 6.
-- **It lost when timed in game**, or has a door or climb the map doesn't count.
 
 The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear, or won't take you, aren't in it.
 
 ### Bank trips
 
 - **Items in the setup are free to use.** Anything else adds a bank trip. That includes gear you'd need to get past a monster safely, such as a Slayer helmet for the aberrant spectres in the Slayer Tower.
+- **A teleport tablet is free on a step that banks anyway**, and skips the Spellbook Swap. That's why `1 VARR: +ZGS Angry` beats the diary cape by 4 ticks. With the spell, they tie.
 - **Items you can pick up on the way** are used if that's faster than banking. Only hard's `1 SEER: sw bookcase` does, for the Elemental Workshop key. No coins are carried, so shops don't count.
 - **The Crafting Guild** is used for banking.
+- **`-` steps start next to a bank**, as you degear there first. So there's no bank trip to count, and anything in the bank is free to use. That's why the Entrana steps use the balloon from the Lumberyard, which is 6 to 7 ticks faster than from the Crafting Guild teleport.
+- **Entrana steps go last.** Skill and diary capes aren't allowed there, so you leave with a Ring of dueling to the bank at Castle Wars, which takes 8 ticks. If you still have other clues at the Crafting Guild to get to, you need another 9 ticks to go there. A Skills necklace and an apron take 12 to its bank, so the ring is only better if you need the Crafting Guild next less than 4 times in 9. Straight after your last `-` step that's about 1 in 5, when it also finishes the clue. With more `-` steps left it's about 9 in 10 for hard.
 - **Banking only for a teleport item** has to win after counting the bank trip and 1 tick to put the item back. You nearly always bank again before the item gets in the way: in simulated hard to master clues, a single leftover forced an extra trip 1–3% of the time.
+- **A teleport item that isn't in a tier's bank tag yet** has to save at least 2 ticks on a step to be added. For 1 tick, it isn't worth another item to own, withdraw and make room for. That's why hard uses the Xeric's talisman and Digsite pendant in the house for `XER 3: sw dig` and `DIGS 2: zip dig`.
 - **Dropping items off** is estimated at 6 ticks, for when banked items take up slots you need afterwards. That's 4 for the Crafting Guild teleport, which lands 2 tiles from a deposit box, and 2 to use the box. Banking for several items has to win by more than that.
 - **Still to be timed:** dropping items off, and using a STASH unit. They decide three steps: medium's `BARB: agi stash` and `DIGS: stash`, and easy's `QUET Civ: ne Yawn`. Before counting those times, bringing the items from a bank is 7 to 8 ticks faster than going past the unit and refilling it
 - **STASH units** are nearly always close to the emote, so they rarely change the route. If one is out of the way, bringing the items from a bank can be faster. Four steps do that: `1 CIV: +sun Bow`, `1 VARR: +ZGS Angry`, `+PHAR 1: robes Yawn` and `GHOR: -kbd Dance`.
@@ -115,7 +119,8 @@ Measured in game, including any menus:
 - **Another layout** can be a few ticks slower, if something is further from the portal.
 - **The combined spirit tree and fairy ring** has no favourites menu. A separate fairy ring does, but that hasn't been timed, so it isn't counted.
 - **The Quest point cape** lands near a fairy ring too, but that's 1 tick slower than the house.
-- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. The Master scroll book and Burning amulet take 1 tick longer in game than the plugins say. For Ancient tablets, one plugin has 4 ticks and the other 5. This page uses 4, which hasn't been timed yet.
+- **Compared with the map plugins:** both have the same times for nearly all jewellery, capes and spells. The Master scroll book and Burning amulet take 1 tick longer in game than the plugins say. For Ancient tablets, one plugin has 4 ticks and the other 5. This page uses 4, which hasn't been timed yet. With 5, hard's `GHOR: -kbd dig` would lose to `BURN 3` by 1 tick.
+- **What these times decide:** we moved each one by up to 2 ticks, to see which maxed tags would change. None did for the boats, lyre, quetzal whistle, obelisk, glider or bank trip. Spellbook Swap matters most: 1 tick less would change 4 tags, and 1 tick more would change 3.
 
 ### Running
 
@@ -242,9 +247,9 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 - **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Runes in the pouch** aren't in the bank tag, as the setup on the page shows them.
-- **Items for the same step** go one above the other in the bank tag.
+- **Items for the same step** go one above the other in the bank tag, or in a block if there are more.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
-- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks.
+- **Optional items** are highlighted for a faster route when you're already at a bank, like rum for Trouble Brewing. They have to be used up on the step or cheap to drop, so they don't hold a slot afterwards. Grabbing one is counted as 2 ticks, or as free if the step has you taking something out anyway. That doesn't help with Falo, as you only find out what he wants once you're there.
 - **Time to make items** counts if they can't be traded. A Surge potion saves about 1.6 ticks per master clue, but making them takes about 0.9, so it doesn't earn a slot over a teleport item.
 - **Price isn't considered**, apart from what you'd lose in the Wilderness. The best gear is shown, with cheaper swaps in some of the notes.
 
@@ -359,7 +364,7 @@ The [FAQ](faq.md#reading-a-tag) explains how to read a tag. These are the rules 
 - **`dig`** ends every dig tag. If the line is too long, it's the word that gets covered, and nothing useful is lost.
 - **`-`** means you degear at a bank first. That's for the Wilderness, for Entrana, where weapons aren't allowed, or for a `naked` emote, as a setup has too few free slots to take everything off. These are best left until you've done the steps that need your gear.
 - **`up`, `top` or `climb`** is always there if you go up a floor after landing.
-- **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `rock`.
+- **Landmarks:** used over a compass direction if most players know where they are, as `sulphur` says both where to go and which way. A direction is used if there's nothing notable to name, sometimes with a hint like `far`.
 - **Both together** are read in order. `bank n dig` is north of the bank, and `n bank dig` is north to the bank.
 - **Capitals:** only for someone you talk to, an emote, or a place in a teleport menu.
 - **Length:** a line fits about 50 pixels, or 9–10 letters, before it runs into the item next to the clue. It's only shortened if that hides something you need, or if it runs over by about half a slot and the short form is still clear.
@@ -430,8 +435,8 @@ Scrolls from caskets are treated as free, as each tier's caskets give more of ev
 | ------ | ---------------- | ------------- | ------------------- |
 | Easy   | Lumberyard | 0.05 | 0.07 |
 | Medium | Tai bwo wannai | 0.07 | 0.09 |
-| Hard   | Several, for 1 step each | 0.03 | 0.15 |
-| Elite  | Several, for 1 step each | 0.04 | 0.25 |
+| Hard   | Lumberyard | 0.05 | 0.15 |
+| Elite  | Pest Control | 0.13 | 0.25 |
 | Master | Iorwerth camp | 0.08 | 0.31 |
 
 - **Four scrolls don't come from caskets,** so irons have to get them another way: Zul-andra from Zulrah, Key master from Cerberus, Spider cave from Araxxor, and Watson by trading in spare Master scroll books. Zul-andra is used the most, about once every 7 masters.
@@ -458,7 +463,6 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Easy   | 3495  | `MAX B: e up chest` | 43 | Rat Pits minigame | 39 | Easy already has 3 minigame steps, and they save more |
 | Easy   | 29853 | `QUET Aldarin: n dig` | 27 | Mastering Mixology minigame | 25 | Easy already has 3 minigame steps, and they save more |
 | Medium | 3618  | `AKS: e Fycie` | 52 | Max cape, Carnivorous chinchompas | 51 | It shares 5 teleports a day with steps that save more |
-| Medium | 7303  | `BIQ: camp` | 59 | Max cape, Pollnivneach portal | 58 | It was faster when timed in game |
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Hard already has 3 minigame steps, and they save more |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Hard already has 3 minigame steps, and they save more |
@@ -497,7 +501,8 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Setup pages that don't match their bank tag
 - Teleports that don't match the highlighted item or menu
 - A setup that gains or loses a free slot
-- More than 3 minigame steps in a tier, boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
+- More than 3 minigame steps in a tier, or another step where one would save more
+- Boats that aren't in the FAQ, and new steps that use the daily Hunter teleports
 - Teleport names the FAQ doesn't explain
 - Upstairs steps that don't say `up`, `top` or `climb`
 - Items that move between tiers
@@ -506,7 +511,7 @@ See the footer for a Discord invite, or open an issue or pull request on [GitHub
 - Tags quoted on the site that have changed
 - Differences between the maxed and unmaxed tags or bank tags that aren't because of the Max cape
 
-Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/data/tag_rules.yml), which has a guide at the top. The script doesn't compare routes, so slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
+Anything that breaks one of these on purpose is listed with its reason in [tag_rules.yml](https://github.com/TheLope/clue-tags/blob/master/scripts/data/tag_rules.yml), which has a guide at the top. It also compares each tag's teleport with every other one you have, using the measured routes. Sherlock's steps are left out, as those routes go to him and not to the task. Slower ones that are kept on purpose are under [Tags that look slower](#tags-that-look-slower). Both are good places to look for decisions to question.
 
 It also builds the site, to catch broken pages and links.
 

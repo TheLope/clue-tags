@@ -8,7 +8,7 @@
 // This only works on data that's passed in, so the same code can run in Node and in a browser.
 
 import { button, format, parse } from "./file_formats.js";
-import { canCast, canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isSkillCape } from "./rules.js";
+import { canCast, canHave, hasMaxCape, homeCape as homeCapeOf, isForSherlock, isLimited, isSkillCape } from "./rules.js";
 import { inBook, keyOf as keyIn, timeOf } from "./teleports.js";
 
 const COMPASS = /^(ne|nw|se|sw|n|e|s|w)$/;
@@ -30,7 +30,7 @@ function addPlus(words) {
  * rules      tag_rules.yml
  * teleports  from describe in teleports.js
  * routes     every tier in routes, together
- * Returns the new tags, and a note on each one that got another teleport, or couldn't.
+ * Returns the new tags, a note on each one that got another teleport, or couldn't, and betterTeleport to compare a tag with.
  */
 export function makeDetails({ tags, tier, bank, maxedBank, version, rules, teleports, routes }) {
   const { items, widgets, costs, rewriting } = rules;
@@ -51,7 +51,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
   const packKit = (kit, cape) => kitOrder.flatMap((item) => (item === "cape" ? cape : kit.includes(item) ? [item] : []));
 
   // The tags show which items are worn, as they highlight the equipment tab
-  const worn = new Set(tags.filter((tag) => tag.widgetIds?.some((w) => w.componentId === widgets.equipment_tab)).flatMap((tag) => tag.itemIds ?? []));
+  const notWorn = [items.max_cape, items.spade, ...rules.start_items];
+  const worn = new Set(tags.filter((tag) => tag.widgetIds?.some((w) => w.componentId === widgets.equipment_tab)).flatMap((tag) => tag.itemIds ?? []).filter((item) => !notWorn.includes(item)));
 
   // The Kandarin headgear is for going back to Sherlock, so it isn't shown if you don't have it
   const hidden = Object.values(teleports).filter(isMissing).flatMap((teleport) => (teleport.items ?? []).flat()).filter((item) => rules.start_items.includes(item));
@@ -166,8 +167,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
   // ---- The teleport is gone ------------------------------------------------------------------------------------------
 
-  /** Every teleport this version could use for a step, fastest first. */
-  function options(tag, parts) {
+  /** Every teleport this version could use for a step, fastest first. Limited ones only count if the tag uses them, or they're of the kind asked for. */
+  function options(tag, parts, kind) {
     if (parts.teleport !== "HEAD" && !routes[tag.id]?.[keyOf(tag, parts)] && isForSherlock(tag.id, rules)) return [];
     const notWilderness = rewriting.not_wilderness.some((word) => tag.text.toLowerCase().includes(word));
     const alwaysSuicide = rewriting.always_suicide.includes(tier);
@@ -176,7 +177,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return Object.entries(routes[tag.id] ?? {}).flatMap(([key, [run, direction, distance, wilderness]]) => {
       const suicide = !notWilderness && Boolean(parts.degear || wilderness === "suicide" || (wilderness && alwaysSuicide));
       const teleport = inBook(teleports[key], suicide);
-      const needsItem = !NO_ITEM.includes(teleport.uses);
+      const isAllowed = isLimited(teleport.uses, rules) && (key === keyOf(tag, parts) || teleport.uses === kind);
+      const needsItem = !NO_ITEM.includes(teleport.uses) && !isAllowed;
       const itemIds = itemsFor(teleport);
       const time = timeOf(teleport, run, spellbook, costs);
 
@@ -185,10 +187,13 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
       // You keep four items on suicide steps, so the house, spells and the scroll book are out
       if (suicide && (!needsItem || teleport.uses === "Master scroll book")) return [];
 
-      const banks = needsItem && !suicide && !itemIds.some((item) => bank.carried.has(item));
+      // You degear at a bank, so you can take anything from it
+      const banks = needsItem && !suicide && !parts.degear && !itemIds.some((item) => bank.carried.has(item));
       // If the step needs something from the bank anyway, getting the teleport too costs nothing extra
       const extraTrip = banks && !forStep;
-      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0);
+      // The same goes for a tablet, which skips the Spellbook Swap
+      const tablet = time.swapped && forStep && Object.values(rules.swap_tablets).some((spells) => spells.includes(key));
+      const ticks = time.ticks + (extraTrip ? costs.bank_trip : 0) - (tablet ? costs.spellbook_swap : 0);
       const needsTab = teleport.uses === "Spell" || teleport.uses === "Minigame" || itemIds.some((item) => worn.has(item));
       return [{ key, teleport, itemIds, direction, distance, suicide, swapped: time.swapped, banks, extraTrip, needsTab, ticks }];
     }).sort((a, b) => a.ticks - b.ticks);
@@ -201,11 +206,14 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     return [...found, ...(teleport.loose ?? [])];
   }
 
+  const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
+  /** What passing the house pool is worth. In most tiers, nothing. */
+  const pool = (option) => (option.teleport.uses === "House" && costs.house_pool[tier]) || 0;
   /** The faster one wins, even by a tick. On an exact tie, use something in the inventory, as it needs no tab change. */
-  function fastest(found) {
-    const cost = (option) => option.ticks + (option.extraTrip ? costs.put_away : 0);
-    return [...found].sort((a, b) => cost(a) - cost(b) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab)[0];
+  function compare(a, b) {
+    return cost(a) - pool(a) - (cost(b) - pool(b)) || pool(b) - pool(a) || a.extraTrip - b.extraTrip || a.needsTab - b.needsTab;
   }
+  const fastest = (found) => [...found].sort(compare)[0];
 
   /** Returns nothing if there's no other way. */
   function reroute(tag, parts) {
@@ -301,5 +309,29 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
     notes.push({ id: tag.id, tier, from: tag.text, to: null });
     return { ...tag, text: `No route: ${tag.text}` };
   });
-  return { tags: result, notes };
+  /**
+   * The teleport that should replace the tag's own one, if there is one. Sherlock's steps aren't compared, as their
+   * routes go to him and not to the task.
+   */
+  function betterTeleport(tag) {
+    const parts = parse(tag.text);
+    if (!parts.hasDirections || parts.unobtainable || isForSherlock(tag.id, rules)) return undefined;
+    const found = options(tag, parts).filter((option) => parts.degear || !option.suicide);
+    const now = found.find(({ key }) => key === keyOf(tag, parts));
+    const best = fastest(found);
+    return now && compare(best, now) < 0 ? { now, best, saves: cost(now) - cost(best) } : undefined;
+  }
+
+  /** How many ticks each minigame or boat saves on a step, against the best teleport of any other kind. It's Infinity if there isn't one. */
+  function savings(tag, kind) {
+    const parts = parse(tag.text);
+    if (!parts.hasDirections || parts.unobtainable || isForSherlock(tag.id, rules)) return [];
+    const found = options(tag, parts, kind);
+    // A step with no measured route for its own teleport can't be compared
+    if (!found.some(({ key }) => key === keyOf(tag, parts))) return [];
+    const best = Math.min(...found.filter(({ teleport }) => teleport.uses !== kind).map(cost));
+    return found.filter(({ teleport }) => teleport.uses === kind).map((option) => ({ key: option.key, saves: best - option.ticks }));
+  }
+
+  return { tags: result, notes, betterTeleport, savings };
 }

@@ -65,5 +65,5 @@ adds a comment if that issue is still open. Nothing on the site changes until so
 | A new or removed clue step | Add or remove its tag, and change the number in `steps` in `tag_rules.yml` |
 | A button with another id | Change it in `tag_rules.yml`, and in the tags that highlight it |
 | An item, emote, dig or setup that doesn't match | Fix the tag, bank tag or setup page it names |
-| A route with a new time | Run `measure_routes.py --write`. Unmaxed updates itself, but check if a maxed tag should change |
+| A route with a new time | Run `measure_routes.py --write`. Unmaxed updates itself. `generate_unmaxed.py --test` says if a maxed tag should change |
 | It couldn't download something, or stopped with an error | Run it again. If it still fails, a source has moved or changed |
