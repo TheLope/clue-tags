@@ -36,6 +36,7 @@ icon: clue/hard
     - **Ring of dueling**: Saves about 0.54 ticks per clue
     - **Hunter cape**, **Camulet**, **Pendant of Ates** or **Western banner**: Each saves about 0.6 ticks per clue
 {%- else %}
-    - **Ring of dueling** or **Skills necklace**: Each saves about 0.54 ticks per clue
+    - **Skills necklace**: Saves about 0.49 ticks per clue
+    - **Ring of dueling**: Saves about 0.54 ticks per clue
     - **Camulet**, **Pendant of Ates** or **Western banner**: Each saves about 0.6 ticks per clue
 {%- endif %}
