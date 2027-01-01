@@ -55,7 +55,7 @@ The fastest route wins, counted in ticks (0.6 seconds) from the first click to a
 
 - **Close calls** go to the faster time, even by 1 tick. If the faster route uses a shortcut, door or transport with no listed time, it's compared in game instead, as those only make a route slower than the map says.
 - **Exact ties** go to the one that's faster on average, if a teleport can land you on different tiles. If that's even too, they go to an item in the inventory over a spell or worn item, as it needs no tab change.
-- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win if they're 1 tick slower and pass the pool. Master needs about 1.2 separate trips to the pool per clue, or 1 in every 6 steps, and passing it saves about 6 ticks of such a trip. That makes it worth about 1 tick.
+- **House routes** are treated like any other, as the house takes the same time to load every time. In master they also win an exact tie if they pass the pool. Master needs less than 1 separate trip to the pool per clue, and passing it saves about 6 ticks of such a trip. That makes it worth a bit more than half a tick, so it doesn't make up for a route that's 1 tick slower.
 - **Spellbook:** easy uses Standard, and medium to master use Lunar with Spellbook Swap. With the items each tier carries, that gives the fastest routes in all of them: 2 ticks per clue faster than the next best spellbook in easy, 5 in medium, 4 in hard, 7 in elite and 1 in master.
 
 ### When the faster one isn't used
@@ -64,9 +64,8 @@ A route that wins by only 1 tick is still used. These are the only reasons not t
 
 - **It's a [minigame teleport](#minigame-teleports)** that saves less than using its cooldown costs.
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
-- **The slower one passes the house pool**, in master.
 - **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
-- **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
+- **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs just over 40 kg.
 - **It would mean moving the house obelisk** off 6.
 
 The tags that lose on the map because of this are listed under [Tags that look slower](#tags-that-look-slower). Routes that would need coins or gear, or won't take you, aren't in it.
@@ -265,12 +264,12 @@ The 28 slots are filled in this order:
 | Slots | Easy | Medium | Hard | Elite | Master |
 | ----- | ---- | ------ | ---- | ----- | ------ |
 | 1. Left free | 4 | 4 | 5 | 4 | 4 |
-| 2. Fixed items | 5 | 6 | 7 | 7 | 8 |
+| 2. Fixed items | 5 | 6 | 7 | 7 | 10 |
 | 3. Items a step needs | 1 | 1 | 0 | 1 | 1 |
-| 4. Teleport items | 18 | 17 | 16 | 16 | 15 |
+| 4. Teleport items | 18 | 17 | 16 | 16 | 13 |
 
-1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more.
-2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Easy and medium also carry a reward casket, as they rarely need to bank.
+1. **Free slots** are for STASH items and anything you bank for. Each tier needs 4, as emote steps need up to 3 items, and equipping a two-handed weapon can take one more. In master they need up to 4, such as the Blue Moon set, and 4 slots are still enough, as the Crimson kisten and Obligator are both two-handed. That means there's no shield to take off.
+2. **Fixed items** are the clue, spade, rune pouch, potion or heart, loose runes, and gear switches such as the Crimson kisten. Master also has the Ultor ring and an Extended stamina potion. Easy and medium also carry a reward casket, as they rarely need to bank.
 3. **Items a step needs** are the Disk of Returning in easy, Steel key ring in medium, Sled in elite and Strange device in master. They have to save more than the next best item would, as you could bank for them instead.
 4. **Teleport items** get what's left, and are chosen by how much time they save.
 
@@ -310,7 +309,7 @@ You run out of room when items left over from a bank step take up slots at an em
 | Medium | 0    | 0.29 |
 | Hard   | 0.11 | 0.38, for the next item that would go there |
 | Elite  | 0.10 | 0.48 |
-| Master | 0.8  | 0.70 |
+| Master | 0.8  | 0.77 |
 
 - Putting an item back at a bank costs 1 tick, and an extra bank trip costs 10. Dropping one is free, as you can do it between steps
 - Leftovers worth under 5k are dropped. Anything else needs the extra trip
@@ -332,7 +331,7 @@ This is what an Extended stamina potion saves at the [pace](#pace) above, agains
 | Medium | 0.7 | 0.29 | Yes |
 | Hard   | 0.2 | 0.49 | No |
 | Elite  | 0.3 | 0.48 | No |
-| Master | 0.8 | 0.70 | Not yet. It's being looked at with the master gear |
+| Master | 1.0 | 0.77 | Yes |
 
 It assumes:
 
@@ -342,7 +341,7 @@ It assumes:
 - Vile Vigour costs no time, as you can cast it while running. It has full prayer to use in medium, and half in hard to master, where fights use some of it. Its runes are already carried
 - Each potion dose restores 40% and cuts the drain by 70% for 4 minutes
 - The Explorer's ring restores all your energy 3 times a day, and is only worn in easy
-- Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 1.2 per master, from the [fight](#fights) simulations
+- Separate pool trips for Special Attack refill your energy too. That's about 0.8 per hard clue and 0.6 per master, from the [fight](#fights) simulations
 
 ### Fights
 
@@ -422,6 +421,7 @@ These are generated from the maxed setups too. The Construction cape takes the M
 | Medium | Steel key ring | Hunter cape | It saves more than the key ring, which is for 1 step and can be banked for |
 | Hard   | A 5th free slot | Hunter cape | It saves more than the free slot |
 | Elite  | Drakan's medallion | Strength cape | It replaces `MAX 1`, which 3 elite steps use |
+| Master | Morytania legs | Skills necklace | It replaces `MAX 4` and bank trips to the Crafting Guild |
 
 **Items for a step**
 
@@ -471,8 +471,6 @@ These lose on the map, but were kept for one of the reasons [above](#when-the-fa
 | Hard   | 3554  | `DUEL 1: ne behind dig` | 61 | Mage Training Arena minigame | 57 | Using the minigame cooldown costs 5.2 ticks |
 | Hard   | 10234 | `BURN 1: n Shrug` | 24 | House obelisk, set to level 19 | 21 | The obelisk stays on 6 |
 | Hard   | 19860 | `PASS 3: w up dig` | 39 | Giants' Foundry minigame | 35 | Using the minigame cooldown costs 5.2 ticks |
-| Master | 591   | `BOX Q: Angry` | 19 | Achievement diary cape, Twiggy O'Korn | 18 | It passes the house pool |
-| Master | 713   | `BOX Q: mill pond dig` | 44 | Achievement diary cape, Twiggy O'Korn | 43 | It passes the house pool |
 
 ### Waiting for a gear change
 
@@ -482,9 +480,6 @@ These don't follow the rules yet. Each one is fixed by a gear change that's stil
 | ---- | ---------------- | -------- |
 | Medium | The Steel key ring is carried, and a Digsite pendant would save about 0.1 ticks per clue more | [#177](https://github.com/TheLope/clue-tags/pull/177) |
 | Hard | Unmaxed puts the Hunter cape in the 5th free slot, and nothing else is compared | [#168](https://github.com/TheLope/clue-tags/pull/168) |
-| Master | `+PHAR 3: smoke dig` takes 56 ticks, and `CAMU 2` would take 51. The Camulet isn't in the bank tag yet | [#170](https://github.com/TheLope/clue-tags/pull/170) |
-| Master | Unmaxed keeps the same setup as maxed, without comparing the items | [#170](https://github.com/TheLope/clue-tags/pull/170) |
-| Master | `DIA E: -death Flap` and `DIA E: -soul Spin` use the Webweaver bow outside the Wilderness, where it loses its bonus | [#170](https://github.com/TheLope/clue-tags/pull/170) |
 
 ### Preferences
 

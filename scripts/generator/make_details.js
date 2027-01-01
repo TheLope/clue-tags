@@ -231,7 +231,8 @@ export function makeDetails({ tags, tier, bank, maxedBank, version, rules, telep
 
     // The old teleport's items and buttons go, unless the new one uses them too
     const old = teleportOf(tag, parts);
-    const oldButtons = (old?.buttons ?? []).map((entry) => JSON.stringify(button(entry)));
+    const wasSpell = old?.uses === "Spell" ? openingTab({ teleport: old, swapped: /^[1-4] /.test(parts.teleport) }) : [];
+    const oldButtons = [...wasSpell, ...(old?.buttons ?? [])].map((entry) => JSON.stringify(button(entry)));
     const forStep = (tag.itemIds ?? []).filter((item) => !inKit.has(item) && !allItems(old).includes(item) && !choice.itemIds.includes(item));
     const itemIds = inOrder(choice.itemIds, forStep);
     if (suicide) {

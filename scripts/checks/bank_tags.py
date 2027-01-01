@@ -173,6 +173,10 @@ def check_withdraw_order(variant, tier):
 
 def check_setup_items(variant, tier):
     """Everything on a setup page is in its bank tag, and the other way around."""
+    worn = load_setup(variant, tier)["equipment"].values()
+    for step, item in RULES["worn_for"].get(tier, {}).items():
+        if item not in worn:
+            report("worn-for", f"{variant} {tier} setup", step, f"needs {item} worn. If something else does the same, change worn_for")
     where = f"{variant} {tier} setup"
     setup = load_setup(variant, tier)
     bank = load_bank(variant, tier)
