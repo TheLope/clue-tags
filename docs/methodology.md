@@ -429,8 +429,8 @@ Scrolls from caskets are treated as free, as each tier's caskets give more of ev
 | ------ | ---------------- | ------------- | ------------------- |
 | Easy   | Lumberyard | 0.05 | 0.07 |
 | Medium | Tai bwo wannai | 0.07 | 0.09 |
-| Hard   | Several, for 1 step each | 0.03 | 0.15 |
-| Elite  | Several, for 1 step each | 0.04 | 0.25 |
+| Hard   | Lumberyard | 0.05 | 0.15 |
+| Elite  | Pest Control | 0.13 | 0.25 |
 | Master | Iorwerth camp | 0.08 | 0.31 |
 
 - **Four scrolls don't come from caskets,** so irons have to get them another way: Zul-andra from Zulrah, Key master from Cerberus, Spider cave from Araxxor, and Watson by trading in spare Master scroll books. Zul-andra is used the most, about once every 7 masters.
