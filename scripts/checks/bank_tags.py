@@ -1,23 +1,13 @@
 """Checks for the bank tags and the setup pages."""
 
 import re
-from collections import Counter, defaultdict
-
-import yaml
+from collections import defaultdict
 
 from lib.shared import RULES, TIERS
-from checks.common import CAPES, SPADE, STRANGE_DEVICE, carried_items, changes, load_bank, optional_items, read, report, step_range
-
-
-def check_layout(where, tier, bank):
-    """The last section of a long bank tag starts with the clue again, after an empty row."""
-    last = RULES["last_section"].get(tier)
-    if not last:
-        return
-    rows = [slot // 8 for slot, item in bank.items() if slot % 8 == 0 and item == last]
-    row = max(rows, default=0)
-    if any(slot // 8 == row - 1 for slot in bank):
-        report("bank-tag-layout", where, tier, f"the last section starts on row {row + 1}, so row {row} should be empty")
+from checks.common import (
+    CAPES, SPADE, STRANGE_DEVICE, any_version, carried_items, changes, load_bank, load_inventory, load_setup, optional_items, report,
+    step_range,
+)
 
 
 def check_banking(where, tier, tags, bank):
@@ -54,15 +44,13 @@ def check_banking(where, tier, tags, bank):
                 report("plus", where, t.id, f"'{t.text}' has no +, but '{groups[True][0].text}' does")
 
     # Highlighted items have to be in the bank tag. Any version will do.
-    families = [set(v) for v in list(RULES["charged"].values()) + list(RULES["versions"].values())]
     in_bank = set(bank.values())
     optional = [step_range(key) for key in RULES["optional_steps"].get(tier, {})]
     for t in tags:
         if any(t.id in steps for steps in optional):
             continue
         for item in t.items:
-            family = next((f for f in families if item in f), {item})
-            if not family & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
+            if not any_version(item) & in_bank and (t.suicide or item not in loose_scrolls) and item - 1 not in RULES["puzzle_steps"] and item not in CAPES["maxed"] | CAPES["unmaxed"]:
                 report("missing-from-bank-tag", where, t.id, f"'{t.text}' highlights item {item}, which isn't in the bank tag")
 
     # The bank filter only shows highlighted items
@@ -72,28 +60,20 @@ def check_banking(where, tier, tags, bank):
             report("not-highlighted", where, item, f"item {item} (slot {slot}) is in the bank tag, but no tag highlights it")
 
 
-def check_bank_variants(tier, maxed, unmaxed):
-    """Both versions of a bank tag hold the same items, except for the capes and bank_differences."""
-    where = f"{tier} bank tags"
-    capes = CAPES["maxed"] | CAPES["unmaxed"]
-    m, u = (Counter("cape" if item in capes else item for item in bank.values()) for bank in (maxed, unmaxed))
-    allowed = changes("unmaxed", "bank_differences").get(tier, {})
-    different = {item for item in m | u if m[item] != u[item]}
-    for item in sorted(different - set(allowed), key=str):
-        report("bank-variants", where, item, f"maxed has {m[item]} of item {item} and unmaxed has {u[item]}. If that's right, add it to bank_differences")
-    for item in sorted(set(allowed) - different):
-        report("bank-variants", where, item, f"item {item} is in bank_differences, but both versions have {m[item]}")
+def check_item_lists(tier, bank):
+    """Items that the rules explain are still in the bank tag."""
+    where = f"{tier} bank tag"
     for table in ("never_highlighted", "next_to_setup"):
         for item in RULES[table].get(tier, {}):
-            if item not in m:
-                report("bank-variants", where, item, f"item {item} is in {table}, but isn't in the bank tag")
+            if item not in bank.values():
+                report("item-lists", where, item, f"item {item} is in {table}, but isn't in the bank tag")
 
 
 def check_setups(variant):
     """Shared items sit in the same inventory spot in every tier."""
     spots = defaultdict(dict)
     for tier in TIERS[1:]:
-        setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+        setup = load_setup(variant, tier)
         free = 28 - sum(bool(item) for items in setup["inventory"] for item in items)
         expected = changes(variant, "free_slots").get(tier, RULES["free_slots"][tier])
         if free != expected:
@@ -112,10 +92,90 @@ def check_setups(variant):
             report("setup-position", f"{variant} setups", item, f"{item} moves between tiers: {detail}")
 
 
+def is_together(places, width):
+    """Whether you can get from each place to the others through ones that touch, also diagonally."""
+    left = set(places)
+    reached = [left.pop()] if left else []
+    for place in reached:
+        near = {other for other in left if abs(other // width - place // width) <= 1 and abs(other % width - place % width) <= 1}
+        left -= near
+        reached += near
+    return not left
+
+
+def check_groups(variant, tier):
+    """Similar items are together in the inventory, and in the extra items of the bank tag."""
+    names = load_inventory(variant, tier)
+    away = RULES["away_from_group"].get(tier, {})
+    for group, items in RULES["groups"].items():
+        places = {place: name for place, name in enumerate(names) if name in items and name not in away}
+        if not is_together(places, 4):
+            report("groups", f"{variant} {tier} setup", group, f"the {group} aren't together: {', '.join(places.values())}")
+    for group, items in RULES["bank_groups"].items():
+        extras = [slot for slot, item in load_bank(variant, tier).items() if item in items and slot >= RULES["carried_slots"][tier]["below"]]
+        if not is_together(extras, 8):
+            report("groups", f"{variant} {tier} bank tag", group, f"the {group} isn't together, in slots {extras}")
+
+
+def check_wilderness_items(variant, tier, tags, bank):
+    """The rows from the second clue scroll to the first empty row are for suicide steps."""
+    slots = RULES["carried_slots"][tier]
+    allowed = {RULES["setup_items"][f"Clue scroll ({tier})"], *RULES["also_wilderness"].get(tier, {}), *RULES["never_highlighted"].get(tier, {})}
+    used = {item for t in tags if t.suicide for item in t.items}
+    row = slots["below"] // 8
+    while places := [slot for slot in sorted(bank) if slot // 8 == row]:
+        for slot in places:
+            if slot not in slots["also"] and bank[slot] not in allowed and not any_version(bank[slot]) & used:
+                report("wilderness-items", f"{variant} {tier} bank tag", bank[slot], f"item {bank[slot]} (slot {slot}) is with the Wilderness items, but no suicide step uses it")
+        row += 1
+
+
+def check_gaps(tier, banks):
+    """The extra items have no gaps, and there's one empty row between each part."""
+    carried = RULES["carried_slots"][tier]
+    first = max(carried["below"] - 1, *carried["also"], 0) // 8 + 1
+    on_purpose = RULES["gap_before"].get(tier, {})
+    used = set()
+    for variant, bank in banks.items():
+        where = f"{variant} {tier} bank tag"
+        rows = sorted({slot // 8 for slot in bank})
+        jumps = [(before, after) for before, after in zip(rows, rows[1:]) if after > before + 1]
+        parts = RULES["bank_tag_parts"][tier]
+        if len(jumps) + 1 != parts:
+            report("bank-tag-parts", where, tier, f"has {len(jumps) + 1} parts with an empty row between them, not {parts}")
+        for before, after in jumps:
+            if after > before + 2:
+                report("bank-tag-parts", where, after + 1, f"rows {before + 2} to {after} are all empty, but one empty row is enough")
+        slots = sorted(slot for slot in bank if slot // 8 >= first)
+        starts = [first * 8 - 1, *slots]
+        for before, slot in zip(starts, slots):
+            # A new part starts at the left of its row
+            before = max(before, slot // 8 * 8 - 1) if slot // 8 > before // 8 + 1 else before
+            if slot > before + 1:
+                used.add(bank[slot])
+                if bank[slot] not in on_purpose:
+                    report("bank-tag-gaps", where, before + 1, f"slot {before + 1} is empty, but item {bank[slot]} comes after it in slot {slot}")
+    for item in set(on_purpose) - used:
+        report("bank-tag-gaps", f"{tier} bank tags", item, f"item {item} is in gap_before, but there's no gap before it")
+
+
+def check_withdraw_order(variant, tier):
+    """Withdrawing the bank tag in order fills the inventory like the setup page, apart from two items you drag to the bottom row."""
+    names = load_inventory(variant, tier)
+    # The last two rows start with free slots, which the dragged items fill until you move them
+    dragged = [name for name in names[20:22] + names[24:] if name]
+    wanted = names[:20] + (dragged + ["", ""])[:2] + names[22:24]
+    bank = load_bank(variant, tier)
+    slots = [slot + row for slot in range(16, 24) for row in (0, 8)] + RULES["withdraw_order"][tier]
+    for slot, name in zip(slots, wanted):
+        if bank.get(slot) != RULES["setup_items"].get(name):
+            report("withdraw-order", f"{variant} {tier} bank tag", slot, f"slot {slot} should have {name or 'nothing'}, to match the inventory on the setup page")
+
+
 def check_setup_items(variant, tier):
     """Everything on a setup page is in its bank tag, and the other way around."""
     where = f"{variant} {tier} setup"
-    setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+    setup = load_setup(variant, tier)
     bank = load_bank(variant, tier)
     carried = [*setup["equipment"].values(), *(item for row in setup["inventory"] for item in row)]
     # The runes in the pouch are optional in a bank tag, but it has all of them or none

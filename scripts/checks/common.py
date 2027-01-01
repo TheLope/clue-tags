@@ -24,14 +24,14 @@ WIDGET_ORDER = {RULES["widgets"][name]: stage for name, stage in RULES["widget_o
 # What a minigame teleport highlights, in order
 GROUPING = [RULES["widgets"][name] for name in RULES["grouping"]]
 
-SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, WEBWEAVER_BOW = (RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "webweaver_bow"))
-WILDERNESS_SWORD, KANDARIN_HEADGEAR = 13111, 13140
-CAPES = {"maxed": {RULES["items"]["max_cape"]}, "unmaxed": {RULES["items"]["construction_cape"], RULES["items"]["diary_cape"]}}
-WORN_MAX_CAPE = 13342
+SPADE, STRANGE_DEVICE, SCROLL_BOOK_ITEM, KANDARIN_HEADGEAR, WEBWEAVER_BOW, WILDERNESS_SWORD = (
+    RULES["items"][name] for name in ("spade", "strange_device", "scroll_book", "kandarin_headgear", "webweaver_bow", "wilderness_sword"))
+MAX_CAPE, WORN_MAX_CAPE, CONSTRUCTION_CAPE, DIARY_CAPE = (RULES["items"][name] for name in ("max_cape", "worn_max_cape", "construction_cape", "diary_cape"))
+CAPES = {"maxed": {MAX_CAPE}, "unmaxed": {CONSTRUCTION_CAPE, DIARY_CAPE}}
 # You can leave the Wilderness with the cape you came with
-HUNTER_CAPE = 9949
+HUNTER_CAPE = RULES["items"]["hunter_cape"]
 # Unmaxed wears this for 625, where maxed wears the Max cape
-GRACEFUL_CAPE = 11852
+GRACEFUL_CAPE = RULES["items"]["graceful_cape"]
 
 problems = []
 used_exceptions = set()
@@ -52,7 +52,7 @@ def changes(variant, table):
 
 
 def path_for(variant, relative):
-    """The unmaxed site only holds the files that differ from maxed. Its Clue Details are generated first."""
+    """The unmaxed site only holds the files that differ from maxed. They're generated first."""
     if variant != "maxed":
         overlay = ROOT / "variants" / variant / relative
         if overlay.exists():
@@ -89,19 +89,29 @@ def load_tags(variant, tier):
 
 def load_bank(variant, tier):
     """Returns the bank tag as {slot: item id}."""
-    header, layout = read(variant, f"tags/{tier}/bank.txt").strip().split(",layout,")
-    if not header.startswith(f"banktags,1,{tier},{RULES['clue_icons'][tier]}"):
-        report("bank-tag-format", f"{variant} {tier} bank tag", tier, f"should start with banktags,1,{tier},{RULES['clue_icons'][tier]}")
-    layout = layout.split(",")
-    slots = [int(s) for s in layout[::2]]
-    items = [abs(int(i)) for i in layout[1::2]]
+    text = read(variant, f"tags/{tier}/bank.txt")
     where = f"{variant} {tier} bank tag"
-    for slot, count in Counter(slots).items():
+    if not text.startswith(f"banktags,1,{tier},{RULES['clue_icons'][tier]}"):
+        report("bank-tag-format", where, tier, f"should start with banktags,1,{tier},{RULES['clue_icons'][tier]}")
+    try:
+        _, slots = shared.read_bank(text)
+    except ValueError:
+        report("bank-tag-format", where, tier, "a slot has no item, or something isn't a number")
+        return {}
+    for slot, count in Counter(slot for slot, _ in slots).items():
         if count > 1:
             report("bank-tag-format", where, slot, f"slot {slot} is used {count} times")
-    if len(slots) != len(items):
-        report("bank-tag-format", where, tier, "a slot has no item")
-    return dict(zip(slots, items))
+    return {slot: abs(item) for slot, item in slots}
+
+
+def load_setup(variant, tier):
+    """What a setup page shows."""
+    return yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+
+
+def load_inventory(variant, tier):
+    """The name in each inventory slot of a setup page, or nothing if it's empty. Blood rune/1025 is an amount."""
+    return [(name or "").split("/")[0] for row in load_setup(variant, tier)["inventory"] for name in row]
 
 
 def step_range(key):
@@ -138,11 +148,16 @@ def own_items(t):
     return items
 
 
+def any_version(item):
+    """An item with its other charges and versions, as one of them in the bank tag is enough."""
+    return next((set(items) for items in [*RULES["charged"].values(), *RULES["versions"].values()] if item in items), {item})
+
+
 def carried_items(tier, bank):
     slots = RULES["carried_slots"].get(tier, {"below": 0, "also": []})
     return {item for slot, item in bank.items() if slot < slots["below"] or slot in slots["also"]}
 
 
 def worn_items(variant, tier):
-    setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+    setup = load_setup(variant, tier)
     return {RULES["setup_items"].get(name) for name in setup["equipment"].values()} - {None}

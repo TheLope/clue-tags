@@ -3,8 +3,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { makeDetails } from "./make_details.js";
-import { readBank } from "./file_formats.js";
+import { makeVersion } from "./make_version.js";
 import { describe } from "./teleports.js";
 
 if (process.stdin.isTTY) {
@@ -13,20 +12,34 @@ if (process.stdin.isTTY) {
 }
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const read = (path) => readFileSync(join(root, path), "utf8");
+
 export const rules = JSON.parse(readFileSync(0, "utf8"));
 export const tiers = Object.keys(rules.steps);
-export const folder = "variants/unmaxed/tags";
-
-const read = (path) => readFileSync(join(root, path), "utf8");
-export const teleports = describe(JSON.parse(read("scripts/data/teleports.json")), rules);
-
+export const setupPath = (tier) => `docs/bank/data/${tier}.yml`;
 const byTier = (load) => Object.fromEntries(tiers.map((tier) => [tier, load(tier)]));
 export const routesPath = (tier) => `scripts/data/routes/${tier}.json`;
 export const routesByTier = byTier((tier) => JSON.parse(read(routesPath(tier))));
-export const routes = Object.assign({}, ...Object.values(routesByTier));
-const banksIn = (path) => byTier((tier) => readBank(read(`${path}/${tier}/bank.txt`), rules.carried_slots[tier]));
-export const tags = byTier((tier) => JSON.parse(read(`tags/${tier}/details.json`)));
-export const banks = { maxed: banksIn("tags"), unmaxed: banksIn(folder) };
 
-/** Generates one tier. The bank tag is the version's own, or one with something taken away. */
-export const make = (tier, version, bank) => makeDetails({ tags: tags[tier], tier, bank, maxedBank: banks.maxed[tier], version, rules, teleports, routes });
+/** The rules and measurements, and maxed's files by tier. */
+export const data = {
+  rules,
+  teleports: describe(JSON.parse(read("scripts/data/teleports.json")), rules),
+  routes: Object.assign({}, ...Object.values(routesByTier)),
+  tags: byTier((tier) => JSON.parse(read(`tags/${tier}/details.json`))),
+  bankTags: byTier((tier) => read(`tags/${tier}/bank.txt`)),
+  setups: byTier((tier) => read(setupPath(tier))),
+};
+
+export const unmaxed = rules.versions_change.unmaxed;
+
+/** Everything for unmaxed. A mistake in the rules is shown without the code around it. */
+export function makeUnmaxed() {
+  try {
+    return makeVersion(unmaxed, data);
+  } catch (error) {
+    if (error.name !== "RulesError") throw error;
+    console.error(error.message);
+    process.exit(1);
+  }
+}

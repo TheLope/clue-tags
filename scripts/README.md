@@ -5,8 +5,8 @@ Everything directly in this folder is a command. Run them from the top of the re
 | Command | What it does | When it runs |
 | ------- | ------------ | ------------ |
 | `check_tags.py` | Looks for mistakes in the tags, bank tags, setups and hotkey swaps | On every pull request |
-| `generate_unmaxed.py` | Makes the unmaxed Clue Details from the maxed ones | When the site is built or checked |
-| `generate_unmaxed.py --changes <commit>` | Lists the unmaxed tags that are different from a commit | On every pull request, in the `check-tags` summary |
+| `generate_unmaxed.py` | Makes the unmaxed Clue Details, bank tags and setups from the maxed ones | When the site is built or checked |
+| `compare_unmaxed.py <commit>` | Lists what's different in unmaxed from a commit | On every pull request, in the `check-tags` summary |
 | `build.sh` | Builds the maxed and unmaxed sites | On every pull request, and when the site is published |
 | `changelog.py` | Writes the site's changelog | When the site is built |
 | `check_game_data.py` | Compares the tags with RuneLite and the Clue Details plugin | Once a month |

@@ -13,10 +13,8 @@ import re
 import sys
 from collections import defaultdict
 
-import yaml
-
 import generate_unmaxed
-from checks.common import EMOTE_TAB, MUSIC_TAB, SPADE, VARIANTS, load_bank, load_tags, read
+from checks.common import EMOTE_TAB, MUSIC_TAB, SPADE, VARIANTS, load_bank, load_setup, load_tags
 from lib.plugin import clue_details, step_number
 from lib.shared import RULES, TIERS, download
 
@@ -142,7 +140,7 @@ def check_setups(source):
     checked = 0
     for variant in VARIANTS:
         for tier in (*TIERS, "mimic"):
-            setup = yaml.safe_load(read(variant, f"docs/bank/data/{tier}.yml"))[tier]
+            setup = load_setup(variant, tier)
             banked = set(load_bank(variant, tier).values())
             for name in [*setup["equipment"].values(), *(i for row in setup["inventory"] for i in row)]:
                 if not name or name == "Mimic":  # The casket

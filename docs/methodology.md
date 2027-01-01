@@ -64,7 +64,7 @@ A route that wins by only 1 tick is still used, including a minigame teleport. T
 - **The tier already has 3 [minigame steps](#minigame-teleports)** that save more.
 - **It would use up a daily teleport** that saves more on other steps, like the [Max cape's Hunter teleports](#max-cape-hunter-teleports).
 - **The slower one passes the house pool**, in master.
-- **It needs something you don't carry**, such as coins for a fare, or gear to get past a monster. That's counted as a bank trip.
+- **It needs something you don't carry**, such as coins for a fare, a Blood rune for a spell, or gear to get past a monster. That's counted as a bank trip.
 - **It won't take you**, like balloons if you're over 40 kg. That rules them out for master's setup, which weighs about 46 kg.
 - **It would mean moving the house obelisk** off 6.
 - **It lost when timed in game**, or has a door or climb the map doesn't count.
@@ -233,7 +233,9 @@ You can have 5 boats, so the 5 that save the most are used. A boat for a single 
 
 ## Choosing a setup
 
-- **Same spot in every tier** where possible, so you don't have to relearn where things are.
+- **Similar items go together**, such as runes, potions, capes, rings and neck items.
+- **Same spot in every tier** where that allows it, so you don't have to relearn where things are.
+- **The bank tag's order matches the inventory.** Withdraw one column at a time, from the top, then drag two items to the bottom row to get the setup on the page.
 - **Existing items stay put.** Things aren't moved in a bank tag, unless it puts them in the same spot in more tiers.
 - **Items for the same step** go one above the other in the bank tag.
 - **Worn teleports** are the ones with unlimited charges that are used the least.
@@ -278,7 +280,7 @@ An item is worth the time it saves per clue, so one that saves a little on commo
 - **Always carried:** the Max cape and Achievement diary cape. In master, also the Combat bracelet, as a placeholder for whatever your saved triple step needs.
 - **The Kandarin headgear** is carried in elite and master for the trips to Sherlock. It saves about 10 ticks each time, which makes it one of the most valuable items.
 - **Steps with no measured route** count as saving a bank trip, which is the most an item can save.
-- **Exact ties stay as they are.** Otherwise the better set wins, even by a little.
+- **Exact ties stay as they are.** Otherwise the better set wins, even by a little. If one of several tied items has to go, the ones with another use stay. In elite, the Desert amulet is also how you restore Special Attack.
 - **Only teleports already used in the tags** were compared, so an item that isn't in any tier could have been missed.
 
 Each tier's [Bank Tags](bank/index.md) page lists what to drop first for more free slots, using the same numbers.
@@ -390,14 +392,14 @@ For players without a Max cape. About 1 in 10 tags say something different. They
 | Boats, `MAX K` | Teleport to Boat with a Spellbook Swap, `1 BOAT` |
 | Everything else | The next fastest teleport, which can be the Fishing, Strength or Hunter cape |
 
-- **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries.
+- **The new teleport** is chosen by the same rules as in maxed, using what the unmaxed setup carries. An item that only unmaxed carries can also replace a slower teleport.
 - **The rest of the tag stays the same**, apart from the direction.
 - **`HUNT 1` and `HUNT 2`** share 5 teleports per day, like `MAX 6` and `MAX 7`.
 - **Feldip hills scrolls** are used twice as often in master, 0.03 per clue. Caskets still give more than that.
 
 **Setups**
 
-The Construction cape takes the Max cape's spot in every tier. These also change:
+These are generated from the maxed setups too. The Construction cape takes the Max cape's spot in every tier. Then the item that saves the least makes room for the one that saves the most, using the same [ranking](#choosing-the-teleport-items):
 
 | Tier   | Maxed carries | Unmaxed carries | Why |
 | ------ | ------------- | --------------- | --- |
@@ -465,7 +467,7 @@ These aren't calculated, so they come down to what most people would rather have
 
 - 3 minigame steps per tier
 - Carrying a reward casket in easy and medium, instead of a teleport item or free slot
-- Keeping items in the same spot across tiers, even if another layout is tidier
+- Keeping similar items together, even if one is then in a different spot than in another tier
 - Which places are well known enough not to need a direction
 - How much risk is acceptable in the Wilderness
 - How much detail digs need, now that the Clue Scroll plugin's *Identify* option highlights the tile. That tile isn't always the closest one you can dig from

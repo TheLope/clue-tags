@@ -53,7 +53,7 @@ To time one in game, count in ticks of 0.6 seconds:
 - **A teleport** is from the first click until you land, including any menus.
 - **A run** is from landing until you arrive at the step. The direction is where you click first, not where the step is.
 
-Then run `python scripts/generate_unmaxed.py --changes HEAD` to see which unmaxed tags change. Maxed tags aren't generated, so compare those by hand.
+Then run `python scripts/compare_unmaxed.py HEAD` to see which unmaxed files change. Maxed tags aren't generated, so compare those by hand.
 
 ## When the monthly checks find something
 

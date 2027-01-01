@@ -60,15 +60,11 @@ Why each teleport, setup and tag was chosen
 
 ## Site Variants
 
-The maxed site is built from this branch as-is, and every directory in `variants/` is built as an
-overlay on top of it, published under that name (`variants/unmaxed` becomes `/clue-tags/unmaxed/`).
+Only the maxed files are in the repository. The unmaxed ones are generated from them when the site is built, see
+[the generator's README](scripts/generator/README.md). Each pull request's `check-tags` summary lists what it changes in them.
 
-An overlay holds full copies of only the files that differ, at their normal repository paths, so
-`variants/unmaxed/tags/hard/bank.txt` replaces `tags/hard/bank.txt` for that build. Anything
-not present in the overlay is shared, and edits to it apply everywhere at once.
-
-The unmaxed Clue Details aren't in the repository. They're generated from the maxed ones when the site is built, see
-[the generator's README](scripts/generator/README.md). Each pull request's `check-tags` summary lists the ones it changes.
+`scripts/build.sh` writes them to `variants/unmaxed/`, at the same paths as the maxed ones. It then builds the maxed site, and a
+second one with those files in place of the maxed ones, published at `/clue-tags/unmaxed/`.
 
 Build the whole site locally with [Node.js](https://nodejs.org) installed, and:
 
