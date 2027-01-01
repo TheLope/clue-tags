@@ -33,6 +33,11 @@ def define_env(env):
 
     wiki_url = 'https://oldschool.runescape.wiki'
 
+    def picture(name):
+        """A picture in docs/images, from whichever page this is on. Brackets aren't in the file names."""
+        name = name.replace('(', '').replace(')', '').replace(' ', '_')
+        return f"{ '../' * env.page.url.count('/') }images/{ name }.png"
+
     @env.macro
     def index_link(tier):
         image = 'Mimic' if tier == 'mimic' else f'Clue_scroll_({ tier })'
@@ -40,28 +45,21 @@ def define_env(env):
         return f"""
                 <a href="{ tier }">
                     <div style="width: 85px !important; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-bottom:10px">
-                        <img style="vertical-align:middle" src="{ wiki_url }/images/{ image }_detail.png" width="35">
+                        <img style="vertical-align:middle" src="{ picture(f'{ image }_detail') }" width="35">
                         <span>{ tier.title() }</span>
                     </div>
                 </a>
                 """
 
     def item_render(item):
-        # The saved icon, or the wiki's own if there isn't one for this name, such as for a spellbook
+        # A spellbook isn't an item, so it has a picture instead of an icon
         item_id = diagram_item_ids.get(item)
-        live_url = f"{ wiki_url }/images/{ item.replace(' ', '_') }.png"
-
-        if item_id is not None:
-            src = f"../data/icons/{ item_id }.png"
-            onerror = f" onerror=\"this.onerror=null;this.src='{ live_url }'\""
-        else:
-            src = live_url
-            onerror = ""
+        src = f"../data/icons/{ item_id }.png" if item_id is not None else picture(item)
 
         return f"""
                 <a href="{ wiki_url }/w/{ item.replace(' ', '_') }"
                     title="{ item }">
-                    <img src="{ src }"{ onerror }>
+                    <img src="{ src }">
                 </a>
                 """
 
@@ -228,7 +226,7 @@ def define_env(env):
 
     @env.macro
     def title(title, image):
-        return f"""# <img style="vertical-align:middle" src="{ wiki_url }/images/{ image }.png" width="35"> { title }"""
+        return f"""# <img style="vertical-align:middle" src="{ picture(image) }" width="35"> { title }"""
 
     @env.macro
     def bank(tier):

@@ -12,8 +12,7 @@
  * visitor's browser hitting the OSRS Wiki / chisel.weirdgloop.org live -
  * same approach github.com/JZomDev/BankLayoutViewer takes for its whole
  * catalogue.
- *  - Icons: data/icons/<id>.png, falling back to chisel's live sprite URL
- *    if the local one 404s. ID-keyed rather than name-keyed: a name-based
+ *  - Icons: data/icons/<id>.png. ID-keyed rather than name-keyed: a name-based
  *    URL 404s for charge-count variants and stackable-currency pile icons,
  *    and misses untradeable items entirely.
  *  - Names (hover title): data/item-names.json. Links point at the wiki -
@@ -39,7 +38,6 @@
   // resolves to <site-root>/bank/data/... regardless of where the site is hosted.
   const NAMES_URL = "../data/item-names.json";
   const ICONS_URL = "../data/icons";
-  const LIVE_SPRITE_URL = "https://chisel.weirdgloop.org/static/img/osrs-sprite";
   const COLS = 8;
 
   let mappingPromise = null;
@@ -62,9 +60,6 @@
 
   function iconUrl(id) {
     return `${ICONS_URL}/${id}.png`;
-  }
-  function liveIconUrl(id) {
-    return `${LIVE_SPRITE_URL}/${id}.png`;
   }
   function pageUrl(name) {
     return `${WIKI}/w/${name.replace(/ /g, "_")}`;
@@ -129,13 +124,9 @@
         img.src = iconUrl(id);
         img.alt = name || "Item #" + id;
         img.onerror = () => {
-          // Local icon missing - try the live sprite once before giving up.
-          img.onerror = () => {
-            a.remove();
-            cell.textContent = id;
-            cell.title = "Item #" + id;
-          };
-          img.src = liveIconUrl(id);
+          a.remove();
+          cell.textContent = id;
+          cell.title = "Item #" + id;
         };
         a.appendChild(img);
         cell.appendChild(a);

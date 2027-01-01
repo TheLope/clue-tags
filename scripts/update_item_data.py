@@ -143,7 +143,7 @@ def find_ids(names, infobox_items):
       - Failing an exact match, our name may carry a qualifier the wiki's
         item_name doesn't (e.g. "Catherby teleport (tablet)" vs. the wiki's
         "Catherby teleport") - strip a trailing "(...)" and retry.
-    Names with no match by any of these get None, and item_render() links the wiki's image for them.
+    Names with no match by any of these get None, and need a picture in docs/images, such as the spellbooks.
     """
     by_name = {}  # lowercase name -> (item_id, image)
     by_charge_base = {}  # lowercase base name -> [(charge_num, item_id)]

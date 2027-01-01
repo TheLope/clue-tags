@@ -8,6 +8,8 @@ from lib.shared import ROOT, read_bank
 
 DATA = ROOT / "docs/bank/data"
 ICONS = DATA / "icons"
+# Everything else the pages show, such as spellbooks
+PICTURES = ROOT / "docs/images"
 # Each item's name by its id, and the id of the real item if it's a placeholder
 NAMES_FILE = DATA / "item-names.json"
 # The id of each item on the setup pages, or null if the wiki has no item with that name, such as for a spellbook
@@ -39,5 +41,7 @@ def missing_items():
     saved, icon_ids = read_json(NAMES_FILE), read_json(ICON_IDS_FILE)
     missing = [f"item {item} has no name in item-names.json" for item in sorted(ids) if str(item) not in saved]
     missing += [f"{name} isn't in diagram-icons.json" for name in sorted(names) if name not in icon_ids]
+    missing += [f"{name} isn't an item on the wiki, and has no picture in docs/images" for name in sorted(names)
+                if name in icon_ids and not icon_ids[name] and not (PICTURES / f"{name.replace(' ', '_')}.png").exists()]
     shown = {item for item in ids if str(item) in saved} | {icon_ids[name] for name in names if icon_ids.get(name)}
     return missing + [f"item {item} has no icon" for item in sorted(shown) if not (ICONS / f"{item}.png").exists()]
