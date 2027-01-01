@@ -53,17 +53,6 @@ never_highlighted:
     12926: Toxic blowpipe, for the KBD lair step (584)
     30843: Aether rune, for spells
 
-# Items next to the setup in a bank tag, that aren't carried
-next_to_setup:
-  beginner:
-    11240: Young impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  easy:
-    11242: Gourmet impling jar, to loot between clues
-    25139: Bone fragments, to recharge the Skull sceptre
-  medium:
-    11248: Eclectic impling jar, to loot between clues
-
 # Items that can't be in their usual inventory spot, and the tiers where they aren't
 moved_items:
   Combat bracelet:
@@ -434,8 +423,8 @@ carried_slots:
 # The order you withdraw what goes in the inventory. The first 16 items are in slots 16 to 31, one column at a time from the top.
 # These are the slots after that. The 5th and 6th of them fill the last free row, so you drag those two down to the bottom row
 withdraw_order:
-  easy: [35, 43, 36, 44, 37, 45, 38, 46]
-  medium: [35, 43, 36, 44, 37, 45, 38, 46]
+  easy: [36, 44, 37, 45, 38, 46, 39, 47]
+  medium: [36, 44, 37, 45, 38, 46, 39, 47]
   hard: [5, 13, 6, 14, 7, 15, 39, 47]
   elite: [5, 13, 6, 14, 7, 15, 39, 47]
   master: [5, 13, 6, 14, 7, 15, 39, 47]
