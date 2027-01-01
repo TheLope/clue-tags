@@ -160,7 +160,6 @@ const betterDocks = [["easy", "medium", "hard", "elite"], ["master"]].flatMap((g
 const capes = new Set(Object.values(teleports).filter(({ uses }) => unmaxed.has.includes(uses)).flatMap(({ items = [] }) => items.flat()));
 for (const tier of tiers) {
   const { all, carried } = readBank(files.unmaxed.bankTags[tier], rules.carried_slots[tier]);
-  if (unmaxed.missing_capes?.includes(tier)) continue;
   for (const cape of [...capes].filter((item) => !all.has(item))) {
     const better = detailsFor(tier, unmaxed, { all: new Set(all).add(cape), carried }, data).tags.filter((tag) => tag.itemIds?.includes(cape));
     for (const tag of better) report("a cape should be in also_banks", `${tier} ${tag.id}: ${tag.text} with the ${nameOf(cape, rules)}`);

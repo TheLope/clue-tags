@@ -72,7 +72,10 @@ function stepsOf(tags, tier, version, data) {
       if (usesItem && canHave(teleport.uses, version, rules)) steps.push({ chance, trip, withoutItem: Infinity, withItem: { [teleport.uses]: teleport.ticks } });
     }
     // What the step itself needs. Most of Sherlock's tasks in master need a bank anyway, and counting the few that don't changes no setup
-    steps.push({ chance, trip, needs: banksForStep || atBank || (visits && tier === "master") ? [] : (tag.itemIds ?? []).map((id) => nameOf(id, rules)) });
+    const isBanking = banksForStep || atBank || (visits && tier === "master");
+    const named = (ids = []) => (isBanking ? [] : ids.map((id) => nameOf(id, rules)));
+    // forStep leaves out the item you teleport with, unless the step needs it as well
+    steps.push({ chance, trip, needs: named(tag.itemIds), forStep: named(rules.step_needs[tag.id]) });
     return steps;
   });
 }
@@ -96,9 +99,10 @@ export function whatToSwap({ tags, tier, version, worn, inventory, rules, telepo
   const canCarry = (uses) => Boolean(names[uses]?.size) && canHave(uses, version, rules);
   const steps = stepsOf(tags, tier, version, { rules, teleports, routes, inventory });
 
-  /** What an item that isn't a teleport saves: a listed amount, or the trips to bank for the steps that need it. */
+  /** What an item saves apart from its teleports: a listed amount, or the trips to bank for the steps that need it. */
   const listed = ranking.other_items[tier] ?? {};
-  const otherWorth = (name) => (useOf(name) ? 0 : listed[name] ?? sum(steps.filter(({ needs }) => needs?.includes(name)).map(({ chance, trip }) => chance * trip)));
+  const tripsFor = (name, list) => sum(steps.filter((step) => step[list]?.includes(name)).map(({ chance, trip }) => chance * trip));
+  const otherWorth = (name) => listed[name] ?? tripsFor(name, useOf(name) ? "forStep" : "needs");
 
   const carried = new Set([...worn, ...inventory].map(useOf).filter(Boolean));
   const stays = [nameOf(homeCape(version, rules), rules), nameOf(items.diary_cape, rules), ...Object.keys(ranking.always_carried[tier] ?? {})];

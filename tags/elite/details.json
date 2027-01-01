@@ -254,7 +254,7 @@
     },
     {
         "id": 12091,
-        "text": "DRAK 1: w wall dig",
+        "text": "+DRAK 1: w wall dig",
         "color": "#FFB7FF00",
         "itemIds": [
             22400,
@@ -1072,6 +1072,7 @@
         "color": "#FFB7FF00",
         "itemIds": [
             32386,
+            21024,
             952
         ],
         "widgetIds": [
@@ -1222,8 +1223,7 @@
         "text": "MAX I: climb Bang",
         "color": "#FFB7FF00",
         "itemIds": [
-            13280,
-            8012
+            13280
         ],
         "widgetIds": [
             {
@@ -1583,11 +1583,7 @@
             28327,
             952
         ],
-        "widgetIds": [
-            {
-                "componentId": 10747960
-            }
-        ]
+        "widgetIds": []
     },
     {
         "id": 23148,
@@ -1832,7 +1828,8 @@
         "itemIds": [
             13280,
             31398,
-            27275
+            27275,
+            21024
         ],
         "widgetIds": []
     },

@@ -44,7 +44,6 @@ optional_items:
   561: {steps: [12088], reason: "Nature rune, for Harmony Island Teleport"}
   1963: {steps: [405, 505, 19808, 19884], reason: "Banana, for Ape Atoll Teleport"}
   22599: {steps: [500, 549], reason: "Icy basalt, for Weiss"}
-  8012: {steps: [19791], reason: "Watchtower teleport tablet"}
   19617: {steps: [648], reason: "Mind Altar teleport tablet"}
   19625: {steps: [12088], reason: "Harmony Island teleport tablet"}
   2552: {steps: [549], reason: "Ring of dueling, to check the Strange device at Ferox Enclave"}
@@ -80,6 +79,7 @@ away_from_group:
     Camulet: It's in the bottom rows with the Pendant of Ates, as it isn't used in the other tiers
   elite:
     Pendant of Ates: It's in the bottom row, to match medium and hard
+    Ring of shadows: It's in the spot of the item it replaced, as there's no room next to the other rings
 
 # Items with a gap before them on purpose. No other extra item can have one
 gap_before:
@@ -181,7 +181,7 @@ step_needs:
   12141: [4084]  # Sled
   12150: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   12153: [954]  # Rope
-  19782: [32386]  # Medallion of the Deep
+  19782: [32386, 21024]  # Medallion of the Deep, and Ancestral robe bottom to be light enough to dive
   19784: [11095, 11097, 11099, 11101, 11103, 1273]  # Abyssal bracelet, Mithril pickaxe
   19787: [4084]  # Sled
   19800: [24266, 31113]  # V's shield, Eye of Ayak
@@ -189,9 +189,8 @@ step_needs:
   19806: [11337, 1515, 1353, 590]  # Mangled bones, Yew logs, Steel axe, Tinderbox
   19807: [19812, 22218, 27235, 27238, 27241, 33639, 7462, 28906, 20997, 10016]  # Key (elite), Extended super antifire(1), and the gear for the fight
   23144: [13111]  # Wilderness sword 4
-  23147: [28327]  # Ring of shadows
   28910: [28933]  # Sunfire fanatic helm
-  31270: [31398, 27275]  # Tortugan shield, Tumeken's shadow
+  31270: [31398, 27275, 21024]  # Tortugan shield, Tumeken's shadow, Ancestral robe bottom
   # Master
   504: [13111]  # Wilderness sword 4
   540: [13111]  # Wilderness sword 4
@@ -566,6 +565,7 @@ setup_items:
   Leather body: 1129
   Leather boots: 1061
   Leather chaps: 1095
+  Lightbearer: 25975
   Magus ring: 28313
   Master scroll book: 21389
   Max cape: 13280
@@ -985,9 +985,7 @@ versions_change:
       easy: [Hunter cape(t)]
       medium: [Fishing cape(t)]
       hard: [Fishing cape(t)]
-      elite: [Drakan's medallion, Fishing cape(t)]
-    # Tiers where another cape would help. #169 adds the Hunter cape to elite, so remove this then
-    missing_capes: [elite]
+      elite: [Fishing cape(t)]
     # Items for suicide steps, which go with the Wilderness items
     also_banks_wilderness:
       master: [Revenant cave teleport, Hunter cape(t)]
